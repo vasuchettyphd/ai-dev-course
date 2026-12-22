@@ -13,7 +13,7 @@ The material comes in 14 week folders. Follow each week's README from inside its
 
 ## Costs
 
-- **Claude Pro, about $20/month**, for Claude Code. Week 2 walks you through signing up.
+- **Claude Pro, about $20/month**, for Claude Code. Week 2 walks you through signing up. If paying for it is a problem, tell your instructor before the first class.
 - **About $5 of one-time API credit**, used in weeks 9-14 (and the Wordle agent session) when your own code calls a model (each call costs a fraction of a cent). Claude Pro doesn't cover this.
   If you have no way to pay for it, tell your instructor before week 9. The department may cover it; if not, you'll do weeks 9 to 14 on the **Gemini path** (Google's free tier, 18 or older; weeks 9 to 12 each have a `gemini.md` page, and weeks 13 and 14 a short note), with the same assignments and grading. In session 12, skip the Wordle agent (it needs API credit) and try two advanced topics that need no API key.
 
@@ -23,11 +23,12 @@ Some advanced topics need their own API key and credit, beyond the costs above; 
 
 A laptop running macOS 15 (Sequoia) or later, or Windows 10 (version 2004 or later) or Windows 11, with at least 4 GB of memory, where you can install software: you need administrator rights on both Mac and Windows. Chromebooks won't work.
 
-The first class sets up almost everything you need for the semester, so do these three things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
+The first class sets up almost everything you need for the semester, so do these things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
 
 1. **Subscribe to Claude Pro** with your own account ([week 2, step 1](weeks/02-claude-code-setup/#1-get-claude-pro)). The free plan has no Claude Code.
 2. **Windows only: install WSL** the day before class ([week 2, step 3, parts a to d](weeks/02-claude-code-setup/#3-install-on-windows-with-wsl)). It needs a restart and can take a while. Stop once you have created your Ubuntu username and password; we install Claude Code together in class.
 3. **Create a GitHub account and verify your email address** ([week 3, step 1a](weeks/03-git-and-github/#1-create-a-github-account-and-keep-your-email-private)). The verification email can take a few minutes.
+4. **Mac only: install Apple's developer tools.** Open Terminal, type `xcode-select --install` and press Enter, click **Install**, and wait until it says the software was installed. It's a large download you don't want to wait for on campus wifi. If it says the tools are already installed, you're done.
 
 ## Schedule
 
@@ -48,7 +49,7 @@ Spring 2027, Thursdays, 2.5 hours a session. Check the course site for any chang
 | 10 | Mar 25 | Attack your own project, safely | [13. Security and responsible use](weeks/13-security-and-responsible-use/) |
 | 11 | Apr 1 | Advanced: the seven add-ins tour | [Seven add-ins tour](#seven-add-ins-tour) |
 | 12 | Apr 8 | Advanced: build an agent, then Beads or dbt | [Wordle agent](advanced/wordle-agent/), then [Beads](advanced/beads/) or [dbt with Postgres](advanced/dbt/) |
-| 13 | Apr 15 | Catch-up and demo rehearsal | |
+| 13 | Apr 15 | Get your project ready for demo day, then catch-up and rehearsal | [14. Final demos](weeks/14-final-demos/) steps 1 to 5 |
 | 14 | Apr 22 | Final demos | [14. Final demos](weeks/14-final-demos/) |
 
 When a session covers two week folders, finish whatever class didn't, in week order, before the next session. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 2 and 5.
