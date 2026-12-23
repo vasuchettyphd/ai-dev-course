@@ -15,8 +15,8 @@
 
 - Google's official Python package `google-genai` 2.30.0 (released 13 October 2026; it needs Python 3.10 or newer) and the embedding model `gemini-embedding-001`, plus `anthropic` 1.13.0 and `claude-haiku-5-5` from lesson 9, in a container with Python 3.12.
 - Real calls on 13 October 2026, from a container: `embed.py` below, and the deal screener's `notes` command (index, three questions, its live test). The scores, answers and costs shown below are from those runs; yours will differ a little. Google's responses carried no token counts.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2): `google-genai` 2.30.0 installed on Python 3.15.3, and real calls with keys already in the terminal gave `Indexed 9 chunks from 8 notes.`, the same three scores for the association-dues question and `My notes don't say.` for the solar one. Not run on a Mac yet: Google AI Studio, loading keys from `.env`, and the Docker run.
 - **Being tested:** every step in Google AI Studio, whether your school Google account can use AI Studio, everything on GitHub, and the Mac steps not listed in the next bullet. Windows (WSL), 29 October 2026: steps 3 and 4, the deal screener in Docker (6b) and the Troubleshooting messages matched this page. Steps 5 and 6a (the review, not its triage) were run in a signed-in Claude Code session (2.1.312). Step 6b for your own project was not checked.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2): `google-genai` 2.30.0 installed on Python 3.15.3, and real calls with keys already in the terminal gave `Indexed 9 chunks from 8 notes.`, the same three scores for the association-dues question and `My notes don't say.` for the solar one. Not run on a Mac yet: Google AI Studio, loading keys from `.env`, and the Docker run.
 
 ## Before you start
 

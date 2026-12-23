@@ -16,8 +16,8 @@
 - `anthropic` 1.13.0 and `claude-haiku-5-5`, with real calls from a container (the outputs below are from those runs).
 - The official MCP Python package `mcp` 2.3.0, in a container with Python 3.12, and Claude Code 2.1.296's `claude mcp add`, `list`, `get` and `remove` commands (not signed in).
 - The deal screener's new tool, agent and MCP server, with 184 tests.
-- Everything inside a signed-in Claude Code session (approving the server, `/mcp`, the permission prompt, Claude Code calling the tool) was tested in Windows (WSL, Ubuntu 26.04, Claude Code 2.1.312) on 29 October 2026. **Being tested:** everything on GitHub.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3 and Claude Code 2.1.357: both agent runs matched this page (two turns and one tool call for the full question; a question back and no tool call when numbers are missing), and `claude mcp add`, `list` and `remove` worked as in step 5. Approving the server and using it inside Claude Code are still being tested on a Mac.
+- Everything inside a signed-in Claude Code session (approving the server, `/mcp`, the permission prompt, Claude Code calling the tool) was tested in Windows (WSL, Ubuntu 26.04, Claude Code 2.1.312) on 29 October 2026. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3 and Claude Code 2.1.357: both agent runs matched this page (two turns and one tool call for the full question; a question back and no tool call when numbers are missing), and `claude mcp add`, `list` and `remove` worked as in step 5. Not run on a Mac yet: loading the key from `.env`, the Docker run, and approving the server and using it inside Claude Code.
 
 ## Before you start
 

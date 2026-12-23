@@ -328,7 +328,7 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 ### 6. Put it on GitHub, as a private repo
 
-> **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
+> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
 
 **a. The prompt.** In Claude Code, type:
 
@@ -350,7 +350,7 @@ When it finishes, Claude Code should show the new repo's address, like `https://
 
 ### 7. Change something through a pull request
 
-> **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
+> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
 
 This is the loop you'll use all term: **branch, change, push, pull request, merge, pull.**
 
@@ -437,7 +437,7 @@ nothing to commit, working tree clean
 
 **b. Revert a commit.**
 
-> **Being tested:** This part pushes to GitHub, so it is being tested. The revert itself is from our test.
+> **Being tested:** The push and the revert were run against real GitHub on a Mac on 23 December 2026; Claude Code's prompts for them are still being tested.
 
 First make a small commit to undo. In Claude Code, type:
 

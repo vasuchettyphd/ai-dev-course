@@ -16,7 +16,7 @@
 - `anthropic` 1.13.0 and `claude-haiku-5-5`, with real evaluation runs from a container (the scores below are from those runs).
 - The deal screener's new evaluation and its tests.
 - Windows (WSL), 29 October 2026: the deal screener's runs (dev 75 of 75 twice, held out 25 of 25, Docker with `--user`) and steps 4 to 7a in a signed-in Claude Code session. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3: the dev run scored 75 of 75 with no errors, for about $0.002.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3: the dev run scored 75 of 75 with no errors, for about $0.002. Not run on a Mac yet: loading the key from `.env`, the Docker run and the Claude Code steps.
 
 ## Before you start
 
