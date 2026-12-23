@@ -14,6 +14,8 @@ For example: "Drafting a polite reply to a customer complaint: good fit, because
 
 - One document, about one page long, with part (a) and part (b).
 
+Due at 11:59 p.m. on the Tuesday after the session that finishes this week: the [schedule](../../README.md#schedule) has the date. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+
 ## Rubric
 
 | Criterion | Points |
