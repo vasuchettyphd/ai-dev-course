@@ -28,6 +28,8 @@ Never put a password, a sign-in code, a token or anything from your `.env` file 
 
 Submit it the way your course site says.
 
+Due at 11:59 p.m. on the Wednesday after the session that finishes this week, because that Monday is a holiday: the [schedule](../../README.md#schedule) has the date. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+
 ## Rubric
 
 | Criterion | Points |

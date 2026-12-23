@@ -20,6 +20,8 @@ Never include a password, an API key or your sign-in code in a screenshot. If on
 
 - One document with the two screenshots, the text of your CLAUDE.md and your paragraph.
 
+Due at 11:59 p.m. on the Wednesday after the session that finishes this week, because that Monday is a holiday: the [schedule](../../README.md#schedule) has the date. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+
 ## Rubric
 
 | Criterion | Points |

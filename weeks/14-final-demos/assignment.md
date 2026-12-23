@@ -29,9 +29,11 @@ Every number links to the file in your repo it comes from. Never put a key, a pa
 ## What to hand in
 
 - On the day: your demo.
-- Before the deadline your course site gives: one document with the pull request's address and the link to `FINAL.md` on `main`.
+- By 11:59 p.m. on the Tuesday before demo day (the [schedule](../../README.md#schedule) has the date): one document with the pull request's address and the link to `FINAL.md` on `main`.
 
 Submit it the way your course site says.
+
+The [late work rule](../../README.md#due-dates-and-late-work) applies to the project and the write-up, and the [AI policy](../../README.md#ai-policy) applies to all of it. You must be in class on demo day: see [attendance](../../README.md#attendance).
 
 ## Rubric
 

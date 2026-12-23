@@ -10,7 +10,7 @@ WEEKS = [
 ]
 ADVANCED = [
     "dbt", "local-llm-docker", "jev", "wordle-agent", "grill-me-superpowers", "beads",
-    "security-audit", "ponytail", "solidcraft", "anatomy", "xerj", "graphify", "archify",
+    "security-audit", "ponytail", "solidcraft", "anatomy", "xerj", "graphify", "archify", "art-with-code",
 ]
 SKIP = {".git", "node_modules", "__pycache__", ".venv", "venv"}
 LINK = re.compile(r"\]\(([^)\s#]+)(?:#[^)]*)?\)")
