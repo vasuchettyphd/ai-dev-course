@@ -4,7 +4,7 @@
 
 **Why it matters for your venture:** Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
 
-**Read before class** (about 16 minutes in all):
+**Optional reading** (about 16 minutes in all):
 
 - [Hello World](https://docs.github.com/en/get-started/using-github/hello-world), GitHub Docs, about 10 minutes.
 - [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), GitHub Docs, about 6 minutes.

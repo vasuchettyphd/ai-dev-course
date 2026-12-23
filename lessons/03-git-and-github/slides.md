@@ -21,7 +21,7 @@ AI Development Course
 
 Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
 
-**This lesson's readings:**
+**Optional reading:**
 
 - Hello World (GitHub Docs, 10 min)
 - GitHub flow (GitHub Docs, 6 min)

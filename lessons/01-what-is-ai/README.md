@@ -4,7 +4,7 @@
 
 **Why it matters for your venture:** Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**Read before class** (about 18 minutes in all):
+**Optional reading** (about 18 minutes in all):
 
 - [Thinking Like an AI](https://www.oneusefulthing.org/p/thinking-like-an-ai), Ethan Mollick, about 10 minutes.
 - [15 Times to use AI, and 5 Not to](https://www.oneusefulthing.org/p/15-times-to-use-ai-and-5-not-to), Ethan Mollick, about 8 minutes.

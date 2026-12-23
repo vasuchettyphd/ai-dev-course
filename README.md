@@ -122,7 +122,7 @@ If you need an accommodation (for a disability, permanent or temporary, or anoth
 
 ### Readings
 
-Each lesson's page lists two short readings under **Read before class**, about 12 to 25 minutes a lesson. They are about the skill and the judgment, not the technical detail, and all are free to read. They are not graded; the class discussion assumes you've read them. When a session covers more than one lesson, read each lesson's list.
+Each lesson's page lists two short readings, about 12 to 25 minutes a lesson. For lessons 1 to 3, which the first session covers, they are **optional**: read them whenever you like. From lesson 4 on they are under **Read before class**. They are about the skill and the judgment, not the technical detail, and all are free to read. They are not graded; from lesson 4 on, the class discussion assumes you've read them. When a session covers more than one lesson, read each lesson's list.
 
 ### AI policy
 

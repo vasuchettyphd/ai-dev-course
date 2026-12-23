@@ -21,7 +21,7 @@ AI Development Course
 
 An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves.
 
-**This lesson's readings:**
+**Optional reading:**
 
 - Terminal guide for new users (Anthropic, 10 min)
 - Living dangerously with Claude (Simon Willison, 6 min)
