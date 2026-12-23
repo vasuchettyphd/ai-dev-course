@@ -17,6 +17,17 @@ AI Development Course
 
 ---
 
+## Why this matters for your venture
+
+Every version of your product is saved and any change can be undone. That is what lets you move fast without betting the business on each change.
+
+**Read before class:**
+
+- Hello World (GitHub Docs, 10 min)
+- GitHub flow (GitHub Docs, 6 min)
+
+---
+
 ## Today
 
 - What git and GitHub are, and why they matter with AI

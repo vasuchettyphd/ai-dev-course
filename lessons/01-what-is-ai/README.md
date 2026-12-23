@@ -2,6 +2,13 @@
 
 **Goal:** explain, in your own words, what a language model does when it writes: it predicts the next piece of text, one piece at a time.
 
+**Why it matters for your venture:** Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
+
+**Read before class** (about 18 minutes in all):
+
+- [Thinking Like an AI](https://www.oneusefulthing.org/p/thinking-like-an-ai), Ethan Mollick, about 10 minutes.
+- [15 Times to use AI, and 5 Not to](https://www.oneusefulthing.org/p/15-times-to-use-ai-and-5-not-to), Ethan Mollick, about 8 minutes.
+
 **Time:** about 75 minutes. **Cost:** nothing beyond your browser.
 
 **Tested with:** the model Qwen/Qwen2.5-0.5B (revision `060db6499f32faf8b98477b0a26969ef7d8b9987`), numbers computed 10 October 2026.

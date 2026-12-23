@@ -2,6 +2,13 @@
 
 **Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, and save the result as `PLAN.md` through a pull request.
 
+**Why it matters for your venture:** Most ventures fail by building the wrong thing, not by building it badly. A small, written, challenged plan is the cheapest place to be wrong.
+
+**Read before class** (about 25 minutes in all):
+
+- [Shape Up, chapter 3: Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03), Ryan Singer, about 10 minutes.
+- [My LLM codegen workflow atm](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/), Harper Reed, about 15 minutes (skim past the tool names).
+
 **Time:** plan for about 90 minutes (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in you install is free.
 
 **Tested with:** Claude Code 2.1.296, `mattpocock-skills` 1.2.3, `superpowers` 6.4.1 and AI-DLC 2.11.0, on Ubuntu 24.04 Linux (in a container), 12 October 2026. These are the versions tested. Plugins from the official marketplace install the newest version listed and update themselves by default, so yours may be newer, which is fine, but a screen may then differ from this page ([tools and versions](../../TOOLS.md)). We tested, without signing in to Claude: installing Claude Code, adding Anthropic's official add-in marketplace, installing, listing, updating and removing the add-ins from the terminal, reading the `/grill-me` and Superpowers instructions inside them, and installing and setting up AI-DLC. On 29 October 2026 we also tested, signed in, in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, `mattpocock-skills` 1.3.1 and `superpowers` 7.0.0: plan mode, the `/plugin` screen, `/grill-me` and Superpowers. Everything on GitHub, AI-DLC runs inside Claude Code, and every step on a Mac follow the official docs and are being tested.

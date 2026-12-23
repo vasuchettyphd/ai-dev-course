@@ -2,6 +2,13 @@
 
 **Goal:** demo version 1 of your project to a classmate (the midterm check-in) and try theirs, write the bugs you find in `BUGS.md` as exact steps anyone can repeat, then fix one bug properly with Superpowers' `systematic-debugging` skill: reproduce it, narrow it down, write a test that fails because of it, and only then fix it, merged through a pull request.
 
+**Why it matters for your venture:** Every product has bugs. What customers remember is how fast and how surely you fix them, and that starts with a report anyone can repeat.
+
+**Read before class** (about 22 minutes in all):
+
+- [How to Report Bugs Effectively](https://www.chiark.greenend.org.uk/~sgtatham/bugs.html), Simon Tatham, about 18 minutes.
+- [A debugging manifesto](https://jvns.ca/blog/2022/12/08/a-debugging-manifesto/), Julia Evans, about 4 minutes.
+
 **Time:** the peer demo is in class (about 5 minutes each way, plus filling in the form). Then plan for about 2 hours of your own time (an estimate) for logging and fixing one bug. **Cost:** nothing beyond your Claude plan. Nothing new to install, so the steps are **the same on a Mac (Apple chip or Intel) and on Windows (WSL)**; on Windows, everything runs in the Ubuntu window.
 
 **Tested with** (12 October 2026; these are the versions tested, yours may be newer):

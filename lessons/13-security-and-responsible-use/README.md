@@ -2,6 +2,13 @@
 
 **Goal:** check that your project is safe and fair to put in front of other people. You'll check your whole git history for leaked keys, learn what prompt injection is, watch the deal screener get attacked by 8 hostile listings before and after one defence, attack and defend your own AI feature the same way, run a security review, and write short answers on privacy, bias, licensing and academic integrity for your project, merged through a pull request.
 
+**Why it matters for your venture:** One leaked key or one misused customer record can end a young company. Knowing your risks, and saying them plainly, is part of the product.
+
+**Read before class** (about 12 minutes in all):
+
+- [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), Simon Willison, about 6 minutes.
+- [Prompt injection is not SQL injection](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), UK National Cyber Security Centre, about 6 minutes.
+
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** one Claude call per hostile case per run, so about 25 calls for your own runs (an estimate: 5 hostile cases before and after, and 15 dev cases once), plus about 8 for the deal screener in step 3: well under a cent each run in the course's runs.
 
 **Tested with** (13 October 2026; these are the versions tested, yours may be newer):
