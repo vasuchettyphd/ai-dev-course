@@ -78,6 +78,18 @@ The course is worth 180 points.
 
 When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones done in class are fine.
 
+### How grading works
+
+This course is graded on doing the work, not on doing it perfectly. The goal is that you learn the skills and finish each lesson, without worrying about points.
+
+- **Turn in every part of an assignment, with real effort, and you get its points.** Each rubric describes what good work looks like, so you know what to aim for; it is not a list of ways to lose points.
+- **Problems come back as feedback.** If something could be better (a vague plan, a thin reflection, a setting that isn't quite right), you'll hear what to improve, and it won't cost you points.
+- **You lose points only for what's missing:** a part that wasn't handed in, or wasn't really attempted. The [late work rule](#due-dates-and-late-work) still applies.
+- **Two safety problems must be fixed before the points count:** a real key or password anywhere in your repo's history, and a project repo that is public. Fix it, tell your instructor, and you get the points in full. Nobody is marked down for making the mistake; fixing it is the skill.
+- **The [AI policy](#ai-policy) still applies:** hand in your own work and be able to explain it.
+
+The oral walkthrough below works the same way: it is a conversation about your own work, not an exam.
+
 ### Oral walkthrough
 
 Once in the semester, in one of sessions 6 to 10, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four students go each session, during work time; the course site has the order.
