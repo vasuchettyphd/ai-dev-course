@@ -88,7 +88,7 @@ This course is graded on doing the work, not on doing it perfectly. The goal is 
 - **Two safety problems must be fixed before the points count:** a real key or password anywhere in your repo's history, and a project repo that is public. Fix it, tell your instructor, and you get the points in full. Nobody is marked down for making the mistake; fixing it is the skill.
 - **The [AI policy](#ai-policy) still applies:** hand in your own work and be able to explain it.
 
-The oral walkthrough below works the same way: it is a conversation about your own work, not an exam.
+The oral walkthrough below is in the same spirit: a short conversation about your own work, not an exam.
 
 ### Oral walkthrough
 
