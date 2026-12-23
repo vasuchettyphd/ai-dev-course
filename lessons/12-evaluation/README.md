@@ -2,7 +2,7 @@
 
 **Goal:** find out how well your AI feature really works, with evidence instead of impressions. You'll read how the course measured another model (Jev), watch the deal screener's listing step get scored on 20 test cases, build your own 20-case test set with the right answers written first, write a script that scores your feature, and report what the score does and doesn't tell you, merged through a pull request.
 
-**Why it matters for your venture:** "It seems to work" will not convince a customer or an investor, and it should not convince you. A score on real cases tells you whether a change made the product better.
+**Why it matters for your venture:** "It seems to work" will not convince a customer or an investor. A score on test cases you wrote in advance tells you whether a change made the product better.
 
 **Read before class** (about 23 minutes in all):
 

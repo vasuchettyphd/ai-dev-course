@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-"It works on my laptop" is not a product. A container is how what you built runs the same way for a co-founder, a customer or a server.
+"It works on my laptop" is not a product. A container is how what you built runs the same way on a co-founder's laptop and, later, on a server.
 
-**Read before class:**
+**This lesson's readings:**
 
 - What is a container? (Docker, 11 min)
 - What are containers? (Google Cloud, 4 min)

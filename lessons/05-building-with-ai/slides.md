@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 Small tested steps are how a non-programmer ships something that keeps working, and how you know what you have at the end of each day.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Vibe engineering (Simon Willison, 6 min)
 - Not all AI-assisted programming is vibe coding (Simon Willison, 9 min)

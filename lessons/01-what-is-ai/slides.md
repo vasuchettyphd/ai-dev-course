@@ -15,11 +15,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Thinking Like an AI (Ethan Mollick, 10 min)
 - 15 Times to use AI, and 5 Not to (Ethan Mollick, 8 min)

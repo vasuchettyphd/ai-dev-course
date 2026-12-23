@@ -19,14 +19,14 @@ Let the model use your code instead of guessing
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 Tools are what turn a model from something that talks into something that acts for your customer. They are also where the risk goes up, so you decide what it may do.
 
-**Read before class:**
+**This lesson's readings:**
 
 - "Agent" may finally have an agreed definition (Simon Willison, 5 min)
-- Building effective agents (Anthropic, 15 min)
+- Building effective AI agents (Anthropic, 15 min)
 
 ---
 

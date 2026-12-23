@@ -2,7 +2,7 @@
 
 **Goal:** show what you built. You'll get your semester project ready on `main`, write and rehearse a 3-minute demo with a plan for when something fails in the room, write a short final write-up where every number comes from a file in your repo, and give the demo in class.
 
-**Why it matters for your venture:** A product nobody understands does not get funded, bought or used. Three clear minutes, with an honest limit, is a skill you will use for the rest of your career.
+**Why it matters for your venture:** A product nobody understands does not get funded, bought or used. Three clear minutes, with an honest limit, is how you get a hearing.
 
 **Read before class** (about 19 minutes in all):
 

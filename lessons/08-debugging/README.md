@@ -2,7 +2,7 @@
 
 **Goal:** demo version 1 of your project to a classmate (the midterm check-in) and try theirs, write the bugs you find in `BUGS.md` as exact steps anyone can repeat, then fix one bug properly with Superpowers' `systematic-debugging` skill: reproduce it, narrow it down, write a test that fails because of it, and only then fix it, merged through a pull request.
 
-**Why it matters for your venture:** Every product has bugs. What customers remember is how fast and how surely you fix them, and that starts with a report anyone can repeat.
+**Why it matters for your venture:** Every product has bugs. Fixing them quickly and for good starts with a report anyone can repeat.
 
 **Read before class** (about 22 minutes in all):
 

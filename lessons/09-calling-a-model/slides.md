@@ -19,14 +19,14 @@ Your program asks a model, and you keep the key safe
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 When your product calls a model, every use costs money and depends on a key. You need to know the cost per use and keep the key safe before you set a price.
 
-**Read before class:**
+**This lesson's readings:**
 
 - API key best practices (Anthropic, 7 min)
-- What are tokens and how to count them? (OpenAI, 5 min)
+- Understanding and counting tokens (OpenAI, 5 min)
 
 ---
 

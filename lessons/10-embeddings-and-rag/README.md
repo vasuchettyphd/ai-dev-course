@@ -2,7 +2,7 @@
 
 **Goal:** make your program find information by **meaning**, not just matching words, and answer questions from **your own documents**, naming which documents it used. You'll get a Google AI key safely, turn sentences into embeddings and compare them, see each step of RAG on the deal screener's notes, and add RAG over your own course-safe documents to your project, merged through a pull request.
 
-**Why it matters for your venture:** A product that answers from your own documents, and says which ones, is far more useful and more trusted than one that answers from memory.
+**Why it matters for your venture:** A product that answers from your own documents, and says which ones, gives answers your customers can check.
 
 **Read before class** (about 17 minutes in all):
 

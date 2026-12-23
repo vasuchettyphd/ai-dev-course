@@ -2,7 +2,7 @@
 
 **Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, and save the result as `PLAN.md` through a pull request.
 
-**Why it matters for your venture:** Most ventures fail by building the wrong thing, not by building it badly. A small, written, challenged plan is the cheapest place to be wrong.
+**Why it matters for your venture:** Many ventures fail because they build something nobody needs, not because they build it badly. A small, written, challenged plan is the cheapest place to be wrong.
 
 **Read before class** (about 25 minutes in all):
 

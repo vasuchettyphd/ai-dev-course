@@ -19,11 +19,11 @@ Safe and fair to put in front of people
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 One leaked key or one misused customer record can end a young company. Knowing your risks, and saying them plainly, is part of the product.
 
-**Read before class:**
+**This lesson's readings:**
 
 - The lethal trifecta for AI agents (Simon Willison, 6 min)
 - Prompt injection is not SQL injection (UK National Cyber Security Centre, 6 min)

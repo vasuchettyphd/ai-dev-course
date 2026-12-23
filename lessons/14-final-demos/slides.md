@@ -19,11 +19,11 @@ Show what you built
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-A product nobody understands does not get funded, bought or used. Three clear minutes, with an honest limit, is a skill you will use for the rest of your career.
+A product nobody understands does not get funded, bought or used. Three clear minutes, with an honest limit, is how you get a hearing.
 
-**Read before class:**
+**This lesson's readings:**
 
 - How to Pitch Your Company (Michael Seibel, Y Combinator, 6 min)
 - How to Present to Investors (Paul Graham, 13 min)

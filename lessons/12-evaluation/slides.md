@@ -19,11 +19,11 @@ Evidence, not impressions
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-"It seems to work" will not convince a customer or an investor, and it should not convince you. A score on real cases tells you whether a change made the product better.
+"It seems to work" will not convince a customer or an investor. A score on test cases you wrote in advance tells you whether a change made the product better.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Giving your AI a Job Interview (Ethan Mollick, 8 min)
 - Your AI Product Needs Evals (Hamel Husain, 15 min)

@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-Every version of your product is saved and any change can be undone. That is what lets you move fast without betting the business on each change.
+Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Hello World (GitHub Docs, 10 min)
 - GitHub flow (GitHub Docs, 6 min)

@@ -19,11 +19,11 @@ Search by meaning, and answers from your own documents
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-A product that answers from your own documents, and says which ones, is far more useful and more trusted than one that answers from memory.
+A product that answers from your own documents, and says which ones, gives answers your customers can check.
 
-**Read before class:**
+**This lesson's readings:**
 
 - What is retrieval-augmented generation? (IBM Research, 5 min)
 - Embeddings: What they are and why they matter (Simon Willison, 12 min)

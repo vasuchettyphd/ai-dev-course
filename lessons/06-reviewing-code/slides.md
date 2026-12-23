@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 You are accountable for what your product does, including the parts AI wrote. Review is how you find problems before your customers do.
 
-**Read before class:**
+**This lesson's readings:**
 
 - What to look for in a code review (Google, 8 min)
 - Your job is to deliver code you have proven to work (Simon Willison, 5 min)

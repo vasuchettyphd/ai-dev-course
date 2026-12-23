@@ -19,11 +19,11 @@ Midterm check-in: the peer demo
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-Every product has bugs. What customers remember is how fast and how surely you fix them, and that starts with a report anyone can repeat.
+Every product has bugs. Fixing them quickly and for good starts with a report anyone can repeat.
 
-**Read before class:**
+**This lesson's readings:**
 
 - How to Report Bugs Effectively (Simon Tatham, 18 min)
 - A debugging manifesto (Julia Evans, 4 min)

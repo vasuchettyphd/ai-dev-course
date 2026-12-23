@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
 An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Terminal guide for new users (Anthropic, 10 min)
 - Living dangerously with Claude (Simon Willison, 6 min)

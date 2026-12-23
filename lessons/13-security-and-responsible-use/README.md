@@ -7,7 +7,7 @@
 **Read before class** (about 12 minutes in all):
 
 - [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/), Simon Willison, about 6 minutes.
-- [Prompt injection is not SQL injection](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), UK National Cyber Security Centre, about 6 minutes.
+- [Prompt injection is not SQL injection](https://www.ncsc.gov.uk/blog-post/prompt-injection-is-not-sql-injection), UK National Cyber Security Centre, about 6 minutes (written for security staff; read for the main idea).
 
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** one Claude call per hostile case per run, so about 25 calls for your own runs (an estimate: 5 hostile cases before and after, and 15 dev cases once), plus about 8 for the deal screener in step 3: well under a cent each run in the course's runs.
 

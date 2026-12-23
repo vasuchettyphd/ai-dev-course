@@ -7,7 +7,7 @@
 **Read before class** (about 20 minutes in all):
 
 - ["Agent" may finally have an agreed definition](https://simonwillison.net/2025/Sep/18/agents/), Simon Willison, about 5 minutes.
-- [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), Anthropic, about 15 minutes (skip the appendices).
+- [Building effective AI agents](https://www.anthropic.com/research/building-effective-agents), Anthropic, about 15 minutes (skip the appendices).
 
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** a few Claude calls, from your lesson 9 API credit: the deal screener's agent run cost about $0.0008 (step 3). Nothing new to pay for.
 

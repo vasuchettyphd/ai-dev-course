@@ -17,11 +17,11 @@ AI Development Course
 
 ---
 
-## Why this matters for your venture
+## Why it matters for your venture
 
-Most ventures fail by building the wrong thing, not by building it badly. A small, written, challenged plan is the cheapest place to be wrong.
+Many ventures fail because they build something nobody needs, not because they build it badly. A small, written, challenged plan is the cheapest place to be wrong.
 
-**Read before class:**
+**This lesson's readings:**
 
 - Shape Up, chapter 3: Set Boundaries (Ryan Singer, 10 min)
 - My LLM codegen workflow atm (Harper Reed, 15 min)
