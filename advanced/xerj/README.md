@@ -81,7 +81,7 @@ curl -s "http://127.0.0.1:19273/_cat/indices?v"
 
 ```
 health status index                      ... docs.count ... store.size
-green  open   .xerj-memory-lessons-edges   ... 821        ... 294.6kb
+green  open   .xerj-memory-lessons-edges ... 821        ... 294.6kb
 green  open   course-docs                ... 760        ... 1.1mb
 green  open   autoindex-catalog          ... 70         ... 92.6kb
 ```

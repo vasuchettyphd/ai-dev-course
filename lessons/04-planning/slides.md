@@ -238,7 +238,7 @@ Stopping before it ends (end of class)? Copy the summary into your note. Next ti
 ## Open questions
 ```
 
-Be specific. "Easy to use" is vague. "Shows the lesson's total sales in dollars, and the top 3 products" is specific.
+Be specific. "Easy to use" is vague. "Shows the week's total sales in dollars, and the top 3 products" is specific.
 
 Worked example: `example-project/PLAN.md` (the deal screener).
 

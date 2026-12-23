@@ -31,7 +31,7 @@ The class builds this project up lesson by lesson, alongside your own:
 | 13 | a prompt injection test and a defence: 8 hostile made-up listings in [`evals/injection/`](evals/injection/) that try to give the model orders, `python3 -m dealscreener.evaluate --injection` to run them, and a listing step that sends the pasted text inside a JSON object and tells the model it is data, not instructions; scored before and after the change; tests use a fake model, so they need no key and cost nothing |
 | 14 | a model demo and write-up, with no code change: [`DEMO.md`](DEMO.md) is a timed 3-minute demo script with a fallback that needs no key and no network, and [`FINAL.md`](FINAL.md) is the final write-up under the seven headings, with every number linked to its file |
 
-Each lesson's finished state is marked with a **git tag** named after the lesson: `lesson-04` to `lesson-13` exist now; `lesson-14` is added when lesson 14 is published. In-class demos start from the previous lesson's tag. If you fall behind, open the course repo on GitHub, click the branch menu, choose the **Tags** tab and pick a lesson to see what "done" looked like then (the exact menu is being tested).
+Each lesson's finished state is marked with a **git tag** named after the lesson: `lesson-04` to `lesson-14`. In-class demos start from the previous lesson's tag. If you fall behind, open the course repo on GitHub, click the branch menu, choose the **Tags** tab and pick a lesson to see what "done" looked like then (the exact menu is being tested).
 
 ## What's here now (lesson 14)
 

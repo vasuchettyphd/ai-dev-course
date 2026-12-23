@@ -52,7 +52,7 @@ Spring 2027, Thursdays, 2.5 hours a session. This table is the plan. The class m
 | 13 | Apr 15 | Get your project ready for demo day, then catch-up and rehearsal | [14. Final demos](lessons/14-final-demos/) steps 1 to 5 | Final project on `main` and `FINAL.md`: Tue Apr 20 |
 | 14 | Apr 22 | Final demos | [14. Final demos](lessons/14-final-demos/) | The demo itself, in class |
 
-When a session covers two lesson folders, finish whatever class didn't, in lesson order, by that Tuesday's due date. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 2 and 5.
+When a session covers two lesson folders, finish whatever class didn't, in lesson order, by that session's due date. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 2 and 5.
 
 ## Your project
 
@@ -69,7 +69,7 @@ The course is worth 180 points.
 | Two advanced topics, from sessions 11 and 12, 5 points each | 10 |
 | Final project, lesson 14 | 30 |
 
-When a session covers two lesson folders, both assignments are due on the same Tuesday. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones done in class are fine.
+When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones done in class are fine.
 
 ### Oral walkthrough
 
@@ -87,7 +87,7 @@ If you miss your turn, make it up in office hours or at the next session. You lo
 
 ### Due dates and late work
 
-Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes its lesson. The schedule above has every planned date; if the class moves faster or slower, the dates move with it, and the course site always has the real ones. The exceptions to the rule: when the Monday is a university holiday (Jan 18 and Feb 15), the work is due on Wednesday instead; lesson 12 is due Mar 23, after spring break; and the final project is due the Tuesday before demo day.
+Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes its lesson. The schedule above has every planned date; if the class moves faster or slower, the dates move with it, and the course site always has the real ones. The exceptions to the rule: when the Monday is a university holiday (Jan 18 and Feb 15), the work is due on Wednesday instead; lesson 12 is due after spring break (planned for Mar 23); and the final project is due the Tuesday before demo day.
 
 Late work loses 10% of the assignment's points for each day or part of a day it's late, weekends included: 1 point a day on a 10-point assignment. After 10 days it's worth nothing. On the final project the rule applies to the project and the write-up; the demo happens in class.
 
@@ -97,17 +97,17 @@ You must be in class for session 5 (the midterm peer demo) and session 14 (final
 
 ### Office hours
 
-Mondays, 8:00 to 9:00 p.m., on Zoom, the night before most due dates. The link is on the course site. When Monday is a university holiday (Jan 18 and Feb 15), office hours move to Tuesday at the same time (Jan 19 and Feb 16), and that lesson's work is due on Wednesday.
+Mondays, 8:00 to 9:00 p.m., on Zoom, the night before most due dates. The link is on the course site. When Monday is a university holiday (Jan 18 and Feb 15), office hours move to Tuesday at the same time (Jan 19 and Feb 16), and that week's work is due on Wednesday.
 
 ### If you join after the first session
 
 Session 1 sets up the tools everything else depends on, so catch up before you come:
 
-1. Do the three things under [Before the first class](#before-the-first-class).
+1. Do everything under [Before the first class](#before-the-first-class).
 2. Work through [lesson 1](lessons/01-what-is-ai/), [lesson 2](lessons/02-claude-code-setup/) and steps 1 to 4 of [lesson 3](lessons/03-git-and-github/) on your own. The pages are written to be followed without the lecture.
 3. If a step won't work, come to office hours, or ask in class: some of your classmates have used these tools before and can help.
 
-The lesson 1 and 2 assignments you missed are due with lessons 3 and 4, on Jan 26, with no late penalty. There is no extension on the lesson 4 plan: it's due Jan 26 like everyone's, because session 3 builds from it. If you join after session 2, talk to your instructor before you start.
+The lesson 1 and 2 assignments you missed are due with lessons 3 and 4 (planned for Jan 26), with no late penalty. There is no extension on the lesson 4 plan: it's due with everyone's, because session 3 builds from it. If you join after session 2, talk to your instructor before you start.
 
 ### AI policy
 

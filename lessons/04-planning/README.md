@@ -279,7 +279,7 @@ If you closed Claude Code since the grilling, paste your summary before this pro
 
 - Every heading is there, in order.
 - It says what **you** decided. If something's wrong, tell Claude: "Change the must-haves: ..."
-- It's specific. "Must-have: easy to use" is vague. "Must-have: shows the lesson's total sales in dollars, and the top 3 products" is specific.
+- It's specific. "Must-have: easy to use" is vague. "Must-have: shows the week's total sales in dollars, and the top 3 products" is specific.
 - No sensitive personal data (step 2): no real customer names, account numbers or passwords.
 
 **c. Commit, push and open the pull request.** In Claude Code, type:
