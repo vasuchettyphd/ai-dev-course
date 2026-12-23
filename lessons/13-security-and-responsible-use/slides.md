@@ -21,7 +21,7 @@ Safe and fair to put in front of people
 
 ## Why it matters for your venture
 
-One leaked key or one misused customer record can end a young company. Knowing your risks, and saying them plainly, is part of the product.
+One leaked key or one misused customer record can cost a young company its money and its customers' trust. Knowing your risks, and saying them plainly, is part of the product.
 
 **This lesson's readings:**
 

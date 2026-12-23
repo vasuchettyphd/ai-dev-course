@@ -2,7 +2,7 @@
 
 **Goal:** build the first three steps of your `PLAN.md` with Claude Code and the Superpowers plugin: in small steps, each one tested first and reviewed before the next starts, on a branch, and merged through a pull request.
 
-**Why it matters for your venture:** Small tested steps are how a non-programmer ships something that keeps working, and how you know what you have at the end of each day.
+**Why it matters for your venture:** Small tested steps are how someone who is not a programmer builds something that keeps working, and how you know what you have at the end of each day.
 
 **Read before class** (about 15 minutes in all):
 

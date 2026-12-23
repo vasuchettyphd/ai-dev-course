@@ -26,7 +26,7 @@ Tools are what turn a model from something that talks into something that acts f
 **This lesson's readings:**
 
 - "Agent" may finally have an agreed definition (Simon Willison, 5 min)
-- Building effective AI agents (Anthropic, 15 min)
+- Building effective AI agents (Anthropic, 9 min)
 
 ---
 

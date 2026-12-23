@@ -19,7 +19,7 @@ AI Development Course
 
 ## Why it matters for your venture
 
-Small tested steps are how a non-programmer ships something that keeps working, and how you know what you have at the end of each day.
+Small tested steps are how someone who is not a programmer builds something that keeps working, and how you know what you have at the end of each day.
 
 **This lesson's readings:**
 

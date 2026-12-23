@@ -26,7 +26,7 @@ A product that answers from your own documents, and says which ones, gives answe
 **This lesson's readings:**
 
 - What is retrieval-augmented generation? (IBM Research, 5 min)
-- Embeddings: What they are and why they matter (Simon Willison, 12 min)
+- Embeddings: What they are and why they matter (Simon Willison, 15 min)
 
 ---
 

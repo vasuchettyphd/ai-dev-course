@@ -2,7 +2,7 @@
 
 **Goal:** check that your project is safe and fair to put in front of other people. You'll check your whole git history for leaked keys, learn what prompt injection is, watch the deal screener get attacked by 8 hostile listings before and after one defence, attack and defend your own AI feature the same way, run a security review, and write short answers on privacy, bias, licensing and academic integrity for your project, merged through a pull request.
 
-**Why it matters for your venture:** One leaked key or one misused customer record can end a young company. Knowing your risks, and saying them plainly, is part of the product.
+**Why it matters for your venture:** One leaked key or one misused customer record can cost a young company its money and its customers' trust. Knowing your risks, and saying them plainly, is part of the product.
 
 **Read before class** (about 12 minutes in all):
 
