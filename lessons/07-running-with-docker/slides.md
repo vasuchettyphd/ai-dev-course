@@ -126,7 +126,7 @@ REVIEW.md
 
 - **Licence:** free for "Personal use", "Education", small businesses (fewer than 250 employees AND less than $10 million revenue) and non-commercial open source. Employer laptop at a bigger company? Ask them first
 - **Admin rights:** Mac, "you aren't asked for a password"; Windows, per-user install "needs no administrator privileges". School or work laptop that blocks installs? Ask before class
-- **Disk:** Docker gives no number. The deal screener's image: about 180 MB
+- **Disk:** Docker gives no number. The deal screener's image: about 180 to 200 MB
 - `docker` only works while **Docker Desktop is running**
 
 <p class="small">docs.docker.com/subscription/desktop-license/ and the install pages. Screens and prompts are being tested.</p>
