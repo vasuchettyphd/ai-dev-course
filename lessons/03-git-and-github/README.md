@@ -11,7 +11,7 @@
 
 **Time:** plan for about 90 minutes (an estimate); installing Homebrew on a Mac can make it longer. **Cost:** nothing beyond your Claude plan. A GitHub account is free.
 
-**Tested with:** git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and every step on a Mac, follows GitHub's, Homebrew's and Apple's docs and is being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 2 and 5; installing Homebrew and `gh`, and everything on GitHub, are still being tested on a Mac.
+**Tested with:** git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and the Mac install steps, follow GitHub's, Homebrew's and Apple's docs and are being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 2 and 5; installing Homebrew and `gh`, and everything on GitHub, are still being tested on a Mac.
 
 ## Before you start
 
@@ -109,7 +109,7 @@ sudo apt update && sudo apt install -y git
 
 It asks for your Ubuntu password from lesson 2. Typing it shows nothing; that's normal.
 
-**Tell git who you are.** Git puts a name and an email address in every snapshot. If you skip this, git on Windows (WSL) refuses to save one, and git on a Mac guesses both from your computer (on our Apple chip Mac it used the account's full name and an address made from the computer's name) and saves that in every commit. In your terminal, type these two lines. Use your own name, and the private `noreply` address you copied in step 1:
+**Tell git who you are.** Git puts a name and an email address in every snapshot. If you skip this, git on Windows (WSL) refuses to save one, and git on a Mac guesses both from your computer (on our Apple chip Mac it used the account's full name and an address made from the Mac username and the computer's name) and saves that in every commit. In your terminal, type these two lines. Use your own name, and the private `noreply` address you copied in step 1:
 
 ```bash
 git config --global user.name "Your Name"
@@ -163,7 +163,7 @@ Then close Terminal (`Cmd + Q`), open it again, and check:
 brew --version
 ```
 
-It should print `Homebrew` followed by a version number (being tested). Still `command not found`? Come to office hours.
+It should print `Homebrew` followed by a version number (on our Mac: `Homebrew 7.0.21`). Still `command not found`? Come to office hours.
 
 **c. Install `gh`.** In **Terminal**, type:
 
@@ -415,10 +415,12 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   README.md
+	modified:   hello.md
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
+
+(Your repo is on GitHub by now, so your `git status` also shows a line such as `Your branch is up to date with 'origin/main'.` after the first line, here and in the next listing.)
 
 (Yours says `hello.md`.) Now type:
 
@@ -432,8 +434,6 @@ It will probably run `git restore hello.md`. Check the command names `hello.md` 
 On branch main
 nothing to commit, working tree clean
 ```
-
-(Once your repo is connected to GitHub, `git status` adds a line such as `Your branch is up to date with 'origin/main'.` after the first one.)
 
 **b. Revert a commit.**
 
@@ -504,7 +504,7 @@ The [assignment](assignment.md) asks for the repo's address, the merged PR's add
 | What you see | What to do |
 |---|---|
 | `Author identity unknown` and `*** Please tell me who you are.` | Git doesn't know your name and email yet. Do "Tell git who you are" in step 2, then ask Claude Code to commit again. |
-| On a Mac, a commit says `Your name and email address were configured automatically based on your username and hostname.` | Git guessed who you are, and that commit carries the guess. Do "Tell git who you are" in step 2 before you commit anything else. If you haven't pushed yet, ask Claude Code: "Fix the author of my last commit with `git commit --amend --reset-author --no-edit`." |
+| On a Mac, a commit says `Your name and email address were configured automatically` | Git guessed who you are, and that commit carries the guess. Do "Tell git who you are" in step 2 before you commit anything else. If you haven't pushed yet, ask Claude Code: "Fix the author of my last commit with `git commit --amend --reset-author --no-edit`." |
 | `fatal: not a git repository (or any of the parent directories): .git` | You're not inside a repo. In your terminal, `cd ~/my-first-project`, start `claude` there, and do step 5 if you haven't. |
 | The branch is called `master`, not `main` (for example `git switch main` says `fatal: invalid reference: main`) | Ask Claude Code: "Rename this branch to main with `git branch -M main`." Do this before you push to GitHub. |
 | `fatal: No configured push destination.` | This folder isn't connected to GitHub yet. Do step 6. |
