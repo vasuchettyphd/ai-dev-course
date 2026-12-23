@@ -78,6 +78,19 @@ The course is worth 180 points.
 
 When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones done in class are fine.
 
+### How grading works
+
+The lesson assignments, the advanced topics and the final project (the demo included) are graded on doing the work, not on doing it perfectly. The goal is that you learn the skills and finish each lesson, without worrying about points.
+
+- **Turn in every part of an assignment, with real effort, and you get its points.** Each rubric describes what good work looks like, so you know what to aim for.
+- **Honest mistakes come back as feedback.** If you did the work with care and something could still be better (a plan that needs sharpening, a setting that isn't quite right, a feature that doesn't work yet), you'll hear what to improve, and it won't cost you points.
+- **Sloppy or low-effort work does lose points.** A one-line reflection, a part rushed through without following the lesson's steps, or work you clearly didn't check gets marked down. The rubric shows what was expected.
+- **A missing part gets no points:** one that wasn't handed in, or wasn't really attempted. Really attempted means it comes from your own project, it answers what was asked, and it is more than a placeholder. Something that doesn't work yet still counts if you show what you tried. The [late work rule](#due-dates-and-late-work) and the [attendance rule](#attendance) still apply.
+- **Two safety problems put that lesson's points on hold until they're fixed:** a real key anywhere in your repo's history, and a project repo that is public. Fix it (delete the leaked key in the Console and make a new one, or make the repo private), tell your instructor, and you get those points in full, with no late penalty if you fix it within a week of being told. Nobody is marked down for making the mistake; fixing it is the skill.
+- **The [AI policy](#ai-policy) still applies:** hand in work from your own project and be able to explain it.
+
+The oral walkthrough below is the one part scored on skill: you explain how you built something, in your own words, and its short rubric is how it's scored. It is a friendly conversation about your own work.
+
 ### Oral walkthrough
 
 Once in the semester, in one of sessions 6 to 10, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four students go each session, during work time; the course site has the order.

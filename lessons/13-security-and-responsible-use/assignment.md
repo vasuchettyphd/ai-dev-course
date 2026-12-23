@@ -35,4 +35,4 @@ Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (We
 |---|---|
 | Injection test and defence: 5 hostile cases with expected answers committed before the defence (1 point), the before and after scores with the attacks that worked (1 point), one defence with tests (1 point), the normal dev cases re-run after the defence, merged, no key anywhere (1 point) | 4 |
 | Security review: a "## Lesson 13: security review" section in `REVIEW.md` with the reviewer's findings and your step 1 checks, each triaged with a decision and a reason | 3 |
-| Responsible-use answers: privacy, bias, licensing and academic integrity, each specific to your project (3 points for all four specific; 2 for three; 1 for one or two) | 3 |
+| Responsible-use answers: privacy, bias, licensing and academic integrity, each specific to your project (3 points for all four answered; 2 for three; 1 for one or two) | 3 |
