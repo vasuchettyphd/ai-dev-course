@@ -10,7 +10,7 @@
 
 You need:
 
-- Lesson 4 done: your **private** `semester-project` repo on GitHub, with `vasuchettyphd` added, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
+- Lesson 4 done: your **private** `semester-project` repo on GitHub, in the course organization, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
 - `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
 - Claude Code signed in with your Claude Pro account (lesson 2).
 - Time early in the week. The build uses a lot of your Claude usage (step 6), so don't leave it for the night before.

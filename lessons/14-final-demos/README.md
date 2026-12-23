@@ -71,7 +71,7 @@ Plain **Yes** to each git command. Check: "What branch am I on?" says `final`.
 | Your lesson 12 evaluation results and lesson 13 injection results are committed | lessons 12, 13 | `ls` your results folder; open the files |
 | No key anywhere in the history | lesson 13 step 1 | `git log --all --oneline -- .env` prints nothing; `git log --all -S'sk-ant-' --oneline` and `git log --all -S'AIza' --oneline` list no commit that adds a real key (a fake value in `.env.example` or a test is fine: `git show --stat --format=%s <id>` shows which files) |
 | The README says how to run it, with exact commands | lessons 5 to 13 | read it as a stranger would |
-| Your repo is private, with your instructor as a collaborator (not scored, but your instructor needs it to grade) | lesson 4 | on GitHub, **Settings > Collaborators** |
+| Your repo is private and in the course organization (not scored, but your instructor needs it to grade) | lesson 4 | on GitHub, the repo's address starts with the organization's name and shows **Private** |
 | Docker builds and runs your tests | lesson 7 | `docker build -t semester-project .`, then run your tests in the container as in lesson 7 step 4c |
 
 In Claude Code:

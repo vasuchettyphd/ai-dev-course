@@ -10,7 +10,7 @@ Follow the [lesson 6 README](README.md) on your own laptop, in your private `sem
 - `REVIEW.md`, with a Decision (`Fix` or `Won't fix`) and a Reason for every finding;
 - the fixes: every Must fix done (or a reasoned `Won't fix` because the finding was wrong), each in a commit whose message starts `Fix review` (several small fixes may share one commit).
 
-The repo stays **private**, with `vasuchettyphd` as a collaborator, so your instructor can open it.
+The repo stays **private**, in the course organization, so your instructor can open it.
 
 **(b) A screenshot of the tests passing after the fixes.** Your terminal after you ran the tests yourself (README step 6b), showing the command and the result.
 

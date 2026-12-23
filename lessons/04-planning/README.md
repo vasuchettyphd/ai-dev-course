@@ -93,7 +93,9 @@ Write your idea down in one sentence before you go on. You'll type it in step 4.
 
 > **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
 
-Your project gets its **own new private repo**. `my-first-project` from lesson 3 stays as your practice repo.
+Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. `my-first-project` from lesson 3 stays as your practice repo, on your own account.
+
+**Join the organization first.** Your instructor invites the GitHub username you sent them. Open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (How the invitation looks is being tested.)
 
 **a. Make the folder and start Claude Code.** In your terminal, type:
 
@@ -106,8 +108,10 @@ Claude Code asks `Quick safety check: Is this a project you created or one you t
 **b. The prompt.** In Claude Code, type this, with your own one-sentence idea in place of the example:
 
 ```text
-Create README.md with the title "Semester project" and this one-sentence description of my idea: "A tool that turns my weekly sales spreadsheet into a one-page summary." Make this folder a git repository with the branch name main, and commit README.md with the message "Start project". Then use gh to create a new PRIVATE GitHub repository called semester-project from this folder, with the remote named origin, and push the main branch. It must be private.
+Create README.md with the title "Semester project" and this one-sentence description of my idea: "A tool that turns my weekly sales spreadsheet into a one-page summary." Make this folder a git repository with the branch name main, and commit README.md with the message "Start project". Then use gh to create a new PRIVATE GitHub repository called uvu-mgmt4940r-s27/semester-project-YOURUSERNAME from this folder, with the remote named origin, and push the main branch. It must be private.
 ```
+
+Put your own GitHub username where it says `YOURUSERNAME`. The part before the `/` puts the repo in the course organization, and your username on the end keeps its name different from everyone else's. Your folder on your laptop is still called `semester-project`.
 
 **What Claude Code will probably do:**
 
@@ -116,23 +120,14 @@ Create README.md with the title "Semester project" and this one-sentence descrip
 - run a command like this one:
 
 ```bash
-gh repo create semester-project --private --source=. --remote=origin --push
+gh repo create uvu-mgmt4940r-s27/semester-project-yourusername --private --source=. --remote=origin --push
 ```
 
-Read each prompt and choose plain **Yes**. **Before you say Yes to `gh repo create`, look for `--private`** in the command. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private."
+Read each prompt and choose plain **Yes**. **Before you say Yes to `gh repo create`, look for two things** in the command: `--private`, and `uvu-mgmt4940r-s27/` in front of the repo's name. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." If the organization's name is missing, choose **No** and tell it: "Create it in the uvu-mgmt4940r-s27 organization."
 
-**c. What to check.** Claude Code should show the new repo's address, like `https://github.com/yourusername/semester-project`. Open it in your browser. You should see `README.md`, **your** username in the address, and a **Private** label next to the repo's name. If it's public or under someone else's account, stop and see the troubleshooting table.
+**c. What to check.** Claude Code should show the new repo's address, like `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername`. Open it in your browser. You should see `README.md`, the organization's name and **your** username in the address, and a **Private** label next to the repo's name. If it's public, or under your own account and not the organization, stop and see the troubleshooting table.
 
-**d. Add your instructor as a collaborator,** exactly as in [lesson 3](../03-git-and-github/) step 9. On github.com:
-
-1. Open your repo's main page (`https://github.com/yourusername/semester-project`).
-2. Click **Settings** (if you don't see it, it's in the **...** "More" menu).
-3. In the "Access" section of the sidebar, click **Collaborators**.
-4. Click **Add people**.
-5. Type `vasuchettyphd` and select it from the matches.
-6. Click **Add vasuchettyphd to semester-project**.
-
-The **Collaborators** list should now show `vasuchettyphd` as a pending invitation (being tested). Don't make the repo public so your instructor can see it: the invitation is how they get in.
+**d. Nothing to invite.** Because the repo is in the course organization, your instructor can already open it. Don't add collaborators, and don't make the repo public.
 
 ### 4. Plan in plan mode
 
@@ -396,8 +391,7 @@ When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your t
 
 You're done when:
 
-- `https://github.com/yourusername/semester-project` exists and is marked **Private**, under **your** username.
-- In the repo's **Settings > Collaborators**, `vasuchettyphd` is listed. (Exactly how a pending invitation looks is being tested.)
+- `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` exists and is marked **Private**, in the course organization, with **your** username at the end of its name.
 - Your "Add project plan" pull request's page on GitHub shows it was merged. (The exact label is being tested.)
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
@@ -418,8 +412,10 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | Claude asks to edit a file during the grilling | Choose **No**. `/grill-me` writes no files. You write `PLAN.md` in step 6. |
 | `gh repo create` shows `--public`, or no `--private` | Choose **No** and say: "It must be private." |
 | The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
+| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27>, then run `gh auth refresh` in your terminal and try again. If it still fails, tell your instructor. |
+| The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner and give it the name `semester-project-yourusername`. Then ask Claude Code: "Point origin at https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername and check it with git remote -v." |
 | The repo is under the wrong GitHub account | (being tested) Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 3 step 4), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
-| (being tested) `gh repo create` says the name already exists | You already have a repo called `semester-project`. Open `https://github.com/yourusername/semester-project` and check it's **Private**. Then ask Claude Code: "Connect this folder to my existing private GitHub repository semester-project as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt with `--force`. |
+| (being tested) `gh repo create` says the name already exists | The repo already exists in the organization. Open `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` and check it's **Private**. Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/semester-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt with `--force`. |
 | `PLAN.md` was committed on `main`, not on `add-plan` | Don't undo it, and say **No** to `reset --hard` or `--force`. Ask Claude Code to push `main`. Then make your next change to `PLAN.md` (for example, answer one open question) on a new branch and through a pull request, as in step 6, and hand in that PR. |
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |
 | `! [rejected]        main -> main (fetch first)` | You merged on GitHub and didn't pull. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |

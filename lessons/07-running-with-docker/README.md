@@ -20,7 +20,7 @@
 
 You need:
 
-- Lessons 5 and 6 done: your build and your review fixes merged into `main` of your **private** `semester-project` repo, with `vasuchettyphd` as a collaborator, and the tests passing.
+- Lessons 5 and 6 done: your build and your review fixes merged into `main` of your **private** `semester-project` repo, and the tests passing.
 - Your lesson 6 reviewers in `.claude/agents/` (this lesson uses `safe-and-private`).
 - Your hand-worked example from lesson 5 (step 4d), and the command that runs your tests (for example `python3 -m unittest` or `npm test`).
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).

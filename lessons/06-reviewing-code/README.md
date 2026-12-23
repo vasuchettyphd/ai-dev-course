@@ -18,7 +18,7 @@
 
 You need:
 
-- Lesson 5 done: your first three build steps merged into `main` of your **private** `semester-project` repo through a pull request, with `vasuchettyphd` as a collaborator, and the tests passing.
+- Lesson 5 done: your first three build steps merged into `main` of your **private** `semester-project` repo through a pull request, and the tests passing.
 - Your hand-worked example from lesson 5 (step 4d), and the address of your lesson 5 pull request.
 - `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
 - Time early in the week. Three reviewers use more of your Claude usage than one conversation (step 4e).

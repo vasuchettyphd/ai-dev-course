@@ -16,7 +16,7 @@
 
 You need:
 
-- Lessons 5 to 7 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, with `vasuchettyphd` as a collaborator, your tests passing, and your lesson 7 `Dockerfile` merged.
+- Lessons 5 to 7 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, your tests passing, and your lesson 7 `Dockerfile` merged.
 - Superpowers, installed in lesson 5 (in Claude Code, `/plugin` lists `superpowers`), and Docker Desktop from lesson 7.
 - The command that runs your tests (for example `python3 -m unittest` or `npm test`), and the one that runs them in the container (lesson 7 step 4c).
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).

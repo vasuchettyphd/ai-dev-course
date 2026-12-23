@@ -15,7 +15,7 @@
 
 You need:
 
-- Lessons 5 to 8 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, with `vasuchettyphd` as a collaborator, your tests passing, and your lesson 7 `Dockerfile` merged.
+- Lessons 5 to 8 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, your tests passing, and your lesson 7 `Dockerfile` merged.
 - Superpowers (lesson 5), your lesson 6 reviewers in `.claude/agents/`, and Docker Desktop (lesson 7).
 - Python 3.10 or newer for step 3 (step 3a shows how to check). On a Mac, Apple's own Python is often 3.9, which is too old for the `anthropic` package.
 - A way to pay for API credit (step 2b). If you can't, tell your instructor **before** class.
