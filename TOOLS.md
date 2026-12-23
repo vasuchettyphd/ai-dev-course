@@ -34,7 +34,7 @@ We chose each add-in above for the same reasons, and you can ask the same questi
 
 1. **Who publishes it, and can you see the source?** Claude Code is Anthropic's own product. The plugins and AI-DLC each have their source published on GitHub under a named person or organization, so anyone can read what they do.
 2. **Where do you get it?** The three plugins come from Anthropic's official marketplace, not from a link in a chat or a video. AI-DLC comes from its publisher's own releases page, and its installer checks the download against the checksums published with that release before installing (this catches a damaged or swapped file, not a bad release).
-3. **What can it do?** A plugin can add commands, instructions and helpers that run with Claude Code's permissions. That's why the lessons keep you in **manual mode**, where you see and approve each action, and why lesson 4 tries Superpowers and AI-DLC in a throwaway folder first and removes Superpowers afterwards.
+3. **What can it do?** A plugin can add commands, instructions and helpers that run with Claude Code's permissions. That's why the lessons keep you in **manual mode**, where Claude Code asks before every change and most commands. That doesn't cover everything: a plugin can also run small scripts of its own without asking, and an installer you paste into the terminal runs with no prompts at all. It's also why lesson 4 tries Superpowers and AI-DLC in a throwaway folder first and removes Superpowers afterwards.
 4. **Do you still need it?** Remove what you're not using: `claude plugin uninstall <name>@claude-plugins-official`.
 
-None of this makes an add-in safe for certain. It makes a surprise less likely, and it means you'd see one happen.
+None of this makes an add-in safe for certain. It makes a surprise less likely, and easier to notice.

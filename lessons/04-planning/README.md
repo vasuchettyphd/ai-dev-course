@@ -354,7 +354,13 @@ AI-DLC also gives Claude Code a very broad edit permission (exact reach being te
 curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.11.0/install.sh | sh
 ```
 
-Want the newest version? Use `releases/latest/download/install.sh` in that line. Your instructor usually runs the newest, but it may behave differently from this page ([tools and versions](../../TOOLS.md)).
+Want the newest version? Use this line instead:
+
+```bash
+curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh
+```
+
+Your instructor usually runs the newest, but it may behave differently from this page ([tools and versions](../../TOOLS.md)).
 
 In our test it ended with:
 
