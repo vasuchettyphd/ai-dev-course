@@ -14,7 +14,7 @@
 - `docker run hello-world`, `docker build`, `docker run --rm`, `docker image ls` and the `docker image prune` question.
 - The instructor ran the `safe-and-private` reviewer on the deal screener's `Dockerfile` and `.dockerignore`. The result is the "Lesson 7" section of [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
 - Also tested on Windows (WSL 2, Ubuntu 26.04) with Docker Desktop 4.97.0 already installed and Claude Code 2.1.312 signed in (29 October 2026, on a Claude Max plan): steps 3 to 6, except GitHub.
-- Being tested on real Mac and Windows laptops: installing Docker Desktop (Mac with an Apple chip, Intel Mac, Windows with WSL 2), its screens, prompts and settings, Windows Home, Docker Desktop on a Mac, a Pro plan, and everything on GitHub. These follow Docker's official docs, linked in each step.
+- Being tested on real Mac and Windows laptops: installing Docker Desktop (Mac with an Apple chip, Intel Mac, Windows with WSL 2), its screens, prompts and settings, Windows Home, Docker Desktop on a Mac, a class Team seat, and everything on GitHub. These follow Docker's official docs, linked in each step.
 
 ## Before you start
 

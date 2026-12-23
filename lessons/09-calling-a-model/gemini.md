@@ -1,8 +1,8 @@
 # Lesson 9 on the Gemini path
 
-This page is for students on the **Gemini path**: no API credit. You set it up in this lesson. You told your instructor before class and the department couldn't fund credit on your own account, so you do the same lesson with Google's **free tier** and the model `gemini-3.5-flash-lite` instead of Claude Haiku 5.5. Never use someone else's key, Anthropic or Google.
+This page is for students on the **Gemini path**: no API credit. You set it up in this lesson. Your instructor put you on it (for example, because your access to the class's API account didn't work), so you do the same lesson with Google's **free tier** and the model `gemini-3.5-flash-lite` instead of Claude Haiku 5.5. Never use someone else's key, Anthropic or Google.
 
-You must be **18 or older**: Google says "You must be 18 years of age or older to use the APIs." Under 18 with no card? Talk to your instructor: there's an offline version of this lesson.
+You must be **18 or older**: Google says "You must be 18 years of age or older to use the APIs." Under 18? Talk to your instructor: there's an offline version of this lesson.
 
 **On the free tier, Google uses what you send, and human reviewers may read it** (lesson 10 step 2c quotes Google's terms). Send only course-safe data. Anything you type into AI Studio's web page is on the free tier too, so keep that course-safe as well.
 

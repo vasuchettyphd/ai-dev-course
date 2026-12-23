@@ -16,7 +16,7 @@ On the [Gemini path](gemini.md)? Read its [hand-in differences](gemini.md#hand-i
 
 **No `.env` file and no real key**, anywhere in the pull request or the repo's history. The repo stays **private**, in the course organization.
 
-**(b) A cost log of three real calls** (README step 5f). For each call: what it was for, the input tokens, the output tokens, and the cost you worked out from them with the model's prices (show the arithmetic once, as in README step 1). Add a screenshot of the Console's **Usage** page that roughly matches, with nothing secret on it.
+**(b) A cost log of three real calls** (README step 5f). For each call: what it was for, the input tokens, the output tokens, and the cost you worked out from them with the model's prices (show the arithmetic once, as in README step 1). Add a screenshot of the Console's **Usage** page that roughly matches, with nothing secret on it. If your role in the class's account doesn't show a Usage page, say so in one line.
 
 **(c) Two screenshots** (README step 5e): your feature working with the key loaded, and your program without a key, saying so and carrying on. Check that no key is visible in either.
 

@@ -105,6 +105,8 @@ cd ~ && mkdir semester-project && cd semester-project && claude
 
 Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits).
 
+**First join the course organization:** accept the invitation at github.com/uvu-mgmt4940r-s27.
+
 `Shift + Tab` until `manual mode on`. Then ask Claude Code to create `README.md` with your idea, commit it, and:
 
 ```bash
@@ -124,7 +126,6 @@ The repo is in the **course organization**, `uvu-mgmt4940r-s27`, which your inst
 
 - Nothing to invite, no collaborators to add
 - You can't see your classmates' projects, and they can't see yours
-- Join the organization first: accept the invitation at github.com/uvu-mgmt4940r-s27
 
 **Don't make the repo public.**
 
@@ -151,7 +152,7 @@ out, what data it uses, and the first three build steps.
 
 ## Don't approve it for building
 
-Claude shows the plan and asks `Would you like to proceed?`. On our test (labels may differ, for example on Pro):
+Claude shows the plan and asks `Would you like to proceed?`. On our test (labels may differ, for example on a class Team seat):
 
 | Choice | Means |
 |---|---|

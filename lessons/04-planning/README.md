@@ -103,15 +103,15 @@ Your project gets its **own new private repo**, and it lives in the **course org
 cd ~ && mkdir semester-project && cd semester-project && claude
 ```
 
-Claude Code asks `Quick safety check: Is this a project you created or one you trust?`. It's your own new, empty folder: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). Then check the bottom line, and press `Shift + Tab` until it says `manual mode on`. On our test it started in `auto mode on`, so one press was enough; yours may differ (for example on Pro). Check the bottom line each time you start `claude`.
+Claude Code asks `Quick safety check: Is this a project you created or one you trust?`. It's your own new, empty folder: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). Then check the bottom line, and press `Shift + Tab` until it says `manual mode on`. On our test it started in `auto mode on`, so one press was enough; yours may differ (for example on a class Team seat). Check the bottom line each time you start `claude`.
 
 **b. The prompt.** In Claude Code, type this, with your own one-sentence idea in place of the example:
 
 ```text
-Create README.md with the title "Semester project" and this one-sentence description of my idea: "A tool that turns my weekly sales spreadsheet into a one-page summary." Make this folder a git repository with the branch name main, and commit README.md with the message "Start project". Then use gh to create a new PRIVATE GitHub repository called uvu-mgmt4940r-s27/semester-project-YOURUSERNAME from this folder, with the remote named origin, and push the main branch. It must be private.
+Create README.md with the title "Semester project" and this one-sentence description of my idea: "A tool that turns my weekly sales spreadsheet into a one-page summary." Make this folder a git repository with the branch name main, and commit README.md with the message "Start project". Then use gh to create a new PRIVATE GitHub repository called uvu-mgmt4940r-s27/semester-project-yourusername from this folder, with the remote named origin, and push the main branch. It must be private.
 ```
 
-Put your own GitHub username where it says `YOURUSERNAME`. The part before the `/` puts the repo in the course organization, and your username on the end keeps its name different from everyone else's. Your folder on your laptop is still called `semester-project`.
+Put your own GitHub username where it says `yourusername`. The part before the `/` puts the repo in the course organization, and your username on the end keeps its name different from everyone else's. Your folder on your laptop is still called `semester-project`.
 
 **What Claude Code will probably do:**
 
@@ -151,7 +151,7 @@ I want to build this for my semester project: "A tool that turns my weekly sales
 
 **What Claude Code will probably do:** read the folder, maybe ask you a question or two, then show a plan and ask how to proceed.
 
-**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. On our test the choices were `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on Pro, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building in this lesson. So:
+**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. On our test the choices were `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on a class Team seat, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building in this lesson. So:
 
 - To change something: choose **Tell Claude what to change**, type what to change, and press Enter. It updates the plan and asks again.
 - When the plan looks reasonable: press `Esc`. The question closes and the bottom line still says `plan mode on`. Then press `Shift + Tab` until it says `manual mode on` (on our test, two presses: `auto mode on`, then `manual mode on`).
@@ -412,7 +412,7 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | Claude asks to edit a file during the grilling | Choose **No**. `/grill-me` writes no files. You write `PLAN.md` in step 6. |
 | `gh repo create` shows `--public`, or no `--private` | Choose **No** and say: "It must be private." |
 | The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
-| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27>, then run `gh auth refresh` in your terminal and try again. If it still fails, tell your instructor. |
+| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> and try again. If it still fails, tell your instructor: the organization may need a setting changed on their side. |
 | The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner and give it the name `semester-project-yourusername`. Then ask Claude Code: "Point origin at https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername and check it with git remote -v." |
 | The repo is under the wrong GitHub account | (being tested) Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 3 step 4), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
 | (being tested) `gh repo create` says the name already exists | The repo already exists in the organization. Open `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` and check it's **Private**. Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/semester-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt with `--force`. |

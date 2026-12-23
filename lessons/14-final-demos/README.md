@@ -2,7 +2,7 @@
 
 **Goal:** show what you built. You'll get your semester project ready on `main`, write and rehearse a 3-minute demo with a plan for when something fails in the room, write a short final write-up where every number comes from a file in your repo, and give the demo in class.
 
-**Time:** plan for about 3 to 4 hours of your own time before demo day (an estimate): about 1 hour getting `main` ready, 1 hour on the demo and two rehearsals, and 1 to 2 hours on the write-up. **Cost:** a few Claude calls for your rehearsals, from your lesson 9 API credit.
+**Time:** plan for about 3 to 4 hours of your own time before demo day (an estimate): about 1 hour getting `main` ready, 1 hour on the demo and two rehearsals, and 1 to 2 hours on the write-up. **Cost:** a few Claude calls for your rehearsals, from your lesson 9 workspace.
 
 **Tested with** (13 October 2026; these are the versions tested, yours may be newer):
 

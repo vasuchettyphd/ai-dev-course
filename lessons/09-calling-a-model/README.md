@@ -423,7 +423,7 @@ The deal screener's lesson 9 changes are on this page (it works once lesson 9 is
 | Error 403 | This key isn't allowed to do that. Make a new key linked to yourself (step 2d). |
 | Error 404 (`model: ...`), or "The model name wasn't found" | Check the model name exactly: `claude-haiku-5-5`. Names change: check the models page. |
 | Error 429, or "Too many requests" | You (or your whole class, on one network) sent too many calls too fast, or hit your plan's cap. Wait a minute and try again. If it continues, check the Console's **Rate limits** page. |
-| "You have reached your specified API usage limits", or "Your monthly spend limit has been reached" | Your workspace's spend limit worked. Find the loop or the mistake that used it up, then tell your instructor: only they can raise it, and it resets each month. |
+| "You have reached your specified workspace API usage limits", "You have reached your specified API usage limits", or "Your monthly spend limit has been reached" | Your workspace's spend limit worked. Find the loop or the mistake that used it up, then tell your instructor: only they can raise it, and it resets each month. |
 | Calls stop working and your credit balance is $0, or "Your API credit has run out" | Tell your instructor: the class's credit is theirs to top up. |
 | Error 529 or another 5xx, or "busy or having a problem" | Anthropic is overloaded or having a problem. Wait a few minutes and try again. |
 | `Stopped because: max_tokens`, and the answer is cut off or missing | Raise `max_tokens` (1000 is a good start), and make your program check `stop_reason`. |

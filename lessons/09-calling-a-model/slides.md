@@ -36,13 +36,12 @@ Your program asks a model, and you keep the key safe
 | | Claude seat | API credit |
 |---|---|---|
 | Pays for | Claude Code, the chat app | calls **your program** makes |
-| Bought in | your Claude account | the **Claude Console** |
 | Billed | monthly, per seat | per token, from prepaid credit |
-| In this course | your instructor's team | your instructor's Console account |
+| In this course | your instructor's team | your instructor's account in the **Claude Console** |
 
 Anthropic: "A paid Claude subscription enhances your chat experience, and the Claude API is billed separately."
 
-The syllabus budgets about **$5** for lessons 9 to 11.
+Your workspace's limit is about **$5** a month.
 
 ---
 
@@ -234,7 +233,7 @@ No key? "No API key found. Put ANTHROPIC_API_KEY in a .env file (see the README)
 | 401 | The API key was not accepted. Check the key in your .env file. |
 | 429 | Too many requests or tokens for now. Wait a minute and try again. |
 | spend limit | Your monthly spend limit has been reached. ... |
-| no credit | Your API credit has run out. Add credit in the Anthropic Console. |
+| no credit | Your API credit has run out. Add credit in the Anthropic Console. (In class: tell your instructor.) |
 | no internet | Couldn't reach Anthropic. Check your internet connection. |
 
 Each one, then: "For now, type the numbers yourself." Never the key, never a traceback.
