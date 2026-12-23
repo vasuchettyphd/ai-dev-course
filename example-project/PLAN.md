@@ -41,6 +41,7 @@ Me: a first-time small investor looking at single-family homes and small multi-u
 - Numbers I type in for each listing, copied from public listings or made up for practice.
 - My buy-box settings (minimum 10% cash-on-cash, monthly cash flow at least $100, 5% vacancy, 8% repairs reserve).
 - No personal data: no names, addresses of people, account numbers or credit details. A listing's street address is optional and never needed for the math.
+- Added after lesson 13's security review: this plan was written before the AI features. From lesson 9 a listing you paste is sent to Anthropic, and from lesson 10 your notes and your question are sent to Google (to find the matching notes) and to Anthropic (to write the answer). The numbers you type, and the calculator, still stay on your computer. The [README](README.md) says what each company does with what it receives.
 
 ## First three build steps
 
