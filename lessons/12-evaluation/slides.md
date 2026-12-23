@@ -82,7 +82,7 @@ A few good answers tell you less than they feel like.
 
 - Anthropic's guide gives no minimum; its examples use 50 to 10,000
 - "Prioritize volume over quality"
-- This lesson: **20**, each answer written and checked by you
+- In this lesson: **20**, each answer written and checked by you
 - 20 cases show **big failures and patterns**, not a precise rate
 - One case = 5% of the score: 17 vs 18 out of 20 could be luck
 

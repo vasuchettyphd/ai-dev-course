@@ -2,13 +2,13 @@
 
 This page is for students on the **Gemini path**: no API credit, set up in lesson 9. You followed [lesson 9 on the Gemini path](../09-calling-a-model/gemini.md), with your Google key and the model `gemini-3.5-flash-lite` on Google's free tier.
 
-Lesson 10 changes very little for you. The embeddings in the [lesson 10 README](README.md) already come from Google, with the same key you have. Only the **answer** step changes: your answers come from `gemini-3.5-flash-lite` instead of Claude Haiku. So you have **one key** this lesson, `GEMINI_API_KEY`, and no Anthropic key.
+Lesson 10 changes very little for you. The embeddings in the [lesson 10 README](README.md) already come from Google, with the same key you have. Only the **answer** step changes: your answers come from `gemini-3.5-flash-lite` instead of Claude Haiku. So you have **one key** in this lesson, `GEMINI_API_KEY`, and no Anthropic key.
 
 Follow the README from top to bottom, and use this page alongside it. Each section below is keyed to a README step number. Anything not listed here, do exactly as the README says.
 
 **Cost:** $0 expected. Google's pricing page lists embeddings as free on the free tier, and lists `gemini-3.5-flash-lite` as "Free of charge" on the free tier. Your program still works out what each answer **would** cost on the paid tier, so you keep practising the arithmetic from lesson 9.
 
-**Privacy, once more:** on the free tier, Google uses what you send to improve its products, and human reviewers may read it. Google says "Do not submit sensitive, confidential, or personal information to the Unpaid Services." (README step 2c quotes the terms.) On the Gemini path that means **everything** your program sends this lesson goes to Google's free tier: your documents when you build the index, and each question **plus the chunks retrieved for it** when you ask. So every document and every question must be course-safe. Lesson 10 already requires course-safe documents (README step 5c), so this adds nothing new: just don't type a private question either.
+**Privacy, once more:** on the free tier, Google uses what you send to improve its products, and human reviewers may read it. Google says "Do not submit sensitive, confidential, or personal information to the Unpaid Services." (README step 2c quotes the terms.) On the Gemini path that means **everything** your program sends in this lesson goes to Google's free tier: your documents when you build the index, and each question **plus the chunks retrieved for it** when you ask. So every document and every question must be course-safe. Lesson 10 already requires course-safe documents (README step 5c), so this adds nothing new: just don't type a private question either.
 
 **Tested with** (28 October 2026): `google-genai` 2.30.0 with Python 3.12 and a free-tier key (the answer model's real calls are on [lesson 9 on the Gemini path](../09-calling-a-model/gemini.md)). The deal screener's no-key wording in step 4 was checked live in Windows (WSL) on 29 October 2026. **Being tested:** this page's step 5 prompt in a signed-in Claude Code session, everything on GitHub, and every step on a Mac.
 

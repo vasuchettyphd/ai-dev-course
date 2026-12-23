@@ -23,7 +23,7 @@ You need:
 - `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
 - Time early in the week. Three reviewers use more of your Claude usage than one conversation (step 4e).
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 5. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 5. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
 
 ### How you'll work this lesson
 
@@ -40,7 +40,7 @@ Lesson 5's rules still apply:
 
 ### 1. Why several reviewers
 
-Last lesson, Superpowers' reviewers checked each build step **against your plan**: did the code do what the task said? This lesson you review the whole build for the things a plan doesn't spell out: wrong answers in odd cases, private data in the wrong place, and words a user can't follow.
+Last lesson, Superpowers' reviewers checked each build step **against your plan**: did the code do what the task said? In this lesson you review the whole build for the things a plan doesn't spell out: wrong answers in odd cases, private data in the wrong place, and words a user can't follow.
 
 A publisher doesn't give a manuscript to one person and ask "is it good?". A fact checker, a lawyer and a copy editor each read it for one thing, and each finds problems the others miss. Code review works the same way. You write three **reviewer agents** (small instruction files that Claude Code runs as **subagents**, as in lesson 5), each with one question:
 
@@ -54,13 +54,13 @@ Each reviewer **only reports**. It can read your files but has no way to change 
 
 For how Superpowers' own reviewers work, see [the `/grill-me` and Superpowers tutorial](../../advanced/grill-me-superpowers/).
 
-**The ready-made version (optional, for later).** Anthropic publishes a plugin with six reviewers, `pr-review-toolkit`: they look at code comments, test gaps, errors that fail silently, type design, general code quality, and simplifying code. Your instructor may show it in class. You don't need it this lesson. If you want to try it after the assignment, install it the lesson 5 way, in Claude Code:
+**The ready-made version (optional, for later).** Anthropic publishes a plugin with six reviewers, `pr-review-toolkit`: they look at code comments, test gaps, errors that fail silently, type design, general code quality, and simplifying code. Your instructor may show it in class. You don't need it in this lesson. If you want to try it after the assignment, install it the lesson 5 way, in Claude Code:
 
 ```text
 /plugin install pr-review-toolkit@claude-plugins-official
 ```
 
-then `/reload-plugins`, and run `/pr-review-toolkit:review-pr` on a branch. Two things to know (from its own files, commit `f359d43b4060`; `claude plugin list` showed version 1.0.1 on 29 October 2026): its agent files have **no `tools` line**, so they **can** edit files, and one of them, `code-simplifier`, is designed to rewrite code. And it may print an error when it checks for an open pull request if there isn't one; that's harmless (being tested). Claude Code also has a built-in `/code-review` command. Its `--fix` option changes your files. This lesson you use your own three reviewers, which can't change anything.
+then `/reload-plugins`, and run `/pr-review-toolkit:review-pr` on a branch. Two things to know (from its own files, commit `f359d43b4060`; `claude plugin list` showed version 1.0.1 on 29 October 2026): its agent files have **no `tools` line**, so they **can** edit files, and one of them, `code-simplifier`, is designed to rewrite code. And it may print an error when it checks for an open pull request if there isn't one; that's harmless (being tested). Claude Code also has a built-in `/code-review` command. Its `--fix` option changes your files. In this lesson you use your own three reviewers, which can't change anything.
 
 ### 2. Read a diff
 
@@ -143,7 +143,7 @@ Read PLAN.md and the three reviewer files in .claude/agents/ (does-it-work.md, s
 
 **What Claude Code will probably do:** read the four files, then ask to edit each agent file (an edit prompt; plain **Yes**, not the "don't ask again" option), and list the changes. If any prompt asks to change a `tools:` line, answer **No**. Read them. If a change doesn't fit your project, say so, for example: "In does-it-work, also check ...".
 
-**e. Check each reviewer can only read.** This is the most important check this lesson. Ask "Show me the `tools:` line of each file in .claude/agents/" (or open each file; on a Mac, Finder hides folders starting with a dot). Each file starts with a block like this one, from the deal screener:
+**e. Check each reviewer can only read.** This is the most important check in this lesson. Ask "Show me the `tools:` line of each file in .claude/agents/" (or open each file; on a Mac, Finder hides folders starting with a dot). Each file starts with a block like this one, from the deal screener:
 
 ```text
 ---
@@ -241,7 +241,7 @@ Change the number for each finding. You can also open the file yourself and look
 **How to decide:**
 
 - Every **Must fix** is `Fix`, unless the finding is wrong. Then it's `Won't fix`, and the reason gives the evidence, for example "the test in tests/test_buybox.py already checks this".
-- **Should fix** and **Nice to have**: `Fix` if it's worth it this lesson; otherwise `Won't fix`, with a reason.
+- **Should fix** and **Nice to have**: `Fix` if it's worth it in this lesson; otherwise `Won't fix`, with a reason.
 - Every `Won't fix` needs a reason. "Not important" isn't one; say **why**.
 - Don't fix everything without thinking, and don't wave everything away either.
 
@@ -334,7 +334,7 @@ The [assignment](assignment.md) asks for the pull request's address, a screensho
 | Claude doesn't name your reviewers (step 3f) | In a second terminal window, `ls ~/semester-project/.claude/agents` must list the three files. If it does, `/exit` and start `claude` again in `~/semester-project` (step 3c): a new `agents` folder needs one restart. |
 | An error when a reviewer starts, such as `Agent 'does-it-work' would be spawned with zero tools - refusing. Its tools list resolved to nothing: unrecognized [Reed].` | A tool name is misspelled. Set the line to exactly `tools: Read, Grep, Glob` (step 3e). If only one name is misspelled, there's no error: the reviewer quietly runs without that tool, so check the line anyway. |
 | A reviewer asks to edit a file, or an edit prompt appears during the review for any file except `REVIEW.md` | Choose **No**. Check the `tools:` line in every reviewer file (step 3e). Then type: "Don't change any file except REVIEW.md." |
-| Too many findings (say, 40) | Normal for a first review. Fix the Must fixes, triage everything, and mark most Nice to haves `Won't fix` with a reason such as "not in this version". You don't have to fix everything this lesson. |
+| Too many findings (say, 40) | Normal for a first review. Fix the Must fixes, triage everything, and mark most Nice to haves `Won't fix` with a reason such as "not in this version". You don't have to fix everything in this lesson. |
 | Two reviewers disagree, or give the same problem different labels | The prompt keeps the more serious label and says so. You decide (step 5): check the finding against the code, and write your reason. |
 | A finding is wrong, or its line number is | It happens (the deal screener had three wrong line numbers). Mark it `Won't fix` with the evidence, or fix the right line and give the corrected number in the Reason. |
 | `You've hit your session limit` or `weekly limit` | Wait for the reset, as in [lesson 5](../05-building-with-ai/) step 6. If the review stopped part way, run the step 4b prompt again after the reset. |

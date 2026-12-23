@@ -33,7 +33,7 @@ Never put a key, a password, a sign-in code or anything from your `.env` file in
 
 Submit it the way your course site says.
 
-Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson: the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (Wednesday if that Monday is a university holiday, and after the break if a break comes first): the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
 
 ## Rubric
 

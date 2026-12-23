@@ -10,12 +10,12 @@
 
 You need:
 
-- Lesson 4 done: your **private** `semester-project` repo on GitHub, with `vasuchettyphd` added, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build this lesson.
+- Lesson 4 done: your **private** `semester-project` repo on GitHub, with `vasuchettyphd` added, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
 - `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
 - Claude Code signed in with your Claude Pro account (lesson 2).
 - Time early in the week. The build uses a lot of your Claude usage (step 6), so don't leave it for the night before.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 4. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 4. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell.
 
 Some steps say **in a second terminal window**: that means a new window, so Claude Code keeps running in the first one. On a Mac, click Terminal and press `Cmd + N`. On Windows, open **Ubuntu** again from the Start menu (don't type `wsl` in PowerShell). Then type `cd ~/semester-project` in the new window before anything else.
 
@@ -32,7 +32,7 @@ Two rules for the prompts Claude Code shows you:
 
 ### 1. What building with AI means
 
-Last lesson you decided **what** to build. This lesson Claude builds it, and your job changes: you don't write the code, but you decide what gets built, you read what Claude asks to do, and you check that the result is right.
+Last lesson you decided **what** to build. In this lesson Claude builds it, and your job changes: you don't write the code, but you decide what gets built, you read what Claude asks to do, and you check that the result is right.
 
 Asked to "build my project", Claude Code will happily write a big pile of code that looks right and quietly does the wrong math. Superpowers, the plugin you tried in lesson 4 (<https://github.com/obra/superpowers>), makes it work the careful way instead:
 
@@ -40,17 +40,17 @@ Asked to "build my project", Claude Code will happily write a big pile of code t
 - **Tests first.** A **test** is a tiny program that checks the code's answer against an answer worked out by hand, for example "for this listing, the monthly cash flow must be $430.53". Claude writes the test, runs it and watches it **fail** (there's no code yet), then writes just enough code to make it **pass**. Superpowers' rule, in its own words: "NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST".
 - **A review after every step.** A second Claude, which didn't write the code, checks each step against the plan before the next one starts. If it finds a problem, the step is fixed and checked again.
 
-You use five parts of Superpowers (its **skills**) this lesson. Superpowers starts most of them for you.
+You use five parts of Superpowers (its **skills**) in this lesson. Superpowers starts most of them for you.
 
 | Skill | What it does | Step |
 |---|---|---|
 | `writing-plans` | Turns your first three build steps into a detailed plan file: tasks, tests and files | 4 |
 | `subagent-driven-development` | Builds the plan task by task, with a fresh Claude (a **subagent**) for each task and another for each review | 5 |
 | `test-driven-development` | The tests-first rule each task follows | 5 |
-| `using-git-worktrees` | Offers to build in a separate folder; this lesson you say No (step 5) | 5 |
+| `using-git-worktrees` | Offers to build in a separate folder; in this lesson you say No (step 5) | 5 |
 | `finishing-a-development-branch` | Runs the tests and offers to push and open a pull request | 7 |
 
-For much more on how Superpowers works, read [the `/grill-me` and Superpowers tutorial](../../advanced/grill-me-superpowers/) (written for an earlier version; where it says to restart the session after installing, use `/reload-plugins` instead). Optional extra: [Beads](../../advanced/beads/) is a different way to keep an AI's task list between sessions; you don't need it this lesson.
+For much more on how Superpowers works, read [the `/grill-me` and Superpowers tutorial](../../advanced/grill-me-superpowers/) (written for an earlier version; where it says to restart the session after installing, use `/reload-plugins` instead). Optional extra: [Beads](../../advanced/beads/) is a different way to keep an AI's task list between sessions; you don't need it in this lesson.
 
 ### 2. Install Superpowers again
 
@@ -98,7 +98,7 @@ Installed plugins:
 
 Your version number may be higher. Superpowers stays installed from now on: you use it again in later lessons.
 
-**d. Start a branch, before Claude writes anything.** You build on a branch, never on `main`, and you make the branch now, before step 3, so nothing Claude writes this lesson can land on `main`. First check that nothing is waiting to be saved. In Claude Code, type:
+**d. Start a branch, before Claude writes anything.** You build on a branch, never on `main`, and you make the branch now, before step 3, so nothing Claude writes in this lesson can land on `main`. First check that nothing is waiting to be saved. In Claude Code, type:
 
 ```text
 Show me git status.

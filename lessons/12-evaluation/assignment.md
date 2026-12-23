@@ -6,7 +6,7 @@ Follow the [lesson 12 README](README.md) on your own laptop, in your private `se
 
 On the Gemini path? Read [lesson 12 on the Gemini path](gemini.md) too: the [hand-in](gemini.md#hand-in-differences) is the same, except you copy the cost line your script prints (token counts, real cost $0 (free tier), and what it would cost on the paid tier).
 
-**(a) Your test set.** The link to your 20 test cases, their expected answers (each with a one-line reason) and your written scoring rule, on `main` after the merge. Five cases are marked held out. Course-safe data only. In the pull request's **Commits** tab, the commit that adds them must come **before** your evaluation script (merge with "Create a merge commit" this lesson, so `main` keeps that order too).
+**(a) Your test set.** The link to your 20 test cases, their expected answers (each with a one-line reason) and your written scoring rule, on `main` after the merge. Five cases are marked held out. Course-safe data only. In the pull request's **Commits** tab, the commit that adds them must come **before** your evaluation script (merge with "Create a merge commit" in this lesson, so `main` keeps that order too).
 
 **(b) Your merged evaluation script.** The address of the merged pull request from your `eval` branch. Its **Files changed** must show the script, its offline tests (a fake model, including a miss and an error), the saved results files and `REVIEW.md` with the lesson 12 section. **No `.env` and no real key** anywhere, including the results files.
 
@@ -26,7 +26,7 @@ Never put a key, a password, a sign-in code or anything from your `.env` file in
 
 Submit it the way your course site says.
 
-Due at 11:59 p.m. on the Tuesday after spring break, not the one after the session: the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (Wednesday if that Monday is a university holiday, and after the break if a break comes first): the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
 
 ## Rubric
 

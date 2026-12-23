@@ -6,7 +6,7 @@ This page is for students on the **Gemini path**: no API credit, set up in lesso
 
 ## Cost and limits
 
-Everything this lesson is free. You make about 50 calls for your own runs (an estimate: three dev runs and one held-out run, with one call per case), and Google's free tier charges nothing for them. If you evaluate a RAG feature (an embedding call plus an answer call) or an agent, each case makes two or more calls, so count all of them against the per-minute and per-day limits. You don't run the deal screener in step 3 (see below), so there are no other calls.
+Everything in this lesson is free. You make about 50 calls for your own runs (an estimate: three dev runs and one held-out run, with one call per case), and Google's free tier charges nothing for them. If you evaluate a RAG feature (an embedding call plus an answer call) or an agent, each case makes two or more calls, so count all of them against the per-minute and per-day limits. You don't run the deal screener in step 3 (see below), so there are no other calls.
 
 The catch is the free tier's limits. Google limits how many requests you can make per minute and per day; Google says "View your active rate limits in AI Studio" (<https://ai.google.dev/gemini-api/docs/rate-limits>, read 28 October 2026). A 20-case run sends calls quickly, one after another, so you may hit the per-minute limit partway through. Error **429** means "too many requests": wait and try again. The daily count resets at midnight Pacific time.
 

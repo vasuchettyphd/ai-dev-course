@@ -49,7 +49,7 @@ Claude writes the code. **You** decide what gets built, read what it asks to do,
 | `writing-plans` | Your three build steps become a plan file: tasks, tests, files |
 | `subagent-driven-development` | A fresh Claude builds each task; another reviews it |
 | `test-driven-development` | The tests-first rule each task follows |
-| `using-git-worktrees` | Offers a separate folder: this lesson, say **No** |
+| `using-git-worktrees` | Offers a separate folder: in this lesson, say **No** |
 | `finishing-a-development-branch` | Runs the tests, then push and pull request |
 
 <p class="small">More depth: advanced/grill-me-superpowers/. Optional extra: advanced/beads/.</p>

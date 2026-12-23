@@ -20,7 +20,7 @@ You need:
 - A few **course-safe documents** for your project (step 5c says what that means).
 - `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows. Every command below says where to type it. On Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows. Every command below says where to type it. On Windows, nothing in this lesson goes in PowerShell.
 
 ### How you'll work this lesson
 

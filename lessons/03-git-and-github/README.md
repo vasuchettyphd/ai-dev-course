@@ -14,7 +14,7 @@ You need:
 - On a Mac: **macOS 15 (Sequoia) or later** (Apple menu > About This Mac), and an **administrator** account on the Mac. If your Mac is older, or it's a work or school Mac where you aren't an administrator, tell your instructor now: the course's Mac steps need both.
 - An email address you can open now, to create a GitHub account.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lesson 2. Every command below says where to type it. On Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lesson 2. Every command below says where to type it. On Windows, nothing in this lesson goes in PowerShell.
 
 ### What git and GitHub are
 

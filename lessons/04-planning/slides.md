@@ -159,7 +159,7 @@ Claude shows the plan and asks `Would you like to proceed?`. On our test (labels
 | "Yes, manually approve edits" | **start building** |
 | **"Tell Claude what to change"** | stay in plan mode, type what to change |
 
-This lesson: never Yes. Happy with it? Press `Esc`, then `Shift + Tab` until `manual mode on`. (`Shift + Tab` on the question itself approves.)
+In this lesson: never Yes. Happy with it? Press `Esc`, then `Shift + Tab` until `manual mode on`. (`Shift + Tab` on the question itself approves.)
 
 <p class="small">Claude Code keeps its own copy in ~/.claude/plans/. Your PLAN.md goes in your repo (step 6).</p>
 

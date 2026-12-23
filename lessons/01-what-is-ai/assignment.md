@@ -14,7 +14,7 @@ For example: "Drafting a polite reply to a customer complaint: good fit, because
 
 - One document, about one page long, with part (a) and part (b).
 
-Due at 11:59 p.m. on the Wednesday after the session that finishes this lesson, because that Monday is a holiday: the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
+Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (Wednesday if that Monday is a university holiday, and after the break if a break comes first): the [schedule](../../README.md#schedule) has the planned date, and the course site has the real one. The [late work rule](../../README.md#due-dates-and-late-work) and the [AI policy](../../README.md#ai-policy) apply.
 
 ## Rubric
 

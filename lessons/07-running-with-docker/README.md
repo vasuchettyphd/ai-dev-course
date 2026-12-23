@@ -38,7 +38,7 @@ The rules from lessons 5 and 6 still apply:
 - For **git** commands, always pick plain **Yes**, never "Yes, and don't ask again" or "Yes, and switch to auto mode".
 - Finish with a push and a pull request, read **Files changed**, merge on GitHub, then pull.
 
-What to answer this lesson:
+What to answer in this lesson:
 
 | Claude asks to | Choose |
 |---|---|
@@ -49,7 +49,7 @@ What to answer this lesson:
 | `docker system prune -a` | **No**: it deletes every image not in use, not only this project's |
 | `-p 8000:8000` (or another port) for a web page, after Claude explains it | **Yes** |
 | `-v` that mounts only this project folder | Ask Claude why first, then **Yes** |
-| Anything with `--privileged` | **No**: it switches off the container's safety limits, and nothing this lesson needs it |
+| Anything with `--privileged` | **No**: it switches off the container's safety limits, and nothing in this lesson needs it |
 | Anything that mounts your home folder into a container (`-v ~:...`, `-v $HOME:...`, or `--mount` naming your home folder) | **No**: the container could then read and change all your files |
 | `sudo apt install docker.io`, `snap install docker`, or any other Docker install inside Ubuntu | **No**: Docker Desktop already gives Ubuntu the `docker` command (step 2d.6) |
 | A `FROM` line that ends in `:latest`, or has no version at all (such as `FROM python`) | **No**: ask for a pinned version (step 3b) |

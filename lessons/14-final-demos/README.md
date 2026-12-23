@@ -24,7 +24,7 @@ You need:
 
 As in lessons 9 to 13: plain-English prompts, plain **Yes** for git, a branch first, a pull request last, and the key rules.
 
-**The demo rules, new this lesson:**
+**The demo rules, new in this lesson:**
 
 1. **No key ever on screen.** Demo from a window where no key is loaded, with programs that read `.env` themselves (if yours can't yet, see step 2d). Never run `cat .env`, `env` or `printenv` while sharing your screen.
 2. **Every number is real.** Your write-up only uses numbers that are in a file in your repo, and links to that file.

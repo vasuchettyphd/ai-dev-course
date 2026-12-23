@@ -23,7 +23,7 @@ You need:
 - `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
 - For class: your laptop, charged, with your program ready to run.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 7. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 7. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
 
 ### How you'll work this lesson
 
@@ -42,7 +42,7 @@ This lesson adds four debugging rules:
 - **Only the bug.** No changes unrelated to the bug, and never delete or weaken a test to make it pass.
 - **Two failed attempts: stop.** Undo, and ask Claude to explain the cause before it changes anything else (step 5).
 
-What to answer this lesson:
+What to answer in this lesson:
 
 | Claude asks to | Choose |
 |---|---|
@@ -55,7 +55,7 @@ What to answer this lesson:
 | Edit a file, or part of one, that has nothing to do with the bug ("while I'm here" tidying, renaming, rewriting) | **No** |
 | Delete a test, skip one, or change a test's expected answer so that it passes | **No** |
 | Edit code before it has told you the cause, or before you've seen the new test fail | **No** |
-| An install of any kind | **No**: nothing needs installing this lesson. Ask "Why do you need this?" |
+| An install of any kind | **No**: nothing needs installing in this lesson. Ask "Why do you need this?" |
 | Anything that changes `main`, or `reset --hard`, `--force`, `git clean`, `rm -rf` | **No** |
 
 After a No, tell Claude why, for example: "Don't change that file. Only change what this bug needs."
@@ -81,7 +81,7 @@ The way out is to slow down at the start. Four steps, in this order:
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 ```
 
-"If you haven't completed Phase 1, you cannot propose fixes." (The **root cause** is the real reason the bug happens, not just the place where you notice it.) The skill's description says to use it "when encountering any bug, test failure, or unexpected behavior, before proposing fixes", so it may start on its own when you describe a bug (in our test it did, from a plain description that didn't name it). This lesson you start it by name, to be sure (step 4a).
+"If you haven't completed Phase 1, you cannot propose fixes." (The **root cause** is the real reason the bug happens, not just the place where you notice it.) The skill's description says to use it "when encountering any bug, test failure, or unexpected behavior, before proposing fixes", so it may start on its own when you describe a bug (in our test it did, from a plain description that didn't name it). In this lesson you start it by name, to be sure (step 4a).
 
 The skill doesn't write any files of its own. You see its work in the conversation, and in the test and the fix it makes.
 
@@ -130,7 +130,7 @@ Leave the last line, "For the owner: bugs added to BUGS.md", for the owner. Give
 
 > **Being tested:** This step needs a signed-in session and is being tested. The deal screener's `BUGS.md` is real.
 
-**a. Start Claude Code and make the branch, before Claude writes anything.** Choose the bug you'll fix this lesson (the one that matters most to someone using your program), and a short name for it, such as `rate-decimal`. Your branch is `fix-` followed by that name: `fix-rate-decimal`. In your terminal:
+**a. Start Claude Code and make the branch, before Claude writes anything.** Choose the bug you'll fix in this lesson (the one that matters most to someone using your program), and a short name for it, such as `rate-decimal`. Your branch is `fix-` followed by that name: `fix-rate-decimal`. In your terminal:
 
 ```bash
 cd ~/semester-project && claude
@@ -332,7 +332,7 @@ It will probably run `git push -u origin fix-<short-name>` and `gh pr create ...
 In BUGS.md, update the bug we just fixed: set Status to "Fixed in <the pull request's address>", and write the Cause in one or two plain sentences: what was wrong in the code, and which test now checks it. Change nothing else. Then commit BUGS.md on this branch with the message "Bug N fixed: status and cause", and push the branch to GitHub.
 ```
 
-Plain **Yes** to the edit, the commit and the push. The pull request updates by itself: refresh its page to see the new commit. The other bugs stay `Open`: you only fix one this lesson. The deal screener's finished entry is Bug 1 in [`example-project/BUGS.md`](../../example-project/BUGS.md) (it names a commit, because the instructor's fix wasn't merged through its own pull request).
+Plain **Yes** to the edit, the commit and the push. The pull request updates by itself: refresh its page to see the new commit. The other bugs stay `Open`: you only fix one in this lesson. The deal screener's finished entry is Bug 1 in [`example-project/BUGS.md`](../../example-project/BUGS.md) (it names a commit, because the instructor's fix wasn't merged through its own pull request).
 
 **c. Read Files changed yourself, before you merge.** Open the address and click **Files changed** (lesson 6 step 2). You should see:
 
@@ -370,7 +370,7 @@ You're done when:
 
 | What you see | What to do |
 |---|---|
-| You can't make the bug happen (step 3b) | Ask your classmate exactly what they typed, in what order, and what was on the screen. Start the program fresh and type it again, character for character, including spaces and Enter presses. Check you're running the same version they tried (the same branch, and the container if they used it). Write down anything that was different. If it still won't happen, set "Does it happen every time?" to `Not sure`, keep the bug in `BUGS.md`, and fix a bug you can reproduce this lesson. |
+| You can't make the bug happen (step 3b) | Ask your classmate exactly what they typed, in what order, and what was on the screen. Start the program fresh and type it again, character for character, including spaces and Enter presses. Check you're running the same version they tried (the same branch, and the container if they used it). Write down anything that was different. If it still won't happen, set "Does it happen every time?" to `Not sure`, keep the bug in `BUGS.md`, and fix a bug you can reproduce in this lesson. |
 | The bug only happens sometimes | Note every time it happens and what was different: the inputs, their order, the data file, a run in Docker or not. Ask Claude: "This bug happens only sometimes: <when it did and didn't>. Find what's different between a run that works and one that fails. Don't change any file." Fix it only once you can make it happen on purpose; until then, fix another bug. |
 | Claude wants to rewrite everything, or "tidy up" other code | Choose **No**. Type: "Only change what this bug needs: the smallest change that fixes the cause you found. No improvements while you're here." The skill itself says "ONE change at a time" and "No \"while I'm here\" improvements". |
 | Claude starts changing code before it explains the cause, or before the test | Choose **No**. Type: "Stop. Explain the cause in plain English first, then write a failing test. Don't change the code yet." (Step 4a.) |

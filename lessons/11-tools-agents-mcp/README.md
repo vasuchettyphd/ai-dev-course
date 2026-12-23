@@ -21,13 +21,13 @@ You need:
 
 **On the Gemini path** (no Anthropic credit, agreed with your instructor in lesson 9)? Use [lesson 11 on the Gemini path](gemini.md) alongside this page.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows. Claude Code and your MCP server both run there; on Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows. Claude Code and your MCP server both run there; on Windows, nothing in this lesson goes in PowerShell.
 
 ### How you'll work this lesson
 
 As in lessons 9 and 10: plain-English prompts, plain **Yes** for git, a branch first, a pull request last, and the key rules (your key only in `.env`, never printed, never in a chat).
 
-**The tool rules, new this lesson:**
+**The tool rules, new in this lesson:**
 
 1. **Your first tool only reads or calculates.** No deleting, sending, paying, posting or writing files. (Lesson 13 is planned to cover what can go wrong when tools can do more.)
 2. **Your program checks every input** the model sends to the tool, the same way it checks a person's input.
@@ -40,7 +40,7 @@ As in lessons 9 and 10: plain-English prompts, plain **Yes** for git, a branch f
 |---|---|
 | Create or edit your code and tests on your `tool` branch | **Yes** |
 | A tool that reads or calculates | **Yes** |
-| A tool that deletes, sends, pays, posts or writes files | **No**. Type: "This lesson the tool may only read or calculate." |
+| A tool that deletes, sends, pays, posts or writes files | **No**. Type: "In this lesson the tool may only read or calculate." |
 | `pip install` the official packages, pinned, in your project's `.venv` (steps 4 and 5) | **Yes** |
 | `claude mcp add ...` for **your own** server (step 5) | **Yes** |
 | Add an MCP server you didn't write, or one from a website or a chat | **No** |
@@ -201,7 +201,7 @@ Switch to main, pull the latest changes from GitHub, then create a new branch ca
 
 **b. Pick one safe tool.** It should be a function your project **already has** or obviously needs, that **reads or calculates**:
 
-| Good first tools | Not this lesson |
+| Good first tools | Not in this lesson |
 |---|---|
 | A calculator your project already has (a budget total, a grade average, a price with tax) | Anything that deletes, sends email or messages, pays, posts, or writes files |
 | Looking something up in your own course-safe data (your lesson 10 documents, a table in your project) | Anything that reaches other people's accounts or data |
@@ -223,7 +223,7 @@ Then `/superpowers:subagent-driven-development Execute the plan docs/superpowers
 
 > Tested signed in (Claude Code 2.1.312, Windows (WSL), 29 October 2026): Claude Code shows `New MCP server found in this project: dealscreener`, `/mcp` lists `✔ dealscreener 1 tool`, and the permission prompt is titled `dealscreener - Screen Listing Tool: (MCP)` with `1. Yes`, `2. Yes, and don't ask again ...`, `3. No`. `claude mcp add`, `list`, `get` and `remove` were also run for real (Claude Code 2.1.296, not signed in). **Being tested:** Mac and GitHub.
 
-**a. Trust first.** An MCP server is a program on your laptop that Claude Code will start and talk to. Claude Code's security page: "We encourage either writing your own MCP servers or using MCP servers from providers that you trust." Anthropic "does not security-audit or manage any MCP server" (<https://code.claude.com/docs/en/security#mcp-security>). And its MCP page: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." (<https://code.claude.com/docs/en/mcp>). This lesson you connect only the one you write.
+**a. Trust first.** An MCP server is a program on your laptop that Claude Code will start and talk to. Claude Code's security page: "We encourage either writing your own MCP servers or using MCP servers from providers that you trust." Anthropic "does not security-audit or manage any MCP server" (<https://code.claude.com/docs/en/security#mcp-security>). And its MCP page: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." (<https://code.claude.com/docs/en/mcp>). In this lesson you connect only the one you write.
 
 **b. The deal screener's server.** It is about 60 lines: [`dealscreener/mcp_server.py`](../../example-project/dealscreener/mcp_server.py). It uses the official MCP Python package, `mcp` (<https://github.com/modelcontextprotocol/python-sdk>), pinned to `mcp[cli]==2.3.0`, which needs **Python 3.11 or newer**. The core is:
 

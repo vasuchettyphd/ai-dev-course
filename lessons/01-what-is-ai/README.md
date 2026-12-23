@@ -10,7 +10,7 @@
 
 You need a laptop and a web browser. Nothing to install, no account, no sign-up.
 
-This lesson you use the **explorer**, a single web page made for this course:
+In this lesson you use the **explorer**, a single web page made for this course:
 
 - Online: <https://vasuchettyphd.github.io/ai-dev-course/lessons/01-what-is-ai/explorer/>
 - The copy in this repository: [explorer/index.html](explorer/index.html)

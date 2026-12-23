@@ -22,7 +22,7 @@ You need:
   If there's no way to pay, your instructor may put you on the [Gemini path](gemini.md): the same lesson with Google's free tier.
 - `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 8. Every command below says where to type it: **in your terminal**, **in Claude Code**, or **in a text editor**. On Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 8. Every command below says where to type it: **in your terminal**, **in Claude Code**, or **in a text editor**. On Windows, nothing in this lesson goes in PowerShell.
 
 ### How you'll work this lesson
 
@@ -39,7 +39,7 @@ This lesson adds **the key rules**. Read them now; every step depends on them.
 > 5. Set a monthly **spend limit** before your first call (step 2c).
 > 6. If a key leaks, **delete it in the Console first** (step 2f), then clean up.
 
-What to answer this lesson:
+What to answer in this lesson:
 
 | Claude asks to | Choose |
 |---|---|
@@ -57,7 +57,7 @@ What to answer this lesson:
 
 ### 1. What changes this lesson
 
-Until now, Claude Code wrote code for you. This lesson **your own program** sends text to a model and gets an answer back. That's an **API call** (API: a way for one program to ask another for something), and it's paid for separately. Anthropic says so in plain words: "A paid Claude subscription enhances your chat experience, and the Claude API is billed separately." (<https://support.claude.com/en/articles/9876003>). So Claude Pro pays for Claude Code; the calls your program makes are paid from **API credit** that you buy in the **Claude Console**, Anthropic's site for developers.
+Until now, Claude Code wrote code for you. In this lesson **your own program** sends text to a model and gets an answer back. That's an **API call** (API: a way for one program to ask another for something), and it's paid for separately. Anthropic says so in plain words: "A paid Claude subscription enhances your chat experience, and the Claude API is billed separately." (<https://support.claude.com/en/articles/9876003>). So Claude Pro pays for Claude Code; the calls your program makes are paid from **API credit** that you buy in the **Claude Console**, Anthropic's site for developers.
 
 You pay per **token**. A token is a piece of text, often part of a word. Every call has:
 

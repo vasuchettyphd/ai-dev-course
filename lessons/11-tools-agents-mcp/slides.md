@@ -124,7 +124,7 @@ Our run: it listed the seven missing numbers and called no tool (about **$0.0003
 
 ## Safe first tools
 
-| Good this lesson | Not this lesson |
+| Good in this lesson | Not in this lesson |
 |---|---|
 | A calculator you already have | Delete, send, pay, post, write files |
 | Looking up your own course-safe data | Other people's accounts or data |
@@ -187,7 +187,7 @@ Claude Code's security page:
 
 Anthropic "does not security-audit or manage any MCP server".
 
-This lesson: connect only the server **you** wrote.
+In this lesson: connect only the server **you** wrote.
 
 ---
 

@@ -1,6 +1,6 @@
 # Lesson 9 on the Gemini path
 
-This page is for students on the **Gemini path**: no API credit. You set it up this lesson. You told your instructor before class and the department couldn't fund credit on your own account, so you do the same lesson with Google's **free tier** and the model `gemini-3.5-flash-lite` instead of Claude Haiku 5.5. Never use someone else's key, Anthropic or Google.
+This page is for students on the **Gemini path**: no API credit. You set it up in this lesson. You told your instructor before class and the department couldn't fund credit on your own account, so you do the same lesson with Google's **free tier** and the model `gemini-3.5-flash-lite` instead of Claude Haiku 5.5. Never use someone else's key, Anthropic or Google.
 
 You must be **18 or older**: Google says "You must be 18 years of age or older to use the APIs." Under 18 with no card? Talk to your instructor: there's an offline version of this lesson.
 
@@ -10,7 +10,7 @@ You must be **18 or older**: Google says "You must be 18 years of age or older t
 
 **Changes:**
 
-- You call Google's model with Google's package, `google-genai`, using a **Google key** (`GEMINI_API_KEY`). You get it this lesson, by following lesson 10's key steps early.
+- You call Google's model with Google's package, `google-genai`, using a **Google key** (`GEMINI_API_KEY`). You get it in this lesson, by following lesson 10's key steps early.
 - Your calls cost **$0**. You still work out what each call **would** cost on Google's paid tier, so you learn the arithmetic.
 - **Privacy:** see the note above. It covers everything your program sends in lessons 9 to 12: no personal, customer or real business data.
 - No Console, no credit and no spend limit. Instead: **don't add billing** to your Google account for this course. Google's free tier has limits per minute and per day; if you hit one, you get error 429: wait and try again.

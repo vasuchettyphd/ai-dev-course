@@ -25,7 +25,7 @@ On the **Gemini path** (no paid API credit, set up in lesson 9)? Almost everythi
 
 As in lessons 9 to 11: plain-English prompts, plain **Yes** for git, a branch first, a pull request last, and the key rules.
 
-**The evaluation honesty rules, new this lesson:**
+**The evaluation honesty rules, new in this lesson:**
 
 1. **Write the right answers before you run anything.** Commit them first, so your history shows it.
 2. **Never change the test set to make the score go up.** If a right answer turns out to be wrong, fix it, and write down why.
@@ -196,7 +196,7 @@ Run the safe-and-private reviewer as a subagent on the files changed on this bra
 
 Triage, fix and commit as in lesson 6 steps 5 and 6.
 
-**b. Push, open a pull request, read Files changed** (the test cases and expected answers, the scoring rule, the script and its tests, the results files, `REVIEW.md`; no `.env` and no real key: use the browser's Find for `sk-ant-` and `ANTHROPIC_API_KEY=`, including in the results files), as in lesson 10 step 7. In the pull request's **Commits** tab, the test set commit must come before the script. **This lesson, merge with "Create a merge commit"**, not "Squash and merge": a squash would fold the test set and the script into one commit on `main`, and the order is what assignment part (a) checks. Then pull.
+**b. Push, open a pull request, read Files changed** (the test cases and expected answers, the scoring rule, the script and its tests, the results files, `REVIEW.md`; no `.env` and no real key: use the browser's Find for `sk-ant-` and `ANTHROPIC_API_KEY=`, including in the results files), as in lesson 10 step 7. In the pull request's **Commits** tab, the test set commit must come before the script. **In this lesson, merge with "Create a merge commit"**, not "Squash and merge": a squash would fold the test set and the script into one commit on `main`, and the order is what assignment part (a) checks. Then pull.
 
 The deal screener's lesson 12 changes are on this page (it works once lesson 12 is published): <https://github.com/vasuchettyphd/ai-dev-course/compare/lesson-11...lesson-12>.
 

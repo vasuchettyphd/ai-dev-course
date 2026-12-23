@@ -63,7 +63,7 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 | Test | 4. Implementation, step 1: "Create Failing Test Case", "MUST have before fixing" |
 | Fix | 4, steps 2 and 3: "ONE change at a time", then verify |
 
-<p class="small">Quotes from skills/systematic-debugging/SKILL.md, Superpowers 6.4.1. It started on its own in our test when we described a bug; this lesson you start it by name, to be sure.</p>
+<p class="small">Quotes from skills/systematic-debugging/SKILL.md, Superpowers 6.4.1. It started on its own in our test when we described a bug; in this lesson you start it by name, to be sure.</p>
 
 ---
 

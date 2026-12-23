@@ -306,4 +306,4 @@ DO_NOT_TRACK=1 npx -y skills@1.7.4 remove security-audit
 | `demo/reset.sh` | Deletes `practice/` and `audit-output/` |
 | `sample-output/` | The report files from our run (`REPORT.md`, `NEEDS-VALIDATION.md`, `FINDINGS-DETAIL.md`, `architecture.md`, `findings.json`), so you can read them without paying for a run |
 | `.gitignore` | Keeps `demo/practice/`, `demo/audit-output/`, runtime files and stray agent scripts out of git |
-| `README.md` | This lesson |
+| `README.md` | In this lesson |

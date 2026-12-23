@@ -14,7 +14,7 @@ You need:
 - Claude Code signed in with your Claude Pro account (lesson 2).
 - Two or three rough ideas for a tool you'd find useful. Step 2 helps you pick one.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 and 3. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session, which looks the same on every laptop). On Windows, nothing this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 and 3. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session, which looks the same on every laptop). On Windows, nothing in this lesson goes in PowerShell.
 
 ### How you'll work this lesson
 
@@ -26,7 +26,7 @@ As in lesson 3, you ask Claude Code in plain English. For each step this README 
 
 Claude Code will build almost anything you describe. That's the problem: describe a tool in a hurry and it builds exactly what you said, which is rarely what you meant, and you find out only after the work is done. Twenty minutes of planning saves hours of building the wrong thing.
 
-This lesson you plan in three layers:
+In this lesson you plan in three layers:
 
 | Layer | What it does | What you get |
 |---|---|---|
@@ -156,7 +156,7 @@ I want to build this for my semester project: "A tool that turns my weekly sales
 
 **What Claude Code will probably do:** read the folder, maybe ask you a question or two, then show a plan and ask how to proceed.
 
-**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. On our test the choices were `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on Pro, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building this lesson. So:
+**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. On our test the choices were `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on Pro, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building in this lesson. So:
 
 - To change something: choose **Tell Claude what to change**, type what to change, and press Enter. It updates the plan and asks again.
 - When the plan looks reasonable: press `Esc`. The question closes and the bottom line still says `plan mode on`. Then press `Shift + Tab` until it says `manual mode on` (on our test, two presses: `auto mode on`, then `manual mode on`).
@@ -309,7 +309,7 @@ You don't need either of these for the assignment. Your instructor demonstrates 
 | **What it produces** | Nothing by itself; you ask for `PLAN.md` | A design (in the chat, or a file under `docs/superpowers/specs/`) and then a step-by-step build plan | A folder of records for each stage under `aidlc/`, plus a `.claude/` folder with about 40 AI-DLC skills |
 | **When to use it** | Any idea, even with no software at all. Best for deciding what to build | When you're ready to build software and want it built in small, tested steps | Team software projects that want a full, documented process |
 
-Both Superpowers and AI-DLC are made for building software, and both write many files. **If you try either, use a throwaway folder, never your project repo this lesson**, and only after your `PLAN.md` pull request is merged.
+Both Superpowers and AI-DLC are made for building software, and both write many files. **If you try either, use a throwaway folder, never your project repo in this lesson**, and only after your `PLAN.md` pull request is merged.
 
 **Next lesson you build with Superpowers**, so you'll install it then anyway.
 
@@ -424,4 +424,4 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |
 | `! [rejected]        main -> main (fetch first)` | You merged on GitHub and didn't pull. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |
 | (being tested) `aidlc: command not found` | Close your terminal and open it again, then try again. On Windows, check you're in the **Ubuntu window**, not PowerShell. |
-| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself this lesson, remove it (step 7, Try Superpowers, part d). |
+| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 7, Try Superpowers, part d). |

@@ -25,7 +25,7 @@ You need:
 
 As in lessons 9 to 12: plain-English prompts, plain **Yes** for git, a branch first, a pull request last, and the key rules.
 
-**The security rules, new this lesson:**
+**The security rules, new in this lesson:**
 
 1. **Only attack your own project.** Hostile test cases go against your own feature, with made-up data. Never try them on someone else's app, site or account.
 2. **Never paste a real key anywhere to test anything:** not into a search box, a chat, an issue or a test. Key checks use search commands that print commit ids and file names, never the key.

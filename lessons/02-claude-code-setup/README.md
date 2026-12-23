@@ -33,7 +33,7 @@ A **terminal** is a window where you type commands instead of clicking. You type
 - **Paste a command:** `Cmd + V` on a Mac. In the Ubuntu window, `Ctrl + Shift + V` or a right-click.
 - **You can't click around** in the terminal. Use the arrow keys.
 
-Three things you'll type this lesson:
+Three things you'll type in this lesson:
 
 | You type | It means |
 |---|---|
@@ -249,7 +249,7 @@ Create a file called hello.md with three tips for staying organised, then explai
 | **Yes, and switch to accept edits ...** (for a file) or **Yes, and don't ask again for ...** (for a command) | Do this, and stop asking about this kind of action. For a file, it switches the whole session to accept edits mode (the bottom line changes to `accept edits on`) until you press `Shift + Tab` or end the session. For some commands the choice is saved for this folder. |
 | **No** | Don't do it. Claude Code stops and you can tell it what to do differently. |
 
-Other wording, such as "Yes, and switch to auto mode", may appear for some actions. This lesson, always pick plain **Yes** or **No**. The exact wording changes with the action (running a command vs editing a file); the meanings are the same.
+Other wording, such as "Yes, and switch to auto mode", may appear for some actions. In this lesson, always pick plain **Yes** or **No**. The exact wording changes with the action (running a command vs editing a file); the meanings are the same.
 
 Use the arrow keys to pick **Yes** and press Enter. Note what the prompt showed you; the assignment asks about it. Claude Code creates `hello.md` and explains what it did. Then ask:
 

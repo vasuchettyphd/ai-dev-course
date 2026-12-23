@@ -41,7 +41,7 @@ A publisher sends a manuscript to a fact checker, a lawyer and a copy editor. Ea
 
 Each one **only reports**: Must fix, Should fix or Nice to have, with file and line. **You** decide what to do.
 
-<p class="small">Lesson 5's reviewers checked each step against the plan. This lesson: the whole build, for what the plan doesn't spell out.</p>
+<p class="small">Lesson 5's reviewers checked each step against the plan. In this lesson: the whole build, for what the plan doesn't spell out.</p>
 
 ---
 
@@ -59,7 +59,7 @@ Anthropic's `pr-review-toolkit` plugin: six reviewers (comments, test gaps, sile
 - `code-simplifier` is designed to rewrite code
 - Built-in `/code-review`: its `--fix` option changes files
 
-This lesson: **your own three reviewers, which can't change anything.**
+In this lesson: **your own three reviewers, which can't change anything.**
 
 <p class="small">Toolkit tested at commit f359d43b4060. Its pull request check may print a harmless error (being tested).</p>
 

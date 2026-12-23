@@ -285,7 +285,7 @@ The band's task history in `~/.config/ponytail/band/` is not removed by the scri
 
 | Path | What it is |
 |---|---|
-| `README.md` | This lesson |
+| `README.md` | In this lesson |
 | `.gitignore` | Keeps `demo/practice/`, run results and Python caches out of git |
 | `demo/starter/tracker.py`, `test_tracker.py`, `expenses.csv` | The 57-line expense tracker, its 3 tests and its CSV of 12 expenses |
 | `demo/setup.sh` | Makes the two practice copies and downloads the skill into one |

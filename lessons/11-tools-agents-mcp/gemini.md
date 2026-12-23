@@ -6,7 +6,7 @@ What stays the same: the tool rules, the git rules, the review, Docker and the p
 
 Two reminders from lesson 9:
 
-- **Free tier, free of charge.** You never add billing for this course. Your real cost this lesson is $0. You still work out what each call would cost on Google's paid tier, so you learn the arithmetic.
+- **Free tier, free of charge.** You never add billing for this course. Your real cost in this lesson is $0. You still work out what each call would cost on Google's paid tier, so you learn the arithmetic.
 - **Google may use what you send.** On the free tier, Google uses your inputs to improve its products, and human reviewers may read them. Google says "Do not submit sensitive, confidential, or personal information to the Unpaid Services" (lesson 10 step 2c quotes the terms). Everything your program sends must be course-safe: no personal, customer or real business data.
 
 **Tested with** (28 October 2026): `google-genai` 2.30.0, `gemini-3.5-flash-lite` on a free-tier key, Python 3.12, with real calls (the output below is from that run). The Gemini `tool_call.py` and the signed-in Claude Code MCP steps were also run in Windows (WSL) on 29 October 2026. **Being tested:** everything on GitHub, every step on a Mac, and your own project's Gemini agent.
