@@ -222,7 +222,7 @@ def top_chunks(question_vector, index, k: int = TOP_K) -> list[tuple[float, Chun
 
 def encode_notes(question: str, matches) -> str:
     """Put the matching notes and the question inside one JSON object, the same defence the
-    listing step uses (see extract.encode_listing). JSON escapes every quote and new line in a
+    listing step uses (see extract.encode_listing). JSON escapes every quote, backslash and new line in a
     note, so a note can't end its own text and add "new instructions" after it."""
     return json.dumps({"notes": [{"file": chunk.source, "part": chunk.number, "text": chunk.text}
                                  for _, chunk in matches],
