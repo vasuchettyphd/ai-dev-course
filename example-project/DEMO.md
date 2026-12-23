@@ -127,14 +127,14 @@ python3 -m unittest
 You'll see (the dots are cut short here):
 
 ```
-Ran 236 tests in 0.062s
+Ran 239 tests in 0.062s
 
 OK (skipped=4)
 ```
 
 (The 4 skipped are the live tests, which run only with `RUN_LIVE_TESTS=1`. If the `mcp` package isn't installed, for example on Python 3.10, it says `skipped=9`. Run as root, it skips one more. That's fine.)
 
-Say: "All 236 tests pass with no key and no internet: they use a fake model, so the calculator and the program are checked every time." Then show the results files as in the 1:45 and 2:20 rows: they are committed files, so they work offline too. A demo that fails live is fine if you use the fallback well and say what happened.
+Say: "All 239 tests pass with no key and no internet: they use a fake model, so the calculator and the program are checked every time." Then show the results files as in the 1:45 and 2:20 rows: they are committed files, so they work offline too. A demo that fails live is fine if you use the fallback well and say what happened.
 
 ## What to cut first if you're over time
 
@@ -153,4 +153,4 @@ Run on 13 October 2026 with Claude Haiku 5.5, in a `python:3.12-slim` container,
 | Listing step, `listing-b.txt` | 978 (1002 since 23 December 2026, see below) | 65 | about $0.00013 |
 | Agent, listing B question | 3072 | 1005 | about $0.00081 |
 
-The listing step uses more input tokens than in lesson 9 (887 in the [cost record](README.md#cost-record)) because lesson 13 sends the listing inside a JSON object with one more sentence of instructions. On 23 December 2026 the line "Fictional listing written for this course example; no real people or addresses." was added to the top of `listing-b.txt`, like every other listing and note here; a run that day read the same numbers and used 1002 input and 65 output tokens, about $0.00013, which is the line shown in the script above. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed and the results files printed.
+The listing step uses more input tokens than in lesson 9 (887 in the [cost record](README.md#cost-record)) because lesson 13 sends the listing inside a JSON object with one more sentence of instructions. On 23 December 2026 the line "Fictional listing written for this course example; no real people or addresses." was added to the top of `listing-b.txt`, like every other listing and note here; a run that day read the same numbers and used 1002 input and 65 output tokens, about $0.00013, which is the line shown in the script above. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed (239 since 23 December 2026, when the notes defence added 3) and the results files printed.

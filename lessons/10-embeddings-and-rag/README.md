@@ -218,13 +218,13 @@ It splits each note into chunks of up to 800 characters (most notes are one chun
 python3 -m dealscreener.notes ask "What are the HOA fees like in Riverside?"
 ```
 
-The program turns your question into an embedding, picks the 3 closest chunks, and prints them with their similarity scores, under `Notes that match best:`. In the course's run the Riverside "association dues" note came first, with similarity 0.73; the next two scored 0.55. Then it sends **only those 3 chunks** to Claude Haiku with these instructions (the program's `SYSTEM_PROMPT`, word for word):
+The program turns your question into an embedding, picks the 3 closest chunks, and prints them with their similarity scores, under `Notes that match best:`. In the course's run the Riverside "association dues" note came first, with similarity 0.73; the next two scored 0.55. Then it sends **only those 3 chunks** to Claude Haiku with these instructions (the program's `SYSTEM_PROMPT` as it was at the `lesson-10` tag, word for word):
 
 ```text
 You answer questions about a property investor's own notes. Answer only from the notes below. Do not use anything else you know. After your answer, list the file names you used, after the word Sources:. If the notes do not answer the question, reply exactly: My notes don't say.
 ```
 
-and prints the answer, its `Sources:` line, and what the Claude call cost.
+and prints the answer, its `Sources:` line, and what the Claude call cost. (The finished example adds two more sentences to those instructions and sends the chunks and the question inside a JSON object. That is the lesson 13 defence against instructions hidden in a note, added after its security review; the instructions above are unchanged.)
 
 **d. Ask something the notes don't cover.**
 
