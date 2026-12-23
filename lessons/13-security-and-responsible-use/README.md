@@ -201,7 +201,7 @@ In Claude Code:
 Run the safe-and-private reviewer as a subagent on the whole project, not only this branch's changes. Focus on: any API key or password in tracked files or results files (search tracked files with git grep -l, which prints file names only, never the matching lines, and never open .env); whether .claude/settings.json still has the Read(./.env) deny rule; whether requirements.txt pins every package with ==; whether any text from outside reaches the model without the JSON defence; whether any tool can send, delete, pay or write files, and if so whether a person must confirm each action; whether any test calls the real API by default; whether any test data or notes contain real personal information. Then add a section at the end of REVIEW.md, headed "## Lesson 13: security review", with one table with the columns #, Label (Must fix, Should fix or Nice to have), Finding (file:line), Found by, Decision, Reason, numbering the findings S1, S2 and so on. Leave Decision and Reason empty. Do not change any file except REVIEW.md.
 ```
 
-Then add your step 1 results as rows of your own (Found by: you): the `.env` history check, the two key searches and the deny rule. Triage, fix and commit as in lesson 6 steps 5 and 6.
+Then add your step 1 results as rows of your own (Found by: you): the `.env` history check, the two key searches and the deny rule. A check that comes back clean is still a row: label it Nice to have, with the decision `Won't fix` and a reason that says what the check showed. Triage, fix and commit as in lesson 6 steps 5 and 6. The example project's [`REVIEW.md`](../../example-project/REVIEW.md) has a finished section to copy the shape of.
 
 ### 6. Privacy, bias, licensing and academic integrity
 
