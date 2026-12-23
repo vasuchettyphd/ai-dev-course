@@ -22,6 +22,8 @@ Already paying for your own Claude Pro or Max plan? You can use that for Claude 
 
 Lessons 9 to 12 each also have a `gemini.md` page, the same lesson on Google's free tier (18 or older), for anyone whose instructor puts them on it.
 
+[Tools and versions](TOOLS.md) lists every add-in the lessons install, the version each was tested with, and why we trust it. You may use newer versions (your instructor usually does), but a screen may then differ from the page.
+
 Some advanced topics need their own API key and credit, which the class's account doesn't cover; the table under Advanced topics says which. Keep API keys in a `.env` file: the course's `.gitignore` keeps `.env` files out of commits.
 
 ## Before the first class

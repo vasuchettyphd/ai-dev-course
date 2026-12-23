@@ -289,7 +289,7 @@ mkdir -p ~/planning-sandbox && cd ~/planning-sandbox && git init && claude
 
 ```bash
 mkdir -p ~/aidlc-sandbox && cd ~/aidlc-sandbox && git init
-curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.11.0/install.sh | sh
 aidlc config --harness claude && aidlc doctor
 ```
 
