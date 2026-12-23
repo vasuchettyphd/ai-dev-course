@@ -15,7 +15,7 @@
 You need:
 
 - Lessons 9 to 11 done: an AI feature in your `semester-project` (lesson 9, 10 or 11), your keys in `.env`, the `Read(./.env)` deny rule, and the course repo's `example-project` set up with its `.venv` and `.env` (lesson 10 step 4a).
-- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 On the **Gemini path** (no paid API credit, set up in lesson 9)? Almost everything is the same: read [lesson 12 on the Gemini path](gemini.md) first for the few differences.
 

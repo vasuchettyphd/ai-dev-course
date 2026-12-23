@@ -16,7 +16,7 @@ You must be **18 or older**: Google says "You must be 18 years of age or older t
 - No Console, no credit and no spend limit. Instead: **don't add billing** to your Google account for this course. Google's free tier has limits per minute and per day; if you hit one, you get error 429: wait and try again.
 - The deal screener's AI steps use Claude, so where the README runs them with a Claude key, you read the README's recorded output instead.
 
-**Doesn't change:** everything else. Same project, same feature, same branch, same Superpowers steps, same tests with a fake model, same Docker steps, same pull request. Claude Code itself still uses your Claude Pro login, not API credit. And **the key rules** still apply, with these swaps:
+**Doesn't change:** everything else. Same project, same feature, same branch, same Superpowers steps, same tests with a fake model, same Docker steps, same pull request. Claude Code itself still uses your Claude login, not API credit. And **the key rules** still apply, with these swaps:
 
 - Rule 5 (spend limit) becomes: never add billing for this course.
 - Rule 6 becomes: if a key leaks, **delete it in AI Studio first** (lesson 10 step 2e), then clean up.

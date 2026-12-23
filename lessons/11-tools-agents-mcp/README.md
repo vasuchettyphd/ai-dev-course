@@ -17,7 +17,7 @@ You need:
 
 - Lessons 9 and 10 done: your Anthropic key in `.env`, the `Read(./.env)` deny rule in `.claude/settings.json`, `~/first-call/.venv` (lesson 9 step 3), and the course repo's `example-project` set up as in lesson 10 step 4a (its own `.venv` and `.env`).
 - **Python 3.11 or newer** for the MCP part (step 5): `python3 --version`. Ubuntu 24.04 has 3.12 and 26.04 has 3.14. On a Mac, if `python3 --version` says 3.10 or lower, install a newer one from python.org as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools). On a fresh Ubuntu 26.04, `python3 -m venv` fails and the error suggests `sudo apt install python3.14-venv`. Doing [lesson 9 step 3b](../09-calling-a-model/README.md#3-your-first-call) should fix it (being tested: it needs your password, so our test didn't run it).
-- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 **On the Gemini path** (no Anthropic credit, agreed with your instructor in lesson 9)? Use [lesson 11 on the Gemini path](gemini.md) alongside this page.
 

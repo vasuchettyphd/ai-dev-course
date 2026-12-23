@@ -13,9 +13,14 @@ The material comes in 14 lesson folders. Follow each lesson's README from inside
 
 ## Costs
 
-- **Claude Pro, about $20/month**, for Claude Code. Lesson 2 walks you through signing up. If paying for it is a problem, tell your instructor before the first class.
-- **About $5 of one-time API credit**, used in lessons 9-14 (and the Wordle agent session) when your own code calls a model (each call costs a fraction of a cent). Claude Pro doesn't cover this.
-  If you have no way to pay for it, tell your instructor before lesson 9. The department may cover it; if not, you'll do lessons 9 to 14 on the **Gemini path** (Google's free tier, 18 or older; lessons 9 to 12 each have a `gemini.md` page, and lessons 13 and 14 a short note), with the same assignments and grading. In session 12, skip the Wordle agent (it needs API credit) and try two advanced topics that need no API key.
+**Nothing to buy.** Your instructor provides both things the course needs:
+
+- **A seat on the class's Claude team**, which includes Claude Code. You join with your UVU email address ([lesson 2, step 1](lessons/02-claude-code-setup/#1-join-the-classs-claude-team)).
+- **An API key space with a small monthly limit**, used in lessons 9 to 14 (and the Wordle agent session) when your own code calls a model. Each call costs a fraction of a cent. You create your own key in it in lesson 9.
+
+Already paying for your own Claude Pro or Max plan? You can use that for Claude Code instead of a class seat: tell your instructor before the first class. And if you often run out of usage on the class seat, the way to get more is your own plan, at your own cost.
+
+Lessons 9 to 12 each also have a `gemini.md` page, the same lesson on Google's free tier (18 or older), for anyone whose instructor puts them on it.
 
 Some advanced topics need their own API key and credit, beyond the costs above; the table under Advanced topics says which. Keep API keys in a `.env` file: the course's `.gitignore` keeps `.env` files out of commits.
 
@@ -25,9 +30,9 @@ A laptop running macOS 15 (Sequoia) or later, or Windows 10 (version 2004 or lat
 
 The first class sets up almost everything you need for the semester, so do these things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
 
-1. **Subscribe to Claude Pro** with your own account ([lesson 2, step 1](lessons/02-claude-code-setup/#1-get-claude-pro)). The free plan has no Claude Code.
+1. **Join the class's Claude team**: accept the invitation sent to your UVU email address ([lesson 2, step 1](lessons/02-claude-code-setup/#1-join-the-classs-claude-team)). The free plan has no Claude Code.
 2. **Windows only: install WSL** the day before class ([lesson 2, step 3, parts a to d](lessons/02-claude-code-setup/#3-install-on-windows-with-wsl)). It needs a restart and can take a while. Stop once you have created your Ubuntu username and password; we install Claude Code together in class.
-3. **Create a GitHub account and verify your email address** ([lesson 3, step 1a](lessons/03-git-and-github/#1-create-a-github-account-and-keep-your-email-private)). The verification email can take a few minutes.
+3. **Create a GitHub account and verify your email address** ([lesson 3, step 1a](lessons/03-git-and-github/#1-create-a-github-account-and-keep-your-email-private)). The verification email can take a few minutes. Then send your instructor your GitHub username, the way the course site says: they use it to invite you to the course's organization on GitHub, where your project will live.
 4. **Mac only: install Apple's developer tools.** Open Terminal, type `xcode-select --install` and press Enter, click **Install**, and wait until it says the software was installed. It's a large download you don't want to wait for on campus wifi. If it says the tools are already installed, you're done.
 
 ## Schedule

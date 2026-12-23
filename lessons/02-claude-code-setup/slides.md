@@ -44,7 +44,7 @@ AI Development Course
 ## What it costs
 
 - Claude Code needs a paid plan. **The free plan has no Claude Code.**
-- **Claude Pro**, about $20/month, includes Claude Code
+- Your instructor invites your **UVU email** to the class's Claude team: nothing to buy
 - Usage limits depend on your plan: <https://claude.com/pricing>
 - Check what you've used: type `/usage` in Claude Code
 
@@ -143,7 +143,7 @@ mkdir my-first-project && cd my-first-project && claude
 
 1. Pick a theme (any), press Enter
 2. "Select login method": **1. Claude account with subscription**
-3. Sign in in the browser
+3. Sign in in the browser with your **UVU email**; pick the class's **Team** if asked
 4. `Login successful`, press Enter
 5. Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits)
 

@@ -24,7 +24,7 @@ You need:
 - Your lesson 6 reviewers in `.claude/agents/` (this lesson uses `safe-and-private`).
 - Your hand-worked example from lesson 5 (step 4d), and the command that runs your tests (for example `python3 -m unittest` or `npm test`).
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).
-- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 6. Every command below says where to type it: **in your terminal**, **in Claude Code** (the `claude` session), or, for a few Windows install checks only, **in PowerShell**. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
 

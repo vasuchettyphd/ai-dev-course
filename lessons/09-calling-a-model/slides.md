@@ -21,7 +21,7 @@ Your program asks a model, and you keep the key safe
 
 ## Today
 
-- Claude Pro vs API credit, tokens, and what one call costs
+- Your Claude seat vs API credit, tokens, and what one call costs
 - Getting a key, and the key rules
 - Your first call, from a scratch folder
 - The settings that matter: system prompt, `max_tokens`, structured output, the model
@@ -31,13 +31,14 @@ Your program asks a model, and you keep the key safe
 
 ---
 
-## Claude Pro vs API credit
+## Your Claude seat vs API credit
 
-| | Claude Pro | API credit |
+| | Claude seat | API credit |
 |---|---|---|
 | Pays for | Claude Code, the chat app | calls **your program** makes |
 | Bought in | your Claude account | the **Claude Console** |
-| Billed | monthly subscription | per token, from prepaid credit |
+| Billed | monthly, per seat | per token, from prepaid credit |
+| In this course | your instructor's team | your instructor's Console account |
 
 Anthropic: "A paid Claude subscription enhances your chat experience, and the Claude API is billed separately."
 
@@ -71,17 +72,17 @@ Every reply says exactly how many tokens it used.
 3. Your program reads the key from the environment and **never prints it**.
    Start Claude Code in a window where the key is **not** loaded.
 4. Docker gets it at run time: `--env-file .env`. Never in the image.
-5. Set a monthly **spend limit** before your first call.
+5. Know your monthly **spend limit** before your first call.
 6. A key leaked? **Delete it in the Console first**, then clean up.
 
 ---
 
 ## Get a key (before class)
 
-1. <https://platform.claude.com>: create an account
-2. **Settings > Billing**: buy the smallest amount of credit, auto-reload **off**
-3. **Settings > Billing > Spend limits**: set a small limit
-4. **Settings > API keys > Create key**: choose a **workspace**; shown **once**, starts `sk-ant-`
+1. Accept the Console invitation sent to your **UVU email**
+2. Nothing to buy: the credit is your instructor's
+3. Your **workspace** has a small monthly spend limit
+4. **Settings > API keys > Create key**: choose **your** workspace; shown **once**, starts `sk-ant-`
 5. `~/first-call/.env`, one line, no quote marks:
 
 ```text

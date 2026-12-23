@@ -20,7 +20,7 @@ You need:
 
 - Lesson 5 done: your first three build steps merged into `main` of your **private** `semester-project` repo through a pull request, and the tests passing.
 - Your hand-worked example from lesson 5 (step 4d), and the address of your lesson 5 pull request.
-- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 - Time early in the week. Three reviewers use more of your Claude usage than one conversation (step 4e).
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 5. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).

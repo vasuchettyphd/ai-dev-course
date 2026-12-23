@@ -11,7 +11,7 @@
 You need:
 
 - Lesson 3 done: git set up with your private `noreply` email, `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
-- Claude Code signed in with your Claude Pro account (lesson 2).
+- Claude Code signed in with your Claude account (lesson 2).
 - Two or three rough ideas for a tool you'd find useful. Step 2 helps you pick one.
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 and 3. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session, which looks the same on every laptop). On Windows, nothing in this lesson goes in PowerShell.

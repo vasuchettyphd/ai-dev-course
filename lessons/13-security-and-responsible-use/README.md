@@ -15,7 +15,7 @@
 You need:
 
 - Lessons 9 to 12 done: an AI feature in your `semester-project`, your keys in `.env`, the `Read(./.env)` deny rule, your lesson 12 evaluation script, and the course repo's `example-project` set up with its `.venv` and `.env` (lesson 10 step 4a).
-- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 **On the Gemini path** (no API credit, set up in lesson 9; see [lesson 9's Gemini page](../09-calling-a-model/gemini.md)): your feature keeps running on Google's free tier, so this lesson is the same, with three differences. The deal screener's run in step 3a needs a Claude key: read the course's results in step 3b instead. Your hostile cases go to Google, where human reviewers may read them, so make them up: course-safe only. Report each run's cost as $0 (free tier) with its token counts. If you hit a free-tier limit (error 429), wait and run again, and don't add billing.
 
