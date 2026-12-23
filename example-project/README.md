@@ -270,7 +270,7 @@ What each real call cost, from the token counts the program prints and Haiku 5.5
 | `messy-listing.txt`, first run | 823 | 174 | about $0.00017 |
 | `messy-listing.txt`, second run | 823 | 146 | about $0.00016 |
 
-These ran on 12 October 2026. The same listing can use a different number of output tokens each time. Both files have since gained a first line, "Fictional listing written for this course example; no real people or addresses.", and lesson 13 added the JSON defence, so a run today uses more input tokens: on 23 December 2026, `listing-b.txt` used 1002 input and 65 output tokens (about $0.00013) and `messy-listing.txt` 937 and 137 (about $0.00016), with the same numbers read from each.
+These ran on 12 October 2026. The same listing can use a different number of output tokens each time. Both files have since gained a first line, "Fictional listing written for this course example; no real people or addresses.", and lesson 13 now sends the listing wrapped in a JSON object with one more sentence of instructions, so a run today uses more input tokens: on 23 December 2026, `listing-b.txt` used 1002 input and 65 output tokens (about $0.00013) and `messy-listing.txt` 937 and 137 (about $0.00016), with the same numbers read from each.
 
 ## How to evaluate the listing step
 

@@ -41,7 +41,7 @@ Each time is when the step starts and ends, counted from 0:00. The last step end
 
 ### You'll see
 
-These are the real outputs from the rehearsal, shortened with "..." where long.
+These are the real outputs from the rehearsal, shortened with "..." where long. One line is newer: the listing step's token line is from a run on 23 December 2026, after a first line was added to the listing (see [What the rehearsal showed](#what-the-rehearsal-showed)).
 
 **0:15, the listing step** (after you paste and type `done`):
 
