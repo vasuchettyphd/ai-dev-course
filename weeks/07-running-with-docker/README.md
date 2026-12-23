@@ -75,7 +75,7 @@ A **container** packs your program together with everything around it that it ne
 | **Container** | A dish cooked from the recipe | What `docker run` starts from an image. Cook as many as you like, each the same; when you've eaten, the plate is cleared (`--rm`) |
 | `.dockerignore` | What stays out of the kitchen | A list of files Docker must **not** pack: secrets, git's history, big add-on folders |
 
-You build the image once, then run a container from it whenever you want to use the program. The deal screener's `Dockerfile`, [`example-project/Dockerfile`](../../example-project/Dockerfile), has five lines, each with a plain-English note above it:
+You build the image once, then run a container from it whenever you want to use the program. The deal screener's `Dockerfile`, [`example-project/Dockerfile`](https://github.com/vasuchettyphd/ai-dev-course/blob/week-07/example-project/Dockerfile) as it was in week 7, has five lines, each with a plain-English note above it:
 
 ```dockerfile
 FROM python:3.12-slim
@@ -196,16 +196,17 @@ Switch to main and pull the latest changes from GitHub. Then make a new branch c
 
 It will probably run `git switch main` (or `git checkout main`), `git pull` and `git switch -c containerize` (or `git checkout -b containerize`), sometimes as one command. Plain **Yes**. Check: ask "What branch am I on?". It should say `containerize`. (If that name is taken, use `containerize-2`, here and everywhere this README says `containerize`. If Claude asks to `git checkout containerize` after a `fatal: a branch named 'containerize' already exists`, say **No** and type `That name is taken. Use containerize-2 instead.`)
 
-**b. Copy the deal screener's two files as a starting point.** As in week 6 step 3b, you copy them yourself, in a **second terminal window**. First update the course repo, then copy:
+**b. Copy the deal screener's two files as a starting point.** As in week 6 step 3b, you copy them yourself, in a **second terminal window**. If you already have a `Dockerfile` or `.dockerignore`, don't run these lines: ask Claude to compare yours with the course's first. Otherwise, update the course repo, then copy the week 7 versions:
 
 ```bash
 cd ~/ai-dev-course && git pull
 cd ~/semester-project
-cp ~/ai-dev-course/example-project/Dockerfile ~/ai-dev-course/example-project/.dockerignore .
+git -C ~/ai-dev-course show week-07:example-project/Dockerfile > Dockerfile
+git -C ~/ai-dev-course show week-07:example-project/.dockerignore > .dockerignore
 ls -a
 ```
 
-`ls -a` should now list `Dockerfile` and `.dockerignore` among your files (`ls` alone hides names starting with a dot). If you already have a `Dockerfile` or `.dockerignore`, stop and ask Claude to compare them first; don't overwrite. If `cp` says `cannot stat`, the course repo is older than week 7 or in another folder: run `git pull` in it and check the path. The copy on `main` now has extra lines for later weeks (a package install and more comments). Unless your project needs packages, Claude should keep only the five lines step 1 describes.
+`ls -a` should now list `Dockerfile` and `.dockerignore` among your files (`ls` alone hides names starting with a dot). If `git` says `fatal`, the course repo is older than week 7 or in another folder: run `git pull` in it and check the path. These are the week 7 versions, with the five lines step 1 describes; the copy on `main` has extra lines for later weeks.
 
 **c. Make them fit your project.** The copied `Dockerfile` runs the deal screener, not your program. In Claude Code (the first window), type:
 

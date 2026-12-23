@@ -48,7 +48,7 @@ claude --version       # 2.1.309 (Claude Code) (or newer)
 If `GEMINI_API_KEY` or `GOOGLE_API_KEY` is set in your terminal, the `/graphify` skill is written to send your **documents** to Google Gemini for the document-reading step instead of using Claude. In our run a Gemini key was set, but the needed package wasn't installed, so Claude fell back to its own helper and said so. Check before you run anything:
 
 ```bash
-env | grep -E '^(GEMINI|GOOGLE)_API_KEY='    # prints nothing if neither is set
+env | grep -oE '^(GEMINI|GOOGLE)_API_KEY='    # prints only the name of any key that is set, never the key itself
 ```
 
 If it prints a line and you don't want your documents sent to Google, run this in the same terminal before setup and before starting Claude:

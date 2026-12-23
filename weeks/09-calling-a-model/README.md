@@ -2,7 +2,7 @@
 
 **Goal:** make your own program call an AI model. You'll get an API key and keep it safe, make a first call and work out what it cost, learn the settings that make a model's answers dependable, and add one AI feature to your project that still works when there's no key, merged through a pull request.
 
-**Time:** about 30 minutes before class to set up your account and key (step 2), then plan for about 2 to 3 hours of your own time (an estimate) for the rest. **Cost:** API credit, separate from Claude Pro. The syllabus budgets about $5 for weeks 9 to 11; this week's calls cost a fraction of a cent each (step 1 shows how to work it out). Set a spend limit before your first call (step 2c).
+**Time:** about 30 minutes before class to set up your account and key (step 2), then plan for about 2 to 3 hours of your own time (an estimate) for the rest. **Cost:** API credit, separate from Claude Pro. The syllabus budgets about $5 for weeks 9 to 14; this week's calls cost a fraction of a cent each (step 1 shows how to work it out). Set a spend limit before your first call (step 2c).
 
 **Tested with** (12 October 2026; these are the versions tested, yours may be newer):
 
@@ -90,7 +90,7 @@ Every reply tells you exactly how many tokens it used, so you never have to gues
 
 **d. Create a key and save it in `.env`.**
 
-1. In the Console, open **Settings > API keys** (<https://platform.claude.com/settings/keys>) and click **Create key**. Name it `semester-project`, and choose an expiration such as **30 days** (Anthropic: "Expiration limits the lifetime of a leaked credential"). Set **Linked account** to yourself. If the form lets you choose a **workspace**, choose one (the default workspace is fine): a key that isn't tied to a workspace was refused in the course's test with "This API key is not scoped to a workspace" (see Troubleshooting).
+1. In the Console, open **Settings > API keys** (<https://platform.claude.com/settings/keys>) and click **Create key**. Name it `semester-project`, and choose an expiration that lasts past the end of the semester (30 April), such as **90 days** (Anthropic: "Expiration limits the lifetime of a leaked credential"). Set **Linked account** to yourself. If the form lets you choose a **workspace**, choose one (the default workspace is fine): a key that isn't tied to a workspace was refused in the course's test with "This API key is not scoped to a workspace" (see Troubleshooting).
 2. The Console "shows the full key, which starts with `sk-ant-`, only once". Click its copy button. Don't paste it anywhere except into the file, in item 4 below.
 3. In your terminal, make a scratch folder for step 3 and open a new `.env` file in a text editor:
 

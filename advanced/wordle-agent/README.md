@@ -55,7 +55,7 @@ agent is sent back to keep playing. It cannot bluff a win.
 ## Step 0: Setup
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 

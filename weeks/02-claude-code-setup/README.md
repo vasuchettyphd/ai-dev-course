@@ -49,7 +49,7 @@ Three things you'll type this week:
 
 Go to <https://claude.com/pricing> and subscribe to **Pro** with your own account. The course's main page lists it at about $20/month.
 
-What it covers: Pro includes Claude Code. You don't pay anything extra to use Claude Code in this course; weeks 9-11 also need about $5 of API credit (see the course page). Your usage has limits that depend on your plan; the pricing page explains them, and step 6 shows you how to check how much you've used.
+What it covers: Pro includes Claude Code. You don't pay anything extra to use Claude Code in this course; weeks 9-14 also need about $5 of API credit (see the course page). Your usage has limits that depend on your plan; the pricing page explains them, and step 6 shows you how to check how much you've used.
 
 Remember the email you sign up with. You'll sign in with it in step 4.
 
