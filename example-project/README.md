@@ -96,7 +96,7 @@ Everything from lesson 8 (listed below), plus:
 
 - `dealscreener/extract.py`: the listing step's model call. It sends the pasted listing to Claude Haiku 5.5 (`claude-haiku-5-5`) in one call and asks for the five property numbers in a fixed JSON shape (Anthropic calls this "structured outputs"). Each number comes back, or `null` when the listing doesn't say. The code then checks every number itself: anything that isn't a number of 0 or more is dropped and asked for normally. It also turns each kind of failed call (no key, wrong key, no credit, no internet, too many requests) into one plain sentence, and works out what the call cost from its token counts and the published price. It never prints the key.
 - `dealscreener/__main__.py`: `python3 -m dealscreener --listing` turns the step on. Without `--listing` the program behaves exactly as in lesson 8.
-- `listings/`: two listings to paste. `listing-b.txt` is listing B written as a real listing (with extra numbers that aren't inputs, like bedrooms and the year built). `messy-listing.txt` is harder on purpose: a "price reduced from" figure, the property tax given per month instead of per year, the HOA fee per month, and no insurance figure at all.
+- `listings/`: two listings to paste, each marked "Fictional listing written for this course example; no real people or addresses." on its first line. `listing-b.txt` is listing B written as a real listing (with extra numbers that aren't inputs, like bedrooms and the year built). `messy-listing.txt` is harder on purpose: a "price reduced from" figure, the property tax given per month instead of per year, the HOA fee per month, and no insurance figure at all.
 - `requirements.txt`: the one package the listing step needs, `anthropic`, pinned to the version the course tested (1.13.0).
 - `.env.example`: what your `.env` file should look like, with a made-up value. Your real key goes in `.env`, which git and Docker both ignore.
 - `tests/test_extract.py`: tests for `extract.py`. A fake client stands in for Anthropic, so they run with plain `python3`, no key, no internet and no `anthropic` package. They include a reply that was cut off, a refusal, an answer that isn't JSON, odd values (text, negative, missing) and every error sentence, and they check that the key never appears in a message.
@@ -270,7 +270,7 @@ What each real call cost, from the token counts the program prints and Haiku 5.5
 | `messy-listing.txt`, first run | 823 | 174 | about $0.00017 |
 | `messy-listing.txt`, second run | 823 | 146 | about $0.00016 |
 
-These ran on 12 October 2026. The same listing can use a different number of output tokens each time.
+These ran on 12 October 2026. The same listing can use a different number of output tokens each time. Both files have since gained a first line, "Fictional listing written for this course example; no real people or addresses.", and lesson 13 now sends the listing wrapped in a JSON object with one more sentence of instructions, so a run today uses more input tokens: on 23 December 2026, `listing-b.txt` used 1002 input and 65 output tokens (about $0.00013) and `messy-listing.txt` 937 and 137 (about $0.00016), with the same numbers read from each.
 
 ## How to evaluate the listing step
 
