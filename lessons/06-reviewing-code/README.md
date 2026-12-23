@@ -2,6 +2,13 @@
 
 **Goal:** review your lesson 5 build with three reviewers you write yourself, each with its own focus, decide what to do about every finding, fix the most important ones test first, and read the fixes yourself on GitHub before you merge them.
 
+**Why it matters for your venture:** You are accountable for what your product does, including the parts AI wrote. Review is how you find problems before your customers do.
+
+**Read before class** (about 13 minutes in all):
+
+- [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html), Google, about 8 minutes ("CL" means one change).
+- [Your job is to deliver code you have proven to work](https://simonwillison.net/2025/Dec/18/code-proven-to-work/), Simon Willison, about 5 minutes.
+
 **Time:** plan for about 2 hours of your own time (an estimate): the three reviewers run for a while by themselves, and each fix is built and tested one at a time. **Cost:** nothing beyond your Claude plan. Nothing new to install, so the steps are **the same on a Mac (Apple chip or Intel) and on Windows (WSL)**.
 
 **Tested with** (12 October 2026; these are the versions tested, yours may be newer):

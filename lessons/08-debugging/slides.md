@@ -19,6 +19,17 @@ Midterm check-in: the peer demo
 
 ---
 
+## Why it matters for your venture
+
+Every product has bugs. Fixing them quickly and for good starts with a report anyone can repeat.
+
+**This lesson's readings:**
+
+- How to Report Bugs Effectively (Simon Tatham, 18 min)
+- A debugging manifesto (Julia Evans, 4 min)
+
+---
+
 ## Today
 
 - The "fix it" loop, and the four steps instead

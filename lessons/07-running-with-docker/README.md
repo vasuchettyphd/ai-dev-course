@@ -2,6 +2,13 @@
 
 **Goal:** put your project in a Docker **container**, so it runs the same way on any laptop with Docker: install Docker Desktop, have Claude write a `Dockerfile` and `.dockerignore` for your project, run your program and its tests inside the container, check the files with your lesson 6 `safe-and-private` reviewer, and merge them through a pull request.
 
+**Why it matters for your venture:** "It works on my laptop" is not a product. A container is how what you built runs the same way on a co-founder's laptop and, later, on a server.
+
+**Read before class** (about 15 minutes in all):
+
+- [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), Docker, about 11 minutes.
+- [What are containers?](https://cloud.google.com/learn/what-are-containers), Google Cloud, about 4 minutes.
+
 **Time:** plan for about 2 hours of your own time (an estimate), **plus installing Docker Desktop before class** (step 2). **Cost:** nothing beyond your Claude plan. Docker Desktop is free for personal use and education (step 2a).
 
 > **Do step 2 before class.** Installing Docker Desktop is the step most likely to need help (especially on Windows). Do it early in the week, so there's time for office hours if it doesn't work.

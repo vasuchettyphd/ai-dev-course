@@ -17,6 +17,17 @@ AI Development Course
 
 ---
 
+## Why it matters for your venture
+
+Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
+
+**This lesson's readings:**
+
+- Hello World (GitHub Docs, 10 min)
+- GitHub flow (GitHub Docs, 6 min)
+
+---
+
 ## Today
 
 - What git and GitHub are, and why they matter with AI

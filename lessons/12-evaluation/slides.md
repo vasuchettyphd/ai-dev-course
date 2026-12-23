@@ -19,6 +19,17 @@ Evidence, not impressions
 
 ---
 
+## Why it matters for your venture
+
+"It seems to work" will not convince a customer or an investor. A score on test cases you wrote in advance tells you whether a change made the product better.
+
+**This lesson's readings:**
+
+- Giving your AI a Job Interview (Ethan Mollick, 8 min)
+- Your AI Product Needs Evals (Hamel Husain, 15 min)
+
+---
+
 ## Today
 
 - Why "it looked right" isn't evidence

@@ -2,6 +2,13 @@
 
 **Goal:** install Claude Code on your own laptop, run your first session, approve (or refuse) its requests with confidence, and give it a CLAUDE.md file with your own preferences.
 
+**Why it matters for your venture:** An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves.
+
+**Read before class** (about 16 minutes in all):
+
+- [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide), Anthropic, about 10 minutes (skip the troubleshooting section).
+- [Living dangerously with Claude](https://simonwillison.net/2025/Oct/22/living-dangerously-with-claude/), Simon Willison, about 6 minutes (a few technical terms; read for the main idea).
+
 **Time:** plan for about 90 minutes, plus a restart on Windows; your first install may take longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1).
 
 **Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops.

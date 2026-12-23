@@ -116,6 +116,14 @@ Session 1 sets up the tools everything else depends on, so catch up before you c
 
 The lesson 1 and 2 assignments you missed are due with lessons 3 and 4 (planned for Jan 26), with no late penalty. There is no extension on the lesson 4 plan: it's due with everyone's, because session 3 builds from it. If you join after session 2, talk to your instructor before you start.
 
+### Accessibility
+
+If you need an accommodation (for a disability, permanent or temporary, or another reason the office covers), contact UVU Accessibility Services (<https://www.uvu.edu/accessibility-services/>) as early as you can, so accommodations can be arranged in time. You can also talk to your instructor privately at any time.
+
+### Readings
+
+Each lesson's page lists two short readings under **Read before class**, about 12 to 25 minutes a lesson. They are about the skill and the judgment, not the technical detail, and all are free to read. They are not graded; the class discussion assumes you've read them. When a session covers more than one lesson, read each lesson's list.
+
 ### AI policy
 
 This course is about building software with AI, so AI use is **required** for the technical work. Claude Code writes much of the code in your project; your job is to direct it, check it, and decide.

@@ -2,6 +2,13 @@
 
 **Goal:** make your own program call an AI model. You'll get an API key and keep it safe, make a first call and work out what it cost, learn the settings that make a model's answers dependable, and add one AI feature to your project that still works when there's no key, merged through a pull request.
 
+**Why it matters for your venture:** When your product calls a model, every use costs money and depends on a key. You need to know the cost per use and keep the key safe before you set a price.
+
+**Read before class** (about 12 minutes in all):
+
+- [API key best practices](https://support.claude.com/en/articles/9767949-api-key-best-practices-keep-your-keys-safe-and-secure), Anthropic, about 7 minutes (skim the code).
+- [Understanding and counting tokens](https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens), OpenAI, about 5 minutes (another company's models, but tokens work the same way).
+
 **Time:** about 30 minutes before class to set up your account and key (step 2), then plan for about 2 to 3 hours of your own time (an estimate) for the rest. **Cost:** nothing to you. Your program's calls are paid from your instructor's API account, inside a small monthly limit set for you (step 2c); this lesson's calls cost a fraction of a cent each (step 1 shows how to work it out).
 
 **Tested with** (12 October 2026; these are the versions tested, yours may be newer):

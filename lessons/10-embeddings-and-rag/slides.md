@@ -19,6 +19,17 @@ Search by meaning, and answers from your own documents
 
 ---
 
+## Why it matters for your venture
+
+A product that answers from your own documents, and says which ones, gives answers your customers can check.
+
+**This lesson's readings:**
+
+- What is retrieval-augmented generation? (IBM Research, 5 min)
+- Embeddings: What they are and why they matter (Simon Willison, 15 min)
+
+---
+
 ## Today
 
 - Keyword search vs search by meaning

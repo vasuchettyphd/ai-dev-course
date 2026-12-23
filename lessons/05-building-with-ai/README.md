@@ -2,6 +2,13 @@
 
 **Goal:** build the first three steps of your `PLAN.md` with Claude Code and the Superpowers plugin: in small steps, each one tested first and reviewed before the next starts, on a branch, and merged through a pull request.
 
+**Why it matters for your venture:** Small tested steps are how someone who is not a programmer builds something that keeps working, and how you know what you have at the end of each day.
+
+**Read before class** (about 15 minutes in all):
+
+- [Vibe engineering](https://simonwillison.net/2025/Oct/7/vibe-engineering/), Simon Willison, about 6 minutes.
+- [Not all AI-assisted programming is vibe coding](https://simonwillison.net/2025/Mar/19/vibe-coding/), Simon Willison, about 9 minutes.
+
 **Time:** plan for about 2 hours of your own time (an estimate), spread over more than one day: the build runs for a while by itself, and it can pause at a usage limit (step 6). **Start early in the week.** **Cost:** nothing beyond your Claude plan. Superpowers is free, and so are Python and Node.js.
 
 **Tested with:** Claude Code 2.1.296, `superpowers` 6.4.1 and Python 3.12.3, on Ubuntu 24.04 Linux (in a container), 12 October 2026. The newest installers on the official sites that day were Python 3.15.0 (python.org) and Node.js 24.21.0 LTS (nodejs.org). These are the versions tested; yours may be newer, which is fine, but a screen may then differ from this page ([tools and versions](../../TOOLS.md)). We tested, without signing in to Claude: installing Claude Code, installing and listing Superpowers from the terminal, reading the Superpowers instructions this lesson uses, installing Python with `apt` and running a test with it, and the deal screener example's tests and program (with Python 3.9 and newer). We also tested signed in, on Windows (WSL, Ubuntu 26.04) with Claude Code 2.1.312, Superpowers 7.0.0 and Python 3.14.4, 29 October 2026, on a Claude Max plan (the starting mode and `/usage` may differ on a class Team seat; being tested): the `/plugin` screen, choosing tools, installing Node.js with nvm, writing the plan, the build, `/usage` and the finishing menu. Everything on GitHub, and every step on a Mac, follow the official docs and are being tested.

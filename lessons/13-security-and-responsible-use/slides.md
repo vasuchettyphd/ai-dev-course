@@ -19,6 +19,17 @@ Safe and fair to put in front of people
 
 ---
 
+## Why it matters for your venture
+
+One leaked key or one misused customer record can cost a young company its money and its customers' trust. Knowing your risks, and saying them plainly, is part of the product.
+
+**This lesson's readings:**
+
+- The lethal trifecta for AI agents (Simon Willison, 6 min)
+- Prompt injection is not SQL injection (UK National Cyber Security Centre, 6 min)
+
+---
+
 ## Today
 
 - Leaked keys: check your whole history

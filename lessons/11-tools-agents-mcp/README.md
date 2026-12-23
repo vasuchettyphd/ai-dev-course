@@ -2,6 +2,13 @@
 
 **Goal:** let a model **use your code** instead of guessing. You'll make a first tool call by hand, turn it into a small **agent** (a loop that keeps going until it has an answer, with a limit), give your project one safe tool, and then package that tool as an **MCP server** so Claude Code itself can use it, merged through a pull request.
 
+**Why it matters for your venture:** Tools are what turn a model from something that talks into something that acts for your customer. They are also where the risk goes up, so you decide what it may do.
+
+**Read before class** (about 14 minutes in all):
+
+- ["Agent" may finally have an agreed definition](https://simonwillison.net/2025/Sep/18/agents/), Simon Willison, about 5 minutes.
+- [Building effective AI agents](https://www.anthropic.com/research/building-effective-agents), Anthropic, about 9 minutes (skip the appendices).
+
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** a few Claude calls, from your lesson 9 API credit: the deal screener's agent run cost about $0.0008 (step 3). Nothing new to pay for.
 
 **Tested with** (13 October 2026; these are the versions tested, yours may be newer):
