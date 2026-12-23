@@ -11,7 +11,7 @@
 
 **Time:** plan for about 90 minutes, plus a restart on Windows; your first install may take longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1).
 
-**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops.
+**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Claude Code 2.1.357 already installed, we confirmed where it lives (`~/.local/bin/claude`), the `claude --version` output and where Terminal is; the Mac install itself and the sign-in screens are still being tested.
 
 ## Before you start
 

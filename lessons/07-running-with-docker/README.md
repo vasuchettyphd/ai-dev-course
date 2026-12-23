@@ -17,6 +17,7 @@
 
 - Docker Engine 29.8.0 (build 88096ef) on Linux (WSL 2, Intel/AMD chip), **not** Docker Desktop.
 - The official `python:3.12-slim` image, which was Python 3.12.15 that day.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2, Docker Desktop 4.103.0, Docker Engine 29.10.2): `docker --version`, `hello-world`, building the deal screener's image, its 39 tests, listing B, the `ls -a` and `find` checks and the prune questions all matched this page. The image was `linux/arm64` with Python 3.12.16, with no warning about the chip, and 203 MB in the `DISK USAGE` column. Installing Docker Desktop on a Mac and typing into `docker run -it` still need a person and are being tested.
 - The deal screener example in a container: its 39 tests passed; listing B gave the same answer as outside the container, character for character; without `-it` it stopped with `Stopped before all the numbers were typed.`; the image was about 180 MB (177 MB on Docker Engine, and 177 MB in the `DISK USAGE` column of `docker image ls` on Docker Desktop 4.97.0 for Windows).
 - `docker run hello-world`, `docker build`, `docker run --rm`, `docker image ls` and the `docker image prune` question.
 - The instructor ran the `safe-and-private` reviewer on the deal screener's `Dockerfile` and `.dockerignore`. The result is the "Lesson 7" section of [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
@@ -110,7 +111,7 @@ You install **Docker Desktop**, Docker's app for Mac and Windows. Follow the pat
 
 - **Licence.** Docker Desktop is free for "Personal use", "Education", "Small businesses (fewer than 250 employees AND less than $10 million in annual revenue)" and "Non-commercial open source projects" (<https://docs.docker.com/subscription/desktop-license/>). Your course work is personal use and education. If your laptop belongs to an employer bigger than that, ask your employer before installing it.
 - **Admin rights.** On a Mac, Docker's page says "No further configuration is needed and you aren't asked for a password." On Windows, the installer's per-user mode "needs no administrator privileges". If your laptop is managed by a school or employer and blocks installs, ask your instructor before class.
-- **Disk space.** Docker's pages don't give a number. The deal screener's image was about 180 MB in our test, and yours will likely be about that size, or more if your project installs packages. If your laptop is nearly full, free some space first.
+- **Disk space.** Docker's pages don't give a number. The deal screener's image was about 180 to 200 MB in our tests (203 MB on an Apple chip Mac), and yours will likely be about that size, or more if your project installs packages. If your laptop is nearly full, free some space first.
 - **Keep it running.** `docker` commands only work while Docker Desktop is open and running. If you quit it, start it again before you type a `docker` command.
 
 **b. Mac with an Apple chip.** Check your chip first, as in [lesson 3](../03-git-and-github/) step 3: Apple menu > **About This Mac**. **Chip** followed by a name such as `Apple M1` means an Apple chip. **Processor** followed by an **Intel** name means an Intel Mac: go to 2c.
