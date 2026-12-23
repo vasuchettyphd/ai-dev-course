@@ -11,7 +11,7 @@
 
 **Time:** plan for about 90 minutes (an estimate); installing Homebrew on a Mac can make it longer. **Cost:** nothing beyond your Claude plan. A GitHub account is free.
 
-**Tested with:** git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and every step on a Mac, follows GitHub's, Homebrew's and Apple's docs and is being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub.
+**Tested with:** git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and the Mac install steps, follow GitHub's, Homebrew's and Apple's docs and are being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 2 and 5; installing Homebrew and `gh` is still being tested on a Mac. The same day, on the same Mac, we ran the GitHub steps for real with `gh`: creating the private repo from the folder, pushing a branch, `gh pr create`, the merge, the pull and the revert in step 8. Still being tested on a Mac: signing in with `gh auth login`, step 9, doing these steps through Claude Code's prompts, and GitHub's pages in a browser (we merged with `gh`, not the Merge button).
 
 ## Before you start
 
@@ -109,7 +109,7 @@ sudo apt update && sudo apt install -y git
 
 It asks for your Ubuntu password from lesson 2. Typing it shows nothing; that's normal.
 
-**Tell git who you are.** Git won't save a snapshot until it knows your name and email. In your terminal, type these two lines. Use your own name, and the private `noreply` address you copied in step 1:
+**Tell git who you are.** Git puts a name and an email address in every snapshot. If you skip this, git on Windows (WSL) refuses to save one, and git on a Mac guesses both from your computer (on our Apple chip Mac it used the account's full name and an address made from the Mac username and the computer's name) and saves that in every commit. In your terminal, type these two lines. Use your own name, and the private `noreply` address you copied in step 1:
 
 ```bash
 git config --global user.name "Your Name"
@@ -163,7 +163,7 @@ Then close Terminal (`Cmd + Q`), open it again, and check:
 brew --version
 ```
 
-It should print `Homebrew` followed by a version number (being tested). Still `command not found`? Come to office hours.
+It should print `Homebrew` followed by a version number (on our Mac: `Homebrew 7.0.21`). Still `command not found`? Come to office hours.
 
 **c. Install `gh`.** In **Terminal**, type:
 
@@ -294,7 +294,7 @@ Claude Code may also add a line like `Co-Authored-By: Claude ...` to each commit
 
 For git commands, always pick plain **Yes**. Never pick "Yes, and don't ask again" or "Yes, and switch to auto mode" for git, so you see every push. (Claude Code's permissions page, <https://code.claude.com/docs/en/permissions>, lists these options; "don't ask again" for a command is saved for this repo for good.)
 
-Why `main`: plain `git init` names the first branch `master` and prints a long `hint:` about branch names. GitHub calls its main branch `main`, so you want `main` from the start.
+Why `main`: on many computers plain `git init` names the first branch `master` and prints a long `hint:` about branch names (Apple's git on a Mac already uses `main`). GitHub calls its main branch `main`, so you want `main` from the start.
 
 **c. What to check.** Ask Claude Code:
 
@@ -328,7 +328,7 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 ### 6. Put it on GitHub, as a private repo
 
-> **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
+> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
 
 **a. The prompt.** In Claude Code, type:
 
@@ -350,7 +350,7 @@ When it finishes, Claude Code should show the new repo's address, like `https://
 
 ### 7. Change something through a pull request
 
-> **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
+> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
 
 This is the loop you'll use all term: **branch, change, push, pull request, merge, pull.**
 
@@ -415,10 +415,12 @@ On branch main
 Changes not staged for commit:
   (use "git add <file>..." to update what will be committed)
   (use "git restore <file>..." to discard changes in working directory)
-	modified:   README.md
+	modified:   hello.md
 
 no changes added to commit (use "git add" and/or "git commit -a")
 ```
+
+(Your repo is on GitHub by now, so your `git status` also shows a line such as `Your branch is up to date with 'origin/main'.` after the first line, here and in the next listing.)
 
 (Yours says `hello.md`.) Now type:
 
@@ -435,7 +437,7 @@ nothing to commit, working tree clean
 
 **b. Revert a commit.**
 
-> **Being tested:** This part pushes to GitHub, so it is being tested. The revert itself is from our test.
+> **Being tested:** The push and the revert were run against real GitHub on a Mac on 23 December 2026; Claude Code's prompts for them are still being tested.
 
 First make a small commit to undo. In Claude Code, type:
 
@@ -502,6 +504,7 @@ The [assignment](assignment.md) asks for the repo's address, the merged PR's add
 | What you see | What to do |
 |---|---|
 | `Author identity unknown` and `*** Please tell me who you are.` | Git doesn't know your name and email yet. Do "Tell git who you are" in step 2, then ask Claude Code to commit again. |
+| On a Mac, a commit says `Your name and email address were configured automatically` | Git guessed who you are, and that commit carries the guess. Do "Tell git who you are" in step 2 before you commit anything else. If you haven't pushed yet, ask Claude Code: "Fix the author of my last commit with `git commit --amend --reset-author --no-edit`." |
 | `fatal: not a git repository (or any of the parent directories): .git` | You're not inside a repo. In your terminal, `cd ~/my-first-project`, start `claude` there, and do step 5 if you haven't. |
 | The branch is called `master`, not `main` (for example `git switch main` says `fatal: invalid reference: main`) | Ask Claude Code: "Rename this branch to main with `git branch -M main`." Do this before you push to GitHub. |
 | `fatal: No configured push destination.` | This folder isn't connected to GitHub yet. Do step 6. |
@@ -512,7 +515,7 @@ The [assignment](assignment.md) asks for the repo's address, the merged PR's add
 | `You are not logged into any GitHub hosts. To log in, run: gh auth login` | Do step 4. |
 | A push is refused with a message about exposing your private email | (being tested) Your commits use your personal email. Do step 1b and "Tell git who you are" in step 2 with your `noreply` address, then ask Claude Code: "Change the author email on my commits that are not on GitHub yet to my noreply address, without losing any files. Don't force-push and don't use reset --hard." Say **No** to any prompt that contains `--force` or `reset --hard`. If you're unsure, stop and ask in office hours. |
 | `! Failed opening a web browser at https://github.com/login/device` during `gh auth login` (WSL) | Expected in WSL. The code is already on your clipboard. Open <https://github.com/login/device> in your Windows browser and paste the code. |
-| (being tested) `gh repo create` says the repository name already exists (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/yourusername/my-first-project` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository my-first-project as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
+| `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/yourusername/my-first-project` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository my-first-project as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
 | `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 3b), close and reopen Terminal, then `brew --version`; still not found? Come to office hours. Intel Mac: close and reopen Terminal; still not found? Come to office hours. Windows: make sure you're in the **Ubuntu** window, not PowerShell, then redo step 3. |
 | (being tested) A Mac window asks to install "command line developer tools" (on any Mac, for example on your first `git --version`) | Click Install, wait for it to finish, then run the command again. |
 | (being tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 3 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |

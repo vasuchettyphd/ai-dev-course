@@ -11,7 +11,7 @@
 
 **Time:** plan for about 90 minutes, plus a restart on Windows; your first install may take longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1).
 
-**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops.
+**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Claude Code 2.1.357 already installed, we confirmed where it lives (`~/.local/bin/claude`), the `claude --version` output and where Terminal is; the Mac install itself and the sign-in screens are still being tested. On the same Mac and day we captured Claude Code 2.1.357's first screens in an empty folder: the trust question, `auto mode on` changing to `manual mode on` with one `Shift + Tab`, and the question before creating a file, with its three choices (step 4i). That Mac was already signed in, and not on a class Team seat.
 
 ## Before you start
 
@@ -208,7 +208,7 @@ The dot means "the folder I'm in now". A normal File Explorer window opens on th
 
 ### 4. Your first session
 
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312, except finishing sign-in (4d), which is being tested. The Mac check is still being done; if something looks different, tell your instructor.
+> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312, except finishing sign-in (4d), which is being tested. On a Mac, the trust question (4e), the mode line and the file question (4i) were checked with 2.1.357, and the rest is still being checked; if something looks different, tell your instructor.
 
 From here on, Mac and Windows are the same. "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows.
 
@@ -238,7 +238,7 @@ It's already highlighted, so press Enter.
 
 When it works, the terminal shows `Login successful`. Press Enter. You only need to sign in once on this laptop.
 
-**e. Trust the folder.** Claude Code asks "Quick safety check: Is this a project you created or one you trust?". Press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). It's your own new, empty practice folder, so that's safe. (For a folder someone else gave you, think first.)
+**e. Trust the folder.** Claude Code asks "Trust this folder?" and warns that files in it can run code without asking (older versions ask "Quick safety check: Is this a project you created or one you trust?"). Press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). It's your own new, empty practice folder, so that's safe. (For a folder someone else gave you, think first.)
 
 **f. Look at the bottom of the screen.** You now see the Claude Code prompt, where you type. At the bottom, a short line shows the **permission mode**, for example `auto mode on`. Read what yours says; don't assume. Recent versions often start in **auto** mode, which asks you fewer questions.
 

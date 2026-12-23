@@ -15,7 +15,8 @@
 
 - `anthropic` 1.13.0 and `claude-haiku-5-5`, with real runs from a container (the scores below are from those runs).
 - The deal screener's injection test set, its defence and their tests.
-- Windows (WSL), 29 October 2026: the deal screener's injection run (40 of 40) and steps 1 and 4 to 6 in a signed-in Claude Code session. **Being tested:** everything on GitHub, and every step on a Mac.
+- Windows (WSL), 29 October 2026: the deal screener's injection run (40 of 40) and steps 1 and 4 to 6 in a signed-in Claude Code session. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3: the injection run scored 40 of 40 with no errors, for about $0.001. Not run on a Mac yet: loading the key from `.env`, the Docker run and the Claude Code steps.
 
 ## Before you start
 

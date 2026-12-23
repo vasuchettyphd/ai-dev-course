@@ -16,7 +16,8 @@
 - `anthropic` 1.13.0 and `claude-haiku-5-5`, with real calls from a container (the outputs below are from those runs).
 - The official MCP Python package `mcp` 2.3.0, in a container with Python 3.12, and Claude Code 2.1.296's `claude mcp add`, `list`, `get` and `remove` commands (not signed in).
 - The deal screener's new tool, agent and MCP server, with 184 tests.
-- Everything inside a signed-in Claude Code session (approving the server, `/mcp`, the permission prompt, Claude Code calling the tool) was tested in Windows (WSL, Ubuntu 26.04, Claude Code 2.1.312) on 29 October 2026. **Being tested:** everything on GitHub, and every step on a Mac.
+- Everything inside a signed-in Claude Code session (approving the server, `/mcp`, the permission prompt, Claude Code calling the tool) was tested in Windows (WSL, Ubuntu 26.04, Claude Code 2.1.312) on 29 October 2026. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
+- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3 and Claude Code 2.1.357: both agent runs matched this page (two turns and one tool call for the full question; a question back and no tool call when numbers are missing), and `claude mcp add`, `list` and `remove` worked as in step 5. Not run on a Mac yet: loading the key from `.env`, the Docker run, and approving the server and using it inside Claude Code.
 
 ## Before you start
 
@@ -265,7 +266,7 @@ claude mcp list
 - `-e PYTHONPATH="$PWD"` tells Python where the `dealscreener` code is, wherever Claude Code starts the server from.
 - After `--` comes the command that starts the server. It uses the **full path** to the `.venv`'s Python, because Claude Code saves the command exactly as you typed it.
 
-`claude mcp list` should show, among any other servers your account has, ``dealscreener: ... ⏸ Pending approval (run `claude` to approve)``. A project's servers wait until you approve them, as a safety check. `.mcp.json` holds no key; open it and check.
+`claude mcp list` should show, among any other servers your account has, ``dealscreener: ... ⏸ Pending approval (run `claude` to approve)`` (Claude Code 2.1.357 words the end differently: ``(run `claude` here and approve when asked)``). A project's servers wait until you approve them, as a safety check. `.mcp.json` holds no key; open it and check.
 
 **d. Use it.** In that same key-free window, start `claude`. If it first asks whether you trust this folder, the highlighted choice is **No, exit**, so press the down arrow to **Yes, I trust this folder**, then Enter. Claude Code shows `New MCP server found in this project: dealscreener`. Use the arrow keys to pick **Use this MCP server** and press Enter (the highlighted default, `Continue without using this MCP server`, skips it). Then ask it something that needs the tool, for example "Use the dealscreener tool to check listing B: price 150000, rent 1700 a month, property tax 2400 a year, insurance 1200 a year, no HOA, 25% down, 7% interest, 30 years, closing costs 6000." Claude Code should ask permission to run the tool: plain **Yes**. Its answer should give the cash flow as $430.53. Type `/mcp` to see your server's status: `✔ dealscreener 1 tool`, and Enter on it shows `Status: ✔ connected` and its tool `screen_listing`. Take a screenshot of Claude Code calling your tool, with nothing secret on screen: you hand it in.
 
