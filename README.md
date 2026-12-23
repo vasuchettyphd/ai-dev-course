@@ -84,11 +84,11 @@ This course is graded on doing the work, not on doing it perfectly. The goal is 
 
 - **Turn in every part of an assignment, with real effort, and you get its points.** Each rubric describes what good work looks like, so you know what to aim for; it is not a list of ways to lose points.
 - **Problems come back as feedback.** If something could be better (a vague plan, a thin reflection, a setting that isn't quite right), you'll hear what to improve, and it won't cost you points.
-- **You lose points only for what's missing:** a part that wasn't handed in, or wasn't really attempted. The [late work rule](#due-dates-and-late-work) still applies.
-- **Two safety problems must be fixed before the points count:** a real key or password anywhere in your repo's history, and a project repo that is public. Fix it, tell your instructor, and you get the points in full. Nobody is marked down for making the mistake; fixing it is the skill.
-- **The [AI policy](#ai-policy) still applies:** hand in your own work and be able to explain it.
+- **On an assignment, you lose points only for what's missing:** a part that wasn't handed in, or wasn't really attempted. Really attempted means it comes from your own project, it answers what was asked, and it is more than a placeholder. Something that doesn't work yet still counts if you show what you tried. The [late work rule](#due-dates-and-late-work) and the [attendance rule](#attendance) still apply.
+- **Two safety problems put that lesson's points on hold until they're fixed:** a real key anywhere in your repo's history, and a project repo that is public. Fix it (delete the leaked key in the Console and make a new one, or make the repo private), tell your instructor, and you get those points in full. Nobody is marked down for making the mistake; fixing it is the skill.
+- **The [AI policy](#ai-policy) still applies:** hand in work from your own project and be able to explain it.
 
-The oral walkthrough below is in the same spirit: a short conversation about your own work, not an exam.
+The oral walkthrough below has its own short rubric. It is a friendly conversation about your own work.
 
 ### Oral walkthrough
 
