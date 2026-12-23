@@ -451,7 +451,7 @@ uv tool uninstall graphifyy    # removes the graphify command
 
 | Path | What it is |
 |---|---|
-| `README.md` | This lesson |
+| `README.md` | In this lesson |
 | `.gitignore` | Keeps `demo/.venv/`, `demo/practice/` and other generated files out of git |
 | `demo/setup.sh` | Installs graphify into `demo/.venv`, copies the deal screener, installs the skill project-only |
 | `demo/graphifyignore` | Copied into the practice project as `.graphifyignore` to keep the build small |

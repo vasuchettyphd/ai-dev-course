@@ -1,6 +1,6 @@
 # xerj: a search engine your coding agent can query
 
-A hands-on tutorial for [xerj](https://github.com/xerj-org/xerj), a local search engine that Claude Code talks to over MCP. You will index this course's `weeks/` folder, connect it to Claude Code, ask a question that plain text search handles badly, and give the agent a memory that survives between sessions. Then you will compare it honestly with an agent that only uses grep.
+A hands-on tutorial for [xerj](https://github.com/xerj-org/xerj), a local search engine that Claude Code talks to over MCP. You will index this course's `lessons/` folder, connect it to Claude Code, ask a question that plain text search handles badly, and give the agent a memory that survives between sessions. Then you will compare it honestly with an agent that only uses grep.
 
 Everything here was run for real on 2026-10-22 against **xerj v1.0.0-rc.98** (released the same day), **Claude Code 2.1.309** and the Sonnet model, on Linux (WSL2, x86-64). The outputs quoted below come from those runs. xerj releases almost daily, so `demo/setup.sh` pins that version.
 
@@ -8,7 +8,7 @@ Everything here was run for real on 2026-10-22 against **xerj v1.0.0-rc.98** (re
 
 ## The idea in one paragraph
 
-When Claude Code needs to find something in a folder, it uses grep: it searches for exact words, then opens files to read around the hits. That works well when you know the words. It works badly when the words are common ("test" appears in 38 of the 43 markdown files in `weeks/`), when the answer is in a PDF (grep can't read PDFs), or when the folder is huge and reading files costs a lot of tokens. xerj is a search engine you run on your own machine. It reads a folder once (code, markdown, PDFs, CSV, logs, and more), builds an index, and then answers searches with **ranked passages and their `file:line`**. Claude Code reaches it through **MCP** (the Model Context Protocol from week 11), so instead of grepping and reading, the agent asks xerj and gets back just the relevant paragraphs.
+When Claude Code needs to find something in a folder, it uses grep: it searches for exact words, then opens files to read around the hits. That works well when you know the words. It works badly when the words are common ("test" appears in 38 of the 43 markdown files in `lessons/`), when the answer is in a PDF (grep can't read PDFs), or when the folder is huge and reading files costs a lot of tokens. xerj is a search engine you run on your own machine. It reads a folder once (code, markdown, PDFs, CSV, logs, and more), builds an index, and then answers searches with **ranked passages and their `file:line`**. Claude Code reaches it through **MCP** (the Model Context Protocol from lesson 11), so instead of grepping and reading, the agent asks xerj and gets back just the relevant paragraphs.
 
 ## Is it a "skill"?
 
@@ -54,7 +54,7 @@ This does four things:
 
 1. Checks that ports 19273, 19274 and 19275 are free. xerj uses three ports in a row. The default, 9200, often clashes with other software.
 2. Starts the xerj server in the background with `--insecure`. In xerj that means **no password and no encryption**, so it only listens on your own machine (`127.0.0.1`). Its data goes in `demo/.xerj-data/`.
-3. Runs `xerj autoindex` on `../../../weeks` with the name (prefix) `course`.
+3. Runs `xerj autoindex` on `../../../lessons` with the name (prefix) `course`.
 4. Writes `demo/playground/.mcp.json`, which tells Claude Code how to start `xerj mcp`.
 
 The last lines of the output, from our run (shortened; timings will differ on your machine):
@@ -73,7 +73,7 @@ Next: cd .../advanced/xerj/demo/playground && claude
 
 (xerj prints a long dash after "0.8s"; it is shown as " - " here to keep this course free of em dashes.)
 
-68 of the 70 files in `weeks/` became 760 **records**. A record is one searchable chunk: a markdown section, a slice of a code file, or one page of a slide PDF. Look at what got built:
+68 of the 70 files in `lessons/` became 760 **records**. A record is one searchable chunk: a markdown section, a slice of a code file, or one page of a slide PDF. Look at what got built:
 
 ```bash
 curl -s "http://127.0.0.1:19273/_cat/indices?v"
@@ -81,14 +81,14 @@ curl -s "http://127.0.0.1:19273/_cat/indices?v"
 
 ```
 health status index                      ... docs.count ... store.size
-green  open   .xerj-memory-weeks-edges   ... 821        ... 294.6kb
+green  open   .xerj-memory-lessons-edges ... 821        ... 294.6kb
 green  open   course-docs                ... 760        ... 1.1mb
 green  open   autoindex-catalog          ... 70         ... 92.6kb
 ```
 
 (Shortened. On a freshly built index, `course-docs` may show a higher count, such as 828, and a bigger size for a minute, because this listing also counts internal entries. `curl -s "http://127.0.0.1:19273/course-docs/_count"` always gives the exact 760.)
 
-`course-docs` is the course content. The `edges` index is a link graph xerj builds between files, for example "week 9 README links to the week 9 assignment". You can ignore it for now.
+`course-docs` is the course content. The `edges` index is a link graph xerj builds between files, for example "lesson 9 README links to the lesson 9 assignment". You can ignore it for now.
 
 To index your own folder instead, run `./start.sh /path/to/folder`. It replaces the course index (same prefix, `course`). Keep the data folder (`demo/.xerj-data`) **outside** whatever you index, or xerj will index its own storage.
 
@@ -108,7 +108,7 @@ Output (shortened; the full text is in [`sample-output/xerj-search.txt`](sample-
 xerj search: these hits are lexical; this command does not consult the embedding.
 
 ─── 09-calling-a-model/assignment.md:1  (score 11.60)
-    # Week 9 assignment: Calling a model from code ...
+    # Lesson 9 assignment: Calling a model from code ...
 ─── 06-reviewing-code/slides.pdf page 8  (score 11.41)
     A reviewer file: does-it-work.md ... check that the code gives the right answers and has good tests ...
 ─── 14-final-demos/slides.pdf page 15  (score 10.46)
@@ -121,15 +121,15 @@ xerj search: these hits are lexical; this command does not consult the embedding
 Now the same idea with grep:
 
 ```bash
-grep -ril "test" ../../../weeks --include=*.md | wc -l      # 38
-grep -rln "good answers" ../../../weeks                     # ../../../weeks/12-evaluation/slides.md
+grep -ril "test" ../../../lessons --include=*.md | wc -l      # 38
+grep -rln "good answers" ../../../lessons                     # ../../../lessons/12-evaluation/slides.md
 ```
 
 Here is what to notice:
 
 - **grep finds files, xerj finds passages.** "test" matches 38 of the 43 markdown files, which tells you nothing. xerj returns five ranked paragraphs, each with a file and line.
 - **xerj read the PDFs.** Two of the five hits are slide PDF pages. grep skips PDFs.
-- **xerj is still matching words, not meaning.** The first line says so: "these hits are lexical". It ranks results with BM25, a word-counting formula, and only knows that "check", "AI" and "answers" appear together. The best answer (week 12, Evaluation) came fourth, below a week 9 assignment. xerj can use a real meaning-based ("neural") model with `--embed-mode neural`, but that downloads about 90 MB and we did not test it.
+- **xerj is still matching words, not meaning.** The first line says so: "these hits are lexical". It ranks results with BM25, a word-counting formula, and only knows that "check", "AI" and "answers" appear together. The best answer (lesson 12, Evaluation) came fourth, below a lesson 9 assignment. xerj can use a real meaning-based ("neural") model with `--embed-mode neural`, but that downloads about 90 MB and we did not test it.
 
 ## Step 3: connect Claude Code
 
@@ -172,33 +172,33 @@ Start `claude` in this folder. It asks whether to trust the new MCP server from 
 
 Now ask:
 
-> Using only the xerj MCP tools (do not read files directly), answer: which weeks of this course talk about testing whether an AI feature works? List each week with one line on what it covers and cite the file:line or page you got it from. Also list the exact xerj tool calls you made with their queries.
+> Using only the xerj MCP tools (do not read files directly), answer: which lessons of this course talk about testing whether an AI feature works? List each lesson with one line on what it covers and cite the file:line or page you got it from. Also list the exact xerj tool calls you made with their queries.
 
 Claude asks permission the first time it calls each xerj tool. Allow `xerj_map` and `xerj_search`. In our run it made four xerj calls:
 
 ```
 1. xerj_map     (no arguments)  -> showed one index, course-docs
 2. xerj_search  index "course-docs", query "evaluating testing whether an AI feature works evals", size 10
-3. xerj_search  index "course-docs", query "week test quality LLM judge golden set regression", size 10
+3. xerj_search  index "course-docs", query "lesson test quality LLM judge golden set regression", size 10
 4. xerj_search  index "course-docs", query "automated tests pass fake model check answer correct", size 8
 ```
 
 It then answered, citing passages it never opened as files (shortened):
 
 ```
-Week 12: Evaluation is the main one.
+Lesson 12: Evaluation is the main one.
 - It covers building an evaluation: a fixed test set, expected answers written before any run,
   a scoring rule, and a score plus a list of misses. 12-evaluation/README.md:48
 - It walks through the deal screener's 20-case evaluation. Running it twice gave different
   answers on the same listing ... 12-evaluation/README.md:73 and :103
-Week 9: Calling a model from code covers this only indirectly. (tests with a fake model)
-Week 10: Embeddings and RAG is a secondary mention.
-Week 11: Tools, agents and MCP is a minor mention.
+Lesson 9: Calling a model from code covers this only indirectly. (tests with a fake model)
+Lesson 10: Embeddings and RAG is a secondary mention.
+Lesson 11: Tools, agents and MCP is a minor mention.
 ```
 
 Full answer: [`sample-output/claude-with-xerj.md`](sample-output/claude-with-xerj.md). Cost: **$0.15, 6 turns**.
 
-**Check it yourself:** open `weeks/12-evaluation/README.md` at line 103. Is the cited text really there? (It is. Citations you can check are the main thing a search tool gives you.)
+**Check it yourself:** open `lessons/12-evaluation/README.md` at line 103. Is the cited text really there? (It is. Citations you can check are the main thing a search tool gives you.)
 
 ## Step 4: the honest comparison
 
@@ -208,14 +208,14 @@ We asked the same question in a fresh session with xerj switched off and only Gr
 |---|---|---|
 | Cost | $0.15 | $0.11 |
 | Turns | 6 | 5 |
-| Found week 12 (Evaluation) | Yes | Yes |
-| Found week 13 (prompt-injection evaluation) | **No** | Yes |
+| Found lesson 12 (Evaluation) | Yes | Yes |
+| Found lesson 13 (prompt-injection evaluation) | **No** | Yes |
 | Read the PDF slides | Yes | No (said so itself) |
 | Citations | `file:line` and PDF pages | `file:line` ranges |
 
 **Takeaway:** on a folder this small (68 of the 70 files indexed, 3 MB), grep did as well or better, for less money. The grep agent wrote smart regular expressions and could see every match. xerj pays off when the folder is too big to grep and read: thousands of files, other people's code, logs, a pile of PDFs. Its authors measured 2.7 times fewer output tokens than a grep agent on large code tasks ([their case study](https://xerj.org/case-studies/reference-coding.html)). We have not reproduced that number. This is one run each, so it's an anecdote, not a benchmark.
 
-**Discuss:** why did the xerj agent miss week 13? (Hint: what words would a week about prompt injection use, and did any of the three queries contain them?)
+**Discuss:** why did the xerj agent miss lesson 13? (Hint: what words would a lesson about prompt injection use, and did any of the three queries contain them?)
 
 ## Step 5: a memory that outlives the session
 
@@ -250,13 +250,13 @@ The recall query I used was:
 
 The new session had no memory of the first one. The facts came back from xerj. Each session cost about $0.05. The notes live in an index called `.xerj-memory-student-notes` (run `curl -s "http://127.0.0.1:19273/_cat/indices?v"` again to see it).
 
-**Compare with week 11 and the beads lesson:** Claude Code's own `CLAUDE.md` and auto-memory are plain files the agent re-reads every session. xerj memory is searched only when the agent asks. Which would you rather have when there are 500 notes?
+**Compare with lesson 11 and the beads lesson:** Claude Code's own `CLAUDE.md` and auto-memory are plain files the agent re-reads every session. xerj memory is searched only when the agent asks. Which would you rather have when there are 500 notes?
 
 ## What to notice
 
-- **MCP is the integration.** Claude Code never ran a `xerj` command. It called tools that the `xerj mcp` bridge provided, and the bridge sent them to the server. This is the week 11 pattern with a real product.
+- **MCP is the integration.** Claude Code never ran a `xerj` command. It called tools that the `xerj mcp` bridge provided, and the bridge sent them to the server. This is the lesson 11 pattern with a real product.
 - **Indexing is fast and needs no setup.** 68 of the 70 files, of mixed types (markdown, Python, JSON, HTML, PDF), took under a second, with no schema or config.
-- **"Semantic" here means word-hashing by default.** The default "lexical" embedder works offline, but it doesn't understand meaning the way week 10's embeddings do. For real meaning-based search, start the server with `--embed-mode neural` (downloads a ~90 MB model; untested here).
+- **"Semantic" here means word-hashing by default.** The default "lexical" embedder works offline, but it doesn't understand meaning the way lesson 10's embeddings do. For real meaning-based search, start the server with `--embed-mode neural` (downloads a ~90 MB model; untested here).
 - **Small folders don't need it.** Use it when grep-and-read gets expensive, not by default.
 
 ## Limits and caveats
@@ -303,7 +303,7 @@ xerj installed nothing outside `demo/`. If you approved the MCP server, Claude C
 | `README.md` | This tutorial |
 | `.gitignore` | Keeps the downloaded binary, index, playground and log out of git |
 | `demo/setup.sh` | Downloads pinned xerj v1.0.0-rc.98 into `demo/bin`, checks it against a SHA-256 written into the script |
-| `demo/start.sh` | Starts the server on port 19273, indexes a folder (default `weeks/`), writes `playground/.mcp.json` |
+| `demo/start.sh` | Starts the server on port 19273, indexes a folder (default `lessons/`), writes `playground/.mcp.json` |
 | `demo/stop.sh` | Stops the server; `--clean` also deletes the binary, index and playground |
 | `sample-output/xerj-search.txt` | The Step 2 terminal search, in full |
 | `sample-output/claude-with-xerj.md` | Claude Code's full answer using xerj (Step 3) |

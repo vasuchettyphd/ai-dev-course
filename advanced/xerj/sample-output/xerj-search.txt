@@ -1,11 +1,11 @@
 xerj search: these hits are lexical; this command does not consult the embedding.
 
 ─── 09-calling-a-model/assignment.md:1  (score 11.60)
-    # Week 9 assignment: Calling a model from code
+    # Lesson 9 assignment: Calling a model from code
     
     ## What to do
     
-    Follow the [week 9 README](README.md) on your own laptop, in your private `semester-project` repo, and collect four things.
+    Follow the [lesson 9 README](README.md) on your own laptop, in your private `semester-project` repo, and collect four things.
     
     **(a) Your m
     … (--full 400 to see more)
@@ -17,7 +17,7 @@ xerj search: these hits are lexical; this command does not consult the embedding
     … (--full 400 to see more)
 
 ─── 14-final-demos/slides.pdf page 15  (score 10.46)
-    Fourteen weeks
+    Fourteen lessons
     
     From "what is a model?" to a tested, reviewed, evaluated and secured AI feature, merged
     through pull requests.

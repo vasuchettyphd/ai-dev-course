@@ -1,9 +1,9 @@
 #!/bin/sh
-# Build slide decks to PDF with Marp in Docker. Run from anywhere: it works on this repo's weeks.
-# With no arguments, builds every weeks/*/slides.md. Each slides.pdf lands next to its slides.md.
+# Build slide decks to PDF with Marp in Docker. Run from anywhere: it works on this repo's lessons.
+# With no arguments, builds every lessons/*/slides.md. Each slides.pdf lands next to its slides.md.
 cd "$(dirname "$0")/.." || exit 1
 if [ "$#" -eq 0 ]; then
-  set -- weeks/*/slides.md
+  set -- lessons/*/slides.md
   if [ ! -e "$1" ]; then
     echo "no slides yet"
     exit 0
