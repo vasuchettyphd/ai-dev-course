@@ -34,22 +34,22 @@ The first class sets up almost everything you need for the semester, so do these
 
 Spring 2027, Thursdays, 2.5 hours a session. Check the course site for any change to these dates.
 
-| Session | Date | In class | Week folders | Due (Tuesday, 11:59 p.m.) |
+| Session | Date | In class | Week folders | Due (11:59 p.m.) |
 |---|---|---|---|---|
-| 1 | Jan 14 | What AI is, then setup: Claude Code, git and the GitHub CLI | [1. What AI is](weeks/01-what-is-ai/), [2. Setting up Claude Code](weeks/02-claude-code-setup/), [3. Git and GitHub](weeks/03-git-and-github/) steps 1 to 4 | Weeks 1 and 2: Jan 19 |
-| 2 | Jan 21 | Your first repo and pull request, then choose and plan your project | [3. Git and GitHub](weeks/03-git-and-github/) steps 5 to 9, [4. Planning a project](weeks/04-planning/) | Weeks 3 and 4: Jan 26 |
-| 3 | Jan 28 | Build the first version, with time in class to run the build | [5. Building with AI](weeks/05-building-with-ai/) | Week 5: Feb 2 |
-| 4 | Feb 4 | Review your build with three reviewers and fix what they find | [6. Reviewing code](weeks/06-reviewing-code/) | Week 6: Feb 9 |
-| 5 | Feb 11 | Run it in Docker, then the midterm peer demo | [7. Running what you build](weeks/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](weeks/08-debugging/) | Weeks 7 and 8: Feb 16 |
-| 6 | Feb 18 | Add an AI feature | [9. Calling a model from code](weeks/09-calling-a-model/) | Week 9: Feb 23 |
-| 7 | Feb 25 | Search your own documents by meaning | [10. Embeddings and RAG](weeks/10-embeddings-and-rag/) | Week 10: Mar 2 |
-| 8 | Mar 4 | Give your feature a tool | [11. Tools, agents and MCP](weeks/11-tools-agents-mcp/) | Week 11: Mar 9 |
-| 9 | Mar 11 | Measure how well it works | [12. Evaluation](weeks/12-evaluation/) | Week 12: Mar 23 (after spring break) |
-| | Mar 18 | No class: spring break (Mar 15 to 21) | |  |
-| 10 | Mar 25 | Attack your own project, safely | [13. Security and responsible use](weeks/13-security-and-responsible-use/) | Week 13: Mar 30 |
-| 11 | Apr 1 | Advanced: the seven add-ins tour | [Seven add-ins tour](#seven-add-ins-tour) |  |
-| 12 | Apr 8 | Advanced: build an agent, then Beads or dbt | [Wordle agent](advanced/wordle-agent/), then [Beads](advanced/beads/) or [dbt with Postgres](advanced/dbt/) | Two advanced topics: Apr 13 |
-| 13 | Apr 15 | Get your project ready for demo day, then catch-up and rehearsal | [14. Final demos](weeks/14-final-demos/) steps 1 to 5 | Final project on `main` and `FINAL.md`: Apr 20 |
+| 1 | Jan 14 | What AI is, then setup: Claude Code, git and the GitHub CLI | [1. What AI is](weeks/01-what-is-ai/), [2. Setting up Claude Code](weeks/02-claude-code-setup/), [3. Git and GitHub](weeks/03-git-and-github/) steps 1 to 4 | Weeks 1 and 2: Wed Jan 20 |
+| 2 | Jan 21 | Your first repo and pull request, then choose and plan your project | [3. Git and GitHub](weeks/03-git-and-github/) steps 5 to 9, [4. Planning a project](weeks/04-planning/) | Weeks 3 and 4: Tue Jan 26 |
+| 3 | Jan 28 | Build the first version, with time in class to run the build | [5. Building with AI](weeks/05-building-with-ai/) | Week 5: Tue Feb 2 |
+| 4 | Feb 4 | Review your build with three reviewers and fix what they find | [6. Reviewing code](weeks/06-reviewing-code/) | Week 6: Tue Feb 9 |
+| 5 | Feb 11 | Run it in Docker, then the midterm peer demo | [7. Running what you build](weeks/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](weeks/08-debugging/) | Weeks 7 and 8: Wed Feb 17 |
+| 6 | Feb 18 | Add an AI feature | [9. Calling a model from code](weeks/09-calling-a-model/) | Week 9: Tue Feb 23 |
+| 7 | Feb 25 | Search your own documents by meaning | [10. Embeddings and RAG](weeks/10-embeddings-and-rag/) | Week 10: Tue Mar 2 |
+| 8 | Mar 4 | Give your feature a tool | [11. Tools, agents and MCP](weeks/11-tools-agents-mcp/) | Week 11: Tue Mar 9 |
+| 9 | Mar 11 | Measure how well it works | [12. Evaluation](weeks/12-evaluation/) | Week 12: Tue Mar 23 (after spring break) |
+| | Mar 18 | No class: spring break (Mar 15 to 21) | | |
+| 10 | Mar 25 | Attack your own project, safely | [13. Security and responsible use](weeks/13-security-and-responsible-use/) | Week 13: Tue Mar 30 |
+| 11 | Apr 1 | Advanced: the seven add-ins tour | [Seven add-ins tour](#seven-add-ins-tour) | |
+| 12 | Apr 8 | Advanced: build an agent, then Beads or dbt | [Wordle agent](advanced/wordle-agent/), then [Beads](advanced/beads/) or [dbt with Postgres](advanced/dbt/) | Two advanced topics: Tue Apr 13 |
+| 13 | Apr 15 | Get your project ready for demo day, then catch-up and rehearsal | [14. Final demos](weeks/14-final-demos/) steps 1 to 5 | Final project on `main` and `FINAL.md`: Tue Apr 20 |
 | 14 | Apr 22 | Final demos | [14. Final demos](weeks/14-final-demos/) | The demo itself, in class |
 
 When a session covers two week folders, finish whatever class didn't, in week order, by that Tuesday's due date. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 2 and 5.
@@ -87,7 +87,7 @@ If you miss your turn, make it up in office hours or at the next session. You lo
 
 ### Due dates and late work
 
-Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes it. The schedule above has every date, with two exceptions to the rule: week 12 is due Mar 23, after spring break, and the final project is due the Tuesday before demo day.
+Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes it. The schedule above has every date, with these exceptions to the rule: when the Monday is a university holiday (Jan 18 and Feb 15), the work is due on Wednesday instead; week 12 is due Mar 23, after spring break; and the final project is due the Tuesday before demo day.
 
 Late work loses 10% of the assignment's points for each day or part of a day it's late, weekends included: 1 point a day on a 10-point assignment. After 10 days it's worth nothing. On the final project the rule applies to the project and the write-up; the demo happens in class.
 
@@ -97,7 +97,7 @@ You must be in class for session 5 (the midterm peer demo) and session 14 (final
 
 ### Office hours
 
-Mondays, 8:00 to 9:00 p.m., on Zoom. The link is on the course site. There are no office hours on university holidays.
+Mondays, 8:00 to 9:00 p.m., on Zoom, the night before most due dates. The link is on the course site. When Monday is a university holiday (Jan 18 and Feb 15), office hours move to Tuesday at the same time (Jan 19 and Feb 16), and that week's work is due on Wednesday.
 
 ### If you join after the first session
 
