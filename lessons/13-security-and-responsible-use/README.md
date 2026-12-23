@@ -197,7 +197,7 @@ Then add your step 1 results as rows of your own (Found by: you): the `.env` his
 
 ### 6. Privacy, bias, licensing and academic integrity
 
-Each part ends with the question your assignment asks about **your** project. None of this is legal advice: it says what the sources say. For your own case, ask your instructor or UVU.
+Each part ends with the question your assignment asks about **your** project. One more thing to carry with you: every add-in you installed in this course runs with Claude Code's permissions, so adding one is a decision about trust. [Tools and versions](../../TOOLS.md) lists the four questions we asked before choosing each of them. None of this is legal advice: it says what the sources say. For your own case, ask your instructor or UVU.
 
 **a. Privacy: where does your data go?** Every call sends your input to the model's company.
 

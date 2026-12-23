@@ -4,7 +4,7 @@
 
 **Time:** plan for about 90 minutes (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in you install is free.
 
-**Tested with:** Claude Code 2.1.296, `mattpocock-skills` 1.2.3, `superpowers` 6.4.1 and AI-DLC 2.11.0, on Ubuntu 24.04 Linux (in a container), 12 October 2026. These are the versions tested; the official add-in marketplace updates itself, so yours may be newer. We tested, without signing in to Claude: installing Claude Code, adding Anthropic's official add-in marketplace, installing, listing, updating and removing the add-ins from the terminal, reading the `/grill-me` and Superpowers instructions inside them, and installing and setting up AI-DLC. On 29 October 2026 we also tested, signed in, in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, `mattpocock-skills` 1.3.1 and `superpowers` 7.0.0: plan mode, the `/plugin` screen, `/grill-me` and Superpowers. Everything on GitHub, AI-DLC runs inside Claude Code, and every step on a Mac follow the official docs and are being tested.
+**Tested with:** Claude Code 2.1.296, `mattpocock-skills` 1.2.3, `superpowers` 6.4.1 and AI-DLC 2.11.0, on Ubuntu 24.04 Linux (in a container), 12 October 2026. These are the versions tested. Plugins from the official marketplace install the newest version listed and update themselves by default, so yours may be newer, which is fine, but a screen may then differ from this page ([tools and versions](../../TOOLS.md)). We tested, without signing in to Claude: installing Claude Code, adding Anthropic's official add-in marketplace, installing, listing, updating and removing the add-ins from the terminal, reading the `/grill-me` and Superpowers instructions inside them, and installing and setting up AI-DLC. On 29 October 2026 we also tested, signed in, in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, `mattpocock-skills` 1.3.1 and `superpowers` 7.0.0: plan mode, the `/plugin` screen, `/grill-me` and Superpowers. Everything on GitHub, AI-DLC runs inside Claude Code, and every step on a Mac follow the official docs and are being tested.
 
 ## Before you start
 
@@ -165,7 +165,7 @@ Claude Code keeps its own copy of plans in a hidden folder on your laptop (`~/.c
 
 > **Tested on Windows (WSL)** with Claude Code 2.1.312 and `mattpocock-skills` 1.3.1. Installing from the terminal is from our earlier Linux test. The Mac check is still being done.
 
-`/grill-me` comes in **`mattpocock-skills`**, a free add-in (a **plugin**) by Matt Pocock, from Anthropic's official marketplace (<https://github.com/mattpocock/skills>). You install it once, and it works in every folder. It's the same on Mac and Windows: you type it inside Claude Code.
+`/grill-me` comes in **`mattpocock-skills`**, a free add-in (a **plugin**) by Matt Pocock, from Anthropic's official marketplace (<https://github.com/mattpocock/skills>). You install it once, and it works in every folder. An add-in runs with Claude Code's permissions, so [tools and versions](../../TOOLS.md) says why this one, and the others in the course, are on our list. It's the same on Mac and Windows: you type it inside Claude Code.
 
 **a. Install it.** In Claude Code, type:
 
@@ -348,11 +348,19 @@ In our test it printed `✔ Successfully uninstalled plugin: superpowers (scope:
 
 AI-DLC also gives Claude Code a very broad edit permission (exact reach being tested). That's another reason to keep it in a throwaway folder.
 
-**a. Install it.** In your terminal (on Windows, in the **Ubuntu window**, never PowerShell), paste this line from AI-DLC's README:
+**a. Install it.** In your terminal (on Windows, in the **Ubuntu window**, never PowerShell), paste this line. It is the install line from AI-DLC's README, pointed at version 2.11.0, the one we tested:
+
+```bash
+curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.11.0/install.sh | sh
+```
+
+Want the newest version? Use this line instead:
 
 ```bash
 curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/install.sh | sh
 ```
+
+Your instructor usually runs the newest, but it may behave differently from this page ([tools and versions](../../TOOLS.md)).
 
 In our test it ended with:
 

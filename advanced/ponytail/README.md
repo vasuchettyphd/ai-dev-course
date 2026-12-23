@@ -32,11 +32,13 @@ All 12 runs worked: the tests passed and the new command printed the right total
 Upstream ponytail is a **Claude Code plugin**, not just a skill. The recommended install is two separate prompts inside Claude Code:
 
 ```
-/plugin marketplace add DietrichGebert/ponytail
+/plugin marketplace add DietrichGebert/ponytail#v5.3.2
 ```
 ```
 /plugin install ponytail@ponytail
 ```
+
+The `#v5.3.2` on the end pins the version this page was tested with (the form is from Claude Code's docs; installing this way is being tested). Leave it off to get the newest version, which may behave differently from this page.
 
 Restart Claude Code afterwards. You need Node.js on your PATH, because the plugin runs small Node scripts ("hooks") at set moments. We read all of them before running anything. Here is what the plugin adds on top of the skill file:
 
