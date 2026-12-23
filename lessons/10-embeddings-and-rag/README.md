@@ -224,7 +224,7 @@ The program turns your question into an embedding, picks the 3 closest chunks, a
 You answer questions about a property investor's own notes. Answer only from the notes below. Do not use anything else you know. After your answer, list the file names you used, after the word Sources:. If the notes do not answer the question, reply exactly: My notes don't say.
 ```
 
-and prints the answer, its `Sources:` line, and what the Claude call cost.
+and prints the answer, its `Sources:` line, and what the Claude call cost. (The finished example adds one more sentence to those instructions and sends the chunks inside a JSON object. That is the lesson 13 defence against instructions hidden in a note, added after its security review; the four sentences above are unchanged.)
 
 **d. Ask something the notes don't cover.**
 
