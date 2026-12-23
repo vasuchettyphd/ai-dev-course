@@ -47,7 +47,7 @@ These are the real outputs from the rehearsal, shortened with "..." where long.
 
 ```
 Asking the model to read the listing...
-Used 978 input and 65 output tokens, about $0.00013.
+Used 1002 input and 65 output tokens, about $0.00013.
 Check each number from the listing: press Enter to keep it, or type the right number.
 Purchase price ($) [from the listing: 150000]:
 Monthly rent ($) [from the listing: 1700]:
@@ -153,4 +153,4 @@ Run on 13 October 2026 with Claude Haiku 5.5, in a `python:3.12-slim` container,
 | Listing step, `listing-b.txt` | 978 | 65 | about $0.00013 |
 | Agent, listing B question | 3072 | 1005 | about $0.00081 |
 
-The listing step uses more input tokens than in lesson 9 (887 in the [cost record](README.md#cost-record)) because lesson 13 sends the listing inside a JSON object with one more sentence of instructions. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed and the results files printed.
+The listing step uses more input tokens than in lesson 9 (887 in the [cost record](README.md#cost-record)) because lesson 13 sends the listing inside a JSON object with one more sentence of instructions. On 23 December 2026 the line "Fictional listing written for this course example; no real people or addresses." was added to the top of `listing-b.txt`, like every other listing and note here; a run that day read the same numbers and used 1002 input and 65 output tokens, about $0.00013, which is the line shown in the script above. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed and the results files printed.
