@@ -1,6 +1,6 @@
 # Plan: Rental deal screener
 
-The instructor's worked example for week 4, in the course's fixed outline. The buy-box rules and the three numbers come from the deal screener in [the `/grill-me` and Superpowers tutorial](../advanced/grill-me-superpowers/README.md) (section 2, "Try it yourself: grill your buy box", and section 3, "Try it yourself: build the deal screener"). The 10% minimum return and the 5% vacancy are the answers given in that tutorial's sample round; the "monthly cash flow at least $100" rule is the instructor's own addition. The formulas are the standard definitions of each number.
+The instructor's worked example for lesson 4, in the course's fixed outline. The buy-box rules and the three numbers come from the deal screener in [the `/grill-me` and Superpowers tutorial](../advanced/grill-me-superpowers/README.md) (section 2, "Try it yourself: grill your buy box", and section 3, "Try it yourself: build the deal screener"). The 10% minimum return and the 5% vacancy are the answers given in that tutorial's sample round; the "monthly cash flow at least $100" rule is the instructor's own addition. The formulas are the standard definitions of each number.
 
 ## Goal
 
@@ -13,7 +13,7 @@ Me: a first-time small investor looking at single-family homes and small multi-u
 ## Must-haves
 
 1. **Inputs for one listing:** purchase price, monthly rent, yearly property tax, yearly insurance, monthly HOA fee (0 if none), down payment (%), interest rate (%), loan term (years), and closing costs ($).
-2. **Assumptions I set once:** vacancy 5% of rent, and a repairs reserve of 8% of monthly rent before vacancy (decided in week 5, while building).
+2. **Assumptions I set once:** vacancy 5% of rent, and a repairs reserve of 8% of monthly rent before vacancy (decided in lesson 5, while building).
 3. **The three numbers, with these formulas:**
    - Down payment amount ($) = purchase price x down payment %
    - Effective monthly rent = monthly rent x (1 - vacancy rate)
@@ -23,8 +23,8 @@ Me: a first-time small investor looking at single-family homes and small multi-u
    - **Monthly cash flow** = effective monthly rent - monthly operating costs - monthly mortgage payment
    - **Cap rate** = (effective monthly rent - monthly operating costs) x 12 / purchase price
    - **Cash-on-cash return** = monthly cash flow x 12 / (down payment amount + closing costs)
-4. **The buy-box check:** pass only if cash-on-cash return is at least 10% and monthly cash flow is at least $100. Show each rule, the listing's number, and pass or fail. Each number is compared as it is shown, rounded to 2 decimals (decided in week 6, after the review), so 9.996% shows as 10.00% and passes, and 9.994% shows as 9.99% and fails.
-5. **Tests that prove the math:** at least one example listing whose answers are worked out by hand first, and a check that the tool gets exactly those answers (week 5 builds this with Superpowers, test first).
+4. **The buy-box check:** pass only if cash-on-cash return is at least 10% and monthly cash flow is at least $100. Show each rule, the listing's number, and pass or fail. Each number is compared as it is shown, rounded to 2 decimals (decided in lesson 6, after the review), so 9.996% shows as 10.00% and passes, and 9.994% shows as 9.99% and fails.
+5. **Tests that prove the math:** at least one example listing whose answers are worked out by hand first, and a check that the tool gets exactly those answers (lesson 5 builds this with Superpowers, test first).
 
 ## Not in this version
 
@@ -34,7 +34,7 @@ Me: a first-time small investor looking at single-family homes and small multi-u
 - Reading listings from a spreadsheet (CSV) file. I type one listing at a time.
 - Pulling listings from websites automatically. I type the numbers in.
 - A website, logins or a phone app.
-- AI features. Ideas for later (weeks 9 to 12): explain a failed deal in plain English, or read the numbers out of a pasted listing description.
+- AI features. Ideas for later (lessons 9 to 12): explain a failed deal in plain English, or read the numbers out of a pasted listing description.
 
 ## Data it uses
 

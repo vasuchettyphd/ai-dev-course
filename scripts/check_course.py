@@ -2,7 +2,7 @@
 """Check the course layout and style rules. Usage: python3 scripts/check_course.py [root]"""
 import pathlib, re, subprocess, sys, urllib.parse
 
-WEEKS = [
+LESSONS = [
     "01-what-is-ai", "02-claude-code-setup", "03-git-and-github", "04-planning",
     "05-building-with-ai", "06-reviewing-code", "07-running-with-docker", "08-debugging",
     "09-calling-a-model", "10-embeddings-and-rag", "11-tools-agents-mcp", "12-evaluation",
@@ -95,25 +95,25 @@ def link_targets(text):
 def check(root):
     root = pathlib.Path(root)
     problems = []
-    for w in WEEKS:
-        d = root / "weeks" / w
+    for w in LESSONS:
+        d = root / "lessons" / w
         readme = d / "README.md"
         if not readme.is_file():
-            problems.append(f"weeks/{w}: missing README.md")
+            problems.append(f"lessons/{w}: missing README.md")
             continue
         if "Status: coming soon" in read(readme):
             continue
         for name in ("slides.md", "assignment.md"):
             if not (d / name).is_file():
-                problems.append(f"weeks/{w}: missing {name}")
+                problems.append(f"lessons/{w}: missing {name}")
         a = d / "assignment.md"
         if a.is_file():
             want = 30 if w == "14-final-demos" else 10
             got = rubric_total(read(a))
             if got is None:
-                problems.append(f"weeks/{w}/assignment.md: no ## Rubric table")
+                problems.append(f"lessons/{w}/assignment.md: no ## Rubric table")
             elif got != want:
-                problems.append(f"weeks/{w}/assignment.md: rubric total {got}, expected {want}")
+                problems.append(f"lessons/{w}/assignment.md: rubric total {got}, expected {want}")
     for a in ADVANCED:
         if not (root / "advanced" / a / "README.md").is_file():
             problems.append(f"advanced/{a}: missing README.md")

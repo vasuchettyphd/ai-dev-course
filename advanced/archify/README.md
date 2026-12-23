@@ -94,7 +94,7 @@ Done. Next:
 
 What the script did:
 
-- copied `example-project/` (the deal screener the course builds week by week) into `demo/practice/deal-screener`, leaving out `.env` files with secrets but keeping the `.env.example` template,
+- copied `example-project/` (the deal screener the course builds lesson by lesson) into `demo/practice/deal-screener`, leaving out `.env` files with secrets but keeping the `.env.example` template,
 - made it a git repo with one commit, because Archify pins every citation to a commit,
 - gave it a **placeholder** remote address, `https://example.com/deal-screener.git` (`example.com` is reserved for examples). Archify only attaches source citations when a repo has a remote. Nothing is ever pushed there.
 - downloaded only the `archify/` skill folder from upstream commit `25cf370`, the one we tested (not the whole 900 MB repo),

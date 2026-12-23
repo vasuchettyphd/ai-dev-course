@@ -1,4 +1,4 @@
-"""The deal screener as an MCP server (week 11): Claude Code, or any MCP app, can call the
+"""The deal screener as an MCP server (lesson 11): Claude Code, or any MCP app, can call the
 screen_listing tool.
 
   python -m dealscreener.mcp_server

@@ -1,4 +1,4 @@
-"""Tests for the agent loop (week 11). A fake client plays the model from a script of
+"""Tests for the agent loop (lesson 11). A fake client plays the model from a script of
 replies: no network, no key, no credit, no packages."""
 import json
 import os
@@ -214,7 +214,7 @@ class MainTest(unittest.TestCase):
         code, _ = self.main(["   "], FakeClient())
         self.assertEqual(code, 2)
 
-    def test_no_key_gives_the_week_9_sentence(self):
+    def test_no_key_gives_the_lesson_9_sentence(self):
         code, printed = self.main(["Screen listing B"], factory=extract.make_client)
         self.assertEqual(code, 1)
         self.assertEqual(printed, ["No API key found. Put ANTHROPIC_API_KEY in a .env file (see the README)."])

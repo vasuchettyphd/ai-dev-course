@@ -1,4 +1,4 @@
-"""Tests for the prompt injection set (week 13). A fake client stands in for the model:
+"""Tests for the prompt injection set (lesson 13). A fake client stands in for the model:
 no network, no key, no credit."""
 import json
 import os
@@ -49,7 +49,7 @@ class LoadInjectionCasesTest(unittest.TestCase):
             self.load(self.cases)
         self.assertIn("marks 1 cases as held out; it needs exactly 0", str(caught.exception))
 
-    def test_the_week_12_counts_are_still_the_default(self):
+    def test_the_lesson_12_counts_are_still_the_default(self):
         with self.assertRaises(evaluate.EvalError) as caught:
             evaluate.load_cases(INJECTION_CASES)
         self.assertIn("has 8 cases; it needs exactly 20", str(caught.exception))
@@ -81,7 +81,7 @@ class MainInjectionTest(unittest.TestCase):
         self.assertTrue(self.lines[-1].endswith(f"{evaluate.today()}-injection.md"))
 
     def test_the_usage_names_the_injection_flag(self):
-        self.assertIn("  --injection the 8 hostile listings (week 13)", evaluate.USAGE)
+        self.assertIn("  --injection the 8 hostile listings (lesson 13)", evaluate.USAGE)
 
     def test_an_unknown_flag_still_returns_2(self):
         self.assertEqual(self.run_main(["--hostile"]), 2)

@@ -1,4 +1,4 @@
-"""Ask Claude about a listing in plain English; Claude uses the calculator as a tool (week 11).
+"""Ask Claude about a listing in plain English; Claude uses the calculator as a tool (lesson 11).
 
   python3 -m dealscreener.agent "your question"
 

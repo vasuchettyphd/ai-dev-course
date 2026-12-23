@@ -1,4 +1,4 @@
-"""Tests for the screen_listing tool (week 11). Plain Python only: no packages, no key."""
+"""Tests for the screen_listing tool (lesson 11). Plain Python only: no packages, no key."""
 import math
 import unittest
 

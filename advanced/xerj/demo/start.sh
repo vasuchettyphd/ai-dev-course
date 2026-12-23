@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Start a local xerj node, index a folder, and write playground/.mcp.json for Claude Code.
-# Usage: ./start.sh [folder-to-index]   (default: the course's weeks/ folder)
+# Usage: ./start.sh [folder-to-index]   (default: the course's lessons/ folder)
 set -euo pipefail
 
 DEMO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 XERJ="$DEMO/bin/xerj"
 PORT="${XERJ_DEMO_PORT:-19273}"
 URL="http://127.0.0.1:$PORT"
-CORPUS="$(cd "${1:-$DEMO/../../../weeks}" && pwd)"
+CORPUS="$(cd "${1:-$DEMO/../../../lessons}" && pwd)"
 PREFIX="course"
 # One state folder per indexed folder, so pointing start.sh at a new folder works.
 STATE="$DEMO/.xerj-state/$(printf '%s' "$CORPUS" | cksum | awk '{print $1}')"

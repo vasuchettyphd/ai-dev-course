@@ -1,10 +1,10 @@
 ---
 marp: true
 paginate: true
-title: Week N - Title
+title: Lesson N - Title
 ---
 
-# Week N: Title
+# Lesson N: Title
 
 AI Development Course
 
@@ -14,4 +14,4 @@ AI Development Course
 
 - Idea one
 - Idea two
-- Hands-on: follow the week's README
+- Hands-on: follow the lesson's README

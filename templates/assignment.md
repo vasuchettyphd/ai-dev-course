@@ -1,8 +1,8 @@
-# Week N assignment: Title
+# Lesson N assignment: Title
 
 ## What to do
 
-Apply this week's work to your own project.
+Apply this lesson's work to your own project.
 
 ## What to hand in
 
@@ -14,4 +14,4 @@ Apply this week's work to your own project.
 |---|---|
 | It works | 4 |
 | You can explain it | 3 |
-| It follows the week's method | 3 |
+| It follows the lesson's method | 3 |

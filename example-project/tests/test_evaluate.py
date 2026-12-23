@@ -292,13 +292,13 @@ class MainTest(unittest.TestCase):
                 os.environ.pop("ANTHROPIC_API_KEY", None)
             return evaluate.main(argv, print_fn=self.lines.append, client_factory=lambda: self.client)
 
-    def test_no_key_gives_the_week_9_sentence_and_runs_nothing(self):
+    def test_no_key_gives_the_lesson_9_sentence_and_runs_nothing(self):
         self.assertEqual(self.run_main([], key=None), 1)
         self.assertEqual(self.client.calls, [])
         self.assertIn("No API key found. Put ANTHROPIC_API_KEY in a .env file (see the README).", self.lines)
         self.assertEqual(os.listdir(self.folder), [])
 
-    def test_the_no_key_sentence_matches_week_9(self):
+    def test_the_no_key_sentence_matches_lesson_9(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop("ANTHROPIC_API_KEY", None)
             with self.assertRaises(extract.ExtractionError) as caught:
