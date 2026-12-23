@@ -12,15 +12,15 @@
 - Tested: making a reviewer file in a project's `.claude/agents/` folder, copying the deal screener's three reviewer files, installing `pr-review-toolkit` from the terminal, and the deal screener's tests and program.
 - The instructor ran the three deal screener reviewers on the lesson 5 code; the result is in [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
 - Tested on Windows (WSL, Ubuntu 26.04) with Claude Code 2.1.312 signed in (29 October 2026, on a Claude Max plan): steps 3 to 5, the fixes in step 6, and the troubleshooting rows for the reviewers.
-- Being tested on real Mac laptops: every step on a Mac, everything on GitHub, and `/usage` on a Pro plan. These follow the official docs.
+- Being tested on real Mac laptops: every step on a Mac, everything on GitHub, and `/usage` on a class Team seat. These follow the official docs.
 
 ## Before you start
 
 You need:
 
-- Lesson 5 done: your first three build steps merged into `main` of your **private** `semester-project` repo through a pull request, with `vasuchettyphd` as a collaborator, and the tests passing.
+- Lesson 5 done: your first three build steps merged into `main` of your **private** `semester-project` repo through a pull request, and the tests passing.
 - Your hand-worked example from lesson 5 (step 4d), and the address of your lesson 5 pull request.
-- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 - Time early in the week. Three reviewers use more of your Claude usage than one conversation (step 4e).
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 5. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
@@ -224,7 +224,7 @@ Commit REVIEW.md on this branch with the message "Review of the lesson 5 build".
 
 Plain **Yes**.
 
-**e. Usage.** Type `/usage` again and compare with step 4a. Every subagent sends its own requests, which "count toward the same usage limits as your main conversation" (<https://code.claude.com/docs/en/sub-agents>), so three reviewers use more than one conversation. We have no published number for how much more: it depends on the size of your project. On a Pro plan, `/usage` shows which share of your recent usage went to subagents (press `d` or `w` for day or week). Its `Prompt cache (main)` line counts the main conversation only, not the subagents (<https://code.claude.com/docs/en/costs>), so don't judge the reviewers by it. If you hit a usage limit, wait for the reset, as in [lesson 5](../05-building-with-ai/) step 6.
+**e. Usage.** Type `/usage` again and compare with step 4a. Every subagent sends its own requests, which "count toward the same usage limits as your main conversation" (<https://code.claude.com/docs/en/sub-agents>), so three reviewers use more than one conversation. We have no published number for how much more: it depends on the size of your project. `/usage` shows which share of your recent usage went to subagents (press `d` or `w` for day or week). Its `Prompt cache (main)` line counts the main conversation only, not the subagents (<https://code.claude.com/docs/en/costs>), so don't judge the reviewers by it. If you hit a usage limit, wait for the reset, as in [lesson 5](../05-building-with-ai/) step 6.
 
 ### 5. Triage: decide on every finding
 

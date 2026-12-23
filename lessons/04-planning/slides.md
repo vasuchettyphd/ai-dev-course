@@ -105,28 +105,29 @@ cd ~ && mkdir semester-project && cd semester-project && claude
 
 Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits).
 
+**First join the course organization:** accept the invitation at github.com/uvu-mgmt4940r-s27.
+
 `Shift + Tab` until `manual mode on`. Then ask Claude Code to create `README.md` with your idea, commit it, and:
 
 ```bash
-gh repo create semester-project --private --source=. --remote=origin --push
+gh repo create uvu-mgmt4940r-s27/semester-project-yourusername \
+  --private --source=. --remote=origin --push
 ```
 
-**Before you say Yes, look for `--private`.** Plain **Yes** for git, always.
+**Before you say Yes, look for `--private` and the organization's name.** Plain **Yes** for git, always.
 
-Check github.com: **your** username, and the **Private** label.
+Check github.com: the organization, **your** username in the repo's name, and the **Private** label.
 
 ---
 
-## Invite your instructor (being tested)
+## Your instructor can already see it
 
-On github.com, as in lesson 3:
+The repo is in the **course organization**, `uvu-mgmt4940r-s27`, which your instructor owns.
 
-1. Your repo, then **Settings**
-2. **Collaborators**, then **Add people**
-3. Type `vasuchettyphd`, select it
-4. **Add vasuchettyphd to semester-project**
+- Nothing to invite, no collaborators to add
+- You can't see your classmates' projects, and they can't see yours
 
-**Don't make the repo public.** The invitation is how your instructor gets in.
+**Don't make the repo public.**
 
 ---
 
@@ -151,7 +152,7 @@ out, what data it uses, and the first three build steps.
 
 ## Don't approve it for building
 
-Claude shows the plan and asks `Would you like to proceed?`. On our test (labels may differ, for example on Pro):
+Claude shows the plan and asks `Would you like to proceed?`. On our test (labels may differ, for example on a class Team seat):
 
 | Choice | Means |
 |---|---|
@@ -300,13 +301,13 @@ aidlc config --harness claude && aidlc doctor
 
 One document with:
 
-- Your **private** project repo's address, a screenshot showing **Private**, `vasuchettyphd` added
+- Your **private** project repo's address in the course organization, and a screenshot showing **Private**
 - The address of the **merged** PR that adds `PLAN.md`
 - Your **three hardest `/grill-me` questions**, your answers, and how one changed your plan
 
 | Criterion | Points |
 |---|---|
-| Repo private (screenshot) and collaborator added | 3 |
+| Repo private (screenshot) and in the course organization | 3 |
 | `PLAN.md`: outline (1), specific and no sensitive data (1), merged by PR (2) | 4 |
 | Three grilling questions, answers, and what changed | 3 |
 

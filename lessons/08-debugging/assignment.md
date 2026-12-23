@@ -13,7 +13,7 @@ Take part in the peer demo in class, then follow the [lesson 8 README](README.md
 - your new test **failing** before the fix (README step 4c), showing the command and the failure;
 - **all** your tests **passing** after the fix (README step 4e).
 
-Its **Files changed** must show the new test, the fix and `BUGS.md` (with that bug's Status and Cause filled in), and nothing unrelated: no deleted or weakened test, no "while I'm here" changes, no `.env` file. (Your `feedback-for-<partner>.md` may be there too.) The repo stays **private**, with `vasuchettyphd` as a collaborator, so your instructor can open it.
+Its **Files changed** must show the new test, the fix and `BUGS.md` (with that bug's Status and Cause filled in), and nothing unrelated: no deleted or weakened test, no "while I'm here" changes, no `.env` file. (Your `feedback-for-<partner>.md` may be there too.) The repo stays **private**, in the course organization, so your instructor can open it.
 
 **(d) A short reflection,** about half a page:
 

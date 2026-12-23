@@ -2,9 +2,9 @@
 
 **Goal:** install Claude Code on your own laptop, run your first session, approve (or refuse) its requests with confidence, and give it a CLAUDE.md file with your own preferences.
 
-**Time:** plan for about 90 minutes, plus a restart on Windows; your first install may take longer. **Cost:** a Claude Pro subscription, about $20/month (see step 1).
+**Time:** plan for about 90 minutes, plus a restart on Windows; your first install may take longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1).
 
-**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on Pro (the starting mode, the `/usage` screen) are being tested on real laptops.
+**Tested with:** Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops.
 
 ## Before you start
 
@@ -45,13 +45,23 @@ Three things you'll type in this lesson:
 
 ## Steps
 
-### 1. Get Claude Pro
+### 1. Join the class's Claude team
 
-Go to <https://claude.com/pricing> and subscribe to **Pro** with your own account. The course's main page lists it at about $20/month.
+> **Being tested:** the invitation steps below follow Anthropic's help pages, read on 23 December 2026. The screens may look a little different.
 
-What it covers: Pro includes Claude Code. You don't pay anything extra to use Claude Code in this course; lessons 9-14 also need about $5 of API credit (see the course page). Your usage has limits that depend on your plan; the pricing page explains them, and step 6 shows you how to check how much you've used.
+Your instructor pays for a Claude **Team** plan for the class and invites your **UVU email address** to it. Every seat on it includes Claude Code, so there is nothing for you to buy.
 
-Remember the email you sign up with. You'll sign in with it in step 4.
+**a. Accept the invitation.** Look in your UVU inbox for an email from Anthropic inviting you to your instructor's team, and click its button. (An invitation lasts 21 days. If you can't find it, check your junk folder, then ask your instructor to send it again.) Create your account, or sign in, **with your UVU address**.
+
+**b. Already have a Claude account with that address?** Claude asks what to do with it. Choose **Keep both accounts**. Don't choose "Use your organization only": that closes your personal account and can't be undone. With both, you switch between them from the account menu in Claude.
+
+**c. Check it.** At <https://claude.ai>, your account menu should show your instructor's team.
+
+What it covers: Claude Code, at no cost to you. Lessons 9 to 14 also use an API key that your instructor's account pays for (lesson 9 sets it up). Your seat has usage limits: a limit for each session of a few hours and a weekly one, and step 6 shows you how to check how much you've used. If you often run out, the way to get more is your own Claude plan, at your own cost.
+
+**Using your own Claude Pro or Max plan instead?** Tell your instructor, so they don't hold a seat for you. Everything in the course works the same way; in step 4, sign in with your own account.
+
+Remember which email you used. You'll sign in with it in step 4.
 
 ### 2. Install on a Mac
 
@@ -214,7 +224,7 @@ This goes to your home folder, makes a new folder called `my-first-project`, goe
 
 It's already highlighted, so press Enter.
 
-**d. Sign in in the browser.** The terminal shows "Opening browser to sign in…" and a browser tab should open. Sign in with your Claude Pro account and approve.
+**d. Sign in in the browser.** The terminal shows "Opening browser to sign in…" and a browser tab should open. Sign in with the account your instructor invited: your **UVU email address**. If the page asks which account or plan to use, choose the class's **Team** one, not a personal one, then click **Authorize**. (The exact screens are being tested.)
 
 - **The browser didn't open?** (Common on Windows/WSL.) The terminal shows "Browser didn't open? Use the url below to sign in (c to copy)". Press `c` to copy the link, paste it into your browser's address bar and sign in there. If pressing `c` doesn't copy, select the link with the mouse and copy it.
 - **The browser shows a code instead of finishing?** After signing in from a copied link, the browser normally shows a code to paste back. Copy the code, go back to your terminal, paste it at `Paste code here if prompted >` and press Enter.
@@ -325,7 +335,7 @@ The answer should follow your preferences: plain English and short. If it doesn'
 
 > **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312. The Mac check is still being done; if something looks different, tell your instructor.
 
-**Cost.** Claude Pro covers Claude Code. To see how much of your plan you've used: in your terminal, in `~/my-first-project`, type `claude` to start a session, then type:
+**Cost.** Your class seat covers Claude Code. To see how much of your plan you've used: in your terminal, in `~/my-first-project`, type `claude` to start a session, then type:
 
 ```text
 /usage
@@ -333,7 +343,7 @@ The answer should follow your preferences: plain English and short. If it doesn'
 
 It shows your plan's usage bars. The breakdown below them only counts use on this laptop. Limits depend on your plan; see <https://claude.com/pricing>. If you reach one, Claude Code shows a message such as "You've hit your session limit" (there is also a weekly limit). Starting a fresh conversation with `/clear` between unrelated tasks helps your usage go further.
 
-The top of the `/usage` screen may also show a "Total cost" in dollars for this session. That is what the same use would cost on the API; your Pro plan does not charge it.
+The top of the `/usage` screen may also show a "Total cost" in dollars for this session. That is what the same use would cost on the API; your class seat does not charge it.
 
 **Safety.** Claude Code can change real files on your laptop, so:
 
@@ -347,7 +357,7 @@ The top of the `/usage` screen may also show a "Total cost" in dollars for this 
 You're done when:
 
 - `claude --version` in your terminal prints a version number followed by `(Claude Code)`.
-- Typing `claude` in `~/my-first-project` starts a session, signed in with your Pro account.
+- Typing `claude` in `~/my-first-project` starts a session, signed in with your class account.
 - `~/my-first-project/CLAUDE.md` exists and has your three preferences.
 
 The [assignment](assignment.md) asks for screenshots of the first two and the text of the third. Next lesson, [Git and GitHub](../03-git-and-github/), you'll learn to save versions of your work so you can always undo a change.
@@ -366,7 +376,7 @@ The [assignment](assignment.md) asks for screenshots of the first two and the te
 | `curl: command not found` in Ubuntu | In the Ubuntu window run `sudo apt update && sudo apt install -y curl`, type your Ubuntu password (it shows nothing), then run the install line again. |
 | The browser doesn't open when you sign in (WSL) | Press `c` in the terminal to copy the sign-in link, paste it into your browser, and sign in there. |
 | You signed in, but the terminal never says `Login successful` | The browser should show a code. Copy it and paste it at `Paste code here if prompted >` in the terminal, then press Enter. If pasting does nothing, try right-click to paste. |
-| A message about your plan, or the sign-in won't accept your account | Claude Code needs a paid plan; the free plan has no Claude Code. Subscribe to Pro at <https://claude.com/pricing>, then type `/login` in Claude Code to sign in again. |
+| A message about your plan, or the sign-in won't accept your account | Claude Code needs a paid plan; the free plan has no Claude Code. You are probably signed in with a personal free account. Accept the team invitation sent to your UVU email (step 1), then type `/login` in Claude Code and choose the class's Team account. |
 | (being tested) A Mac window asks to install "command line developer tools" | Click Install and wait for it to finish, then run the install line again. |
 | Typing your password shows nothing | That's normal in the terminal. Type it carefully and press Enter. |
 | You never see a permission prompt | You're probably in auto or accept edits mode. Look at the bottom line and press `Shift + Tab` until it says `manual mode on`, then ask again. |

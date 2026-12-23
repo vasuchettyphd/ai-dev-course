@@ -11,7 +11,7 @@ Follow the [lesson 7 README](README.md) on your own laptop, in your private `sem
 - the "How to run with Docker" section in your `README.md`;
 - the "Lesson 7: Dockerfile review" section in `REVIEW.md`, with a Decision and a Reason for every finding (if the reviewer found anything), and any fixes.
 
-No `.env` file, password, key or other secret may be in the pull request or copied into the image. The repo stays **private**, with `vasuchettyphd` as a collaborator, so your instructor can open it.
+No `.env` file, password, key or other secret may be in the pull request or copied into the image. The repo stays **private**, in the course organization, so your instructor can open it.
 
 **(b) A screenshot of your tests passing in the container.** Your terminal after you ran your test command with `docker run --rm semester-project ...` (README step 4c), showing the command and the result.
 

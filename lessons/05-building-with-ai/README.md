@@ -4,15 +4,15 @@
 
 **Time:** plan for about 2 hours of your own time (an estimate), spread over more than one day: the build runs for a while by itself, and it can pause at a usage limit (step 6). **Start early in the week.** **Cost:** nothing beyond your Claude plan. Superpowers is free, and so are Python and Node.js.
 
-**Tested with:** Claude Code 2.1.296, `superpowers` 6.4.1 and Python 3.12.3, on Ubuntu 24.04 Linux (in a container), 12 October 2026. The newest installers on the official sites that day were Python 3.15.0 (python.org) and Node.js 24.21.0 LTS (nodejs.org). These are the versions tested; yours may be newer. We tested, without signing in to Claude: installing Claude Code, installing and listing Superpowers from the terminal, reading the Superpowers instructions this lesson uses, installing Python with `apt` and running a test with it, and the deal screener example's tests and program (with Python 3.9 and newer). We also tested signed in, on Windows (WSL, Ubuntu 26.04) with Claude Code 2.1.312, Superpowers 7.0.0 and Python 3.14.4, 29 October 2026, on a Claude Max plan (the starting mode and `/usage` may differ on Pro; being tested): the `/plugin` screen, choosing tools, installing Node.js with nvm, writing the plan, the build, `/usage` and the finishing menu. Everything on GitHub, and every step on a Mac, follow the official docs and are being tested.
+**Tested with:** Claude Code 2.1.296, `superpowers` 6.4.1 and Python 3.12.3, on Ubuntu 24.04 Linux (in a container), 12 October 2026. The newest installers on the official sites that day were Python 3.15.0 (python.org) and Node.js 24.21.0 LTS (nodejs.org). These are the versions tested; yours may be newer. We tested, without signing in to Claude: installing Claude Code, installing and listing Superpowers from the terminal, reading the Superpowers instructions this lesson uses, installing Python with `apt` and running a test with it, and the deal screener example's tests and program (with Python 3.9 and newer). We also tested signed in, on Windows (WSL, Ubuntu 26.04) with Claude Code 2.1.312, Superpowers 7.0.0 and Python 3.14.4, 29 October 2026, on a Claude Max plan (the starting mode and `/usage` may differ on a class Team seat; being tested): the `/plugin` screen, choosing tools, installing Node.js with nvm, writing the plan, the build, `/usage` and the finishing menu. Everything on GitHub, and every step on a Mac, follow the official docs and are being tested.
 
 ## Before you start
 
 You need:
 
-- Lesson 4 done: your **private** `semester-project` repo on GitHub, with `vasuchettyphd` added, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
+- Lesson 4 done: your **private** `semester-project` repo on GitHub, in the course organization, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
 - `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
-- Claude Code signed in with your Claude Pro account (lesson 2).
+- Claude Code signed in with your Claude account (lesson 2).
 - Time early in the week. The build uses a lot of your Claude usage (step 6), so don't leave it for the night before.
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 4. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell.
@@ -326,7 +326,7 @@ It reads the ledger, skips the tasks marked complete, and carries on from the fi
 
 > **Partly tested:** `/usage` was tested on WSL. The limit messages below are from Claude Code's docs, <https://code.claude.com/docs/en/errors>, and are being tested.
 
-Your Claude Pro plan has a **five-hour session limit** and a **weekly limit**, and Claude and Claude Code share them: chatting on claude.ai uses the same allowance (Claude's help article, <https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan>). Anthropic doesn't publish a fixed number of messages, so this README doesn't give one.
+Your Claude plan has a **five-hour session limit** and a **weekly limit**, and Claude and Claude Code share them: chatting on claude.ai uses the same allowance (Claude's help article, <https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan>). Anthropic doesn't publish a fixed number of messages, so this README doesn't give one.
 
 **Subagent-driven building uses more, honestly.** Every subagent sends its own requests, and Claude Code's docs say they "count toward the same usage limits as your main conversation" (<https://code.claude.com/docs/en/sub-agents>). A build with an implementer and a reviewer for every task, plus fixes and a final review, uses more than one ordinary conversation. Nobody publishes how much more; it depends on your plan's size.
 

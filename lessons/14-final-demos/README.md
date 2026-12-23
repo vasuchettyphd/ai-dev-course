@@ -2,7 +2,7 @@
 
 **Goal:** show what you built. You'll get your semester project ready on `main`, write and rehearse a 3-minute demo with a plan for when something fails in the room, write a short final write-up where every number comes from a file in your repo, and give the demo in class.
 
-**Time:** plan for about 3 to 4 hours of your own time before demo day (an estimate): about 1 hour getting `main` ready, 1 hour on the demo and two rehearsals, and 1 to 2 hours on the write-up. **Cost:** a few Claude calls for your rehearsals, from your lesson 9 API credit.
+**Time:** plan for about 3 to 4 hours of your own time before demo day (an estimate): about 1 hour getting `main` ready, 1 hour on the demo and two rehearsals, and 1 to 2 hours on the write-up. **Cost:** a few Claude calls for your rehearsals, from your lesson 9 workspace.
 
 **Tested with** (13 October 2026; these are the versions tested, yours may be newer):
 
@@ -14,7 +14,7 @@
 You need:
 
 - Lessons 3 to 13 done: your private `semester-project` with its AI feature, `REVIEW.md`, your lesson 12 evaluation and lesson 13 injection results, a `Dockerfile`, your keys in `.env` and the `Read(./.env)` deny rule.
-- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 **On the Gemini path** (no API credit, set up in lesson 9; see [lesson 9's Gemini page](../09-calling-a-model/gemini.md)): your rehearsals and your demo call Google's free tier, so they cost nothing; everything else is the same. A free-tier model can be busy (error 503) or you can hit a limit (error 429), so rehearse what your program says when a call fails: if it happens on demo day, that's the fallback you show.
 
@@ -71,7 +71,7 @@ Plain **Yes** to each git command. Check: "What branch am I on?" says `final`.
 | Your lesson 12 evaluation results and lesson 13 injection results are committed | lessons 12, 13 | `ls` your results folder; open the files |
 | No key anywhere in the history | lesson 13 step 1 | `git log --all --oneline -- .env` prints nothing; `git log --all -S'sk-ant-' --oneline` and `git log --all -S'AIza' --oneline` list no commit that adds a real key (a fake value in `.env.example` or a test is fine: `git show --stat --format=%s <id>` shows which files) |
 | The README says how to run it, with exact commands | lessons 5 to 13 | read it as a stranger would |
-| Your repo is private, with your instructor as a collaborator (not scored, but your instructor needs it to grade) | lesson 4 | on GitHub, **Settings > Collaborators** |
+| Your repo is private and in the course organization (not scored, but your instructor needs it to grade) | lesson 4 | on GitHub, the repo's address starts with the organization's name and shows **Private** |
 | Docker builds and runs your tests | lesson 7 | `docker build -t semester-project .`, then run your tests in the container as in lesson 7 step 4c |
 
 In Claude Code:

@@ -2,7 +2,7 @@
 
 This page is for students on the **Gemini path**: no API credit, set up in lesson 9. You set up `~/first-call` with Google's free tier then (see [lesson 9 on the Gemini path](../09-calling-a-model/gemini.md)). Follow the [lesson 11 README](README.md) as usual, and use this page in place of the parts that call Claude through the API. Each section below matches a README step.
 
-What stays the same: the tool rules, the git rules, the review, Docker and the pull request. **Claude Code and the MCP part (step 5) are unchanged**: they use your Claude Pro login, not an API key.
+What stays the same: the tool rules, the git rules, the review, Docker and the pull request. **Claude Code and the MCP part (step 5) are unchanged**: they use your Claude login, not an API key.
 
 Two reminders from lesson 9:
 
@@ -138,7 +138,7 @@ Then `/superpowers:subagent-driven-development Execute the plan docs/superpowers
 
 ## 5. Make your tool an MCP server
 
-Unchanged. It uses Claude Code and your Claude Pro login, and your MCP server needs no API key. Follow the README's step 5 as written, including the deal screener's server in 5b to 5d: it never calls a model, so it works without an Anthropic key.
+Unchanged. It uses Claude Code and your Claude login, and your MCP server needs no API key. Follow the README's step 5 as written, including the deal screener's server in 5b to 5d: it never calls a model, so it works without an Anthropic key.
 
 In step 5c, your key-free window check should also cover your Google key. Run this as well; it should print `clear`:
 

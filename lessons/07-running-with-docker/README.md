@@ -14,17 +14,17 @@
 - `docker run hello-world`, `docker build`, `docker run --rm`, `docker image ls` and the `docker image prune` question.
 - The instructor ran the `safe-and-private` reviewer on the deal screener's `Dockerfile` and `.dockerignore`. The result is the "Lesson 7" section of [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
 - Also tested on Windows (WSL 2, Ubuntu 26.04) with Docker Desktop 4.97.0 already installed and Claude Code 2.1.312 signed in (29 October 2026, on a Claude Max plan): steps 3 to 6, except GitHub.
-- Being tested on real Mac and Windows laptops: installing Docker Desktop (Mac with an Apple chip, Intel Mac, Windows with WSL 2), its screens, prompts and settings, Windows Home, Docker Desktop on a Mac, a Pro plan, and everything on GitHub. These follow Docker's official docs, linked in each step.
+- Being tested on real Mac and Windows laptops: installing Docker Desktop (Mac with an Apple chip, Intel Mac, Windows with WSL 2), its screens, prompts and settings, Windows Home, Docker Desktop on a Mac, a class Team seat, and everything on GitHub. These follow Docker's official docs, linked in each step.
 
 ## Before you start
 
 You need:
 
-- Lessons 5 and 6 done: your build and your review fixes merged into `main` of your **private** `semester-project` repo, with `vasuchettyphd` as a collaborator, and the tests passing.
+- Lessons 5 and 6 done: your build and your review fixes merged into `main` of your **private** `semester-project` repo, and the tests passing.
 - Your lesson 6 reviewers in `.claude/agents/` (this lesson uses `safe-and-private`).
 - Your hand-worked example from lesson 5 (step 4d), and the command that runs your tests (for example `python3 -m unittest` or `npm test`).
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).
-- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 6. Every command below says where to type it: **in your terminal**, **in Claude Code** (the `claude` session), or, for a few Windows install checks only, **in PowerShell**. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
 

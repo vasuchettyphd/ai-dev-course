@@ -16,11 +16,11 @@
 
 You need:
 
-- Lessons 5 to 7 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, with `vasuchettyphd` as a collaborator, your tests passing, and your lesson 7 `Dockerfile` merged.
+- Lessons 5 to 7 done: version 1 of your project merged into `main` of your **private** `semester-project` repo, your tests passing, and your lesson 7 `Dockerfile` merged.
 - Superpowers, installed in lesson 5 (in Claude Code, `/plugin` lists `superpowers`), and Docker Desktop from lesson 7.
 - The command that runs your tests (for example `python3 -m unittest` or `npm test`), and the one that runs them in the container (lesson 7 step 4c).
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).
-- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude Pro account.
+- `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 - For class: your laptop, charged, with your program ready to run.
 
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 7. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session). On Windows, nothing in this lesson goes in PowerShell. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).

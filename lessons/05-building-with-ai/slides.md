@@ -278,7 +278,7 @@ ledger. The plan is docs/superpowers/plans/<your-plan-file>.md.
 
 ## Usage limits (being tested)
 
-- Pro: a **five-hour session** limit and a **weekly** limit, shared by Claude and Claude Code. No published numbers.
+- Your seat: a **five-hour session** limit and a **weekly** limit, shared by Claude and Claude Code. No published numbers.
 - **Subagents use more:** their requests "count toward the same usage limits as your main conversation".
 - `/usage`: usage bars, reset times, the subagents' share (`d` / `w`). The help article names `/status`.
 - At the limit: `You've hit your session limit · resets 3:45pm`
