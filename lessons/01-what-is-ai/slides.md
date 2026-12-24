@@ -11,11 +11,21 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
-<!-- _class: lead -->
+<!-- _class: lead clip -->
 
 # Lesson 1: What AI is
 
 From Prompt to Product: Vibe Coding Your Next Venture
+
+<div class="clip-note">
+
+**AI won't take your job.** Someone who understands AI will.
+
+<span class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></span>
+
+</div>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
 
 ---
 
