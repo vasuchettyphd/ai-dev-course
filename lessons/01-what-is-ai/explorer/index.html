@@ -101,7 +101,6 @@ footer { margin-top: 2rem; }
   <div class="controls">
     <div class="row"><label for="prompt-pick">Sentence start</label>
       <select id="prompt-pick"></select></div>
-    <p class="status mono" id="prompt-text" style="white-space:normal"></p>
     <div class="row"><label for="guess">Type the word you think comes next</label>
       <input type="text" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div class="row"><button type="button" id="reveal" class="primary">Reveal</button></div>
@@ -281,7 +280,6 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   });
   function renderNext() {
     var item = DATA.next_word[+pick.value];
-    $("prompt-text").textContent = item.prompt + " ...";
     $("temp-out").textContent = (+temp.value).toFixed(1);
     out.textContent = "";
     if (!revealed) return;
