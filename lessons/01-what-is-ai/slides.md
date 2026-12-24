@@ -196,9 +196,11 @@ Older models let you turn this dial. The newest ones lock it (**lesson 9**). The
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## Live demo: guess the next word
+
+<div class="fig photo" style="top:52px; width:390px"><img src="demo-guess.png" alt="The explorer's first tab after a guess: the model's top ten next words as bars, with the guessed word highlighted"><div class="cap">After Reveal: the blue row is your guess.</div></div>
 
 Explorer, tab 1: "Guess the next word"
 
@@ -237,9 +239,11 @@ The model chops text into pieces called **tokens**.
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## Live demo: tokens
+
+<div class="fig photo" style="top:190px; width:460px"><img src="demo-tokens.png" alt="The explorer's second tab: a typed sentence split into coloured token chips, 29 tokens for 6 words"><div class="cap">Type in the box. The chips change as you type.</div></div>
 
 Explorer, tab 2: "How it sees text"
 
