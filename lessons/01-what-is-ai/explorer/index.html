@@ -34,6 +34,9 @@ button { cursor: pointer; }
 .tabs button:nth-child(1) { background: var(--sky); } .tabs button:nth-child(2) { background: var(--pink); } .tabs button:nth-child(3) { background: var(--peach); }
 .tabs button[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; translate: 4px 4px; }
 .tabs + section, .tabs ~ section { margin-top: .75rem; }
+#attention .row { margin: 1rem 0 1.4rem; }
+#attention .keep-row { margin: 1.4rem 0 .4rem; }
+#p-result:empty { display: none; }
 .subtabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; }
 .subtabs button { font-weight: 700; min-height: 2.4rem; padding: .25rem .9rem; background: #fff; }
 .subtabs button[aria-selected=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
