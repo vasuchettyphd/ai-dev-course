@@ -337,13 +337,12 @@ After you press **Reveal**:
 
 ---
 
-## Live demo: a clear pattern, then explore
+## Live demo: guess where it looks, then explore
 
-**B.** "Paris is in France and Berlin is in"
+**B. Guess where it looks.** "Paris is in France and Berlin is in ..."
 
-At layer 21, the last "in" gives **50.7%** of its attention to "Berlin". The model's next word: "Germany" (93.8%). The attention fits the right answer, but it is not proof of why.
-
-The hidden first word here is "Paris". Include it and "in" puts **64.3%** on "Paris", 18.1% on "Berlin".
+1. Which earlier word should the model look at **most** to get the next word right? Click your guess
+2. Tick **Include the first word**. What changes?
 
 **C.** Pick a sentence, click a word, move the layer slider.
 

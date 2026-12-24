@@ -37,6 +37,14 @@ button { cursor: pointer; }
 #attention .row { margin: 1rem 0 1.4rem; }
 #attention .keep-row { margin: 1.4rem 0 .4rem; }
 #p-result:empty { display: none; }
+#clear-guess { margin: .6rem 0 1.2rem; gap: .5rem; }
+#clear-guess { align-items: center; }
+#clear-guess .chip { background: #fff; font-size: 1.05rem; min-height: 2.6rem; padding: .3rem .7rem; display: inline-flex; align-items: center; }
+#clear-guess .guessable { cursor: pointer; }
+#clear-guess .guessable:hover { background: var(--sky); }
+#clear-guess .guessable[aria-pressed=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+#clear-guess .blank { border-style: dashed; background: #fff; min-width: 3rem; text-align: center; }
+#clear-verdict { font-weight: 700; margin: 0 0 .8rem; }
 .subtabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; }
 .subtabs button { font-weight: 700; min-height: 2.4rem; padding: .25rem .9rem; background: #fff; }
 .subtabs button[aria-selected=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
@@ -141,7 +149,7 @@ footer { margin-top: 2rem; }
   <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments, one at a time: A, B, then C.</p>
   <div class="subtabs" role="tablist" aria-label="Attention experiments">
     <button type="button" role="tab" id="st-predict" aria-controls="att-predict" aria-selected="true">A. Predict first</button>
-    <button type="button" role="tab" id="st-clear" aria-controls="att-clear" aria-selected="false">B. A clear pattern</button>
+    <button type="button" role="tab" id="st-clear" aria-controls="att-clear" aria-selected="false">B. Guess where it looks</button>
     <button type="button" role="tab" id="st-explore" aria-controls="att-explore" aria-selected="false">C. Explore</button>
   </div>
 
@@ -161,9 +169,14 @@ footer { margin-top: 2rem; }
   </div>
 
   <div class="sub" id="att-clear" role="tabpanel" aria-labelledby="st-clear">
-    <h3>B. A pattern that is easy to see</h3>
-    <div id="clear-widget"></div>
-    <p class="callout" id="clear-caption"></p>
+    <h3>B. Guess where it looks</h3>
+    <p>The model is about to write the next word of this sentence. To get it right, which earlier word should it look at most? <b>Click your guess.</b></p>
+    <div class="chips" id="clear-guess"></div>
+    <div id="clear-result" hidden>
+      <p class="status" id="clear-verdict" aria-live="polite"></p>
+      <div id="clear-widget"></div>
+      <p class="callout" id="clear-caption"></p>
+    </div>
   </div>
 
   <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
@@ -521,8 +534,24 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   $("clear-caption").textContent = clearCaption(clearItem);
   var share = focusShare(clearItem);
   var shareNote = el("p", "note", "In this sentence, \"" + clearItem.tokens[clearItem.focus.from].trim() + "\" gives \"" + clearItem.tokens[clearItem.focus.to].trim() + "\" " + pct(share, 0) + " of its attention at layer " + (clearItem.focus.layer + 1) + ", with the first word set aside.");
-  $("att-clear").appendChild(shareNote);
-  $("att-clear").appendChild(el("p", "note", firstWordNote(clearItem)));
+  $("clear-result").appendChild(shareNote);
+  $("clear-result").appendChild(el("p", "note", firstWordNote(clearItem)));
+  var guessRow = $("clear-guess"), target = clearItem.tokens[clearItem.focus.to].trim();
+  clearItem.tokens.forEach(function (t, i) {
+    var last = i === clearItem.focus.from;
+    var b = el(last ? "span" : "button", "chip tok" + (last ? "" : " guessable"), vis(t));
+    if (!last) {
+      b.type = "button";
+      b.addEventListener("click", function () {
+        [].forEach.call(guessRow.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var g = t.trim();
+        $("clear-verdict").textContent = (g === target ? "Yes. " : "You picked \"" + g + "\". ") + "The model looked most at \"" + target + "\": " + pct(share, 0) + " of its attention, with the first word set aside.";
+        $("clear-result").hidden = false;
+      });
+    }
+    guessRow.appendChild(b);
+  });
+  guessRow.appendChild(el("span", "chip tok blank", "?"));
 
   inclFirst.addEventListener("change", function () { widgets.forEach(function (w) { w.render(); }); renderPredict(); });
 

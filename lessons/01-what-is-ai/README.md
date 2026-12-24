@@ -118,7 +118,7 @@ What about at "big" and "small" themselves? Choose trophy or suitcase for each, 
 
 **About the first word.** These numbers set the first word, "The", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 6, "big" puts 52.8% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
-**B. A pattern that is easy to see.** We tested a few sentences and picked the clearest one: "Paris is in France and Berlin is in". At layer 21, the last "in" gives 50.7% of its attention to "Berlin" (with the first word set aside; the page shows 51%), and the model's next word here is "Germany" (93.8%; the page shows 94%). The attention fits the right answer, but it is not proof of why.
+**B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 21, the last "in" gives 50.7% of its attention to "Berlin" (with the first word set aside; the page shows 51%), and the model's next word here is "Germany" (93.8%; the page shows 94%). The attention fits the right answer, but it is not proof of why.
 
 Here the first word is "Paris", and the page hides it just as it hid "The" in part A. Tick **Include the first word** and "in" puts 64.3% on "Paris" and 18.1% on "Berlin" (the page shows 64% and 18%). The resting-place effect lands on whatever word comes first, so we set it aside.
 
