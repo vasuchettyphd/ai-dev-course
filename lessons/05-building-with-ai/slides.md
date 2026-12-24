@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 5 - Building with AI
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 5: Building with AI
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Tested with Claude Code 2.1.296, superpowers 6.4.1 and Python 3.12.3 on Ubuntu Linux (in a container), 12 October 2026, without signing in; and signed in on Windows (WSL) with Claude Code 2.1.312 and superpowers 7.0.0, 29 October 2026. GitHub and the Mac are being tested.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ Small tested steps are how someone who is not a programmer builds something that
 - Not all AI-assisted programming is vibe coding (Simon Willison, 9 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -340,6 +348,8 @@ Done when:
 
 ---
 
+<!-- _class: sky -->
+
 ## Assignment
 
 - The **merged PR** address: plan file and the three build steps
@@ -354,6 +364,8 @@ Done when:
 | Reflection: review finding (2), usage (1) | 3 |
 
 ---
+
+<!-- _class: sky -->
 
 ## Next lesson: Reviewing code
 

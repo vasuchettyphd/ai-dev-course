@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 14 - Final demos
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 19px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 14: Final demos
 
@@ -19,6 +23,8 @@ Show what you built
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 A product nobody understands does not get funded, bought or used. Three clear minutes, with an honest limit, is how you get a hearing.
@@ -29,6 +35,8 @@ A product nobody understands does not get funded, bought or used. Three clear mi
 - How to Present to Investors (Paul Graham, 13 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

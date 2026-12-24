@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 13 - Security and responsible use
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 19px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 13: Security and responsible use
 
@@ -19,6 +23,8 @@ Safe and fair to put in front of people
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 One leaked key or one misused customer record can cost a young company its money and its customers' trust. Knowing your risks, and saying them plainly, is part of the product.
@@ -29,6 +35,8 @@ One leaked key or one misused customer record can cost a young company its money
 - Prompt injection is not SQL injection (UK National Cyber Security Centre, 6 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

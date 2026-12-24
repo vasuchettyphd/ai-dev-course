@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 6 - Reviewing code
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 6: Reviewing code
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Tested with Claude Code 2.1.296 on Ubuntu Linux (in a container) and the deal screener with Python 3.14.4 and 3.9.25, 12 October 2026, without signing in. Signed in on Windows (WSL) with Claude Code 2.1.312, 29 October 2026: steps 3 to 6. GitHub and the Mac are being tested. Nothing new to install: the same steps on every laptop.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ You are accountable for what your product does, including the parts AI wrote. Re
 - Your job is to deliver code you have proven to work (Simon Willison, 5 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -347,6 +355,8 @@ Deal screener #8: new tests failed first (`ImportError: cannot import name 'perc
 
 ---
 
+<!-- _class: sky -->
+
 ## Assignment
 
 - The **merged fix PR** address: three reviewer files, `REVIEW.md`, the fixes
@@ -361,6 +371,8 @@ Deal screener #8: new tests failed first (`ImportError: cannot import name 'perc
 | Reflection | 2 |
 
 ---
+
+<!-- _class: sky -->
 
 ## Next lesson: Running what you build
 

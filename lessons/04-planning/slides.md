@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 4 - Planning a project
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 4: Planning a project
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Tested on Ubuntu Linux (12 October 2026) and, signed in, on Windows (WSL) with Claude Code 2.1.312 (29 October 2026). GitHub steps, AI-DLC runs and the Mac are being tested.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ Many ventures fail because they build something nobody needs, not because they b
 - My LLM codegen workflow atm (Harper Reed, 15 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -105,6 +113,8 @@ Never in your project:
 Use **made-up**, **public**, or your own non-sensitive data. (Again in lesson 13.)
 
 ---
+
+<style scoped>section { font-size: 23px; } pre { font-size: 17px; }</style>
 
 ## Your project repo (being tested)
 
@@ -308,6 +318,8 @@ aidlc config --harness claude && aidlc doctor
 
 ---
 
+<!-- _class: sky -->
+
 ## Assignment
 
 One document with:
@@ -323,6 +335,8 @@ One document with:
 | Three grilling questions, answers, and what changed | 3 |
 
 ---
+
+<!-- _class: sky -->
 
 ## Next lesson: Building with AI
 

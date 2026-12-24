@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 9 - Calling a model from code
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 19px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 9: Calling a model from code
 
@@ -19,6 +23,8 @@ Your program asks a model, and you keep the key safe
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 When your product calls a model, every use costs money and depends on a key. You need to know the cost per use and keep the key safe before you set a price.
@@ -29,6 +35,8 @@ When your product calls a model, every use costs money and depends on a key. You
 - Understanding and counting tokens (OpenAI, 5 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

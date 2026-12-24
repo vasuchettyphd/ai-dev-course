@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 11 - Tools, agents and MCP
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 18px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 11: Tools, agents and MCP
 
@@ -19,6 +23,8 @@ Let the model use your code instead of guessing
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 Tools are what turn a model from something that talks into something that acts for your customer. They are also where the risk goes up, so you decide what it may do.
@@ -29,6 +35,8 @@ Tools are what turn a model from something that talks into something that acts f
 - Building effective AI agents (Anthropic, 9 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

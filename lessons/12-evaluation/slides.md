@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 12 - Evaluation
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 19px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 12: Evaluation
 
@@ -19,6 +23,8 @@ Evidence, not impressions
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 "It seems to work" will not convince a customer or an investor. A score on test cases you wrote in advance tells you whether a change made the product better.
@@ -29,6 +35,8 @@ Evidence, not impressions
 - Your AI Product Needs Evals (Hamel Husain, 15 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

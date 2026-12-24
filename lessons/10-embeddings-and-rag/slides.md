@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 10 - Embeddings and RAG
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 19px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 10: Embeddings and RAG
 
@@ -19,6 +23,8 @@ Search by meaning, and answers from your own documents
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 A product that answers from your own documents, and says which ones, gives answers your customers can check.
@@ -29,6 +35,8 @@ A product that answers from your own documents, and says which ones, gives answe
 - Embeddings: What they are and why they matter (Simon Willison, 15 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
