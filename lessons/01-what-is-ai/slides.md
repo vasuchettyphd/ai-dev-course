@@ -322,7 +322,9 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 Explorer, tab 3: "Where it looks"
 
-**A. Predict first.** "The trophy didn't fit in the suitcase because it was too **big** / **small**."
+**A. Predict first.** Two sentences, one word apart.
+
+<div class="wide-fig"><svg viewBox="0 0 1110 190"><defs><marker id="ah17" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="50.0" y="161" font-size="25" text-anchor="middle">The</text><rect x="94" y="128" width="110" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="149.0" y="161" font-size="25" text-anchor="middle">trophy</text><text x="333.0" y="161" font-size="25" text-anchor="middle">didn't fit in the</text><rect x="462" y="128" width="130" height="48" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="527.0" y="161" font-size="25" text-anchor="middle">suitcase</text><text x="731.0" y="161" font-size="25" text-anchor="middle">because it was too</text><rect x="870" y="128" width="170" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="955.0" y="161" font-size="25" text-anchor="middle">big / small</text><path class="draw" style="--d:1.0" pathLength="1" d="M935.0 126 Q542 -75 149.0 124" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:1.9"><circle cx="542" cy="26" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="542" y="35" font-size="26" text-anchor="middle">?</text></g><path class="draw" style="--d:1.6" pathLength="1" d="M965.0 126 Q746 7 527.0 124" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:2.5"><circle cx="746" cy="66" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="746" y="76" font-size="26" text-anchor="middle">?</text></g></svg></div>
 
 1. When the model reads "big", which earlier word does it look at most: **trophy** or **suitcase**?
 2. And when it reads "small"?
