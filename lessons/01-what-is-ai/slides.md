@@ -95,11 +95,13 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 A forecast says **30% chance of rain**.
 
-On 100 days like today, about 30 would be rainy.
+**"Days like today"** means days with the same conditions:
 
-A fair die lands on six about **1 roll in 6**.
+- Overcast, humid, air pressure dropping, wind picking up
 
-Neither tells you what happens *this* time. Only how often, over many tries.
+Of 100 past days like that, about **30** were rainy.
+
+It can't tell you what happens *this* time. Only how often, over many tries.
 
 ---
 
