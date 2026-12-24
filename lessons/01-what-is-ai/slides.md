@@ -19,21 +19,6 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: sky bigger clip -->
-<!-- _paginate: skip -->
-
-## AI won't take your job
-
-Someone who **understands AI** will.
-
-Like the people who learned computers, then Microsoft Office, before everyone else did.
-
-<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
-
-<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
-
----
-
 <!-- _class: why big -->
 
 ## Why it matters for your venture
@@ -297,6 +282,36 @@ The job is a **likely** next word, not a **true** one.
 - With no strong answer, it still writes something fluent
 
 So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
+
+---
+
+<!-- _class: big -->
+
+## Companies still need people
+
+- Models make things up, so someone has to check the work
+- Amazon is hiring **11,000** interns and new graduates this year
+  - Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
+- But the **bar is higher** at every level, new hires included
+  - With AI, each person is expected to get more done
+- Learning AI now gives you a leg up. That is one goal of this course.
+
+<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
+
+---
+
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Someone who **understands AI** will.
+
+Like the people who learned computers, then Microsoft Office, before everyone else did.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
 
 ---
 

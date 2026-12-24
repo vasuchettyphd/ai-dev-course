@@ -19,5 +19,5 @@ docker info >/dev/null 2>&1 || { echo "Docker is installed but not running: star
 run_marp() {
   docker run --rm --init -v "$PWD":/home/marp/app -e MARP_USER="$(id -u):$(id -g)" marpteam/marp-cli:v4.1.2 --theme-set themes --allow-local-files "$@"
 }
-# --html lets a deck hold raw HTML, such as the video clip on lesson 1's title slide.
+# --html lets a deck hold raw HTML, such as the video clip in lesson 1.
 run_marp --html --pdf "$@" && run_marp --html "$@"
