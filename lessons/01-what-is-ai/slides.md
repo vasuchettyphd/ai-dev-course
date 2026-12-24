@@ -41,6 +41,13 @@ style: |
   .toks span:nth-child(4n+2) { background: var(--hl); }
   .toks span:nth-child(4n+3) { background: var(--peach); }
   .toks span:nth-child(4n) { background: #fff; }
+  .embed { display: flex; align-items: center; gap: 16px; padding: 16px 18px; font-family: monospace; font-size: 25px; }
+  .embed .tokchip { font-weight: 700; padding: 4px 16px; border: 3px solid var(--toner); background: var(--hl); box-shadow: 4px 4px 0 var(--toner); }
+  .embed .arrow { font-size: 40px; font-family: sans-serif; }
+  .embed .nums { display: flex; flex-wrap: wrap; gap: 6px; }
+  .embed .nums span { padding: 2px 9px; border: 2.5px solid var(--toner); background: var(--sky); }
+  .embed .nums span:nth-child(even) { background: var(--butter); }
+  .embed .nums span.more { background: #fff; border-style: dashed; }
   .chips { display: flex; gap: 12px; margin: 6px 0 14px; }
   .chips span { font-family: monospace; font-weight: 700; padding: 2px 16px; border: 3px solid var(--toner); background: var(--sky); box-shadow: 4px 4px 0 var(--toner); }
   .chips span:nth-child(2) { background: var(--hl); }
@@ -255,15 +262,27 @@ Find the most surprising split. What takes the most tokens per word?
 
 ---
 
+<!-- _class: big -->
+
+## Computers work with numbers, not words
+
+A computer can't do anything with the word "refund". All it can do is **arithmetic**.
+
+So before the model does any work, each token is swapped for a long list of numbers: its **embedding**.
+
+<div class="wide-fig embed"><span class="tokchip">·refund</span><span class="arrow">→</span><span class="nums"><span class="fade" style="--d:1.60">0.017</span><span class="fade" style="--d:1.78">-0.009</span><span class="fade" style="--d:1.96">-0.001</span><span class="fade" style="--d:2.14">0.010</span><span class="fade" style="--d:2.32">-0.005</span><span class="fade" style="--d:2.50">0.021</span><span class="fade" style="--d:2.68">-0.010</span><span class="fade" style="--d:2.86">0.010</span><span class="fade more" style="--d:3.2">... 888 more</span></span></div>
+
+That is the real list for "refund" in the explorer's model: **896 numbers**. The model learned them in training. No person chose them.
+
+---
+
 <!-- _class: big viz -->
 
-## From tokens to lists of numbers
+## Similar meaning, similar numbers
 
-<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.4" pathLength="1" d="M95 80 L150 125" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="95" cy="80" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="112" y="87" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="150" cy="125" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="167" y="132" font-size="21">money back</text></g><g class="pop" style="--d:1.6"><circle cx="70" cy="150" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="87" y="157" font-size="21">return</text></g><g class="pop" style="--d:2.0"><circle cx="270" cy="60" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="287" y="67" font-size="21">invoice</text></g><g class="pop" style="--d:2.3"><circle cx="300" cy="110" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="317" y="117" font-size="21">receipt</text></g><g class="pop" style="--d:2.7"><circle cx="250" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="267" y="277" font-size="21">banana</text></g><g class="pop" style="--d:3.0"><circle cx="310" cy="240" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="327" y="247" font-size="21">apple</text></g></svg><div class="cap">A sketch. Similar meaning sits close together. Real lists have hundreds of numbers, not two.</div></div>
+<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.2" pathLength="1" d="M60 115 L175 55" stroke="#111" stroke-width="3" fill="none"/><path class="draw" style="--d:3.4" pathLength="1" d="M60 115 L160 175" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="60" cy="115" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="30" y="95" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="175" cy="55" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="192" y="62" font-size="21">invoice</text></g><g class="pop" style="--d:1.6"><circle cx="160" cy="175" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="177" y="182" font-size="21">receipt</text></g><g class="pop" style="--d:2.0"><circle cx="245" cy="120" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="262" y="127" font-size="21">customer</text></g><g class="pop" style="--d:2.4"><circle cx="215" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="232" y="277" font-size="21">apple</text></g><g class="pop" style="--d:2.7"><circle cx="285" cy="235" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="302" y="242" font-size="21">banana</text></g></svg><div class="cap">A sketch of real distances in the explorer's model: "refund" is nearer to "invoice" and "receipt" than to "apple" or "banana".</div></div>
 
-Each token is turned into a long list of numbers: an **embedding**.
-
-Words used in similar ways end up with similar lists.
+Words used in similar ways end up with **similar lists**.
 
 So the model can treat "refund" and "money back" alike, with no letters in common.
 

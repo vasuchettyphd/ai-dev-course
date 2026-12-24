@@ -86,7 +86,7 @@ The model doesn't read letters or whole words. It first chops text into pieces c
 
 **What this means for cost.** Services that let your own code call a model, like the ones you'll use in lessons 9-11, charge by the token, for both what you send and what comes back. Numbers, unusual words and some languages use more tokens for the same idea, so they cost more and fill up the model's reading space faster.
 
-**From tokens to lists of numbers.** The model can't do anything with a chip of text as it is. So each token is turned into a long list of numbers, called an **embedding**. Words that are used in similar ways end up with similar lists. That is how a model can treat "refund" and "money back" alike, even though they share no letters. In lesson 10 you'll build a search tool on this idea: finding text by what it means, not by its exact words.
+**From tokens to lists of numbers.** A computer can't do anything with a word as it is. All it can do is arithmetic. So before the model does any work, each token is swapped for a long list of numbers, called an **embedding**. In the explorer's model the list for "refund" starts 0.017, -0.009, -0.001, 0.010 and runs to 896 numbers. The model learned them in training; no person chose them. Words that are used in similar ways end up with similar lists. That is how a model can treat "refund" and "money back" alike, even though they share no letters. In lesson 10 you'll build a search tool on this idea: finding text by what it means, not by its exact words.
 
 ### 4. Attention, and *Attention Is All You Need*
 
