@@ -33,6 +33,14 @@ style: |
   .fig.photo { padding: 10px 10px 12px; }
   .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
   .fig small { font-size: 14px; color: #555; }
+  .tokrow { margin: 0 0 12px; }
+  .toklabel { font-size: 21px; margin-bottom: 4px; }
+  .toklabel b { background: var(--toner); color: #fff; padding: 0 8px; margin-left: 8px; font-size: 18px; }
+  .toks { display: flex; flex-wrap: wrap; gap: 5px; }
+  .toks span { font-family: monospace; font-size: 23px; font-weight: 700; padding: 1px 9px; border: 2.5px solid var(--toner); background: var(--sky); white-space: pre; }
+  .toks span:nth-child(4n+2) { background: var(--hl); }
+  .toks span:nth-child(4n+3) { background: var(--peach); }
+  .toks span:nth-child(4n) { background: #fff; }
   .chips { display: flex; gap: 12px; margin: 6px 0 14px; }
   .chips span { font-family: monospace; font-weight: 700; padding: 2px 16px; border: 3px solid var(--toner); background: var(--sky); box-shadow: 4px 4px 0 var(--toner); }
   .chips span:nth-child(2) { background: var(--hl); }
@@ -209,12 +217,12 @@ Do it for 3 sentence starts. Where did your guess rank?
 
 The model chops text into pieces called **tokens**.
 
-| Text | Tokens |
-|---|---|
-| strawberry | 3: `str` `aw` `berry` |
-| Revenue grew 12.5% to $3,450,000 in Q3. | 23 (7 words) |
-| El cliente quiere un reembolso. | 9 |
-| The best way to start a small business is to | 10 (10 words) |
+<div class="tokrow fade" style="--d:0.8"><div class="toklabel">strawberry <b>3 tokens</b>, 1 word</div><div class="toks"><span>str</span><span>aw</span><span>berry</span></div></div>
+<div class="tokrow fade" style="--d:1.3"><div class="toklabel">Revenue grew 12.5% to $3,450,000 in Q3. <b>23 tokens</b>, 7 words</div><div class="toks"><span>Revenue</span><span>·grew</span><span>·</span><span>1</span><span>2</span><span>.</span><span>5</span><span>%</span><span>·to</span><span>·$</span><span>3</span><span>,</span><span>4</span><span>5</span><span>0</span><span>,</span><span>0</span><span>0</span><span>0</span><span>·in</span><span>·Q</span><span>3</span><span>.</span></div></div>
+<div class="tokrow fade" style="--d:1.8"><div class="toklabel">El cliente quiere un reembolso. <b>9 tokens</b>, 5 words</div><div class="toks"><span>El</span><span>·cliente</span><span>·quiere</span><span>·un</span><span>·re</span><span>emb</span><span>ol</span><span>so</span><span>.</span></div></div>
+<div class="tokrow fade" style="--d:2.3"><div class="toklabel">The best way to start a small business is to <b>10 tokens</b>, 10 words</div><div class="toks"><span>The</span><span>·best</span><span>·way</span><span>·to</span><span>·start</span><span>·a</span><span>·small</span><span>·business</span><span>·is</span><span>·to</span></div></div>
+
+<p class="small">A dot (·) marks a space at the start of a piece. Real splits from the explorer's model.</p>
 
 ---
 
