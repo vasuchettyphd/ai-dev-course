@@ -128,3 +128,12 @@ section.sky { --paper: var(--sky); }
   li[data-marpit-fragment] { transition: opacity .2s, scale .3s cubic-bezier(.3,1.5,.5,1); }
   li[data-bespoke-marp-fragment=inactive] { visibility: visible !important; opacity: 0; scale: 1.4; }
 }
+
+/* A slide with a video clip on the right: <!-- _class: lead clip --> plus an iframe.clip-frame */
+section.clip { padding-right: 500px; }
+section.clip .clip-frame {
+  position: absolute; right: 70px; top: 28px; width: 400px; height: 664px;
+  border: 3px solid var(--toner); background: #fff; rotate: 1.2deg;
+  box-shadow: 8px 8px 0 var(--toner);
+}
+@media print { section.clip .clip-frame { display: none; } section.clip { padding-right: 70px; } }

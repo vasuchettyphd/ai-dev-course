@@ -19,6 +19,21 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Someone who **understands AI** will.
+
+Like the people who learned computers, then Microsoft Office, before everyone else did.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
+
+---
+
 <!-- _class: why big -->
 
 ## Why it matters for your venture
