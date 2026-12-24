@@ -14,6 +14,11 @@ PROMPTS = [
     "The capital of France is",
     "Two plus two equals",
     "Once upon a time, there was a",
+    "Roses are red, violets are",
+    "The first president of the United States was",
+    "The opposite of hot is",
+    "To get a refund, the customer must",
+    "The winner of the 2030 World Cup was",
 ]
 TOKEN_TEXTS = [
     "The best way to start a small business is to",

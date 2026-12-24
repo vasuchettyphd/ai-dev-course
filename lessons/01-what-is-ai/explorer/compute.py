@@ -7,6 +7,10 @@ Versions used for the committed data.json (CPU build, Python 3.14; the
 originally pinned torch 2.5.1 / transformers 4.46.3 have no Python 3.14 wheels):
     torch 2.14.1+cpu, transformers 5.19.0, tokenizers 0.23.3
 
+The last five PROMPTS were added on 2026-12-24 and scored on their own with
+torch 2.16.0+cpu at the same model revision; the first six re-scored within
+0.00003 of the committed numbers, which were left as they were.
+
 The output (data.json) is committed. Students never run this script; the page
 only reads data.json. Nothing in data.json is typed or edited by hand.
 """
@@ -29,6 +33,11 @@ PROMPTS = [
     "The capital of France is",
     "Two plus two equals",
     "Once upon a time, there was a",
+    "Roses are red, violets are",
+    "The first president of the United States was",
+    "The opposite of hot is",
+    "To get a refund, the customer must",
+    "The winner of the 2030 World Cup was",
 ]
 TOKEN_TEXTS = [
     "The best way to start a small business is to",

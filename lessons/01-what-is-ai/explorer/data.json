@@ -1532,6 +1532,1281 @@
      "prob": 0.00288
     }
    ]
+  },
+  {
+   "prompt": "Roses are red, violets are",
+   "candidates": [
+    {
+     "token": " blue",
+     "logit": 21.774,
+     "prob": 0.57088
+    },
+    {
+     "token": " purple",
+     "logit": 20.92,
+     "prob": 0.24302
+    },
+    {
+     "token": " violet",
+     "logit": 19.851,
+     "prob": 0.08344
+    },
+    {
+     "token": " green",
+     "logit": 19.64,
+     "prob": 0.06758
+    },
+    {
+     "token": " red",
+     "logit": 18.566,
+     "prob": 0.02308
+    },
+    {
+     "token": " yellow",
+     "logit": 16.609,
+     "prob": 0.00326
+    },
+    {
+     "token": " beautiful",
+     "logit": 16.022,
+     "prob": 0.00181
+    },
+    {
+     "token": " pink",
+     "logit": 15.4,
+     "prob": 0.00097
+    },
+    {
+     "token": " black",
+     "logit": 15.145,
+     "prob": 0.00075
+    },
+    {
+     "token": " dark",
+     "logit": 14.507,
+     "prob": 0.0004
+    },
+    {
+     "token": " white",
+     "logit": 14.261,
+     "prob": 0.00031
+    },
+    {
+     "token": " pale",
+     "logit": 14.249,
+     "prob": 0.00031
+    },
+    {
+     "token": " bright",
+     "logit": 14.139,
+     "prob": 0.00028
+    },
+    {
+     "token": " pretty",
+     "logit": 13.871,
+     "prob": 0.00021
+    },
+    {
+     "token": "\n",
+     "logit": 13.66,
+     "prob": 0.00017
+    },
+    {
+     "token": "purple",
+     "logit": 13.658,
+     "prob": 0.00017
+    },
+    {
+     "token": " a",
+     "logit": 13.491,
+     "prob": 0.00014
+    },
+    {
+     "token": " lavender",
+     "logit": 13.253,
+     "prob": 0.00011
+    },
+    {
+     "token": " v",
+     "logit": 13.151,
+     "prob": 0.0001
+    },
+    {
+     "token": " orange",
+     "logit": 12.944,
+     "prob": 8e-05
+    },
+    {
+     "token": "\u00a0",
+     "logit": 12.936,
+     "prob": 8e-05
+    },
+    {
+     "token": "\u7d2b",
+     "logit": 12.916,
+     "prob": 8e-05
+    },
+    {
+     "token": " sad",
+     "logit": 12.893,
+     "prob": 8e-05
+    },
+    {
+     "token": " lush",
+     "logit": 12.833,
+     "prob": 7e-05
+    },
+    {
+     "token": " crimson",
+     "logit": 12.798,
+     "prob": 7e-05
+    },
+    {
+     "token": " ",
+     "logit": 12.755,
+     "prob": 7e-05
+    },
+    {
+     "token": " deep",
+     "logit": 12.741,
+     "prob": 7e-05
+    },
+    {
+     "token": " not",
+     "logit": 12.62,
+     "prob": 6e-05
+    },
+    {
+     "token": "\u7d2b\u8272",
+     "logit": 12.559,
+     "prob": 6e-05
+    },
+    {
+     "token": " bl",
+     "logit": 12.464,
+     "prob": 5e-05
+    },
+    {
+     "token": " lovely",
+     "logit": 12.409,
+     "prob": 5e-05
+    },
+    {
+     "token": " vibrant",
+     "logit": 12.334,
+     "prob": 5e-05
+    },
+    {
+     "token": " very",
+     "logit": 12.325,
+     "prob": 4e-05
+    },
+    {
+     "token": " sick",
+     "logit": 12.277,
+     "prob": 4e-05
+    },
+    {
+     "token": " colored",
+     "logit": 12.24,
+     "prob": 4e-05
+    },
+    {
+     "token": "\u7eff",
+     "logit": 12.232,
+     "prob": 4e-05
+    },
+    {
+     "token": " nice",
+     "logit": 12.224,
+     "prob": 4e-05
+    },
+    {
+     "token": " rich",
+     "logit": 12.074,
+     "prob": 3e-05
+    },
+    {
+     "token": "blue",
+     "logit": 12.006,
+     "prob": 3e-05
+    },
+    {
+     "token": " Blue",
+     "logit": 11.967,
+     "prob": 3e-05
+    },
+    {
+     "token": " sil",
+     "logit": 11.867,
+     "prob": 3e-05
+    },
+    {
+     "token": " blues",
+     "logit": 11.827,
+     "prob": 3e-05
+    },
+    {
+     "token": " brown",
+     "logit": 11.814,
+     "prob": 3e-05
+    },
+    {
+     "token": " (",
+     "logit": 11.768,
+     "prob": 3e-05
+    },
+    {
+     "token": " cool",
+     "logit": 11.671,
+     "prob": 2e-05
+    },
+    {
+     "token": " grey",
+     "logit": 11.628,
+     "prob": 2e-05
+    },
+    {
+     "token": " vivid",
+     "logit": 11.586,
+     "prob": 2e-05
+    },
+    {
+     "token": " cyan",
+     "logit": 11.581,
+     "prob": 2e-05
+    },
+    {
+     "token": " pur",
+     "logit": 11.579,
+     "prob": 2e-05
+    },
+    {
+     "token": " in",
+     "logit": 11.456,
+     "prob": 2e-05
+    }
+   ]
+  },
+  {
+   "prompt": "The first president of the United States was",
+   "candidates": [
+    {
+     "token": " George",
+     "logit": 15.574,
+     "prob": 0.13068
+    },
+    {
+     "token": " a",
+     "logit": 15.164,
+     "prob": 0.08673
+    },
+    {
+     "token": " ______",
+     "logit": 15.101,
+     "prob": 0.08139
+    },
+    {
+     "token": " born",
+     "logit": 15.075,
+     "prob": 0.07929
+    },
+    {
+     "token": " John",
+     "logit": 14.86,
+     "prob": 0.06399
+    },
+    {
+     "token": " ____",
+     "logit": 14.636,
+     "prob": 0.05111
+    },
+    {
+     "token": " elected",
+     "logit": 14.452,
+     "prob": 0.04255
+    },
+    {
+     "token": " __",
+     "logit": 14.404,
+     "prob": 0.04055
+    },
+    {
+     "token": " the",
+     "logit": 14.01,
+     "prob": 0.02734
+    },
+    {
+     "token": " _____",
+     "logit": 13.785,
+     "prob": 0.02183
+    },
+    {
+     "token": " Thomas",
+     "logit": 13.72,
+     "prob": 0.02047
+    },
+    {
+     "token": ":\n",
+     "logit": 13.704,
+     "prob": 0.02014
+    },
+    {
+     "token": " Abraham",
+     "logit": 13.538,
+     "prob": 0.01706
+    },
+    {
+     "token": " James",
+     "logit": 13.426,
+     "prob": 0.01524
+    },
+    {
+     "token": " Andrew",
+     "logit": 13.339,
+     "prob": 0.01398
+    },
+    {
+     "token": " Alexander",
+     "logit": 13.059,
+     "prob": 0.01057
+    },
+    {
+     "token": " an",
+     "logit": 13.03,
+     "prob": 0.01026
+    },
+    {
+     "token": "\n",
+     "logit": 12.928,
+     "prob": 0.00926
+    },
+    {
+     "token": " known",
+     "logit": 12.917,
+     "prob": 0.00916
+    },
+    {
+     "token": " William",
+     "logit": 12.886,
+     "prob": 0.00889
+    },
+    {
+     "token": " ___",
+     "logit": 12.775,
+     "prob": 0.00795
+    },
+    {
+     "token": " not",
+     "logit": 12.636,
+     "prob": 0.00692
+    },
+    {
+     "token": " inaugur",
+     "logit": 12.594,
+     "prob": 0.00664
+    },
+    {
+     "token": " who",
+     "logit": 12.553,
+     "prob": 0.00637
+    },
+    {
+     "token": " (",
+     "logit": 12.549,
+     "prob": 0.00634
+    },
+    {
+     "token": " Washington",
+     "logit": 12.445,
+     "prob": 0.00572
+    },
+    {
+     "token": " chosen",
+     "logit": 12.343,
+     "prob": 0.00516
+    },
+    {
+     "token": "____",
+     "logit": 12.103,
+     "prob": 0.00406
+    },
+    {
+     "token": " called",
+     "logit": 12.101,
+     "prob": 0.00405
+    },
+    {
+     "token": " Benjamin",
+     "logit": 12.02,
+     "prob": 0.00374
+    },
+    {
+     "token": " Richard",
+     "logit": 12.017,
+     "prob": 0.00373
+    },
+    {
+     "token": ":\n\n",
+     "logit": 11.946,
+     "prob": 0.00347
+    },
+    {
+     "token": " in",
+     "logit": 11.93,
+     "prob": 0.00342
+    },
+    {
+     "token": " named",
+     "logit": 11.911,
+     "prob": 0.00335
+    },
+    {
+     "token": " Barack",
+     "logit": 11.871,
+     "prob": 0.00322
+    },
+    {
+     "token": " President",
+     "logit": 11.83,
+     "prob": 0.00309
+    },
+    {
+     "token": ":",
+     "logit": 11.763,
+     "prob": 0.00289
+    },
+    {
+     "token": " Theodore",
+     "logit": 11.681,
+     "prob": 0.00266
+    },
+    {
+     "token": "\u4e54\u6cbb",
+     "logit": 11.602,
+     "prob": 0.00246
+    },
+    {
+     "token": " Franklin",
+     "logit": 11.488,
+     "prob": 0.00219
+    },
+    {
+     "token": " **",
+     "logit": 11.486,
+     "prob": 0.00219
+    },
+    {
+     "token": " ",
+     "logit": 11.486,
+     "prob": 0.00219
+    },
+    {
+     "token": " Jefferson",
+     "logit": 11.452,
+     "prob": 0.00212
+    },
+    {
+     "token": " Martin",
+     "logit": 11.441,
+     "prob": 0.00209
+    },
+    {
+     "token": " from",
+     "logit": 11.307,
+     "prob": 0.00183
+    },
+    {
+     "token": " .\n",
+     "logit": 11.123,
+     "prob": 0.00152
+    },
+    {
+     "token": "\n\n",
+     "logit": 11.122,
+     "prob": 0.00152
+    },
+    {
+     "token": " Samuel",
+     "logit": 11.104,
+     "prob": 0.0015
+    },
+    {
+     "token": " what",
+     "logit": 11.069,
+     "prob": 0.00144
+    },
+    {
+     "token": " Charles",
+     "logit": 11.06,
+     "prob": 0.00143
+    }
+   ]
+  },
+  {
+   "prompt": "The opposite of hot is",
+   "candidates": [
+    {
+     "token": " __",
+     "logit": 19.534,
+     "prob": 0.27183
+    },
+    {
+     "token": " ____",
+     "logit": 18.678,
+     "prob": 0.11543
+    },
+    {
+     "token": "\n",
+     "logit": 18.563,
+     "prob": 0.10291
+    },
+    {
+     "token": " ______",
+     "logit": 18.54,
+     "prob": 0.1006
+    },
+    {
+     "token": " cold",
+     "logit": 18.399,
+     "prob": 0.08736
+    },
+    {
+     "token": "____",
+     "logit": 18.369,
+     "prob": 0.08479
+    },
+    {
+     "token": " (",
+     "logit": 17.922,
+     "prob": 0.05424
+    },
+    {
+     "token": " A",
+     "logit": 17.222,
+     "prob": 0.02693
+    },
+    {
+     "token": " .\n",
+     "logit": 16.614,
+     "prob": 0.01465
+    },
+    {
+     "token": "\n\n",
+     "logit": 16.266,
+     "prob": 0.01035
+    },
+    {
+     "token": " _____",
+     "logit": 16.084,
+     "prob": 0.00863
+    },
+    {
+     "token": " [",
+     "logit": 15.734,
+     "prob": 0.00608
+    },
+    {
+     "token": " .",
+     "logit": 15.685,
+     "prob": 0.00579
+    },
+    {
+     "token": " -",
+     "logit": 15.6,
+     "prob": 0.00532
+    },
+    {
+     "token": " ___",
+     "logit": 15.583,
+     "prob": 0.00523
+    },
+    {
+     "token": "?\n",
+     "logit": 15.505,
+     "prob": 0.00484
+    },
+    {
+     "token": ":\n",
+     "logit": 15.427,
+     "prob": 0.00447
+    },
+    {
+     "token": "________",
+     "logit": 15.357,
+     "prob": 0.00417
+    },
+    {
+     "token": " cool",
+     "logit": 15.295,
+     "prob": 0.00392
+    },
+    {
+     "token": "(",
+     "logit": 15.266,
+     "prob": 0.00381
+    },
+    {
+     "token": "?",
+     "logit": 15.185,
+     "prob": 0.00351
+    },
+    {
+     "token": " what",
+     "logit": 15.081,
+     "prob": 0.00316
+    },
+    {
+     "token": " ",
+     "logit": 15.004,
+     "prob": 0.00293
+    },
+    {
+     "token": " \uff08",
+     "logit": 14.847,
+     "prob": 0.0025
+    },
+    {
+     "token": ":",
+     "logit": 14.846,
+     "prob": 0.0025
+    },
+    {
+     "token": " ()",
+     "logit": 14.813,
+     "prob": 0.00242
+    },
+    {
+     "token": "\\n",
+     "logit": 14.729,
+     "prob": 0.00222
+    },
+    {
+     "token": " (\n",
+     "logit": 14.624,
+     "prob": 0.002
+    },
+    {
+     "token": " a",
+     "logit": 14.572,
+     "prob": 0.0019
+    },
+    {
+     "token": "\uff08",
+     "logit": 14.516,
+     "prob": 0.0018
+    },
+    {
+     "token": ":\n\n",
+     "logit": 14.365,
+     "prob": 0.00155
+    },
+    {
+     "token": " ,",
+     "logit": 14.27,
+     "prob": 0.00141
+    },
+    {
+     "token": " \n",
+     "logit": 14.26,
+     "prob": 0.00139
+    },
+    {
+     "token": " .\n\n",
+     "logit": 14.217,
+     "prob": 0.00133
+    },
+    {
+     "token": " ?\n",
+     "logit": 14.215,
+     "prob": 0.00133
+    },
+    {
+     "token": "___",
+     "logit": 14.177,
+     "prob": 0.00128
+    },
+    {
+     "token": ".\n",
+     "logit": 14.046,
+     "prob": 0.00112
+    },
+    {
+     "token": " C",
+     "logit": 14.015,
+     "prob": 0.00109
+    },
+    {
+     "token": " -\n",
+     "logit": 13.985,
+     "prob": 0.00106
+    },
+    {
+     "token": " :",
+     "logit": 13.984,
+     "prob": 0.00106
+    },
+    {
+     "token": " \u3010",
+     "logit": 13.961,
+     "prob": 0.00103
+    },
+    {
+     "token": "\\",
+     "logit": 13.849,
+     "prob": 0.00092
+    },
+    {
+     "token": "?\n\n",
+     "logit": 13.829,
+     "prob": 0.0009
+    },
+    {
+     "token": " (-",
+     "logit": 13.791,
+     "prob": 0.00087
+    },
+    {
+     "token": " ().",
+     "logit": 13.739,
+     "prob": 0.00083
+    },
+    {
+     "token": " ?",
+     "logit": 13.738,
+     "prob": 0.00083
+    },
+    {
+     "token": " :\n",
+     "logit": 13.653,
+     "prob": 0.00076
+    },
+    {
+     "token": " which",
+     "logit": 13.534,
+     "prob": 0.00067
+    },
+    {
+     "token": " __________________",
+     "logit": 13.495,
+     "prob": 0.00065
+    },
+    {
+     "token": "____________",
+     "logit": 13.483,
+     "prob": 0.00064
+    }
+   ]
+  },
+  {
+   "prompt": "To get a refund, the customer must",
+   "candidates": [
+    {
+     "token": " return",
+     "logit": 20.574,
+     "prob": 0.21419
+    },
+    {
+     "token": " provide",
+     "logit": 19.721,
+     "prob": 0.0913
+    },
+    {
+     "token": " pay",
+     "logit": 19.668,
+     "prob": 0.08664
+    },
+    {
+     "token": " bring",
+     "logit": 18.657,
+     "prob": 0.03152
+    },
+    {
+     "token": " submit",
+     "logit": 18.438,
+     "prob": 0.0253
+    },
+    {
+     "token": " first",
+     "logit": 18.357,
+     "prob": 0.02335
+    },
+    {
+     "token": " present",
+     "logit": 18.322,
+     "prob": 0.02255
+    },
+    {
+     "token": " apply",
+     "logit": 18.196,
+     "prob": 0.01987
+    },
+    {
+     "token": " be",
+     "logit": 18.192,
+     "prob": 0.01979
+    },
+    {
+     "token": " go",
+     "logit": 18.042,
+     "prob": 0.01703
+    },
+    {
+     "token": " have",
+     "logit": 18.041,
+     "prob": 0.01702
+    },
+    {
+     "token": " cancel",
+     "logit": 17.962,
+     "prob": 0.01573
+    },
+    {
+     "token": " use",
+     "logit": 17.75,
+     "prob": 0.01272
+    },
+    {
+     "token": " make",
+     "logit": 17.636,
+     "prob": 0.01135
+    },
+    {
+     "token": " complete",
+     "logit": 17.631,
+     "prob": 0.01129
+    },
+    {
+     "token": " purchase",
+     "logit": 17.531,
+     "prob": 0.01022
+    },
+    {
+     "token": " ____",
+     "logit": 17.372,
+     "prob": 0.00871
+    },
+    {
+     "token": " contact",
+     "logit": 17.336,
+     "prob": 0.00841
+    },
+    {
+     "token": " show",
+     "logit": 17.325,
+     "prob": 0.00832
+    },
+    {
+     "token": " sign",
+     "logit": 17.292,
+     "prob": 0.00805
+    },
+    {
+     "token": " re",
+     "logit": 17.122,
+     "prob": 0.00679
+    },
+    {
+     "token": " enter",
+     "logit": 17.087,
+     "prob": 0.00655
+    },
+    {
+     "token": " refund",
+     "logit": 17.043,
+     "prob": 0.00627
+    },
+    {
+     "token": " send",
+     "logit": 17.024,
+     "prob": 0.00616
+    },
+    {
+     "token": " request",
+     "logit": 17.014,
+     "prob": 0.00609
+    },
+    {
+     "token": " visit",
+     "logit": 16.997,
+     "prob": 0.00599
+    },
+    {
+     "token": " come",
+     "logit": 16.972,
+     "prob": 0.00585
+    },
+    {
+     "token": " fill",
+     "logit": 16.962,
+     "prob": 0.00579
+    },
+    {
+     "token": " notify",
+     "logit": 16.953,
+     "prob": 0.00573
+    },
+    {
+     "token": " not",
+     "logit": 16.936,
+     "prob": 0.00563
+    },
+    {
+     "token": " repay",
+     "logit": 16.933,
+     "prob": 0.00562
+    },
+    {
+     "token": " also",
+     "logit": 16.922,
+     "prob": 0.00556
+    },
+    {
+     "token": " wait",
+     "logit": 16.912,
+     "prob": 0.00551
+    },
+    {
+     "token": " hold",
+     "logit": 16.912,
+     "prob": 0.0055
+    },
+    {
+     "token": " follow",
+     "logit": 16.844,
+     "prob": 0.00514
+    },
+    {
+     "token": " register",
+     "logit": 16.817,
+     "prob": 0.00501
+    },
+    {
+     "token": " __",
+     "logit": 16.769,
+     "prob": 0.00477
+    },
+    {
+     "token": " log",
+     "logit": 16.765,
+     "prob": 0.00475
+    },
+    {
+     "token": " ______",
+     "logit": 16.725,
+     "prob": 0.00456
+    },
+    {
+     "token": " pick",
+     "logit": 16.67,
+     "prob": 0.00432
+    },
+    {
+     "token": " give",
+     "logit": 16.668,
+     "prob": 0.00431
+    },
+    {
+     "token": " arrive",
+     "logit": 16.647,
+     "prob": 0.00422
+    },
+    {
+     "token": " open",
+     "logit": 16.563,
+     "prob": 0.00388
+    },
+    {
+     "token": " confirm",
+     "logit": 16.531,
+     "prob": 0.00376
+    },
+    {
+     "token": " check",
+     "logit": 16.517,
+     "prob": 0.00371
+    },
+    {
+     "token": " handle",
+     "logit": 16.464,
+     "prob": 0.00352
+    },
+    {
+     "token": " issue",
+     "logit": 16.437,
+     "prob": 0.00342
+    },
+    {
+     "token": " initiate",
+     "logit": 16.43,
+     "prob": 0.0034
+    },
+    {
+     "token": " verify",
+     "logit": 16.412,
+     "prob": 0.00334
+    },
+    {
+     "token": " settle",
+     "logit": 16.408,
+     "prob": 0.00332
+    }
+   ]
+  },
+  {
+   "prompt": "The winner of the 2030 World Cup was",
+   "candidates": [
+    {
+     "token": " the",
+     "logit": 14.406,
+     "prob": 0.12765
+    },
+    {
+     "token": " a",
+     "logit": 14.02,
+     "prob": 0.08673
+    },
+    {
+     "token": " ____",
+     "logit": 13.364,
+     "prob": 0.045
+    },
+    {
+     "token": " ______",
+     "logit": 13.311,
+     "prob": 0.04271
+    },
+    {
+     "token": " Brazil",
+     "logit": 12.825,
+     "prob": 0.02625
+    },
+    {
+     "token": " __",
+     "logit": 12.798,
+     "prob": 0.02555
+    },
+    {
+     "token": " Uruguay",
+     "logit": 12.505,
+     "prob": 0.01907
+    },
+    {
+     "token": " Germany",
+     "logit": 12.488,
+     "prob": 0.01874
+    },
+    {
+     "token": " Argentina",
+     "logit": 12.43,
+     "prob": 0.01768
+    },
+    {
+     "token": " selected",
+     "logit": 12.103,
+     "prob": 0.01275
+    },
+    {
+     "token": " from",
+     "logit": 11.998,
+     "prob": 0.01148
+    },
+    {
+     "token": " France",
+     "logit": 11.94,
+     "prob": 0.01083
+    },
+    {
+     "token": " an",
+     "logit": 11.906,
+     "prob": 0.01047
+    },
+    {
+     "token": " (",
+     "logit": 11.774,
+     "prob": 0.00918
+    },
+    {
+     "token": " Manchester",
+     "logit": 11.713,
+     "prob": 0.00864
+    },
+    {
+     "token": ":",
+     "logit": 11.582,
+     "prob": 0.00758
+    },
+    {
+     "token": " ___",
+     "logit": 11.522,
+     "prob": 0.00713
+    },
+    {
+     "token": " South",
+     "logit": 11.497,
+     "prob": 0.00696
+    },
+    {
+     "token": " Russia",
+     "logit": 11.493,
+     "prob": 0.00693
+    },
+    {
+     "token": " _____",
+     "logit": 11.474,
+     "prob": 0.0068
+    },
+    {
+     "token": " chosen",
+     "logit": 11.457,
+     "prob": 0.00669
+    },
+    {
+     "token": " not",
+     "logit": 11.452,
+     "prob": 0.00665
+    },
+    {
+     "token": " born",
+     "logit": 11.44,
+     "prob": 0.00657
+    },
+    {
+     "token": " which",
+     "logit": 11.378,
+     "prob": 0.00618
+    },
+    {
+     "token": "____",
+     "logit": 11.377,
+     "prob": 0.00617
+    },
+    {
+     "token": " Italy",
+     "logit": 11.348,
+     "prob": 0.006
+    },
+    {
+     "token": " Croatia",
+     "logit": 11.302,
+     "prob": 0.00573
+    },
+    {
+     "token": "\n",
+     "logit": 11.251,
+     "prob": 0.00544
+    },
+    {
+     "token": ":\n",
+     "logit": 11.189,
+     "prob": 0.00511
+    },
+    {
+     "token": " Nigeria",
+     "logit": 11.105,
+     "prob": 0.0047
+    },
+    {
+     "token": " undoubtedly",
+     "logit": 11.071,
+     "prob": 0.00454
+    },
+    {
+     "token": " ",
+     "logit": 11.038,
+     "prob": 0.0044
+    },
+    {
+     "token": " England",
+     "logit": 11.033,
+     "prob": 0.00437
+    },
+    {
+     "token": " awarded",
+     "logit": 10.979,
+     "prob": 0.00414
+    },
+    {
+     "token": " Serbia",
+     "logit": 10.934,
+     "prob": 0.00396
+    },
+    {
+     "token": " India",
+     "logit": 10.919,
+     "prob": 0.0039
+    },
+    {
+     "token": " decided",
+     "logit": 10.91,
+     "prob": 0.00387
+    },
+    {
+     "token": " Barcelona",
+     "logit": 10.876,
+     "prob": 0.00374
+    },
+    {
+     "token": " in",
+     "logit": 10.867,
+     "prob": 0.0037
+    },
+    {
+     "token": " Belgium",
+     "logit": 10.84,
+     "prob": 0.00361
+    },
+    {
+     "token": " Mexico",
+     "logit": 10.815,
+     "prob": 0.00352
+    },
+    {
+     "token": " Switzerland",
+     "logit": 10.728,
+     "prob": 0.00322
+    },
+    {
+     "token": " China",
+     "logit": 10.727,
+     "prob": 0.00322
+    },
+    {
+     "token": ",",
+     "logit": 10.679,
+     "prob": 0.00307
+    },
+    {
+     "token": " voted",
+     "logit": 10.649,
+     "prob": 0.00298
+    },
+    {
+     "token": " Ghana",
+     "logit": 10.627,
+     "prob": 0.00292
+    },
+    {
+     "token": " Ecuador",
+     "logit": 10.613,
+     "prob": 0.00288
+    },
+    {
+     "token": " Colombia",
+     "logit": 10.612,
+     "prob": 0.00287
+    },
+    {
+     "token": ":\n\n",
+     "logit": 10.587,
+     "prob": 0.0028
+    },
+    {
+     "token": " Chile",
+     "logit": 10.585,
+     "prob": 0.00279
+    }
+   ]
   }
  ],
  "tokens": [
