@@ -30,7 +30,9 @@ Keep the explorer open in one tab and this README in another. Each step below is
 
 ### 1. AI as next-word prediction
 
-A language model does one job: given some text, it scores every possible next piece of text. That's it. When a chatbot writes you a paragraph, it is doing this job over and over, adding one piece at a time.
+A language model does one job: given some text, it scores every possible next piece of text. That's it. To write a paragraph, it does this job over and over, adding one piece at a time.
+
+A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has not had that extra training: it only carries on text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
 
 The scores are probabilities. A probability is "how likely, out of 100 tries". If a weather forecast says 30% chance of rain, it means that on 100 days like today, about 30 would be rainy. When the model gives a word 6.4%, it means: in 100 tries at this sentence, about 6 would continue with that word.
 

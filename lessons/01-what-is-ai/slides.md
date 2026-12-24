@@ -137,9 +137,22 @@ Given some text, it scores every possible next piece.
 | The capital of France is | Paris [31.6%], then a blank line `______` [11.5%] |
 | Two plus two equals | four [22.7%], three [10.9%], five [6.0%] |
 
-A chatbot does this over and over, one piece at a time.
+To write a paragraph, it does this over and over, one piece at a time.
 
 <p class="small">Real numbers from Qwen2.5-0.5B at temperature 1.0.</p>
+
+---
+
+<!-- _class: sky -->
+
+## A language model is not yet a chatbot
+
+- **Language model:** trained to carry on any text. The explorer's model is one of these.
+- **Chatbot** (ChatGPT, Claude): the same kind of model, trained further on questions paired with good answers
+  - So it answers you, instead of just carrying on your sentence
+- Both still write one piece at a time
+
+**Not every model predicts the next word.** Some learn by **masking**: hide a word in the middle of a sentence and guess it. Those are built for searching and sorting text, not for writing.
 
 ---
 
