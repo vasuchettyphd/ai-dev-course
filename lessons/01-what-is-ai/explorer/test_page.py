@@ -18,6 +18,7 @@ class Page(unittest.TestCase):
 
     def test_no_network(self):
         page = re.sub(r'<script id="data" type="application/json">.*?</script>', "", HTML, flags=re.S)
+        page = re.sub(r'<script id="merges" type="application/octet-stream">.*?</script>', "", page, flags=re.S)
         for pattern in (r"https?://", r"\bfetch\(", r"XMLHttpRequest", r"<link[^>]+href=", r"<script[^>]+src="):
             self.assertIsNone(re.search(pattern, page), pattern)
 

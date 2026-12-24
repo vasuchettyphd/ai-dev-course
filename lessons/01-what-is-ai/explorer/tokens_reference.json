@@ -1,0 +1,577 @@
+[
+ {
+  "text": "Hello, world!",
+  "pieces": [
+   "Hello",
+   ",",
+   " world",
+   "!"
+  ]
+ },
+ {
+  "text": "My name is Vasu Chetty.",
+  "pieces": [
+   "My",
+   " name",
+   " is",
+   " Vas",
+   "u",
+   " Ch",
+   "etty",
+   "."
+  ]
+ },
+ {
+  "text": "Utah Valley University",
+  "pieces": [
+   "Ut",
+   "ah",
+   " Valley",
+   " University"
+  ]
+ },
+ {
+  "text": "$1,299.99 per month",
+  "pieces": [
+   "$",
+   "1",
+   ",",
+   "2",
+   "9",
+   "9",
+   ".",
+   "9",
+   "9",
+   " per",
+   " month"
+  ]
+ },
+ {
+  "text": "I can't, won't, shouldn't; they're here. IT'S MINE, YOU'LL SEE",
+  "pieces": [
+   "I",
+   " can",
+   "'t",
+   ",",
+   " won",
+   "'t",
+   ",",
+   " shouldn",
+   "'t",
+   ";",
+   " they",
+   "'re",
+   " here",
+   ".",
+   " IT",
+   "'S",
+   " M",
+   "INE",
+   ",",
+   " YOU",
+   "'",
+   "LL",
+   " SEE"
+  ]
+ },
+ {
+  "text": "supercalifragilisticexpialidocious",
+  "pieces": [
+   "sup",
+   "erc",
+   "al",
+   "if",
+   "rag",
+   "il",
+   "istic",
+   "exp",
+   "ial",
+   "id",
+   "ocious"
+  ]
+ },
+ {
+  "text": "na\u00efve caf\u00e9 r\u00e9sum\u00e9 jalape\u00f1o",
+  "pieces": [
+   "na",
+   "\u00ef",
+   "ve",
+   " caf\u00e9",
+   " r\u00e9",
+   "sum",
+   "\u00e9",
+   " jal",
+   "ape",
+   "\u00f1o"
+  ]
+ },
+ {
+  "text": "\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8\u3067\u3059",
+  "pieces": [
+   "\u65e5\u672c",
+   "\u8a9e",
+   "\u306e",
+   "\u30c6",
+   "\u30ad",
+   "\u30b9\u30c8",
+   "\u3067\u3059"
+  ]
+ },
+ {
+  "text": "\u041f\u0440\u0438\u0432\u0435\u0442, \u043a\u0430\u043a \u0434\u0435\u043b\u0430?",
+  "pieces": [
+   "\u041f\u0440",
+   "\u0438\u0432",
+   "\u0435\u0442",
+   ",",
+   " \u043a\u0430\u043a",
+   " \u0434\u0435\u043b\u0430",
+   "?"
+  ]
+ },
+ {
+  "text": "\u0645\u0631\u062d\u0628\u0627 \u0628\u0627\u0644\u0639\u0627\u0644\u0645",
+  "pieces": [
+   "\u0645\u0631",
+   "\u062d",
+   "\u0628\u0627",
+   " \u0628\u0627\u0644",
+   "\u0639\u0627\u0644\u0645"
+  ]
+ },
+ {
+  "text": "\ud83d\ude42 emoji \ud83d\ude80\ud83d\ude80 test \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67",
+  "pieces": [
+   "\ud83d\ude42",
+   " emoji",
+   " \ufffd",
+   "\ufffd",
+   "\ufffd",
+   "\ud83d\ude80",
+   " test",
+   " \ufffd",
+   "\ufffd",
+   "\ufffd",
+   "\ufffd",
+   "\ud83d\udc69",
+   "\ufffd",
+   "\ufffd",
+   "\ud83d\udc67"
+  ]
+ },
+ {
+  "text": "line one\nline two\n\nline four",
+  "pieces": [
+   "line",
+   " one",
+   "\n",
+   "line",
+   " two",
+   "\n\n",
+   "line",
+   " four"
+  ]
+ },
+ {
+  "text": "tabs\tand   multiple    spaces  ",
+  "pieces": [
+   "tabs",
+   "\tand",
+   "  ",
+   " multiple",
+   "   ",
+   " spaces",
+   "  "
+  ]
+ },
+ {
+  "text": "  leading and trailing  ",
+  "pieces": [
+   " ",
+   " leading",
+   " and",
+   " trailing",
+   "  "
+  ]
+ },
+ {
+  "text": "e=mc^2 and 3.14159 and 1/2 and 50%",
+  "pieces": [
+   "e",
+   "=",
+   "mc",
+   "^",
+   "2",
+   " and",
+   " ",
+   "3",
+   ".",
+   "1",
+   "4",
+   "1",
+   "5",
+   "9",
+   " and",
+   " ",
+   "1",
+   "/",
+   "2",
+   " and",
+   " ",
+   "5",
+   "0",
+   "%"
+  ]
+ },
+ {
+  "text": "https://www.example.com/path?query=1&x=y#frag",
+  "pieces": [
+   "https",
+   "://",
+   "www",
+   ".example",
+   ".com",
+   "/path",
+   "?",
+   "query",
+   "=",
+   "1",
+   "&",
+   "x",
+   "=y",
+   "#",
+   "frag"
+  ]
+ },
+ {
+  "text": "jane.doe@example.com",
+  "pieces": [
+   "j",
+   "ane",
+   ".d",
+   "oe",
+   "@example",
+   ".com"
+  ]
+ },
+ {
+  "text": "def f(x):\n    return x * 2  # double",
+  "pieces": [
+   "def",
+   " f",
+   "(x",
+   "):\n",
+   "   ",
+   " return",
+   " x",
+   " *",
+   " ",
+   "2",
+   " ",
+   " #",
+   " double"
+  ]
+ },
+ {
+  "text": "SELECT * FROM users WHERE id = 42;",
+  "pieces": [
+   "SELECT",
+   " *",
+   " FROM",
+   " users",
+   " WHERE",
+   " id",
+   " =",
+   " ",
+   "4",
+   "2",
+   ";"
+  ]
+ },
+ {
+  "text": "The quick brown fox jumps over the lazy dog.",
+  "pieces": [
+   "The",
+   " quick",
+   " brown",
+   " fox",
+   " jumps",
+   " over",
+   " the",
+   " lazy",
+   " dog",
+   "."
+  ]
+ },
+ {
+  "text": "AAAAAAAAAAAAAAAAAAAAAAAA",
+  "pieces": [
+   "AAAAAAAA",
+   "AAAAAAAA",
+   "AAAAAAAA"
+  ]
+ },
+ {
+  "text": "a",
+  "pieces": [
+   "a"
+  ]
+ },
+ {
+  "text": " ",
+  "pieces": [
+   " "
+  ]
+ },
+ {
+  "text": "",
+  "pieces": []
+ },
+ {
+  "text": "!!!???...",
+  "pieces": [
+   "!!!",
+   "???",
+   "..."
+  ]
+ },
+ {
+  "text": "McDonald's iPhone eBay LinkedIn",
+  "pieces": [
+   "Mc",
+   "Donald",
+   "'s",
+   " iPhone",
+   " eBay",
+   " LinkedIn"
+  ]
+ },
+ {
+  "text": "2026-12-24T17:30:00Z",
+  "pieces": [
+   "2",
+   "0",
+   "2",
+   "6",
+   "-",
+   "1",
+   "2",
+   "-",
+   "2",
+   "4",
+   "T",
+   "1",
+   "7",
+   ":",
+   "3",
+   "0",
+   ":",
+   "0",
+   "0",
+   "Z"
+  ]
+ },
+ {
+  "text": "\u00fcn\u00efc\u00f6d\u00e9 \u00c0\u00c9\u00ce\u00d5\u00dc \u00df \u00f8 \u00e5",
+  "pieces": [
+   "\u00fcn",
+   "\u00ef",
+   "c",
+   "\u00f6",
+   "d\u00e9",
+   " \u00c0",
+   "\u00c9",
+   "\u00ce",
+   "\u00d5",
+   "\u00dc",
+   " \ufffd",
+   "\ufffd",
+   " \u00f8",
+   " \u00e5"
+  ]
+ },
+ {
+  "text": "\ud55c\uad6d\uc5b4 \ud14d\uc2a4\ud2b8",
+  "pieces": [
+   "\ud55c",
+   "\uad6d",
+   "\uc5b4",
+   " \ufffd",
+   "\ufffd\ufffd",
+   "\uc2a4\ud2b8"
+  ]
+ },
+ {
+  "text": "x\u00b2 + y\u00b2 = z\u00b2 \u2260 \u221e \u2192 \u2190",
+  "pieces": [
+   "x",
+   "\u00b2",
+   " +",
+   " y",
+   "\u00b2",
+   " =",
+   " z",
+   "\u00b2",
+   " \u2260",
+   " \ufffd",
+   "\ufffd",
+   " \u2192",
+   " \u2190"
+  ]
+ },
+ {
+  "text": "\u201cSmart quotes\u201d and \u2018single\u2019 \u2014 dash \u2013 en",
+  "pieces": [
+   "\u201c",
+   "Smart",
+   " quotes",
+   "\u201d",
+   " and",
+   " \u2018",
+   "single",
+   "\u2019",
+   " \u2014",
+   " dash",
+   " \u2013",
+   " en"
+  ]
+ },
+ {
+  "text": "word\r\nwindows newline\r\n",
+  "pieces": [
+   "word",
+   "\r\n",
+   "windows",
+   " newline",
+   "\r\n"
+  ]
+ },
+ {
+  "text": "don\u2019t can\u2019t",
+  "pieces": [
+   "don",
+   "\u2019t",
+   " can",
+   "\u2019t"
+  ]
+ },
+ {
+  "text": "Penguin Random House",
+  "pieces": [
+   "P",
+   "enguin",
+   " Random",
+   " House"
+  ]
+ },
+ {
+  "text": "antidisestablishmentarianism is long",
+  "pieces": [
+   "ant",
+   "idis",
+   "establish",
+   "ment",
+   "arian",
+   "ism",
+   " is",
+   " long"
+  ]
+ },
+ {
+  "text": "ChatGPT Claude Gemini Llama Qwen",
+  "pieces": [
+   "Chat",
+   "G",
+   "PT",
+   " Claude",
+   " Gemini",
+   " L",
+   "lama",
+   " Q",
+   "wen"
+  ]
+ },
+ {
+  "text": "1234567890 12345 678 9",
+  "pieces": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9",
+   "0",
+   " ",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   " ",
+   "6",
+   "7",
+   "8",
+   " ",
+   "9"
+  ]
+ },
+ {
+  "text": "#hashtag @mention $TSLA 100%",
+  "pieces": [
+   "#",
+   "has",
+   "htag",
+   " @",
+   "mention",
+   " $",
+   "T",
+   "SL",
+   "A",
+   " ",
+   "1",
+   "0",
+   "0",
+   "%"
+  ]
+ },
+ {
+  "text": "C++ C# F# .NET node.js",
+  "pieces": [
+   "C",
+   "++",
+   " C",
+   "#",
+   " F",
+   "#",
+   " .",
+   "NET",
+   " node",
+   ".js"
+  ]
+ },
+ {
+  "text": "ok\n",
+  "pieces": [
+   "ok",
+   "\n"
+  ]
+ },
+ {
+  "text": "\n\n\n",
+  "pieces": [
+   "\n\n\n"
+  ]
+ },
+ {
+  "text": "end. \n next",
+  "pieces": [
+   "end",
+   ".",
+   " \n",
+   " next"
+  ]
+ }
+]

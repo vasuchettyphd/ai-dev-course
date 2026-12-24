@@ -243,9 +243,11 @@ The model chops text into pieces called **tokens**.
 
 Explorer, tab 2: "How it sees text"
 
-Find the most surprising token split.
+1. Type your **name**. How many tokens?
+2. Type a **price**, a date, an email address
+3. Try a sentence in **another language**
 
-A dot (`·`) marks a space at the start of a piece.
+Find the most surprising split. What takes the most tokens per word?
 
 ---
 

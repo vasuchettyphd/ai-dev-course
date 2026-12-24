@@ -75,7 +75,7 @@ Older models let you set this dial yourself. The newest ones lock it, as you'll 
 
 The model doesn't read letters or whole words. It first chops text into pieces called **tokens**. A common word is often one token. A rare word, a number or a name gets split into several.
 
-**Try it.** In section 2 of the explorer, "How the model sees text", look at each line. Each coloured chip is one token, and a dot (`·`) marks a space at the start of a piece. Find the split that surprises you most. Some to look for:
+**Try it.** In the second tab of the explorer, "How it sees text", type anything into the box: your name, a price, a sentence in another language. The page splits it the way the model does, as you type. Each coloured chip is one token, and a dot (`·`) marks a space at the start of a piece. Find the split that surprises you most. Some to type in:
 
 - "strawberry" becomes 3 tokens: `str`, `aw`, `berry`.
 - "Revenue grew 12.5% to $3,450,000 in Q3." is 7 words but 23 tokens, because every digit is its own token.

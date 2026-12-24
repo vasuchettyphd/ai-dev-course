@@ -23,6 +23,10 @@ section { background: var(--card); border: 3px solid var(--line); box-shadow: 8p
 label { font-weight: 600; }
 select, input[type=text], button { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; border-radius: 0; padding: .45rem .7rem; min-height: 2.75rem; }
 input[type=text] { width: 100%; max-width: 20rem; }
+textarea { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; padding: .5rem .7rem; width: 100%; display: block; margin: .3rem 0 .6rem; resize: vertical; }
+#tok-try button { min-height: 2.2rem; padding: .2rem .6rem; font-size: .95rem; }
+#tok-chips { margin-bottom: 1rem; }
+.chip.nl { opacity: .75; }
 select { max-width: 100%; -webkit-appearance: none; appearance: none; padding-right: 2.6rem; background: linear-gradient(45deg, transparent 50%, #1c2233 50%) calc(100% - 1.2rem) 50% / .42rem .42rem no-repeat, linear-gradient(135deg, #1c2233 50%, transparent 50%) calc(100% - .78rem) 50% / .42rem .42rem no-repeat, #fff; }
 button { cursor: pointer; }
 .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
@@ -114,7 +118,14 @@ footer { margin-top: 2rem; }
 
 <section id="tokens" role="tabpanel" aria-labelledby="h-tokens">
   <h2 id="h-tokens">2. How the model sees text</h2>
-  <p>Before a model reads anything, it chops the text into pieces called tokens. Each coloured chip below is one token. A dot (<span class="mono">&middot;</span>) marks a space at the start of a piece.</p>
+  <p>Before a model reads anything, it chops the text into pieces called tokens. Type anything in the box: your name, a price, a sentence in another language. Each coloured chip is one token. A dot (<span class="mono">&middot;</span>) marks a space at the start of a piece.</p>
+  <div id="tok-live" hidden>
+    <label for="tok-input">Your text</label>
+    <textarea id="tok-input" rows="3" spellcheck="false">Type your own text here.</textarea>
+    <div class="row" id="tok-try"><span class="muted">Or try one:</span></div>
+    <p class="status" id="tok-count" aria-live="polite"></p>
+    <div class="chips" id="tok-chips"></div>
+  </div>
   <div id="token-list"></div>
   <p class="callout">Models read tokens, not letters or words. That's why counting the r's in strawberry can trip them up.</p>
 </section>
@@ -162,6 +173,7 @@ footer { margin-top: 2rem; }
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="merges" type="application/octet-stream">__MERGES__</script>
 <script>
 // BEGIN softmax
 function softmax(logits, temperature) {
@@ -173,7 +185,65 @@ function softmax(logits, temperature) {
   return exps.map(function (x) { return x / total; });
 }
 // END softmax
-if (typeof module !== "undefined") module.exports = { softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, suitcaseLayers: suitcaseLayers };
+// ---- The model's own tokenizer, in the page: byte-level BPE with the model's merge list. ----
+var BYTE2U = (function () {
+  var bs = [], i, n = 0, m = {};
+  for (i = 33; i <= 126; i++) bs.push(i);
+  for (i = 161; i <= 172; i++) bs.push(i);
+  for (i = 174; i <= 255; i++) bs.push(i);
+  var cs = bs.slice();
+  for (i = 0; i < 256; i++) if (bs.indexOf(i) < 0) { bs.push(i); cs.push(256 + n); n++; }
+  bs.forEach(function (b, k) { m[b] = String.fromCharCode(cs[k]); });
+  return m;
+})();
+var U2BYTE = (function () { var m = {}, b; for (b in BYTE2U) m[BYTE2U[b]] = +b; return m; })();
+var PRETOK = /'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD]|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+/gu;
+function makeTokenizer(mergesText) {
+  var rank = new Map(), lines = mergesText.split("\n"), i, n = 0, cache = new Map();
+  for (i = 0; i < lines.length; i++) {
+    if (!lines[i] || lines[i].charAt(0) === "#" && lines[i].indexOf("version") > 0) continue;
+    rank.set(lines[i], n++);
+  }
+  var enc = new TextEncoder(), dec = new TextDecoder("utf-8");
+  function bpe(chunk) {
+    if (cache.has(chunk)) return cache.get(chunk);
+    var bytes = enc.encode(chunk), w = [], k;
+    for (k = 0; k < bytes.length; k++) w.push(BYTE2U[bytes[k]]);
+    while (w.length > 1) {
+      var best = Infinity, r;
+      for (k = 0; k < w.length - 1; k++) { r = rank.get(w[k] + " " + w[k + 1]); if (r !== undefined && r < best) best = r; }
+      if (best === Infinity) break;
+      var out = [];
+      for (k = 0; k < w.length; k++) {
+        if (k < w.length - 1 && rank.get(w[k] + " " + w[k + 1]) === best) { out.push(w[k] + w[k + 1]); k++; }
+        else out.push(w[k]);
+      }
+      w = out;
+    }
+    var pieces = w.map(function (s) {
+      var b = new Uint8Array(s.length), j;
+      for (j = 0; j < s.length; j++) b[j] = U2BYTE[s.charAt(j)];
+      return dec.decode(b);
+    });
+    if (cache.size < 5000) cache.set(chunk, pieces);
+    return pieces;
+  }
+  return function (text) {
+    var out = [], m, last = 0;
+    text = text.normalize("NFC");
+    PRETOK.lastIndex = 0;
+    while ((m = PRETOK.exec(text)) !== null) {
+      if (m.index > last) out = out.concat(bpe(text.slice(last, m.index)));
+      if (m[0] === "") { PRETOK.lastIndex++; continue; }
+      out = out.concat(bpe(m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out = out.concat(bpe(text.slice(last)));
+    return out;
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, suitcaseLayers: suitcaseLayers };
 
 // Show invisible characters so students can see them.
 function vis(tok) {
@@ -314,6 +384,38 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
 
   /* ---------- 2. tokens ---------- */
   var tl = $("token-list");
+  // Live tokenizer: unpack the model's merge list, then split whatever is typed.
+  function chipFor(p, i) {
+    var c = el("span", "chip tok c" + (i % 6), vis(p).replace(/\n/g, "\u21b5").replace(/\t/g, "\u21e5"));
+    if (/^[\s]+$/.test(p)) c.classList.add("nl");
+    return c;
+  }
+  function startLive(tokenize) {
+    var box = $("tok-input"), chips = $("tok-chips"), count = $("tok-count");
+    function render() {
+      var text = box.value, pieces = tokenize(text);
+      chips.textContent = "";
+      pieces.forEach(function (p, i) { chips.appendChild(chipFor(p, i)); });
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      count.textContent = pieces.length + (pieces.length === 1 ? " token, " : " tokens, ") + words + (words === 1 ? " word, " : " words, ") + text.length + (text.length === 1 ? " character" : " characters");
+    }
+    ["Contact me at jane.doe@example.com", "Strawberry STRAWBERRY strawberries", "antidisestablishmentarianism", "I can't believe it's not butter!", "$1,299.99 per month", "\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8"].forEach(function (t) {
+      var b = el("button", "", t); b.type = "button";
+      b.addEventListener("click", function () { box.value = t; render(); box.focus(); });
+      $("tok-try").appendChild(b);
+    });
+    box.addEventListener("input", render);
+    box.addEventListener("focus", function once() { if (box.value === "Type your own text here.") box.select(); box.removeEventListener("focus", once); });
+    $("tok-live").hidden = false; tl.hidden = true;
+    render();
+  }
+  try {
+    var bin = atob($("merges").textContent.trim()), buf = new Uint8Array(bin.length), bi;
+    for (bi = 0; bi < bin.length; bi++) buf[bi] = bin.charCodeAt(bi);
+    new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      .then(function (txt) { startLive(makeTokenizer(txt)); })
+      .catch(function () {});
+  } catch (e) { /* older browser: the ready-made examples below stay */ }
   DATA.tokens.forEach(function (t) {
     var row = el("div", "textrow");
     row.appendChild(el("div", "original", t.text));
