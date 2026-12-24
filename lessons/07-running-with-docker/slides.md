@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 7 - Running what you build
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 7: Running what you build
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Tested with Docker Engine 29.8.0 on Linux (WSL 2, Intel/AMD chip), not Docker Desktop, and the official python:3.12-slim image (Python 3.12.15), 12 October 2026. Also tested signed in on Windows (WSL 2) with Docker Desktop 4.97.0, 29 October 2026. Installing Docker Desktop, the Mac, Windows Home and GitHub are being tested.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ AI Development Course
 - What are containers? (Google Cloud, 4 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -371,6 +379,8 @@ Tidy up, optional, typed yourself: `docker image prune` deletes only unused left
 | `ls -a` shows `.env` or `.git` | Add it to `.dockerignore` with `**/`, build, check again |
 
 ---
+
+<!-- _class: sky -->
 
 <style scoped>section { font-size: 24px; } table { font-size: 19px; }</style>
 

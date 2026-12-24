@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 1 - What AI is
 style: |
@@ -9,11 +11,15 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 1: What AI is
 
 AI Development Course
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -25,6 +31,8 @@ Before you put AI into a product, you need to know what it does reliably and whe
 - 15 Times to use AI, and 5 Not to (Ethan Mollick, 8 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -253,6 +261,8 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 ---
 
+<!-- _class: sky -->
+
 ## Coming up: lessons 2-14
 
 | Lesson | Topic | Lesson | Topic |
@@ -266,6 +276,8 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 | 8 | Debugging, midterm check-in | | |
 
 ---
+
+<!-- _class: sky -->
 
 ## This lesson's assignment
 

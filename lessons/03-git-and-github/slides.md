@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 3 - Git and GitHub
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 3: Git and GitHub
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Installs and git steps tested with git 2.43.0 and gh 2.102.0 on Ubuntu Linux (in a container), 12 October 2026. Git steps and the <code>gh auth login</code> questions also tested on WSL 2 (Windows), 29 October 2026. Everything that needs a GitHub account, and every Mac step, is being tested on real Mac and Windows laptops.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ Git keeps every version you save, so a change that goes wrong can be undone. Tha
 - GitHub flow (GitHub Docs, 6 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -294,6 +302,8 @@ Your instructor accepts from the invitation email. **Don't make the repo public.
 
 ---
 
+<!-- _class: sky -->
+
 ## Assignment
 
 One document with:
@@ -310,6 +320,8 @@ One document with:
 | Reflection: a real branch situation, the risk, a safe undo | 3 |
 
 ---
+
+<!-- _class: sky -->
 
 ## Next lesson: Planning a project
 

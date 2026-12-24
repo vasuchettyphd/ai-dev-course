@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 8 - Debugging with AI
 style: |
@@ -8,6 +10,8 @@ style: |
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
 ---
+
+<!-- _class: lead -->
 
 # Lesson 8: Debugging with AI
 
@@ -19,6 +23,8 @@ Midterm check-in: the peer demo
 
 ---
 
+<!-- _class: why -->
+
 ## Why it matters for your venture
 
 Every product has bugs. Fixing them quickly and for good starts with a report anyone can repeat.
@@ -29,6 +35,8 @@ Every product has bugs. Fixing them quickly and for good starts with a report an
 - A debugging manifesto (Julia Evans, 4 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -317,6 +325,8 @@ The skill's own limit is **three**: "DON'T attempt Fix #4 without architectural 
 | It committed to `main` | Lesson 5's rescue |
 
 ---
+
+<!-- _class: sky -->
 
 <style scoped>section { font-size: 24px; } table { font-size: 19px; }</style>
 

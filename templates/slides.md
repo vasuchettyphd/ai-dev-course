@@ -1,14 +1,20 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson N - Title
 ---
+
+<!-- _class: lead -->
 
 # Lesson N: Title
 
 AI Development Course
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 

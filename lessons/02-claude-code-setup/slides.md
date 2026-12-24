@@ -1,5 +1,7 @@
 ---
 marp: true
+theme: course
+transition: drop
 paginate: true
 title: Lesson 2 - Setting up Claude Code
 style: |
@@ -9,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
 ---
 
+<!-- _class: lead -->
+
 # Lesson 2: Setting up Claude Code
 
 AI Development Course
@@ -16,6 +20,8 @@ AI Development Course
 <p class="small">Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 (except finishing sign-in) tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026. The Mac steps and the Windows steps that turn on WSL (3a-3d) are being tested on real laptops.</p>
 
 ---
+
+<!-- _class: why -->
 
 ## Why it matters for your venture
 
@@ -27,6 +33,8 @@ An AI agent can change files on your laptop. Knowing what you are approving is t
 - Living dangerously with Claude (Simon Willison, 6 min)
 
 ---
+
+<!-- _class: sky -->
 
 ## Today
 
@@ -249,6 +257,8 @@ Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
 ---
 
+<!-- _class: sky -->
+
 ## Assignment
 
 One document with:
@@ -265,6 +275,8 @@ One document with:
 | Permission paragraph shows understanding | 3 |
 
 ---
+
+<!-- _class: sky -->
 
 ## Next lesson: Git and GitHub
 
