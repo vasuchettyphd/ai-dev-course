@@ -195,8 +195,9 @@ Explorer, tab 1: "Guess the next word"
 1. Pick a sentence start
 2. Type the word **you** think comes next
 3. Press **Reveal**
-4. Do it for 3 sentence starts. Where did your guess rank?
-5. On "Roses are red, violets are", slide the **temperature** from 0.2 to 2.0
+4. Play with the **temperature**. How do the probabilities change?
+
+Do it for 3 sentence starts. Where did your guess rank?
 
 ---
 
