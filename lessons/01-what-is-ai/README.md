@@ -69,6 +69,8 @@ When a model writes, it doesn't always take its favourite word. It picks at rand
 
 At 1.0 the model's scores are left as they are. The numbers at every setting are the model's own.
 
+Older models let you set this dial yourself. The newest ones lock it, as you'll see in lesson 9. The randomness is still there, which is why the same question can get different answers.
+
 ### 3. Tokens
 
 The model doesn't read letters or whole words. It first chops text into pieces called **tokens**. A common word is often one token. A rare word, a number or a name gets split into several.

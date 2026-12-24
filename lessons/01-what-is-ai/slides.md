@@ -182,6 +182,8 @@ The model picks at random, using the probabilities like weighted dice.
 
 At **1.0** the model's scores are left as they are.
 
+Older models let you turn this dial. The newest ones lock it (**lesson 9**). The randomness is still there, which is why the same question can get different answers.
+
 ---
 
 <!-- _class: big -->
