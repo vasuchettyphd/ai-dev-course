@@ -30,6 +30,9 @@ style: |
   .step:nth-child(even) { background: var(--pink); }
   .step + .step::before { content: "\2193"; position: absolute; left: 50%; top: -34px; translate: -50% 0; font-size: 26px; }
   .step:nth-child(5) { margin-bottom: 0; background: #fff; box-shadow: 4px 4px 0 var(--toner); }
+  .fig.photo { padding: 10px 10px 12px; }
+  .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .fig small { font-size: 14px; color: #555; }
   .chips { display: flex; gap: 12px; margin: 6px 0 14px; }
   .chips span { font-family: monospace; font-weight: 700; padding: 2px 16px; border: 3px solid var(--toner); background: var(--sky); box-shadow: 4px 4px 0 var(--toner); }
   .chips span:nth-child(2) { background: var(--hl); }
@@ -77,7 +80,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig" style="top:120px"><div class="idea"><span>Draft a reply to an unhappy customer</span><b style="--d:1.2">GOOD FIT</b></div><div class="idea"><span>Sum up 200 product reviews</span><b style="--d:1.8">GOOD FIT</b></div><div class="idea"><span>Quote a tax deadline from memory</span><b class="no" style="--d:2.4">POOR FIT</b></div><div class="cap">Three venture ideas. Which suit a next-word predictor?</div></div>
+<div class="fig photo" style="top:150px"><img src="air-canada-787.jpg" alt="An Air Canada Boeing 787 in flight"><div class="cap"><b>2024:</b> Air Canada's chatbot made up a refund policy. A tribunal made the airline honour it.<br><small>Photo: Steve Knight, CC BY 2.0</small></div></div>
 
 Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
@@ -94,7 +97,7 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig" style="top:120px"><div class="step" style="--d:1">Your text</div><div class="step" style="--d:1.6">Tokens</div><div class="step" style="--d:2.2">Lists of numbers</div><div class="step" style="--d:2.8">Attention</div><div class="step" style="--d:3.4">The next word, with odds</div><div class="cap">What happens each time a model writes one word. Then it goes round again.</div></div>
+<div class="fig photo" style="top:150px; width:500px"><img src="explorer-shot.png" alt="The lesson 1 explorer showing the model's scores for the word after Two plus two equals"><div class="cap">The explorer you will use in this lesson: a real model's scores for the next word.</div></div>
 
 - What a language model actually does: predict the next word
 - Temperature: how adventurous it is
