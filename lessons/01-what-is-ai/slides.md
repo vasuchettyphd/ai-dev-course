@@ -157,20 +157,6 @@ A chatbot does this over and over, one piece at a time.
 
 ---
 
-<!-- _class: big -->
-
-## Live demo: guess the next word
-
-Explorer, section 1
-
-1. Pick a sentence start
-2. Type the word **you** think comes next
-3. Press **Reveal**
-
-Do it for 3 sentence starts. Where did your guess rank?
-
----
-
 <!-- _class: viz -->
 
 ## Temperature
@@ -184,9 +170,21 @@ The model picks at random, using the probabilities like weighted dice.
 - **Low:** favourite words get even more favoured. Choices sharpen.
 - **High:** differences flatten. Choices spread.
 
-Try it: "Roses are red, violets are", slide from 0.2 to 2.0.
-
 <p class="small">Only at 1.0 are the page's numbers the model's own. Elsewhere they are estimates.</p>
+
+---
+
+<!-- _class: big -->
+
+## Live demo: guess the next word
+
+Explorer, tab 1: "Guess the next word"
+
+1. Pick a sentence start
+2. Type the word **you** think comes next
+3. Press **Reveal**
+4. Do it for 3 sentence starts. Where did your guess rank?
+5. On "Roses are red, violets are", slide the **temperature** from 0.2 to 2.0
 
 ---
 
@@ -223,7 +221,7 @@ Numbers, rare words and some languages take more tokens for the same idea.
 
 ## Live demo: tokens
 
-Explorer, section 2
+Explorer, tab 2: "How it sees text"
 
 Find the most surprising token split.
 
@@ -273,7 +271,7 @@ Thicker line, more attention. The model in the explorer is a Transformer with 24
 
 ## Live demo: where the model looks
 
-Explorer, section 3
+Explorer, tab 3: "Where it looks"
 
 **A. Predict first.** "The trophy didn't fit in the suitcase because it was too **big** / **small**."
 
