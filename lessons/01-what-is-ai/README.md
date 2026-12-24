@@ -40,7 +40,7 @@ The scores are probabilities. A probability is "how likely, out of 100 tries". I
 2. Type the word you think comes next.
 3. Press **Reveal**. The page shows the model's top 10 words and where your word ranked.
 
-Leave the temperature at 1.0 for now. At 1.0 the numbers are the model's own. Here is what the same model gives for three sentence starts from the slides, which are not in the list:
+Leave the temperature at 1.0 for now. Here is what the same model gives for three sentence starts from the slides, which are not in the list:
 
 | Sentence start | Model's top words |
 |---|---|
@@ -65,7 +65,7 @@ When a model writes, it doesn't always take its favourite word. It picks at rand
 
 **Try it.** In section 1, pick "Roses are red, violets are" and press **Reveal**. Slide the temperature down towards 0.2 and watch "blue" take over: the choices sharpen. Slide it up towards 2.0 and watch the bars even out: the choices spread, and "everything else" grows.
 
-One honest note: only at 1.0 are the numbers the model's own. At other settings the page estimates them, as the note under the slider says.
+At 1.0 the model's scores are left as they are. The numbers at every setting are the model's own.
 
 ### 3. Tokens
 

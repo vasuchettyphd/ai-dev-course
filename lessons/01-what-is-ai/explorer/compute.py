@@ -9,7 +9,8 @@ originally pinned torch 2.5.1 / transformers 4.46.3 have no Python 3.14 wheels):
 
 The last five PROMPTS were added on 2026-12-24 and scored on their own with
 torch 2.16.0+cpu at the same model revision; the first six re-scored within
-0.00003 of the committed numbers, which were left as they were.
+0.00003 of the committed numbers, which were left as they were. The "rest"
+values for all eleven were computed in that same way on the same day.
 
 The output (data.json) is committed. Students never run this script; the page
 only reads data.json. Nothing in data.json is typed or edited by hand.
@@ -85,7 +86,15 @@ def main():
                 }
                 for i in top.indices
             ]
-            next_word.append({"prompt": prompt, "candidates": cands})
+            # Exact weight of every word outside the top 50 at each slider setting
+            # (0.2 to 2.0): log of the sum of exp(logit / T) over those words.
+            mask = torch.ones_like(logits, dtype=torch.bool)
+            mask[top.indices] = False
+            rest = {
+                f"{t:.1f}": round(float(torch.logsumexp(logits[mask].double() / t, 0)), 4)
+                for t in [round(0.2 + 0.1 * i, 1) for i in range(19)]
+            }
+            next_word.append({"prompt": prompt, "candidates": cands, "rest": rest})
 
     tokens = []
     for text in TOKEN_TEXTS:

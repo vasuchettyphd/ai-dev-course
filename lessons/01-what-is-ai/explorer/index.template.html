@@ -109,7 +109,7 @@ footer { margin-top: 2rem; }
       <input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
       <output id="temp-out" for="temp">1.0</output></div>
   </div>
-  <p class="note">Temperature is a dial for how adventurous the model is. Low means it sticks to its favourite word. High means it spreads its bets. At 1.0 these are the model's real numbers. At other settings the page estimates them, treating each word outside the top 50 as if it scored like the 50th word, so at high settings it understates how often rare words get picked.</p>
+  <p class="note">Temperature is a dial for how adventurous the model is. Low means it sticks to its favourite word. High means it spreads its bets. At 1.0 the model's scores are left as they are. Every setting shows the model's real numbers.</p>
   <div id="next-result" aria-live="polite"></div>
 </section>
 
@@ -159,7 +159,7 @@ footer { margin-top: 2rem; }
   <p class="callout">Attention shows where the model looked when reading each word. It is not proof that the model understands the sentence.</p>
 </section>
 
-<footer class="note">Model: <span id="model-name"></span>. The model's numbers were computed ahead of time; numbers at other temperatures are estimates made in your browser.</footer>
+<footer class="note">Model: <span id="model-name"></span>. The model's numbers were computed ahead of time, for every temperature setting.</footer>
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -182,22 +182,18 @@ function vis(tok) {
 }
 function isBlankLine(tok) { return /^_+$/.test(tok.trim()) && tok.indexOf("_") >= 0; }
 
-// Next-word probabilities at a temperature. The words outside the stored top 50 are one extra
-// "everything else" group, so at temperature 1 these are the model's real numbers.
+// Next-word probabilities at a temperature, exact at every slider setting. item.rest holds,
+// for each setting, the log of the summed weight of every word outside the stored top 50,
+// computed from the model's full scores ahead of time.
 function nextWordDist(item, temp) {
-  var c = item.candidates;
-  var logZ = c[0].logit - Math.log(c[0].prob);
-  var seen = c.reduce(function (a, x) { return a + x.prob; }, 0);
-  // The outside words are many words, each scored no higher than the lowest stored one (lo).
-  // Their total weight at temperature 1 is exactly what is left over, and it shrinks when the
-  // model gets pickier (low temperature) and grows when it gets looser (high temperature).
-  var lo = Math.min.apply(null, c.map(function (x) { return x.logit; }));
-  var logRest = logZ + Math.log(Math.max(1 - seen, 1e-12));
-  var restLogit = lo + temp * (logRest - lo);
-  var p = softmax(c.map(function (x) { return x.logit; }).concat([restLogit]), temp);
-  var ranked = c.map(function (x, i) { return { token: x.token, p: p[i] }; })
+  var c = item.candidates, key = (Math.round(temp * 10) / 10).toFixed(1);
+  var t = +key, top = c[0].logit / t;
+  var w = c.map(function (x) { return Math.exp(x.logit / t - top); });
+  var rest = Math.exp(item.rest[key] - top);
+  var z = w.reduce(function (a, x) { return a + x; }, rest);
+  var ranked = c.map(function (x, i) { return { token: x.token, p: w[i] / z }; })
     .sort(function (a, b) { return b.p - a.p; });
-  return { ranked: ranked, rest: p[c.length] };
+  return { ranked: ranked, rest: rest / z };
 }
 
 // Attention weights for token `from` (0-based layer). Earlier tokens and itself only.

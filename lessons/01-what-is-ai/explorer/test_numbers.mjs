@@ -23,6 +23,16 @@ for (const item of data.next_word) {
   assert.ok(cold > d.ranked[0].p && d.ranked[0].p > hot, "temperature sharpens/flattens top word");
 }
 
+// Exact at other settings: the favourite word's share matches the model's full-vocabulary value.
+const exact = { "Two plus two equals": [0.97204, 0.01572], "Roses are red, violets are": [0.98613, 0.15594], "The capital of France is": [0.9931, 0.02186] };
+for (const item of data.next_word) {
+  if (!exact[item.prompt]) continue;
+  const [cold, hot] = exact[item.prompt];
+  assert.ok(Math.abs(nextWordDist(item, 0.2).ranked[0].p - cold) < 0.002, item.prompt + " at 0.2");
+  assert.ok(Math.abs(nextWordDist(item, 2).ranked[0].p - hot) < 0.0005, item.prompt + " at 2.0");
+  assert.equal(Object.keys(item.rest).length, 19);
+}
+
 // G6: the visible bars (top 10, the guessed word if it ranks 11-50, and "everything else")
 // never add up to more than 100%.
 const { nextWordBars, clearCaption, firstWordNote, guessMessage } = m.exports;

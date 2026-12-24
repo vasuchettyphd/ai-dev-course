@@ -48,11 +48,8 @@ class Page(unittest.TestCase):
         self.assertIn("The attention fits the right answer, but it is not proof of why.", HTML)
 
     def test_temperature_estimate_wording(self):
-        self.assertIn("At 1.0 these are the model's real numbers. At other settings the page estimates them, "
-                      "treating each word outside the top 50 as if it scored like the 50th word, so at high "
-                      "settings it understates how often rare words get picked.", HTML)
-        self.assertIn("The model's numbers were computed ahead of time; numbers at other temperatures are "
-                      "estimates made in your browser.", HTML)
+        self.assertIn("Every setting shows the model's real numbers.", HTML)
+        self.assertNotIn("estimate", HTML)
 
     def test_enter_reveals(self):
         self.assertRegex(HTML, r'guess\.addEventListener\("keydown"')

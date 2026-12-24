@@ -170,7 +170,7 @@ The model picks at random, using the probabilities like weighted dice.
 - **Low:** favourite words get even more favoured. Choices sharpen.
 - **High:** differences flatten. Choices spread.
 
-<p class="small">Only at 1.0 are the page's numbers the model's own. Elsewhere they are estimates.</p>
+At **1.0** the model's scores are left as they are.
 
 ---
 
