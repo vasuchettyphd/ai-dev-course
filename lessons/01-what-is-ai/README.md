@@ -98,7 +98,7 @@ The model in the explorer is a Transformer too. It has 24 layers, stacked one af
 
 One more thing about how the explorer's model reads: it goes **left to right**. At each word, it can look back at the words before it, but never ahead.
 
-**Try it.** Go to section 3 of the explorer, "Where the model looks". It has three parts.
+**Try it.** Go to the third tab of the explorer, "Where it looks". It has three parts, each on its own small tab: A, B and C.
 
 **A. Make a prediction first.** Two sentences differ by one word:
 

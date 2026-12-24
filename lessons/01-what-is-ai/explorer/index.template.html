@@ -34,7 +34,10 @@ button { cursor: pointer; }
 .tabs button:nth-child(1) { background: var(--sky); } .tabs button:nth-child(2) { background: var(--pink); } .tabs button:nth-child(3) { background: var(--peach); }
 .tabs button[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; translate: 4px 4px; }
 .tabs + section, .tabs ~ section { margin-top: .75rem; }
-@media print { .tabs { display: none; } section[hidden] { display: block !important; } }
+.subtabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; }
+.subtabs button { font-weight: 700; min-height: 2.4rem; padding: .25rem .9rem; background: #fff; }
+.subtabs button[aria-selected=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+@media print { .tabs, .subtabs { display: none; } section[hidden], .sub[hidden] { display: block !important; } }
 button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: 4px 4px 0 var(--ink); border-color: var(--ink); }
 :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
 .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin: 1rem 0; }
@@ -132,14 +135,14 @@ footer { margin-top: 2rem; }
 
 <section id="attention" role="tabpanel" aria-labelledby="h-att">
   <h2 id="h-att">3. Where the model looks</h2>
-  <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments follow.</p>
-  <div class="row keep-row">
-    <input type="checkbox" id="incl-first" style="width:1.4rem;height:1.4rem">
-    <label for="incl-first">Include the first word</label>
+  <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments, one at a time: A, B, then C.</p>
+  <div class="subtabs" role="tablist" aria-label="Attention experiments">
+    <button type="button" role="tab" id="st-predict" aria-controls="att-predict" aria-selected="true">A. Predict first</button>
+    <button type="button" role="tab" id="st-clear" aria-controls="att-clear" aria-selected="false">B. A clear pattern</button>
+    <button type="button" role="tab" id="st-explore" aria-controls="att-explore" aria-selected="false">C. Explore</button>
   </div>
-  <p class="note">Models park a lot of attention on the first word as a kind of resting place; we hide it by default so the rest is easier to see.</p>
 
-  <div class="sub" id="att-predict">
+  <div class="sub" id="att-predict" role="tabpanel" aria-labelledby="st-predict">
     <h3>A. Make a prediction first</h3>
     <p>When the model reads &quot;big&quot;, which earlier word do you expect it to look at most: trophy or suitcase? And for &quot;small&quot;?</p>
     <div class="grid2">
@@ -154,18 +157,23 @@ footer { margin-top: 2rem; }
     <div id="p-result" aria-live="polite"></div>
   </div>
 
-  <div class="sub" id="att-clear">
+  <div class="sub" id="att-clear" role="tabpanel" aria-labelledby="st-clear">
     <h3>B. A pattern that is easy to see</h3>
     <div id="clear-widget"></div>
     <p class="callout" id="clear-caption"></p>
   </div>
 
-  <div class="sub" id="att-explore">
+  <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
     <h3>C. Explore on your own</h3>
     <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 24 layers, from early to late.</p>
     <fieldset id="sent-pick"><legend>Sentence</legend></fieldset>
     <div id="explore-widget"></div>
   </div>
+  <div class="row keep-row">
+    <input type="checkbox" id="incl-first" style="width:1.4rem;height:1.4rem">
+    <label for="incl-first">Include the first word</label>
+  </div>
+  <p class="note">Models park a lot of attention on the first word as a kind of resting place; we hide it by default so the rest is easier to see.</p>
   <p class="callout">Attention shows where the model looked when reading each word. It is not proof that the model understands the sentence.</p>
 </section>
 
@@ -571,6 +579,16 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
 </script>
 <script>
 (function () {
+  var subs = [].slice.call(document.querySelectorAll('.subtabs [role=tab]'));
+  function showSub(id) {
+    subs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  subs.forEach(function (t) { t.addEventListener('click', function () { showSub(t.getAttribute('aria-controls')); }); });
+  showSub('att-predict');
   var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
   function show(id, push) {
     if (!document.getElementById(id) || !tabs.some(function (t) { return t.getAttribute('aria-controls') === id; })) id = 'next-word';
