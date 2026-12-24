@@ -10,7 +10,7 @@ title: Lesson N - Title
 
 # Lesson N: Title
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 

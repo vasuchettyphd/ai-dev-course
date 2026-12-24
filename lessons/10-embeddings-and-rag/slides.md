@@ -15,7 +15,7 @@ style: |
 
 # Lesson 10: Embeddings and RAG
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Search by meaning, and answers from your own documents
 
@@ -23,7 +23,7 @@ Search by meaning, and answers from your own documents
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ A product that answers from your own documents, and says which ones, gives answe
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ A product that answers from your own documents, and says which ones, gives answe
 - Review, Docker, pull request
 
 ---
+
+<!-- _class: big -->
 
 ## Keyword search misses things
 
@@ -64,6 +66,8 @@ Your search: **"HOA fees"**
 
 ---
 
+<!-- _class: big -->
+
 ## Embeddings: meaning as numbers
 
 - An embedding model turns text into a long list of numbers
@@ -74,6 +78,8 @@ Your search: **"HOA fees"**
 Google: cosine similarity "focuses on direction rather than magnitude"
 
 ---
+
+<!-- _class: big -->
 
 ## Your first embeddings
 
@@ -115,6 +121,8 @@ So: **only send documents you'd let a stranger read.**
 
 ---
 
+<!-- _class: big -->
+
 ## RAG in four steps
 
 1. **Chunk:** split documents into small pieces
@@ -125,6 +133,8 @@ So: **only send documents you'd let a stranger read.**
 The index holds your documents' text: git and Docker ignore it.
 
 ---
+
+<!-- _class: big -->
 
 ## The deal screener's notes
 
@@ -156,6 +166,8 @@ Without it, the model answers from general knowledge, just as confidently.
 
 ---
 
+<!-- _class: big -->
+
 ## A question the notes can't answer
 
 ```bash
@@ -167,6 +179,8 @@ python3 -m dealscreener.notes ask "What did I note about solar panels?"
 - Answer: `My notes don't say.` (our run: the 3 "closest" scored only 0.62 to 0.64)
 
 ---
+
+<!-- _class: big -->
 
 ## When things go wrong, it says so
 
@@ -181,6 +195,8 @@ Never a key, never a traceback.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Course-safe documents only
 
 | Good | Not allowed |
@@ -190,6 +206,8 @@ Never a key, never a traceback.
 | Made-up examples, labelled | Anything you'd mind a stranger reading |
 
 ---
+
+<!-- _class: big -->
 
 ## Your RAG feature
 
@@ -201,6 +219,8 @@ Never a key, never a traceback.
 6. Ask three questions, one your documents can't answer
 
 ---
+
+<!-- _class: bigger -->
 
 ## Tests that don't call anyone
 
@@ -223,7 +243,7 @@ Never a key, never a traceback.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## The assignment
 

@@ -15,11 +15,11 @@ style: |
 
 # Lesson 1: What AI is
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -32,7 +32,7 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -45,6 +45,8 @@ Before you put AI into a product, you need to know what it does reliably and whe
 - Hands-on: the lesson 1 explorer, then the assignment
 
 ---
+
+<!-- _class: bigger -->
 
 ## Probability: how likely, out of 100 tries
 
@@ -74,6 +76,8 @@ A chatbot does this over and over, one piece at a time.
 
 ---
 
+<!-- _class: big -->
+
 ## Likely is not the same as true
 
 "Two plus two equals"
@@ -88,6 +92,8 @@ A chatbot does this over and over, one piece at a time.
 
 ---
 
+<!-- _class: big -->
+
 ## Live demo: guess the next word
 
 Explorer, section 1
@@ -99,6 +105,8 @@ Explorer, section 1
 Do it for 3 sentence starts. Where did your guess rank?
 
 ---
+
+<!-- _class: big -->
 
 ## Temperature
 
@@ -115,6 +123,8 @@ Try it: "Two plus two equals", slide from 0.2 to 2.0.
 
 ---
 
+<!-- _class: big -->
+
 ## Tokens: how the model sees text
 
 The model chops text into pieces called **tokens**.
@@ -128,6 +138,8 @@ The model chops text into pieces called **tokens**.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Why tokens matter
 
 **Strawberry:** "How many r's?" is hard when you never see letters, only `str` `aw` `berry`.
@@ -138,6 +150,8 @@ Numbers, rare words and some languages take more tokens for the same idea.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Live demo: tokens
 
 Explorer, section 2
@@ -147,6 +161,8 @@ Find the most surprising token split.
 A dot (`·`) marks a space at the start of a piece.
 
 ---
+
+<!-- _class: bigger -->
 
 ## From tokens to lists of numbers
 
@@ -159,6 +175,8 @@ So the model can treat "refund" and "money back" alike, with no letters in commo
 **Lesson 10** builds a search tool on this: finding text by meaning, not exact words.
 
 ---
+
+<!-- _class: big -->
 
 ## The 2017 paper
 
@@ -227,6 +245,8 @@ The hidden first word here is "Paris". Include it and "in" puts **64.3%** on "Pa
 
 ---
 
+<!-- _class: bigger -->
+
 ## What attention is not
 
 - Not a readable explanation of what the model "thinks"
@@ -236,6 +256,8 @@ The hidden first word here is "Paris". Include it and "in" puts **64.3%** on "Pa
 **Attention shows where the model looked, not proof that it understood.**
 
 ---
+
+<!-- _class: big -->
 
 ## Training vs. using
 
@@ -248,6 +270,8 @@ Numbers are fixed. Predict one token, add it, predict the next.
 No search engine inside. It only looks things up if given a **tool** (lesson 11).
 
 ---
+
+<!-- _class: big -->
 
 ## Why models make things up
 
@@ -277,7 +301,7 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## This lesson's assignment
 

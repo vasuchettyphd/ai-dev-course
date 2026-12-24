@@ -15,13 +15,13 @@ style: |
 
 # Lesson 5: Building with AI
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Tested with Claude Code 2.1.296, superpowers 6.4.1 and Python 3.12.3 on Ubuntu Linux (in a container), 12 October 2026, without signing in; and signed in on Windows (WSL) with Claude Code 2.1.312 and superpowers 7.0.0, 29 October 2026. GitHub and the Mac are being tested.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -97,6 +97,8 @@ new branch called build-first-steps and switch to it.
 <p class="small">Branch name taken? Use build-first-steps-2.</p>
 
 ---
+
+<!-- _class: big -->
 
 ## Pick your tools
 
@@ -365,7 +367,7 @@ Done when:
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Next lesson: Reviewing code
 

@@ -15,7 +15,7 @@ style: |
 
 # Lesson 8: Debugging with AI
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Midterm check-in: the peer demo
 
@@ -23,7 +23,7 @@ Midterm check-in: the peer demo
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ Every product has bugs. Fixing them quickly and for good starts with a report an
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 

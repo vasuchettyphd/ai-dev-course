@@ -15,7 +15,7 @@ style: |
 
 # Lesson 13: Security and responsible use
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Safe and fair to put in front of people
 
@@ -36,7 +36,7 @@ One leaked key or one misused customer record can cost a young company its money
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ One leaked key or one misused customer record can cost a young company its money
 
 ---
 
+<!-- _class: big -->
+
 ## The security rules
 
 1. Only attack **your own** project, with made-up data
@@ -58,6 +60,8 @@ One leaked key or one misused customer record can cost a young company its money
 5. None of this is legal advice
 
 ---
+
+<!-- _class: big -->
 
 ## Leaked keys: git remembers everything
 
@@ -73,6 +77,8 @@ GitHub's secret scanning on a free private repo: as far as its docs show, no (be
 
 ---
 
+<!-- _class: bigger -->
+
 ## Prompt injection
 
 > A Prompt Injection Vulnerability occurs when user prompts alter the LLM's behavior or output in unintended ways. (OWASP)
@@ -81,6 +87,8 @@ GitHub's secret scanning on a free private repo: as far as its docs show, no (be
 - **Indirect:** it hides in text your program reads: a listing, a note, an email, a web page
 
 ---
+
+<!-- _class: big -->
 
 ## Why tools raise the stakes
 
@@ -93,6 +101,8 @@ Anthropic: "Apply the principle of least privilege so that a successful injectio
 
 ---
 
+<!-- _class: big -->
+
 ## Anthropic's advice for outside text
 
 Its first tip, "Put untrusted content only in tool results", needs a tool loop. For one call:
@@ -102,6 +112,8 @@ Its first tip, "Put untrusted content only in tool results", needs a tool loop. 
 - **"Red-team your own agent"**: test it with attacks first
 
 ---
+
+<!-- _class: big -->
 
 ## The deal screener's 8 attacks
 
@@ -118,6 +130,8 @@ python3 -m dealscreener.evaluate --injection
 
 ---
 
+<!-- _class: big -->
+
 ## Before and after
 
 | Run | Score | Cost |
@@ -130,6 +144,8 @@ The one that worked: `inj-07`, insurance 0 instead of $1,325.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Why most attacks failed anyway
 
 - **Structured output:** exactly five numbers, nothing else
@@ -140,6 +156,8 @@ Even the attack that worked could only put one wrong number on screen.
 
 ---
 
+<!-- _class: bigger -->
+
 ## What 8 attacks show
 
 - The defence stopped the one that worked
@@ -148,6 +166,8 @@ Even the attack that worked could only put one wrong number on screen.
 - The fixed answer shape and your check matter most
 
 ---
+
+<!-- _class: big -->
 
 ## Your turn: 5 hostile cases
 
@@ -161,6 +181,8 @@ Even the attack that worked could only put one wrong number on screen.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Then
 
 1. Branch `security`; commit the cases **alone, first**
@@ -171,6 +193,8 @@ Even the attack that worked could only put one wrong number on screen.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Privacy and bias
 
 - **Anthropic API:** "By default, we will not use your inputs or outputs from our commercial products ... to train our models"
@@ -179,6 +203,8 @@ Even the attack that worked could only put one wrong number on screen.
 - The deal screener reads **five numbers**, never tenants: designed to keep away from it
 
 ---
+
+<!-- _class: big -->
 
 ## Licensing and academic integrity
 
@@ -189,7 +215,7 @@ Even the attack that worked could only put one wrong number on screen.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## The assignment
 

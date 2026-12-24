@@ -15,7 +15,7 @@ style: |
 
 # Lesson 14: Final demos
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Show what you built
 
@@ -23,7 +23,7 @@ Show what you built
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ A product nobody understands does not get funded, bought or used. Three clear mi
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ A product nobody understands does not get funded, bought or used. Three clear mi
 
 ---
 
+<!-- _class: bigger -->
+
 ## The demo rules
 
 1. **No key ever on screen**
@@ -57,6 +59,8 @@ A product nobody understands does not get funded, bought or used. Three clear mi
 4. **Have a fallback** for when the room's network fails
 
 ---
+
+<!-- _class: big -->
 
 ## What you hand in
 
@@ -69,6 +73,8 @@ A product nobody understands does not get funded, bought or used. Three clear mi
 Models: `example-project/DEMO.md` and `example-project/FINAL.md`
 
 ---
+
+<!-- _class: big -->
 
 ## Ready on main
 
@@ -98,6 +104,8 @@ Rehearsed estimate: about 2:40.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Each row of DEMO.md
 
 Five columns: **Time**, **Show**, **Command and where to type it**, **Say**, **If it fails**
@@ -106,6 +114,8 @@ Five columns: **Time**, **Show**, **Command and where to type it**, **Say**, **I
 - **If it fails:** what you switch to, and the one sentence you say
 
 ---
+
+<!-- _class: big -->
 
 ## The fallback
 
@@ -120,6 +130,8 @@ Don't debug in front of the room.
 
 ---
 
+<!-- _class: big -->
+
 ## Rehearse
 
 1. Twice with a timer, running the real commands
@@ -130,6 +142,8 @@ Don't debug in front of the room.
 Say less, don't talk faster.
 
 ---
+
+<!-- _class: big -->
 
 ## FINAL.md: seven headings
 
@@ -143,6 +157,8 @@ Say less, don't talk faster.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Every number links to a file
 
 - Claude Code drafts it from **your** repo
@@ -151,6 +167,8 @@ Say less, don't talk faster.
 - Click every link
 
 ---
+
+<!-- _class: big -->
 
 ## Heading 6 matters most
 
@@ -162,6 +180,8 @@ Say less, don't talk faster.
 
 ---
 
+<!-- _class: big -->
+
 ## On the day
 
 - A window with **no key loaded** (or loaded once, before sharing)
@@ -171,6 +191,8 @@ Say less, don't talk faster.
 - A key shows: pause, delete it first, then the fallback
 
 ---
+
+<!-- _class: bigger -->
 
 ## The rubric (30)
 
@@ -182,7 +204,7 @@ Say less, don't talk faster.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky bigger -->
 
 ## Fourteen lessons
 

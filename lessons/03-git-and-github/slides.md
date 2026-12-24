@@ -15,13 +15,13 @@ style: |
 
 # Lesson 3: Git and GitHub
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Installs and git steps tested with git 2.43.0 and gh 2.102.0 on Ubuntu Linux (in a container), 12 October 2026. Git steps and the <code>gh auth login</code> questions also tested on WSL 2 (Windows), 29 October 2026. Everything that needs a GitHub account, and every Mac step, is being tested on real Mac and Windows laptops.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -34,7 +34,7 @@ Git keeps every version you save, so a change that goes wrong can be undone. Tha
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -47,6 +47,8 @@ Git keeps every version you save, so a change that goes wrong can be undone. Tha
 
 ---
 
+<!-- _class: big -->
+
 ## Git: snapshots and history
 
 - **Git** saves **snapshots** of the files in a folder
@@ -58,6 +60,8 @@ A folder git looks after is a **repository** (**repo**).
 
 ---
 
+<!-- _class: bigger -->
+
 ## Branches and pull requests
 
 - A **branch** is a **safe draft**. `main` is the official version.
@@ -66,6 +70,8 @@ A folder git looks after is a **repository** (**repo**).
 - Read what changed, then **merge** it into `main`
 
 ---
+
+<!-- _class: big -->
 
 ## GitHub: the online copy
 
@@ -77,6 +83,8 @@ A folder git looks after is a **repository** (**repo**).
 Your business ideas stay yours.
 
 ---
+
+<!-- _class: bigger -->
 
 ## Why this matters with AI
 
@@ -107,6 +115,8 @@ Use **manual mode**: `Shift + Tab` until `manual mode on`.
 For git, always pick plain **Yes**. Never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
 
 ---
+
+<!-- _class: big -->
 
 ## Step 1: a GitHub account (being tested)
 
@@ -159,6 +169,8 @@ Apple menu > **About This Mac**: **Chip: Apple M...** = Apple chip. **Processor:
 <p class="small">macOS 15 (Sequoia) or later, and an administrator account. All Mac steps are being tested.</p>
 
 ---
+
+<!-- _class: big -->
 
 ## Step 3 on Windows, then check
 
@@ -222,6 +234,8 @@ main
 
 ---
 
+<!-- _class: big -->
+
 ## Live demo: a private GitHub copy (being tested)
 
 ```text
@@ -239,6 +253,8 @@ gh repo create my-first-project --private --source=. --remote=origin --push
 **Before you say Yes, look for `--private`.** No `--private`? Say No.
 
 ---
+
+<!-- _class: big -->
 
 ## The loop you'll use all term
 
@@ -289,6 +305,8 @@ A prompt with `--force` or `reset --hard`? Say **No**.
 
 ---
 
+<!-- _class: big -->
+
 ## Invite your instructor (being tested)
 
 Your repo is private, so invite your instructor. On github.com:
@@ -321,7 +339,7 @@ One document with:
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky bigger -->
 
 ## Next lesson: Planning a project
 
