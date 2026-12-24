@@ -226,17 +226,14 @@ The model chops text into pieces called **tokens**.
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big -->
 
-## Why tokens matter
+## Why tokens matter to you
 
-**Strawberry:** "How many r's?" is hard when you never see letters, only these:
-
-<div class="chips"><span>str</span><span>aw</span><span>berry</span></div>
-
-**Cost:** when your own code calls a model (lessons 9-11), you pay **per token**, for what you send and what comes back.
-
-Numbers, rare words and some languages take more tokens for the same idea.
+1. **You pay by the token.** When your code calls a model (lessons 9-11), you are billed for every token you send and every token that comes back.
+   - The revenue sentence has fewer words than the small business one (7 vs. 10) but costs more than twice as much: **23 tokens vs. 10**
+2. **There is a limit.** A model can only read so many tokens at once. A long document may not fit.
+3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
 
 ---
 
