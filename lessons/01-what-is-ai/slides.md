@@ -9,6 +9,47 @@ style: |
   table { font-size: 24px; }
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
+  section.viz { padding-right: 560px; }
+  .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
+  .fig .cap { font-size: 18px; color: #333; margin-top: 12px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .bar { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; margin: 12px 0; font-weight: 600; }
+  .bar i { display: block; height: 30px; width: calc(var(--w) * 1%); background: var(--sky); border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .bar.no i { background: var(--hl); }
+  .dots { position: relative; width: 390px; height: 390px; background: radial-gradient(circle, #fff 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
+  .dots::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 30%; background: radial-gradient(circle, var(--hl) 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
+  .track { position: relative; height: 8px; background: var(--toner); margin: 26px 12px 8px; }
+  .track b { position: absolute; top: -11px; left: 44%; width: 24px; height: 24px; margin-left: -12px; border: 3px solid var(--toner); background: var(--hl); border-radius: 50%; }
+  .ends { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; }
+  .chips { display: flex; gap: 12px; margin: 6px 0 14px; }
+  .chips span { font-family: monospace; font-weight: 700; padding: 2px 16px; border: 3px solid var(--toner); background: var(--sky); box-shadow: 4px 4px 0 var(--toner); }
+  .chips span:nth-child(2) { background: var(--hl); }
+  .chips span:nth-child(3) { background: var(--peach); }
+  .wide-fig { background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 8px 14px; margin: 6px 0 14px; }
+  .wide-fig svg { display: block; width: 100%; height: auto; }
+  svg text { font-weight: 600; fill: #111; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes l1-grow { from { width: 0; } }
+    @keyframes l1-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes l1-pop { from { opacity: 0; scale: 0; } }
+    @keyframes l1-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+    @keyframes l1-in { from { opacity: 0; } }
+    @keyframes l1-gap { from { gap: 0; } }
+    @keyframes l1-knob { from { left: 0; } 50% { left: 44%; } to { left: 100%; } }
+    @keyframes l1-t2 { from { width: 2.5%; } 50% { width: 48%; } to { width: 69%; } }
+    @keyframes l1-t3 { from { width: .4%; } 50% { width: 26%; } to { width: 51%; } }
+    .bars .bar i { animation: l1-grow .7s .9s both; }
+    .bars .bar:nth-child(2) i { animation-delay: 1.2s; }
+    .bars .bar:nth-child(3) i { animation-delay: 1.5s; }
+    .dots::after { animation: l1-wipe 1.6s 1s both steps(10); }
+    .temp .track b { animation: l1-knob 4.5s 1s ease-in-out infinite alternate both; }
+    .temp .bar:nth-child(2) i { animation: l1-t2 4.5s 1s ease-in-out infinite alternate both; }
+    .temp .bar:nth-child(3) i { animation: l1-t3 4.5s 1s ease-in-out infinite alternate both; }
+    .chips { animation: l1-gap .7s 1.1s both !important; }
+    .pop { transform-box: fill-box; transform-origin: center; animation: l1-pop .4s both; animation-delay: calc(var(--d) * 1s); }
+    .draw { stroke-dasharray: 1; animation: l1-draw .7s both; animation-delay: calc(var(--d) * 1s); }
+    .fade { animation: l1-in .4s both; animation-delay: calc(var(--d) * 1s); }
+  }
 ---
 
 <!-- _class: lead -->
@@ -46,9 +87,11 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## Probability: how likely, out of 100 tries
+
+<div class="fig"><div class="dots"></div><div class="cap">100 days like today. 30 of them rainy.</div></div>
 
 A forecast says **30% chance of rain**.
 
@@ -76,15 +119,13 @@ A chatbot does this over and over, one piece at a time.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## Likely is not the same as true
 
-"Two plus two equals"
+<div class="fig bars"><div class="bar" style="--w:91"><span>four</span><i></i><span>22.7%</span></div><div class="bar no" style="--w:44"><span>three</span><i></i><span>10.9%</span></div><div class="bar no" style="--w:24"><span>five</span><i></i><span>6.0%</span></div><div class="cap">What the model gave each next word. Pink is wrong.</div></div>
 
-- four: 22.7%
-- three: 10.9%
-- five: 6.0%
+"Two plus two equals"
 
 "three" or "five": about **17 tries in 100**, roughly 1 in 6.
 
@@ -106,9 +147,11 @@ Do it for 3 sentence starts. Where did your guess rank?
 
 ---
 
-<!-- _class: big -->
+<!-- _class: viz -->
 
 ## Temperature
+
+<div class="fig temp"><div class="bar" style="--w:100"><span>four</span><i></i><span></span></div><div class="bar no" style="--w:48"><span>three</span><i></i><span></span></div><div class="bar no" style="--w:26"><span>five</span><i></i><span></span></div><div class="track"><b></b></div><div class="ends"><span>0.2 low</span><span>high 2.0</span></div><div class="cap">Each word next to the favourite, as temperature slides up and down.</div></div>
 
 The model picks at random, using the probabilities like weighted dice.
 
@@ -142,7 +185,9 @@ The model chops text into pieces called **tokens**.
 
 ## Why tokens matter
 
-**Strawberry:** "How many r's?" is hard when you never see letters, only `str` `aw` `berry`.
+**Strawberry:** "How many r's?" is hard when you never see letters, only these:
+
+<div class="chips"><span>str</span><span>aw</span><span>berry</span></div>
 
 **Cost:** when your own code calls a model (lessons 9-11), you pay **per token**, for what you send and what comes back.
 
@@ -162,9 +207,11 @@ A dot (`·`) marks a space at the start of a piece.
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## From tokens to lists of numbers
+
+<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.4" pathLength="1" d="M95 80 L150 125" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="95" cy="80" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="112" y="87" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="150" cy="125" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="167" y="132" font-size="21">money back</text></g><g class="pop" style="--d:1.6"><circle cx="70" cy="150" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="87" y="157" font-size="21">return</text></g><g class="pop" style="--d:2.0"><circle cx="270" cy="60" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="287" y="67" font-size="21">invoice</text></g><g class="pop" style="--d:2.3"><circle cx="300" cy="110" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="317" y="117" font-size="21">receipt</text></g><g class="pop" style="--d:2.7"><circle cx="250" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="267" y="277" font-size="21">banana</text></g><g class="pop" style="--d:3.0"><circle cx="310" cy="240" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="327" y="247" font-size="21">apple</text></g></svg><div class="cap">A sketch. Similar meaning sits close together. Real lists have hundreds of numbers, not two.</div></div>
 
 Each token is turned into a long list of numbers: an **embedding**.
 
@@ -194,21 +241,9 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 ## Before vs. after attention
 
-```text
-BEFORE: one word at a time, passing a running summary along
+<div class="wide-fig"><svg viewBox="0 0 1110 340"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="40" y="26" font-size="24">BEFORE: one word at a time, passing a running summary along</text><g class="fade" style="--d:0.80"><rect x="40" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="105" y="77" font-size="26" text-anchor="middle">The</text></g><g class="fade" style="--d:1.25"><rect x="220" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="285" y="77" font-size="26" text-anchor="middle">trophy</text><path d="M172 68 H216" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:1.70"><rect x="400" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="465" y="77" font-size="26" text-anchor="middle">didn't</text><path d="M352 68 H396" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.15"><rect x="580" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="645" y="77" font-size="26" text-anchor="middle">fit</text><path d="M532 68 H576" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.60"><rect x="760" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="825" y="77" font-size="26" text-anchor="middle">...</text><path d="M712 68 H756" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:3.05"><rect x="940" y="42" width="130" height="52" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="1005" y="77" font-size="26" text-anchor="middle">it</text><path d="M892 68 H936" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><text class="fade" style="--d:3.8" x="40" y="150" font-size="24">AFTER: each word looks back at all the earlier ones at once</text><g class="fade" style="--d:3.8"><rect x="40" y="272" width="130" height="52" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="105" y="307" font-size="26" text-anchor="middle">The</text></g><g class="fade" style="--d:3.8"><rect x="220" y="272" width="130" height="52" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="285" y="307" font-size="26" text-anchor="middle">trophy</text></g><g class="fade" style="--d:3.8"><rect x="400" y="272" width="130" height="52" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="465" y="307" font-size="26" text-anchor="middle">didn't</text></g><g class="fade" style="--d:3.8"><rect x="580" y="272" width="130" height="52" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="645" y="307" font-size="26" text-anchor="middle">fit</text></g><g class="fade" style="--d:3.8"><rect x="760" y="272" width="130" height="52" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="825" y="307" font-size="26" text-anchor="middle">...</text></g><g class="fade" style="--d:3.8"><rect x="940" y="272" width="130" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="1005" y="307" font-size="26" text-anchor="middle">it</text></g><path class="draw" style="--d:5.80" pathLength="1" d="M969 270 Q537 70 105 268" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.45" pathLength="1" d="M978 270 Q632 105 285 268" stroke="#111" stroke-width="9" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.10" pathLength="1" d="M987 270 Q726 140 465 268" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.75" pathLength="1" d="M996 270 Q820 175 645 268" stroke="#111" stroke-width="6" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.40" pathLength="1" d="M1005 270 Q915 210 825 268" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/></svg></div>
 
-  The  ->  trophy  ->  didn't  ->  fit  ->  ...  ->  it
-           (each step waits for the one before it)
-
-AFTER (models like the explorer's): each word looks back at earlier words
-
-  The   trophy   didn't   fit   ...   it
-   ^      ^        ^       ^           |
-   +------+--------+-------+-----------+
-          "how much does each one matter?"
-```
-
-The model in the explorer is a Transformer with 24 layers. It reads **left to right**: it looks back, never ahead.
+Thicker line, more attention. The model in the explorer is a Transformer with 24 layers. It reads **left to right**: it looks back, never ahead.
 
 ---
 
