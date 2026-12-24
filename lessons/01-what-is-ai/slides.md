@@ -324,9 +324,15 @@ Explorer, tab 3: "Where it looks"
 
 **A. Predict first.** "The trophy didn't fit in the suitcase because it was too **big** / **small**."
 
-At "it", the model hasn't seen "big" or "small" yet, so its attention at "it" is identical in both.
+1. When the model reads "big", which earlier word does it look at most: **trophy** or **suitcase**?
+2. And when it reads "small"?
+3. Choose both, then press **Reveal**
 
-After you press **Reveal**:
+Were you right? Did anything surprise you?
+
+---
+
+## What we found in A
 
 | Layer 6, one example | trophy | suitcase |
 |---|---|---|
@@ -334,6 +340,8 @@ After you press **Reveal**:
 | small | 27.9% | 16.5% |
 
 "big" and "small" look back **almost the same at every layer**. At layer 6 trophy gets a bit more in both; at layers 7 and 10 suitcase gets about as much more in both.
+
+**Why?** To the model, "big" and "small" are nearly the same kind of word, and everything before them is identical. Attention shows where the model **looked**, not what it **concluded**.
 
 ---
 
