@@ -15,7 +15,7 @@ style: |
 
 # Lesson 12: Evaluation
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Evidence, not impressions
 
@@ -23,7 +23,7 @@ Evidence, not impressions
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ Evidence, not impressions
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ Evidence, not impressions
 
 ---
 
+<!-- _class: bigger -->
+
 ## "It looked right"
 
 - You tried easy cases
@@ -59,6 +61,8 @@ A few good answers tell you less than they feel like.
 
 ---
 
+<!-- _class: bigger -->
+
 ## The parts of an evaluation
 
 1. A **test set**, including hard cases
@@ -68,6 +72,8 @@ A few good answers tell you less than they feel like.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Jev: small tests look perfect
 
 - 8 easy support tickets: **8 of 8** right, all at confidence 1.00
@@ -75,6 +81,8 @@ A few good answers tell you less than they feel like.
 - The miss: $100 on day 31, "send to a manager" instead of deny, **97% confident**
 
 ---
+
+<!-- _class: big -->
 
 ## Jev: 300 harder cases
 
@@ -89,6 +97,8 @@ A few good answers tell you less than they feel like.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Three lessons from Jev
 
 - **Errors cluster where the rules bite**
@@ -96,6 +106,8 @@ A few good answers tell you less than they feel like.
 - **Small test sets hide things**
 
 ---
+
+<!-- _class: big -->
 
 ## How many cases?
 
@@ -106,6 +118,8 @@ A few good answers tell you less than they feel like.
 - One case = 5% of the score: 17 vs 18 out of 20 could be luck
 
 ---
+
+<!-- _class: big -->
 
 ## The deal screener's test set
 
@@ -119,6 +133,8 @@ Right answers committed **before** the first run. Rule: within $1; `null` only i
 
 ---
 
+<!-- _class: bigger -->
+
 ## Run it
 
 ```bash
@@ -131,6 +147,8 @@ One line per case, then the score, the misses and the cost. Saved in `evals/resu
 
 ---
 
+<!-- _class: big -->
+
 ## The real results
 
 | Run | Score | Cost |
@@ -141,6 +159,8 @@ One line per case, then the score, the misses and the cost. Saved in `evals/resu
 | All 20 (held-out cases again) | 100 of 100 (100%) | $0.0023 |
 
 ---
+
+<!-- _class: big -->
 
 ## The one miss
 
@@ -154,6 +174,8 @@ One line per case, then the score, the misses and the cost. Saved in `evals/resu
 
 ---
 
+<!-- _class: bigger -->
+
 ## What 15 perfect dev cases mean
 
 - No big failure: monthly tax, yearly rent, quarterly HOA, missing numbers
@@ -161,6 +183,8 @@ One line per case, then the score, the misses and the cost. Saved in `evals/resu
 - Maybe the set is **too easy**: add harder cases (two rents, a weekly figure, a typo)
 
 ---
+
+<!-- _class: big -->
 
 ## The honesty rules
 
@@ -171,6 +195,8 @@ One line per case, then the score, the misses and the cost. Saved in `evals/resu
 5. Report the **misses**, and what the score can't show
 
 ---
+
+<!-- _class: big -->
 
 ## Your test set
 
@@ -186,6 +212,8 @@ Course-safe data. Scoring rule written first.
 
 ---
 
+<!-- _class: big -->
+
 ## Then
 
 1. Branch `eval`; commit the test set **alone**
@@ -197,7 +225,7 @@ Course-safe data. Scoring rule written first.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## The assignment
 

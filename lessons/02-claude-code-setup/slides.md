@@ -15,13 +15,13 @@ style: |
 
 # Lesson 2: Setting up Claude Code
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 (except finishing sign-in) tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026. The Mac steps and the Windows steps that turn on WSL (3a-3d) are being tested on real laptops.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -34,7 +34,7 @@ An AI agent can change files on your laptop. Knowing what you are approving is t
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -48,6 +48,8 @@ An AI agent can change files on your laptop. Knowing what you are approving is t
 
 ---
 
+<!-- _class: big -->
+
 ## What Claude Code is
 
 **claude.ai chat:** talks to you in a web page.
@@ -60,6 +62,8 @@ An AI agent can change files on your laptop. Knowing what you are approving is t
 
 ---
 
+<!-- _class: bigger -->
+
 ## What it costs
 
 - Claude Code needs a paid plan. **The free plan has no Claude Code.**
@@ -68,6 +72,8 @@ An AI agent can change files on your laptop. Knowing what you are approving is t
 - Check what you've used: type `/usage` in Claude Code
 
 ---
+
+<!-- _class: big -->
 
 ## The terminal in 2 minutes
 
@@ -83,6 +89,8 @@ Paste: `Cmd + V` on a Mac; `Ctrl + Shift + V` or right-click in Ubuntu.
 
 ---
 
+<!-- _class: big -->
+
 ## Two install paths
 
 | Mac | Windows |
@@ -96,6 +104,8 @@ After that, every step is the same.
 <p class="small">Needs macOS 15 (Sequoia)+, or Windows 10 version 2004 (build 19041)+ or Windows 11, and 4 GB RAM.</p>
 
 ---
+
+<!-- _class: big -->
 
 ## Where you type matters
 
@@ -168,6 +178,8 @@ mkdir my-first-project && cd my-first-project && claude
 
 ---
 
+<!-- _class: big -->
+
 ## Signing in on WSL
 
 The browser didn't open?
@@ -182,6 +194,8 @@ You only sign in once per laptop.
 
 ---
 
+<!-- _class: big -->
+
 ## Read the bottom line
 
 The bottom of the screen shows the **permission mode**.
@@ -195,6 +209,8 @@ auto -> manual -> accept edits -> plan -> auto
 ```
 
 ---
+
+<!-- _class: big -->
 
 ## Live demo: a permission prompt
 
@@ -211,6 +227,8 @@ staying organised, then explain what you did
 
 ---
 
+<!-- _class: big -->
+
 ## When to say No
 
 - You don't understand what it wants to do
@@ -221,6 +239,8 @@ staying organised, then explain what you did
 You can always say No, then ask **"What would that do?"**
 
 ---
+
+<!-- _class: big -->
 
 ## Permission modes
 
@@ -235,6 +255,8 @@ While learning: **manual**. You see every change first.
 
 ---
 
+<!-- _class: big -->
+
 ## CLAUDE.md: standing instructions
 
 Each session starts fresh. CLAUDE.md is a note it reads **every time**.
@@ -247,6 +269,8 @@ Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 3. `/exit`, start `claude` again, see the difference
 
 ---
+
+<!-- _class: bigger -->
 
 ## Safety
 
@@ -276,7 +300,7 @@ One document with:
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky bigger -->
 
 ## Next lesson: Git and GitHub
 

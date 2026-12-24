@@ -15,7 +15,7 @@ style: |
 
 # Lesson 11: Tools, agents and MCP
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Let the model use your code instead of guessing
 
@@ -23,7 +23,7 @@ Let the model use your code instead of guessing
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ Tools are what turn a model from something that talks into something that acts f
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ Tools are what turn a model from something that talks into something that acts f
 - Review, Docker, pull request
 
 ---
+
+<!-- _class: big -->
 
 ## The tool cycle
 
@@ -82,6 +84,8 @@ Two calls, both paid: about **$0.00016** in our run.
 
 ---
 
+<!-- _class: big -->
+
 ## An agent: the cycle in a loop
 
 1. Send the question, the tool, the conversation so far
@@ -92,6 +96,8 @@ Two calls, both paid: about **$0.00016** in our run.
 The limit of 5 is the course's rule: Anthropic's docs don't set one.
 
 ---
+
+<!-- _class: bigger -->
 
 ## Let code do the maths, let the model talk
 
@@ -105,6 +111,8 @@ never work numbers out yourself.
 Our run: `Monthly cash flow: $430.53`, exactly as in lesson 5. 2 turns, about **$0.00080**.
 
 ---
+
+<!-- _class: big -->
 
 ## What the live runs taught
 
@@ -130,6 +138,8 @@ Refusals go back as `is_error: true`, so the model can fix it or ask you.
 
 ---
 
+<!-- _class: bigger -->
+
 ## Missing numbers? Ask, don't guess
 
 ```text
@@ -140,6 +150,8 @@ ask the user for them and do not call the tool.
 Our run: it listed the seven missing numbers and called no tool (about **$0.00031**).
 
 ---
+
+<!-- _class: big -->
 
 ## Safe first tools
 
@@ -152,6 +164,8 @@ Our run: it listed the seven missing numbers and called no tool (about **$0.0003
 Lesson 13 is planned to cover what can go wrong with more powerful tools.
 
 ---
+
+<!-- _class: bigger -->
 
 ## MCP in one picture, in words
 
@@ -198,6 +212,8 @@ claude mcp list
 
 ---
 
+<!-- _class: big -->
+
 ## Trust before you connect
 
 Claude Code's security page:
@@ -210,6 +226,8 @@ In this lesson: connect only the server **you** wrote.
 
 ---
 
+<!-- _class: big -->
+
 ## Your tool, step by step
 
 1. Branch `tool` first
@@ -221,6 +239,8 @@ In this lesson: connect only the server **you** wrote.
 
 ---
 
+<!-- _class: big -->
+
 ## Tests that never call Anthropic
 
 - A fake model that **asks for the tool**
@@ -231,7 +251,7 @@ In this lesson: connect only the server **you** wrote.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## The assignment
 

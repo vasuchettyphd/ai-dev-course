@@ -15,13 +15,13 @@ style: |
 
 # Lesson 6: Reviewing code
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Tested with Claude Code 2.1.296 on Ubuntu Linux (in a container) and the deal screener with Python 3.14.4 and 3.9.25, 12 October 2026, without signing in. Signed in on Windows (WSL) with Claude Code 2.1.312, 29 October 2026: steps 3 to 6. GitHub and the Mac are being tested. Nothing new to install: the same steps on every laptop.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -34,7 +34,7 @@ You are accountable for what your product does, including the parts AI wrote. Re
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -372,7 +372,7 @@ Deal screener #8: new tests failed first (`ImportError: cannot import name 'perc
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky bigger -->
 
 ## Next lesson: Running what you build
 

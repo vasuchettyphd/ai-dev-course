@@ -15,13 +15,13 @@ style: |
 
 # Lesson 7: Running what you build
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Tested with Docker Engine 29.8.0 on Linux (WSL 2, Intel/AMD chip), not Docker Desktop, and the official python:3.12-slim image (Python 3.12.15), 12 October 2026. Also tested signed in on Windows (WSL 2) with Docker Desktop 4.97.0, 29 October 2026. Installing Docker Desktop, the Mac, Windows Home and GitHub are being tested.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -48,6 +48,8 @@ AI Development Course
 - The assignment, and next lesson
 
 ---
+
+<!-- _class: big -->
 
 ## "It works on my machine"
 
@@ -240,6 +242,8 @@ Keep a plain-English comment above every line. Don't build or run anything yet, 
 ```
 
 ---
+
+<!-- _class: big -->
 
 ## Read your Dockerfile
 

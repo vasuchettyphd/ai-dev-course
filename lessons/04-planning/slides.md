@@ -15,13 +15,13 @@ style: |
 
 # Lesson 4: Planning a project
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 <p class="small">Tested on Ubuntu Linux (12 October 2026) and, signed in, on Windows (WSL) with Claude Code 2.1.312 (29 October 2026). GitHub steps, AI-DLC runs and the Mac are being tested.</p>
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -34,7 +34,7 @@ Many ventures fail because they build something nobody needs, not because they b
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -48,6 +48,8 @@ Many ventures fail because they build something nobody needs, not because they b
 
 ---
 
+<!-- _class: big -->
+
 ## Why plan first
 
 Claude Code builds exactly what you said, which is rarely what you meant.
@@ -59,6 +61,8 @@ Claude Code builds exactly what you said, which is rarely what you meant.
 | **`PLAN.md`** | The decisions, in a fixed outline, merged by PR | The plan, saved in your repo |
 
 ---
+
+<!-- _class: big -->
 
 ## Pick your idea
 
@@ -73,6 +77,8 @@ A good idea:
 Bonus: a part where AI could help later (summarise, sort, draft).
 
 ---
+
+<!-- _class: big -->
 
 ## The too-big test
 
@@ -99,6 +105,8 @@ Too big if it's "a platform", needs several kinds of users or logins, takes paym
 8. Customer feedback sorter (public or made-up reviews)
 
 ---
+
+<!-- _class: big -->
 
 ## Keep sensitive personal data out
 
@@ -141,6 +149,8 @@ Check github.com: the organization, **your** username in the repo's name, and th
 
 ---
 
+<!-- _class: bigger -->
+
 ## Your instructor can already see it
 
 The repo is in the **course organization**, `uvu-mgmt4940r-s27`, which your instructor owns.
@@ -151,6 +161,8 @@ The repo is in the **course organization**, `uvu-mgmt4940r-s27`, which your inst
 **Don't make the repo public.**
 
 ---
+
+<!-- _class: big -->
 
 ## Plan mode
 
@@ -266,6 +278,8 @@ Worked example: `example-project/PLAN.md` (the deal screener).
 
 ---
 
+<!-- _class: big -->
+
 ## Branch, pull request, merge (being tested)
 
 ```text
@@ -281,6 +295,8 @@ On GitHub: **Files changed**, then **Merge pull request**, then **Confirm merge*
 Back in Claude Code: "Switch back to main and pull the latest changes from GitHub."
 
 ---
+
+<!-- _class: big -->
 
 ## Two other ways to plan (demo, optional)
 
@@ -336,7 +352,7 @@ One document with:
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky bigger -->
 
 ## Next lesson: Building with AI
 

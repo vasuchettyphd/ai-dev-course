@@ -28,11 +28,11 @@ section > * { position: relative; z-index: 1; }
 
 /* halftone dots, bottom right */
 section::before {
-  content: ""; position: absolute; right: 0; bottom: 0; width: 420px; height: 420px; z-index: 0;
+  content: ""; position: absolute; right: 0; bottom: 0; width: 300px; height: 300px; z-index: 0;
   background: radial-gradient(var(--toner) 30%, transparent 32%) 0 0/16px 16px;
   -webkit-mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 66%);
   mask-image: radial-gradient(circle at 100% 100%, #000 0, transparent 66%);
-  opacity: .8;
+  opacity: .45;
 }
 
 h1, h2 { font-family: "Bowlby One", sans-serif; font-weight: 400; text-transform: uppercase; border: 0; }
@@ -69,7 +69,7 @@ pre .hljs-keyword, pre .hljs-built_in { color: var(--paper); font-weight: 600; }
 pre .hljs-string { color: var(--hl); }
 pre .hljs-number, pre .hljs-attr { color: inherit; }
 
-.small { font-size: 20px; color: #333; }
+.small { font-size: 20px; color: #333; max-width: 84%; }
 
 /* slide number: a cut-out scrap */
 section::after {
@@ -92,13 +92,25 @@ section.why { --paper: var(--peach); --hl: var(--butter); }
 section.why > p, section.why li {
   background: #fff; padding: 9px 20px; box-shadow: 4px 5px 0 rgba(0,0,0,.26);
 }
-section.why > p { align-self: flex-start; margin: 8px 0; }
+section.why > p { width: fit-content; margin: 8px 0; }
+/* a paragraph that is only a bold label ("This lesson's readings:") is a toner label, not a strip */
+section.why > p:has(> strong:only-child) { background: var(--toner); box-shadow: none; padding: 4px 14px; margin-top: 18px; rotate: 0deg; }
+section.why > p:has(> strong:only-child) strong { background: none; color: var(--paper); font-family: "Bowlby One", sans-serif; font-weight: 400; font-size: .8em; text-transform: uppercase; animation: none; }
 section.why > p:nth-of-type(odd) { rotate: -.6deg; }
 section.why > p:nth-of-type(even) { rotate: .7deg; }
 section.why ul, section.why ol { list-style: none; padding-left: 0; }
 section.why li { display: table; margin: 10px 0; }
 section.why li:nth-child(odd) { rotate: -.6deg; }
 section.why li:nth-child(even) { rotate: .7deg; margin-left: 36px; }
+
+/* slides with little on them get bigger text; scripts/size-slides sets these classes */
+section.big { font-size: 34px; }
+section.bigger { font-size: 40px; }
+section.big table, section.bigger table { font-size: .8em; }
+section.big pre, section.bigger pre { font-size: .72em; }
+section.big .small, section.bigger .small { font-size: .7em; }
+section.big h2 { font-size: 36px; }
+section.bigger h2 { font-size: 40px; }
 
 /* agenda and assignment: sky paper */
 section.sky { --paper: var(--sky); }

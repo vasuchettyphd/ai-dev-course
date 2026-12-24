@@ -15,7 +15,7 @@ style: |
 
 # Lesson 9: Calling a model from code
 
-AI Development Course
+From Prompt to Product: Vibe Coding Your Next Venture
 
 Your program asks a model, and you keep the key safe
 
@@ -23,7 +23,7 @@ Your program asks a model, and you keep the key safe
 
 ---
 
-<!-- _class: why -->
+<!-- _class: why big -->
 
 ## Why it matters for your venture
 
@@ -36,7 +36,7 @@ When your product calls a model, every use costs money and depends on a key. You
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## Today
 
@@ -49,6 +49,8 @@ When your product calls a model, every use costs money and depends on a key. You
 - Review, Docker with `--env-file`, pull request
 
 ---
+
+<!-- _class: big -->
 
 ## Your Claude seat vs API credit
 
@@ -63,6 +65,8 @@ Anthropic: "A paid Claude subscription enhances your chat experience, and the Cl
 Your workspace's limit is about **$5** a month.
 
 ---
+
+<!-- _class: big -->
 
 ## Tokens and cost
 
@@ -169,6 +173,8 @@ for i in 1 2 3; do python first_call.py; done
 
 ---
 
+<!-- _class: big -->
+
 ## Controls that work
 
 | Control | What it does |
@@ -208,6 +214,8 @@ message = client.messages.create(
 Our run: `{'price': 189000, 'bedrooms': 3}`, 330 input and 20 output tokens. It fixes the **shape**, not whether it's **right**.
 
 ---
+
+<!-- _class: big -->
 
 ## Choosing a model
 
@@ -274,6 +282,8 @@ Each one, then: "For now, type the numbers yourself." Never the key, never a tra
 
 ---
 
+<!-- _class: bigger -->
+
 ## Tests that don't spend money
 
 - Tests use a **fake model**: no network, no credit, no key
@@ -282,6 +292,8 @@ Each one, then: "For now, type the numbers yourself." Never the key, never a tra
 - The deal screener: 92 tests, all offline
 
 ---
+
+<!-- _class: big -->
 
 ## Review, Docker, finish
 
@@ -293,7 +305,7 @@ Each one, then: "For now, type the numbers yourself." Never the key, never a tra
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: sky big -->
 
 ## The assignment
 
