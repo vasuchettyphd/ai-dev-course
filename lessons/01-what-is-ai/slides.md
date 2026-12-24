@@ -97,7 +97,7 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig photo" style="top:150px; width:500px"><img src="explorer-shot.png" alt="The lesson 1 explorer showing the model's scores for the word after Two plus two equals"><div class="cap">The explorer you will use in this lesson: a real model's scores for the next word.</div></div>
+<div class="fig photo" style="top:120px"><img src="mechanical-turk.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
 
 - What a language model actually does: predict the next word
 - Temperature: how adventurous it is
