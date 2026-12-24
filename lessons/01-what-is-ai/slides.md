@@ -25,10 +25,10 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**This lesson's readings:**
+**Optional, before class:**
 
-- Thinking Like an AI (Ethan Mollick, 10 min)
-- 15 Times to use AI, and 5 Not to (Ethan Mollick, 8 min)
+- How LLMs Work (TheHowPage, interactive, 20 min)
+- AI, tools and transformation (Benedict Evans, 10 min)
 
 ---
 

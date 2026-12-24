@@ -4,10 +4,10 @@
 
 **Why it matters for your venture:** Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**Read before class** (about 18 minutes in all):
+**Before class, optional** (about 30 minutes in all):
 
-- [Thinking Like an AI](https://www.oneusefulthing.org/p/thinking-like-an-ai), Ethan Mollick, about 10 minutes.
-- [15 Times to use AI, and 5 Not to](https://www.oneusefulthing.org/p/15-times-to-use-ai-and-5-not-to), Ethan Mollick, about 8 minutes.
+- [How LLMs Work](https://www.thehowpage.com/technology/how-llms-work), TheHowPage, an interactive explainer you click through, about 20 minutes. Steps 3 to 5 get mathematical: skim them.
+- [AI, tools and transformation](https://ben-evans.com/benedictevans/2026/9/3/ai-tools-and-transformation), Benedict Evans, September 2026, about 10 minutes.
 
 **Time:** about 75 minutes. **Cost:** nothing beyond your browser.
 
