@@ -143,16 +143,13 @@ To write a paragraph, it does this over and over, one piece at a time.
 
 ---
 
-<!-- _class: sky -->
+<!-- _class: butter -->
 
 ## A language model is not yet a chatbot
 
-- **Language model:** trained to carry on any text. The explorer's model is one of these.
-- **Chatbot** (ChatGPT, Claude): the same kind of model, trained further on questions paired with good answers
-  - So it answers you, instead of just carrying on your sentence
-- Both still write one piece at a time
+<div class="wide-fig"><svg viewBox="0 0 1110 318"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="345" y="18" font-size="17">YOU GIVE IT</text><text x="790" y="18" font-size="17">IT GIVES BACK</text><g class="fade" style="--d:0.8"><rect x="4" y="30" width="300" height="80" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="20" y="64" font-size="25">Language model</text><text x="20" y="91" font-size="17" style="font-weight:400">carries on any text</text><rect x="340" y="42" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="77" font-size="21" style="font-weight:400">The capital of France is ...</text><path d="M726 70 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="42" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="77" font-size="21">Paris, or a blank line ______</text></g><g class="fade" style="--d:1.7"><rect x="4" y="128" width="300" height="80" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="20" y="162" font-size="25">Chatbot</text><text x="20" y="189" font-size="17" style="font-weight:400">same model + training on Q and A</text><rect x="340" y="140" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="175" font-size="21" style="font-weight:400">What is the capital of France?</text><path d="M726 168 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="140" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="175" font-size="19">The capital of France is Paris.</text></g><g class="fade" style="--d:2.6"><rect x="4" y="226" width="300" height="80" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="20" y="260" font-size="25">Masked model</text><text x="20" y="287" font-size="17" style="font-weight:400">fills in a hidden word</text><rect x="340" y="238" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="273" font-size="21" style="font-weight:400">The [ ? ] of France is Paris.</text><path d="M726 266 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="238" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="273" font-size="21">capital</text></g></svg></div>
 
-**Not every model predicts the next word.** Some learn by **masking**: hide a word in the middle of a sentence and guess it. Those are built for searching and sorting text, not for writing.
+The language model and the chatbot both **write one piece at a time**. The masked model doesn't write: it is built for searching and sorting text.
 
 ---
 
