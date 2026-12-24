@@ -231,6 +231,8 @@ In this lesson: connect only the server **you** wrote.
 
 ---
 
+<!-- _class: sky -->
+
 ## The assignment
 
 | Criterion | Points |

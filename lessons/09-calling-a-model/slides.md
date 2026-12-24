@@ -293,6 +293,8 @@ Each one, then: "For now, type the numbers yourself." Never the key, never a tra
 
 ---
 
+<!-- _class: sky -->
+
 ## The assignment
 
 | Criterion | Points |

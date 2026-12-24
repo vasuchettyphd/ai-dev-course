@@ -197,6 +197,8 @@ Course-safe data. Scoring rule written first.
 
 ---
 
+<!-- _class: sky -->
+
 ## The assignment
 
 | Criterion | Points |

@@ -189,6 +189,8 @@ Even the attack that worked could only put one wrong number on screen.
 
 ---
 
+<!-- _class: sky -->
+
 ## The assignment
 
 | Criterion | Points |

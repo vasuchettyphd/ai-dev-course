@@ -261,6 +261,8 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 ---
 
+<!-- _class: sky -->
+
 ## Coming up: lessons 2-14
 
 | Lesson | Topic | Lesson | Topic |
@@ -274,6 +276,8 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 | 8 | Debugging, midterm check-in | | |
 
 ---
+
+<!-- _class: sky -->
 
 ## This lesson's assignment
 

@@ -223,6 +223,8 @@ Never a key, never a traceback.
 
 ---
 
+<!-- _class: sky -->
+
 ## The assignment
 
 | Criterion | Points |

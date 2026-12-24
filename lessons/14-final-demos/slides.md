@@ -182,6 +182,8 @@ Say less, don't talk faster.
 
 ---
 
+<!-- _class: sky -->
+
 ## Fourteen lessons
 
 From "what is a model?" to a tested, reviewed, evaluated and secured AI feature, merged through pull requests.
