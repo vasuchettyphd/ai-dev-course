@@ -277,7 +277,10 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   /* ---------- 1. next word ---------- */
   var pick = $("prompt-pick"), guess = $("guess"), temp = $("temp"), out = $("next-result");
   var revealed = false;
+  // These three are worked through on the lesson's slides and page, so the list leaves them out.
+  var SHOWN = ["The best way to start a small business is to", "The capital of France is", "Two plus two equals"];
   DATA.next_word.forEach(function (n, i) {
+    if (SHOWN.indexOf(n.prompt) !== -1) return;
     var o = el("option", "", n.prompt); o.value = i; pick.appendChild(o);
   });
   function renderNext() {

@@ -184,7 +184,7 @@ The model picks at random, using the probabilities like weighted dice.
 - **Low:** favourite words get even more favoured. Choices sharpen.
 - **High:** differences flatten. Choices spread.
 
-Try it: "Two plus two equals", slide from 0.2 to 2.0.
+Try it: "Roses are red, violets are", slide from 0.2 to 2.0.
 
 <p class="small">Only at 1.0 are the page's numbers the model's own. Elsewhere they are estimates.</p>
 
