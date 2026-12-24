@@ -16,6 +16,7 @@ style: |
   .bar { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; margin: 12px 0; font-weight: 600; }
   .bar i { display: block; height: 30px; width: calc(var(--w) * 1%); background: var(--sky); border: 2.5px solid var(--toner); box-sizing: border-box; }
   .bar.no i { background: var(--hl); }
+  .bars.wc .bar { grid-template-columns: 112px 1fr 62px; }
   .dots { position: relative; width: 390px; height: 390px; background: radial-gradient(circle, #fff 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
   .dots::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 30%; background: radial-gradient(circle, var(--hl) 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
   .track { position: relative; height: 8px; background: var(--toner); margin: 26px 12px 8px; }
@@ -380,27 +381,43 @@ Were you right? Did anything surprise you?
 
 <!-- _class: big -->
 
-## Training vs. using
+## It is all one model
 
-**Training** (before you meet the model)
-Read huge amounts of text, predict the next token, nudge the internal numbers. The explorer's model has about half a billion of them.
+<style scoped>section { font-size: 28px; }</style>
 
-**Using** (when you type a question)
-Numbers are fixed. Predict one token, add it, predict the next.
+There is no separate "attention model" and "next-word model". Attention is **one step inside** the model that predicts the next word.
 
-No search engine inside. It only looks things up if given a **tool** (lesson 11).
+<div class="wide-fig"><svg viewBox="0 0 1110 250"><defs><marker id="ah21" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="fade" style="--d:0.5"><rect x="14" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="26" y="46" font-size="22" font-weight="700">1. Tokens</text><text x="26" y="74" font-size="17" font-weight="400" font-family="sans-serif">Chop the text</text><text x="26" y="97" font-size="17" font-weight="400" font-family="sans-serif">into pieces:</text><text x="26" y="120" font-size="17" font-weight="400" font-family="sans-serif">Berlin | is | in</text></g><g class="fade" style="--d:1.2"><rect x="234" y="16" width="196" height="124" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="246" y="46" font-size="22" font-weight="700">2. Numbers</text><text x="246" y="74" font-size="17" font-weight="400" font-family="sans-serif">Swap each piece</text><text x="246" y="97" font-size="17" font-weight="400" font-family="sans-serif">for its list:</text><text x="246" y="120" font-size="17" font-weight="400" font-family="sans-serif">0.017, -0.009 ...</text></g><path class="fade" style="--d:1.2" d="M210 78 H231" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:1.9"><rect x="454" y="16" width="196" height="124" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="466" y="46" font-size="22" font-weight="700">3. Attention</text><text x="466" y="74" font-size="17" font-weight="400" font-family="sans-serif">Each word gathers</text><text x="466" y="97" font-size="17" font-weight="400" font-family="sans-serif">from earlier words.</text><text x="466" y="120" font-size="17" font-weight="400" font-family="sans-serif">24 layers of this.</text></g><path class="fade" style="--d:1.9" d="M430 78 H451" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:2.6"><rect x="674" y="16" width="196" height="124" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="686" y="46" font-size="22" font-weight="700">4. Scores</text><text x="686" y="74" font-size="17" font-weight="400" font-family="sans-serif">A score for every</text><text x="686" y="97" font-size="17" font-weight="400" font-family="sans-serif">possible next word:</text><text x="686" y="120" font-size="17" font-weight="400" font-family="sans-serif">Germany 94%</text></g><path class="fade" style="--d:2.6" d="M650 78 H671" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:3.3"><rect x="894" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="906" y="46" font-size="22" font-weight="700">5. Pick one</text><text x="906" y="74" font-size="17" font-weight="400" font-family="sans-serif">Choose a word</text><text x="906" y="97" font-size="17" font-weight="400" font-family="sans-serif">by its score:</text><text x="906" y="120" font-size="17" font-weight="400" font-family="sans-serif">Germany</text></g><path class="fade" style="--d:3.3" d="M870 78 H891" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><path class="draw" style="--d:4.2" pathLength="1" d="M992 142 V196 H112 V146" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah21)"/><text class="fade" style="--d:4.8" x="555" y="232" font-size="21" text-anchor="middle">Add the new word to the text and go round again</text></svg></div>
+
+Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole paragraph is this loop, once per token.
 
 ---
 
 <!-- _class: big -->
 
+## Training vs. using
+
+<style scoped>section { font-size: 28px; }</style>
+
+<div class="wide-fig"><svg viewBox="0 0 1110 270"><defs><marker id="ah22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="23">TRAINING: before you meet the model</text><g class="fade" style="--d:0.5"><rect x="14" y="44" width="232" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="26" y="74" font-size="17" font-weight="700">The capital of France is ...</text></g><g class="fade" style="--d:1.1"><rect x="290" y="44" width="110" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="302" y="74" font-size="22" font-weight="700">London</text></g><g class="fade" style="--d:1.7"><rect x="444" y="44" width="90" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="456" y="74" font-size="22" font-weight="700">Paris</text></g><text class="fade" style="--d:1.1" x="345" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">its guess</text><text class="fade" style="--d:1.7" x="489" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">real word</text><path class="fade" style="--d:1.1" d="M250 72 H286" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><text class="fade" style="--d:1.7" x="422" y="80" font-size="24" text-anchor="middle">vs</text><g class="fade" style="--d:2.4"><rect x="14" y="150" width="520" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="26" y="180" font-size="22" font-weight="700">Learn from the miss</text><text x="26" y="208" font-size="17" font-weight="400" font-family="sans-serif">Wrong? Nudge the model's numbers a tiny bit.</text><text x="26" y="231" font-size="17" font-weight="400" font-family="sans-serif">Repeat billions of times, on huge amounts of text.</text></g><line x1="555" y1="8" x2="555" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:3.2" x="578" y="28" font-size="23">USING: when you type a question</text><g class="fade" style="--d:3.2"><rect x="578" y="44" width="170" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="590" y="74" font-size="22" font-weight="700">Your text</text></g><g class="fade" style="--d:3.8"><rect x="800" y="44" width="130" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="812" y="74" font-size="22" font-weight="700">Model</text></g><g class="fade" style="--d:4.4"><rect x="982" y="44" width="114" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="994" y="74" font-size="22" font-weight="700">1 token</text></g><path class="fade" style="--d:3.8" d="M752 72 H796" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="fade" style="--d:4.4" d="M934 72 H978" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="draw" style="--d:5" pathLength="1" d="M1040 102 V128 H662 V104" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah22)"/><g class="fade" style="--d:5.6"><rect x="578" y="150" width="518" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="590" y="180" font-size="22" font-weight="700">The numbers are frozen</text><text x="590" y="208" font-size="17" font-weight="400" font-family="sans-serif">It adds the token and goes again.</text><text x="590" y="231" font-size="17" font-weight="400" font-family="sans-serif">It learns nothing new from your conversation.</text></g></svg></div>
+
+The "numbers" are what the model learned. The explorer's small model has about **half a billion** of them.
+
+There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
+
+---
+
+<!-- _class: big viz -->
+
 ## Why models make things up
+
+<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Brazil</span><i></i><span>2.6%</span></div><div class="bar no" style="--w:67"><span>Uruguay</span><i></i><span>1.9%</span></div><div class="bar no" style="--w:67"><span>Germany</span><i></i><span>1.9%</span></div><div class="bar no" style="--w:64"><span>Argentina</span><i></i><span>1.8%</span></div><div class="bar no" style="--w:39"><span>France</span><i></i><span>1.1%</span></div><div class="cap">The explorer's model on "The winner of the 2030 World Cup was". That match had not been played. It offers winners anyway.</div></div>
 
 The job is a **likely** next word, not a **true** one.
 
 - Usually likely and true agree
-- "Two plus two equals": "three" still got 10.9%
-- With no strong answer, it still writes something fluent
+- When it has no real answer, it still writes something that **sounds right**
+- It has no built-in "I don't know"
 
 So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
 

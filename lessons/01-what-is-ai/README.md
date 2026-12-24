@@ -126,6 +126,8 @@ Here the first word is "Paris", and the page hides it just as it hid "The" in pa
 
 Attention shows where the model looked, not proof that it understood.
 
+**How attention and next-word prediction fit together.** They are not two models. Attention is one step inside the model that predicts the next word. The whole thing runs in five steps: (1) chop the text into tokens, (2) swap each token for its list of numbers, (3) let each word gather what matters from the earlier words, which is attention, done 24 times over in the explorer's model, (4) turn the result into a score for every possible next word, and (5) pick one. Then the new word is added to the text and the loop runs again. Steps 1 to 3 are how the model reads. Steps 4 and 5 are how it writes.
+
 ### 5. Training vs. using a model
 
 There are two very different moments in a model's life.
