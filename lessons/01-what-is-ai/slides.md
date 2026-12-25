@@ -127,7 +127,7 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ## So, will AI take the jobs?
 
-<div class="fig photo" style="top:170px"><img src="garman-platformer.jpg" alt="Matt Garman, CEO of Amazon Web Services, and Casey Newton, under the words: Why Amazon is hiring 11,000 junior employees"><div class="cap">Matt Garman (left) with Casey Newton. Platformer, 23 June 2026. The full interview is 22 minutes: the link is for after class.</div></div>
+<div class="fig photo" style="top:160px"><img src="garman-reinvent.jpg" alt="Matt Garman on stage with his arms spread wide, in front of a screen showing his name and AWS"><div class="cap">Matt Garman, CEO of Amazon Web Services, at its 2024 conference.<br><small>Photo: Amazon Web Services / Noah Berge</small></div></div>
 
 AI writes fast and cheap. It also **makes things up**, as you will see today.
 
