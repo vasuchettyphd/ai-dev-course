@@ -3,7 +3,7 @@
 import pathlib, re, subprocess, sys, urllib.parse
 
 LESSONS = [
-    "01-what-is-ai", "02-claude-code-setup", "03-git-and-github", "04-planning",
+    "01-what-is-ai", "02-setup", "03-agentic-workflow", "04-planning",
     "05-building-with-ai", "06-reviewing-code", "07-running-with-docker", "08-debugging",
     "09-calling-a-model", "10-embeddings-and-rag", "11-tools-agents-mcp", "12-evaluation",
     "13-security-and-responsible-use", "14-final-demos",

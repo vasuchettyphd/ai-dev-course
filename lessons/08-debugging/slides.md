@@ -283,7 +283,7 @@ Check: **all** tests pass, the bug's exact input works, then in Docker (Docker D
 
 ## When you're in the loop: two attempts, then stop
 
-1. `Esc`. **Undo** with lesson 3's safe undo: `git restore` **all** uncommitted changes (only failed attempts are uncommitted), `git revert` committed attempts. The committed test stays
+1. `Esc`. **Undo** with lesson 2's safe undo: `git restore` **all** uncommitted changes (only failed attempts are uncommitted), `git revert` committed attempts. The committed test stays
 2. **Ask for the cause** before any change:
 
 ```text

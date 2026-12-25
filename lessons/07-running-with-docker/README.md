@@ -114,7 +114,7 @@ You install **Docker Desktop**, Docker's app for Mac and Windows. Follow the pat
 - **Disk space.** Docker's pages don't give a number. The deal screener's image was about 180 to 200 MB in our tests (203 MB on an Apple chip Mac), and yours will likely be about that size, or more if your project installs packages. If your laptop is nearly full, free some space first.
 - **Keep it running.** `docker` commands only work while Docker Desktop is open and running. If you quit it, start it again before you type a `docker` command.
 
-**b. Mac with an Apple chip.** Check your chip first, as in [lesson 3](../03-git-and-github/) step 3: Apple menu > **About This Mac**. **Chip** followed by a name such as `Apple M1` means an Apple chip. **Processor** followed by an **Intel** name means an Intel Mac: go to 2c.
+**b. Mac with an Apple chip.** Check your chip first, as in [lesson 2](../02-setup/) step 10: Apple menu > **About This Mac**. **Chip** followed by a name such as `Apple M1` means an Apple chip. **Processor** followed by an **Intel** name means an Intel Mac: go to 2c.
 
 Docker's Mac page is <https://docs.docker.com/desktop/setup/install/mac-install/>. Its requirements: "Docker Desktop is supported on the current and two previous major macOS releases" (the page gives no version numbers; About This Mac shows yours), and "At least 4 GB of RAM" (About This Mac shows **Memory**).
 
@@ -397,7 +397,7 @@ It will probably run `git push -u origin containerize` and `gh pr create ...`. P
 
 **c. Read Files changed yourself, before you merge.** Open the address and click **Files changed** (lesson 6 step 2). You should see `Dockerfile`, `.dockerignore`, `README.md`, and `REVIEW.md`, plus any file a step 5 fix changed: nothing else. In particular, no `.env` file and no folder such as `.venv` or `node_modules`. Read the `Dockerfile` once more: an official image with a version on the `FROM` line. If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 3](../03-git-and-github/) step 7. Then, in Claude Code:
+**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.

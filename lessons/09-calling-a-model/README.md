@@ -126,7 +126,7 @@ You'll do this in the scratch folder `~/first-call` from step 2d, not in your pr
 
 **a. Check your Python.** In your terminal, type `python3 --version`. The `anthropic` package needs **Python 3.10 or newer**.
 
-- **Mac:** if it prints `Python 3.9` (Apple's own Python, from lesson 3) or lower, install a newer one from python.org exactly as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools), then close and reopen Terminal and check again (being tested). If you already use Homebrew, `brew install python` works too.
+- **Mac:** if it prints `Python 3.9` (Apple's own Python, from lesson 2) or lower, install a newer one from python.org exactly as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools), then close and reopen Terminal and check again (being tested). If you already use Homebrew, `brew install python` works too.
 - **Windows (Ubuntu window):** Ubuntu 24.04 comes with Python 3.12 and Ubuntu 26.04 with Python 3.14; both are fine.
 
 **b. Make a virtual environment and install the package.** A **virtual environment** (a `.venv` folder) is a private box of Python packages for one folder, so installing a package can't break anything else on your laptop. In your terminal:

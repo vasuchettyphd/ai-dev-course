@@ -18,7 +18,7 @@
 You need:
 
 - Lesson 4 done: your **private** `semester-project` repo on GitHub, in the course organization, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
-- `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
+- `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 2](../02-setup/) step 14.
 - Claude Code signed in with your Claude account (lesson 2).
 - Time early in the week. The build uses a lot of your Claude usage (step 6), so don't leave it for the night before.
 
@@ -28,7 +28,7 @@ Some steps say **in a second terminal window**: that means a new window, so Clau
 
 ### How you'll work this lesson
 
-As in lessons 3 and 4, you ask Claude Code in plain English. For each step this README shows **the prompt** to type, **what Claude Code will probably do** (its exact words will differ), and **what to check** afterwards.
+As in lessons 2 and 4, you ask Claude Code in plain English. For each step this README shows **the prompt** to type, **what Claude Code will probably do** (its exact words will differ), and **what to check** afterwards.
 
 Two rules for the prompts Claude Code shows you:
 
@@ -141,7 +141,7 @@ If Superpowers starts **brainstorming** (asking design questions one at a time),
 
 | Your laptop | Install commands that are fine | Say **No** to |
 |---|---|---|
-| Mac with an Apple chip | `brew install ...` (you installed Homebrew in lesson 3), or a `.pkg` installer you download yourself from the official links below | `apt`, `apt-get`, `winget`, `choco`, anything with `.exe` or `.msi` |
+| Mac with an Apple chip | `brew install ...` (you installed Homebrew in lesson 2), or a `.pkg` installer you download yourself from the official links below | `apt`, `apt-get`, `winget`, `choco`, anything with `.exe` or `.msi` |
 | Intel Mac | a `.pkg` installer you download yourself from the official links below | `brew` (no Homebrew on an Intel Mac in this course), `apt`, `apt-get`, `winget`, `choco`, `.exe`, `.msi` |
 | Windows (WSL) | `sudo apt install ...`, and the Node.js commands below | `brew`, `winget`, `choco`, PowerShell commands, anything with `.exe`, `.msi` or `.pkg` |
 
@@ -151,7 +151,7 @@ Also say **No** to anything with `--force`, `rm -rf`, `--break-system-packages` 
 
 **c. Install Python, if you need it.** Check first: in a second terminal window, type `python3 --version`.
 
-- **Mac (Apple chip or Intel):** if it prints `Python 3.9` or any higher number, you already have it: it came with Apple's Command Line Tools in lesson 3. If it's lower, or a window offers to install the Command Line Tools, get the installer from python.org's Mac page, <https://www.python.org/downloads/macos/>: under "Latest Python 3 Release" (Python 3.15.0 when we checked), download the **macOS installer** (`python-3.15.0-macos11.pkg`; your number may be higher). The same installer works on Apple chip and Intel Macs; Python's docs say it "runs natively on all Macs (Apple Silicon and Intel)" (<https://docs.python.org/3/using/mac.html>). Double-click it in **Downloads** and follow the steps. Then come back as in "After an install" below, and type `python3 --version` (being tested). On an Apple chip Mac, Homebrew's Python is fine too; use a `.venv` for packages.
+- **Mac (Apple chip or Intel):** if it prints `Python 3.9` or any higher number, you already have it: it came with Apple's Command Line Tools in lesson 2. If it's lower, or a window offers to install the Command Line Tools, get the installer from python.org's Mac page, <https://www.python.org/downloads/macos/>: under "Latest Python 3 Release" (Python 3.15.0 when we checked), download the **macOS installer** (`python-3.15.0-macos11.pkg`; your number may be higher). The same installer works on Apple chip and Intel Macs; Python's docs say it "runs natively on all Macs (Apple Silicon and Intel)" (<https://docs.python.org/3/using/mac.html>). Double-click it in **Downloads** and follow the steps. Then come back as in "After an install" below, and type `python3 --version` (being tested). On an Apple chip Mac, Homebrew's Python is fine too; use a `.venv` for packages.
 - **Windows (WSL):** if it prints a version, you have it. If it says `command not found`, type this yourself in the second **Ubuntu window**:
 
   ```bash
@@ -409,7 +409,7 @@ Overall: PASS
 
 If the menu never appeared (for example, you stopped and came back), type `/superpowers:finishing-a-development-branch` in Claude Code.
 
-**d. Merge on GitHub, then pull.** As in [lesson 3](../03-git-and-github/) step 7: open the PR's address and read **Files changed**. You should see only your plan file, `.gitignore`, your code and your tests. If you see a `.venv/`, `node_modules/` or `__pycache__/` folder, don't merge: ask Claude "Remove .venv, node_modules and __pycache__ from git (keep them on my laptop), make sure .gitignore lists them, commit and push." Then on the **Conversation** tab click **Merge pull request** and **Confirm merge** (or "Squash and merge"; the exact label is being tested). Then, in Claude Code:
+**d. Merge on GitHub, then pull.** As in [lesson 2](../02-setup/) step 14: open the PR's address and read **Files changed**. You should see only your plan file, `.gitignore`, your code and your tests. If you see a `.venv/`, `node_modules/` or `__pycache__/` folder, don't merge: ask Claude "Remove .venv, node_modules and __pycache__ from git (keep them on my laptop), make sure .gitignore lists them, commit and push." Then on the **Conversation** tab click **Merge pull request** and **Confirm merge** (or "Squash and merge"; the exact label is being tested). Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.
@@ -417,7 +417,7 @@ Switch back to main and pull the latest changes from GitHub.
 
 Check: ask "Is my plan file in this folder, and what branch am I on?". The plan file and your code should be there, on `main`.
 
-Your laptop still has the `build-first-steps` branch. That's harmless: keep it until your assignment is graded. If Claude or GitHub offers to delete a branch or a worktree, answer **No** on your laptop. (Deleting the branch on GitHub after the merge, as in lesson 3, is fine.)
+Your laptop still has the `build-first-steps` branch. That's harmless: keep it until your assignment is graded. If Claude or GitHub offers to delete a branch or a worktree, answer **No** on your laptop. (Deleting the branch on GitHub after the merge, as in lesson 2, is fine.)
 
 ### 8. Check it worked
 

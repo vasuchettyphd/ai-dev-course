@@ -17,15 +17,15 @@
 
 You need:
 
-- Lesson 3 done: git set up with your private `noreply` email, `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 3](../03-git-and-github/) step 7.
+- Lesson 2 done: git set up with your private `noreply` email, `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 2](../02-setup/) step 14.
 - Claude Code signed in with your Claude account (lesson 2).
 - Two or three rough ideas for a tool you'd find useful. Step 2 helps you pick one.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 and 3. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session, which looks the same on every laptop). On Windows, nothing in this lesson goes in PowerShell.
+"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lesson 2. Every command below says where to type it: **in your terminal**, or **in Claude Code** (the `claude` session, which looks the same on every laptop). On Windows, nothing in this lesson goes in PowerShell.
 
 ### How you'll work this lesson
 
-As in lesson 3, you ask Claude Code in plain English. For each step this README shows **the prompt** to type, **what Claude Code will probably do** (its exact words will differ), and **what to check** afterwards. For git commands, always pick plain **Yes**, never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
+As in lesson 2, you ask Claude Code in plain English. For each step this README shows **the prompt** to type, **what Claude Code will probably do** (its exact words will differ), and **what to check** afterwards. For git commands, always pick plain **Yes**, never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
 
 ## Steps
 
@@ -100,7 +100,7 @@ Write your idea down in one sentence before you go on. You'll type it in step 4.
 
 > **Being tested:** The instructor's account ran this step's command on a Mac on 23 December 2026; a student's account is still being tested. If something looks different, tell your instructor.
 
-Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. `my-first-project` from lesson 3 stays as your practice repo, on your own account.
+Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. `my-first-project` from lesson 2 stays as your practice repo, on your own account.
 
 **Join the organization first.** Your instructor invites the GitHub username you sent them. Open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (How the invitation looks is being tested.)
 
@@ -292,7 +292,7 @@ Commit PLAN.md on the add-plan branch, push the branch to GitHub, and open a pul
 
 It will probably run `git add PLAN.md`, `git commit`, `git push -u origin add-plan` and `gh pr create ...`. Plain **Yes** to each. It prints the pull request's address. Copy it: you hand it in.
 
-**d. Merge on GitHub, then pull.** As in [lesson 3](../03-git-and-github/) step 7: open the PR's address, read **Files changed**, then on the **Conversation** tab click **Merge pull request** and **Confirm merge** (or "Squash and merge"). Then, in Claude Code:
+**d. Merge on GitHub, then pull.** As in [lesson 2](../02-setup/) step 14: open the PR's address, read **Files changed**, then on the **Conversation** tab click **Merge pull request** and **Confirm merge** (or "Squash and merge"). Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.
@@ -429,7 +429,7 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
 | (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> and try again. If it still fails, tell your instructor: the organization may need a setting changed on their side. |
 | The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner and give it the name `semester-project-yourusername`. Then ask Claude Code: "Point origin at https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername and check it with git remote -v." |
-| The repo is under the wrong GitHub account | (being tested) Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 3 step 4), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
+| The repo is under the wrong GitHub account | (being tested) Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 2 step 11), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
 | `gh repo create` says `Name already exists on this account` | The repo already exists in the organization. Open `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` and check it's **Private**. Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/semester-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt with `--force`. |
 | `PLAN.md` was committed on `main`, not on `add-plan` | Don't undo it, and say **No** to `reset --hard` or `--force`. Ask Claude Code to push `main`. Then make your next change to `PLAN.md` (for example, answer one open question) on a new branch and through a pull request, as in step 6, and hand in that PR. |
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |

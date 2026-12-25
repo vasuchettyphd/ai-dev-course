@@ -314,7 +314,7 @@ It will probably run `git push -u origin review-fixes` and `gh pr create ...`. P
 
 **d. Read Files changed yourself, before you merge.** Open the address and click **Files changed** (step 2). You should see `REVIEW.md`, the three agent files, and the files your fixes changed (code, tests, and any README or PLAN.md you reworded): nothing else. Go file by file. For each fix, find its green and red lines and check they do what the finding asked. For any part you don't follow, use "Explain this change in plain English: <paste>" (step 2). If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**e. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 3](../03-git-and-github/) step 7. Then, in Claude Code:
+**e. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.

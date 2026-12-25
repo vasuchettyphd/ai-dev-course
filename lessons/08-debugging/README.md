@@ -301,7 +301,7 @@ Plain **Yes**.
 
 You're in the "fix it" loop when a fix doesn't work, or one fix breaks something else, and Claude goes straight to another change. **After two failed attempts, stop.** Press `Esc` to stop Claude, then do three things:
 
-**a. Undo the attempts,** with [lesson 3's safe undo](../03-git-and-github/README.md#8-undo-safely): `git restore` for changes not yet committed, `git revert` for commits. Your failing test is already committed (step 4c), and so is `BUGS.md`, plus your feedback file if you made one (step 3d), so **every** uncommitted change is from the fix attempts: throw them all away. In Claude Code:
+**a. Undo the attempts,** with [lesson 2's safe undo](../02-setup/README.md#15-undo-safely): `git restore` for changes not yet committed, `git revert` for commits. Your failing test is already committed (step 4c), and so is `BUGS.md`, plus your feedback file if you made one (step 3d), so **every** uncommitted change is from the fix attempts: throw them all away. In Claude Code:
 
 ```text
 Stop. Two fixes haven't worked. Throw away all my uncommitted changes with git restore; the test for this bug is already committed, so it stays. If any fix attempt was committed, undo that commit with git revert, so the history keeps a record. Show me each command before you run it, and don't use reset, --force or git clean.
@@ -350,7 +350,7 @@ Plain **Yes** to the edit, the commit and the push. The pull request updates by 
 
 Nothing else. In particular, no test deleted, no test's expected answer changed, and no `.env`. If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 3](../03-git-and-github/) step 7. Then, in Claude Code:
+**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.

@@ -113,9 +113,18 @@ Each sentence stops just before the model names the thing. A person knows the ne
 | too big | 23.9% | 3.1% | trophy (42.5%) |
 | too small | 6.9% | 37.9% | suitcase (48.6%) |
 
-(The page rounds the summary to whole numbers.) Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
+(The page rounds the summary to whole numbers.) The attention figures and the next-word figures measure different things, so they do not match: the first is where the last word looked among the earlier words, at this one layer, and the second is the model's pick from every possible next word, after all 28 layers. Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
 
 Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
+
+**Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion internal numbers, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
+
+| Sentence | looks at trophy | looks at suitcase | the small model's next word |
+|---|---|---|---|
+| too big | 36.5% | 15.8% | trophy (14.0%) |
+| too small | 35.5% | 15.8% | size (19.0%) |
+
+The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
 
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
@@ -152,7 +161,7 @@ You can now explain, without notes:
 - What a token is, and why that makes the strawberry question hard and affects cost.
 - Why a fluent answer can still be false, and why attention numbers don't prove the model understood.
 
-The [assignment](assignment.md) asks you to use these ideas on problems from your own life.
+The [assignment](assignment.md) asks you to write down 20 business ideas, however rough, or 100 for bonus points.
 
 ## Troubleshooting
 

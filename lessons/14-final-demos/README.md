@@ -20,7 +20,7 @@
 
 You need:
 
-- Lessons 3 to 13 done: your private `semester-project` with its AI feature, `REVIEW.md`, your lesson 12 evaluation and lesson 13 injection results, a `Dockerfile`, your keys in `.env` and the `Read(./.env)` deny rule.
+- Lessons 2 to 13 done: your private `semester-project` with its AI feature, `REVIEW.md`, your lesson 12 evaluation and lesson 13 injection results, a `Dockerfile`, your keys in `.env` and the `Read(./.env)` deny rule.
 - `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 **On the Gemini path** (no API credit, set up in lesson 9; see [lesson 9's Gemini page](../09-calling-a-model/gemini.md)): your rehearsals and your demo call Google's free tier, so they cost nothing; everything else is the same. A free-tier model can be busy (error 503) or you can hit a limit (error 429), so rehearse what your program says when a call fails: if it happens on demo day, that's the fallback you show.
@@ -69,7 +69,7 @@ Switch to main, pull the latest changes from GitHub, then create a new branch ca
 
 Plain **Yes** to each git command. Check: "What branch am I on?" says `final`.
 
-**b. Check the "ready on main" list.** These are the things lessons 3 to 13 asked you to have, and the project points in the rubric come from them:
+**b. Check the "ready on main" list.** These are the things lessons 2 to 13 asked you to have, and the project points in the rubric come from them:
 
 | Check | From | How to check |
 |---|---|---|

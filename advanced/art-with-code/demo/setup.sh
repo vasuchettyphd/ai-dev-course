@@ -13,7 +13,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 dir="${1:-$here/practice}"
 
 if ! command -v git >/dev/null 2>&1; then
-  echo "git is not installed. Install it first (see lesson 3), then run this again." >&2
+  echo "git is not installed. Install it first (see lesson 2), then run this again." >&2
   exit 1
 fi
 

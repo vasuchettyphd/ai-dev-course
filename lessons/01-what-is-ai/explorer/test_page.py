@@ -42,6 +42,14 @@ class Page(unittest.TestCase):
         self.assertIn("in the early layers the two sentences look the same, and the difference only appears late", HTML)
         self.assertIn("Try the slider in part C", HTML)
         self.assertNotIn("whatever word comes first", HTML)
+        self.assertIn("The two percentages measure different things, so they do not match.", HTML)
+
+    def test_small_model_comparison(self):
+        m = re.search(r'<script id="small" type="application/json">(.*?)</script>', HTML, re.S)
+        self.assertIsNotNone(m)
+        self.assertTrue(m.group(1).isascii())
+        self.assertEqual(json.loads(m.group(1)), json.loads((HERE / "small_model.json").read_text(encoding="utf-8")))
+        self.assertIn("Looking at a word is not the same as understanding the sentence.", HTML)
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)

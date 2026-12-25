@@ -123,6 +123,142 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ---
 
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Not in the short term. Someone who **understands AI** will.
+
+**AI is a skill**, like computers, then Microsoft Office. The people who learned those first got ahead.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
+
+---
+
+<!-- _class: sky big viz -->
+
+## Someone has to check it
+
+<div class="fig photo" style="top:160px"><img src="garman-reinvent.jpg" alt="Matt Garman on stage with his arms spread wide, in front of a screen showing his name and AWS"><div class="cap">Matt Garman, CEO of Amazon Web Services, at its 2024 conference.<br><small>Photo: Amazon Web Services / Noah Berge</small></div></div>
+
+Nobody checked Air Canada's chatbot. AI is fast and cheap, and it **makes things up**.
+
+So **someone who knows the work has to check it**. That is why the jobs stay:
+
+- Amazon is hiring **11,000** interns and new graduates this year
+- Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
+
+<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
+
+---
+
+<!-- _class: sky big viz -->
+
+## But the bar is higher
+
+<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="4" y="20" font-size="17">WORK EXPECTED OF EACH PERSON</text><rect class="fade" style="--d:1.90" x="30" y="148" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="200" width="64" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="62" y="284" font-size="15" text-anchor="middle">New hire</text><path class="draw" style="--d:1.90" pathLength="1" d="M62 222 V162" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.15" x="122" y="110" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="122" y="162" width="64" height="100" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="154" y="284" font-size="15" text-anchor="middle">Mid-level</text><path class="draw" style="--d:2.15" pathLength="1" d="M154 184 V124" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.40" x="214" y="72" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="214" y="124" width="64" height="138" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="246" y="284" font-size="15" text-anchor="middle">Senior</text><path class="draw" style="--d:2.40" pathLength="1" d="M246 146 V86" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.65" x="306" y="34" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="306" y="86" width="64" height="176" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="338" y="284" font-size="15" text-anchor="middle">Lead</text><path class="draw" style="--d:2.65" pathLength="1" d="M338 108 V48" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><line x1="14" y1="262" x2="388" y2="262" stroke="#111" stroke-width="3"/><rect x="30" y="300" width="18" height="18" fill="var(--sky)" stroke="#111" stroke-width="2.5"/><text x="54" y="315" font-size="15">before AI</text><rect x="168" y="300" width="18" height="18" fill="var(--hl)" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/><text x="192" y="315" font-size="15">added with AI</text></svg><div class="cap">A sketch of the idea, not measured data.</div></div>
+
+The jobs stay. What each job asks for goes up.
+
+- With AI, each person is expected to **get more done**
+- That holds at **every level**, new hires included
+
+So you need to **understand AI**. That is one goal of this course.
+
+---
+
+<!-- _class: big -->
+
+## A quick history of LLMs
+
+<style scoped>section { font-size: 25px; } table { font-size: 21px; } p.small { max-width: 760px; font-size: 16px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
+
+| Year | What came out | What it learned from | Cost to train (estimates) |
+|---|---|---|---|
+| 2017 | Google's attention paper | Translated sentences | About **$1,000** |
+| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books | Under **$10,000** |
+| 2019 | GPT-2 | 8 million web pages linked from Reddit | About **$43,000** |
+| 2020 | GPT-3, over **100 times** bigger | Much of the public web, plus books and Wikipedia | **$4.6 to $12 million** |
+| Nov 2022 | **ChatGPT**, on GPT-3.5 | The same kind of model, with a chat box | A few **million**, at a guess |
+
+<div class="left">
+
+Same recipe each time: predict the next word. What changed was **how much text** and **how big a model**.
+
+ChatGPT reached about **100 million** monthly users in two months.
+
+</div>
+
+<img class="corner-shot" src="chatgpt-launch.jpg" alt="OpenAI's post of 30 November 2022, titled Introducing ChatGPT">
+
+<p class="small">Sources: the papers (Google 2017; OpenAI 2018 to 2020). No company published a cost. 2017 and 2018: worked out from the papers' training time (3.5 days and a month, on 8 chips) at about $1.50 a chip-hour. GPT-2: Andrej Karpathy. GPT-3: Lambda and a later analysis. ChatGPT: a guess from GPT-3's size. Users: UBS, Reuters, Feb 2023.</p>
+
+---
+
+<!-- _class: big viz -->
+
+## The jump took money and writers' work
+
+<style scoped>section { font-size: 25px; }</style>
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">MODEL SIZE (NUMBERS INSIDE)</text><rect class="fade" style="--d:0.4" x="20" y="283.9" width="6.1" height="6.1" fill="var(--hl)" stroke="#111" stroke-width="2"/><text class="fade" style="--d:0.4" x="6" y="312" font-size="14">GPT-1</text><text class="fade" style="--d:0.4" x="6" y="327" font-size="12" font-family="sans-serif" font-weight="400">117 million</text><rect class="fade" style="--d:1.0" x="78" y="268.2" width="21.8" height="21.8" fill="var(--hl)" stroke="#111" stroke-width="2.5"/><text class="fade" style="--d:1.0" x="70" y="312" font-size="14">GPT-2</text><text class="fade" style="--d:1.0" x="70" y="327" font-size="12" font-family="sans-serif" font-weight="400">1.5 billion</text><rect class="fade" style="--d:1.7" x="150" y="54.0" width="236" height="236" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.7" x="268" y="170" font-size="26" text-anchor="middle">GPT-3</text><text class="fade" style="--d:1.7" x="268" y="198" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">175 billion</text></svg><div class="cap">Each square's area is the model's size. Sizes from the three OpenAI papers.</div></div>
+
+- **Money:** OpenAI never published what GPT-3 cost to train
+  - Outside estimates for the final training run alone: **$4.6 million to $12 million**
+- **Writing:** the text was copied from the web, and much of it is copyrighted
+  - The writers were not asked or paid
+- Authors and news publishers sued
+  - In 2025 Anthropic agreed to pay authors **$1.5 billion** over pirated books
+  - The New York Times case against OpenAI is still in court
+
+<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuits: Bartz v. Anthropic; The New York Times v. Microsoft and OpenAI.</p>
+
+---
+
+<!-- _class: big viz -->
+
+## Who has led, and when
+
+<style scoped>section { font-size: 24px; }</style>
+
+<div class="fig photo" style="top:150px"><img src="bard-npr.jpg" alt="NPR headline, 9 February 2023: Google shares drop $100 billion after its new AI chatbot makes a mistake"><div class="cap">NPR, 9 February 2023</div></div>
+
+- **Google** invented the Transformer in 2017, then was slow to ship
+  - Bard, its answer to ChatGPT, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
+- **OpenAI** shipped ChatGPT in November 2022 and made the splash
+- **Anthropic** shipped **Claude Code** in February 2025
+  - A **harness**: the model can read your files, write code and run it
+  - OpenAI and Google released their own within months
+- **Today** nobody is far ahead: the top models from four companies are nearly tied, each with its own strengths
+
+<p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
+
+---
+
+<!-- _class: big viz -->
+
+## Don't be dazzled by benchmark scores
+
+<style scoped>section { font-size: 25px; }</style>
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">TOP SCORE ON ONE CODING TEST</text><line x1="40" y1="60" x2="380" y2="60" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><text x="380" y="52" font-size="14" text-anchor="end">100%, the most it can show</text><rect class="fade" style="--d:0.5" x="80" y="140" width="90" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="125" y="130" font-size="22" text-anchor="middle">60%</text><rect class="fade" style="--d:1.3" x="230" y="66" width="90" height="194" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="275" y="100" font-size="20" text-anchor="middle">near</text><text class="fade" style="--d:1.3" x="275" y="124" font-size="20" text-anchor="middle">100%</text><line x1="40" y1="260" x2="380" y2="260" stroke="#111" stroke-width="3"/><text x="125" y="284" font-size="15" text-anchor="middle">a year before</text><text x="275" y="284" font-size="15" text-anchor="middle">a year later</text></svg><div class="cap">SWE-bench Verified, a set of coding tasks. Once a test is nearly full marks, it stops telling models apart. Stanford AI Index 2026.</div></div>
+
+A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
+
+- The model may have **seen the test** in its training text
+- Companies **tune** for the tests they will be judged on
+- A review of 445 benchmarks found many do not measure what they claim to
+- New models now score near the top of many tests, so the scores barely tell them apart
+
+A high score does not mean it is good at **your** task. Try it on your task. **Lesson 12, Evaluation.**
+
+<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
+
+---
+
 <!-- _class: sky viz -->
 
 ## Today
@@ -349,22 +485,31 @@ Explorer, tab 3: "Where it looks"
 2. To write that word, which earlier word will it look back at most: **trophy** or **suitcase**?
 3. Choose for both sentences, then press **Reveal**
 
-Were you right?
+Were you right? Now scroll down: the same test on a model **15 times smaller**.
 
 ---
 
 ## What we found in A
 
-| Layer 23 of 28 | looks at trophy | looks at suitcase | next word |
+<style scoped>section { font-size: 25px; } table { font-size: 22px; margin: 4px 0 10px; } p { margin: 8px 0; }</style>
+
+**The large model** (7.6 billion numbers), at layer 23 of 28:
+
+| | looks at trophy | looks at suitcase | next word |
 |---|---|---|---|
 | too **big** | **24%** | 3% | trophy (43%) |
 | too **small** | 7% | **38%** | suitcase (49%) |
 
-Swap one word and **two things change together**: where the last word looks, and what the model writes next.
+**A model 15 times smaller** (0.5 billion numbers), at layer 21 of 24:
 
-Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
+| | looks at trophy | looks at suitcase | next word |
+|---|---|---|---|
+| too **big** | **37%** | 16% | trophy (14%) |
+| too **small** | **36%** | 16% | size (19%) |
 
-This is the clearest layer of 28. Even here, most of the attention is spread over other words.
+The large model **switches**: where it looks, and what it writes. The small one looks at trophy both times, in all 24 layers, and never gets to suitcase.
+
+Both were trained the same way, to predict the next word. The difference is **size**. That is the "large" in large language model.
 
 ---
 
@@ -389,11 +534,14 @@ This is the clearest layer of 28. Even here, most of the attention is spread ove
 
 ## What attention is not
 
+<style scoped>section { font-size: 31px; }</style>
+
 <div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah20" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="21">What we picture</text><rect x="14" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="105" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/><path class="draw" style="--d:.8" pathLength="1" d="M340 103 Q228 20 115 101" stroke="#111" stroke-width="7" fill="none" marker-end="url(#ah20)"/><line x1="14" y1="160" x2="386" y2="160" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:1.8" x="14" y="194" font-size="21">What it really is</text><g class="fade" style="--d:1.8"><rect x="14" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="282" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/></g><path class="draw" style="--d:2.4" pathLength="1" d="M325 280 Q182 132 40 278" stroke="#111" stroke-width="5" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:2.7" pathLength="1" d="M334 280 Q224 161 115 278" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.0" pathLength="1" d="M343 280 Q266 190 190 278" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.3" pathLength="1" d="M352 280 Q308 222 265 278" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah20)"/></svg><div class="cap">Not one neat arrow. Attention is spread over many words, a little here and a little there.</div></div>
 
 - Not a readable explanation of what the model "thinks"
 - Spread across many words, not one neat arrow
-- In A we showed the clearest layer of 28. A match is not proof of why
+- The small model in A **looked** at both objects and still got it wrong
+- For the large model we showed its clearest layer. A match is not proof of why
 
 **Attention shows where the model looked, not proof that it understood.**
 
@@ -443,59 +591,16 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 ---
 
-<!-- _class: big -->
-
-## Companies still need people
-
-- Models make things up, so someone has to check the work
-- Amazon is hiring **11,000** interns and new graduates this year
-  - Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
-- But the **bar is higher** at every level, new hires included
-  - With AI, each person is expected to get more done
-- Learning AI now gives you a leg up. That is one goal of this course.
-
-<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
-
----
-
-<!-- _class: sky bigger clip -->
-<!-- _paginate: skip -->
-
-## AI won't take your job
-
-Someone who **understands AI** will.
-
-Like the people who learned computers, then Microsoft Office, before everyone else did.
-
-<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
-
-<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
-
----
-
-<!-- _class: sky -->
-
-## Coming up: lessons 2-14
-
-| Lesson | Topic | Lesson | Topic |
-|---|---|---|---|
-| 2 | Setting up Claude Code | 9 | Calling a model from code |
-| 3 | Git and GitHub | 10 | Embeddings and RAG |
-| 4 | Planning a project | 11 | Tools, agents and MCP |
-| 5 | Building with AI | 12 | Evaluation |
-| 6 | Reviewing code | 13 | Security and responsible use |
-| 7 | Running what you build | 14 | Final demos |
-| 8 | Debugging, midterm check-in | | |
-
----
-
 <!-- _class: sky big -->
 
-## This lesson's assignment
+## This lesson's assignment: 20 business ideas
 
-1. List **3 problems** from your work, studies or life where AI might help. Tag each **good fit** or **poor fit** for a next-word predictor, with one sentence why.
-2. One paragraph on the **most surprising thing** you saw in the explorer, quoting a number from it.
+Write down **20 business ideas**, one line each. They do not have to be good.
 
-Hand in one document, about one page. 10 points.
+- AI lets you try an idea in an afternoon, so you can **fail faster**
+- Failing faster gets you to the idea that works **sooner**
+- Use AI to help if you like
 
-Explorer: vasuchettyphd.github.io/ai-dev-course/lessons/01-what-is-ai/explorer/
+Then **star 3** you would most like to build, with a sentence on who would use each. You use those in lessons 3 and 4.
+
+One document. 10 points. **Bonus: 100 ideas earns 2 extra points.**
