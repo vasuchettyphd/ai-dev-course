@@ -594,14 +594,14 @@ So check its work. **Lesson 11, Evaluation:** measure how often it is right on y
 
 <!-- _class: sky big -->
 
-## This lesson's assignment: 100 business ideas
+## This lesson's assignment: 20 business ideas
 
-Write down **100 business ideas**, one line each. They do not have to be good.
+Write down **20 business ideas**, one line each. They do not have to be good.
 
 - AI lets you try an idea in an afternoon, so you can **fail faster**
 - Failing faster gets you to the idea that works **sooner**
-- Use AI to help you reach 100 if you like
+- Use AI to help if you like
 
 Then **star 3** you would most like to build, with a sentence on who would use each. You bring those to lesson 3.
 
-One document. 10 points.
+One document. 10 points. **Bonus: 100 ideas earns 2 extra points.**

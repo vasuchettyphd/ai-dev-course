@@ -152,7 +152,7 @@ You can now explain, without notes:
 - What a token is, and why that makes the strawberry question hard and affects cost.
 - Why a fluent answer can still be false, and why attention numbers don't prove the model understood.
 
-The [assignment](assignment.md) asks you to write down 100 business ideas, however rough.
+The [assignment](assignment.md) asks you to write down 20 business ideas, however rough, or 100 for bonus points.
 
 ## Troubleshooting
 
