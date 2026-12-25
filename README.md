@@ -43,8 +43,8 @@ Spring 2027, Thursdays, 2.5 hours a session. This table is the plan. The class m
 
 | Session | Date | In class | Lessons | Planned due date (11:59 p.m.) |
 |---|---|---|---|---|
-| 1 | Jan 14 | What AI is, then setup: Claude Code, git and the GitHub CLI | [1. What AI is](lessons/01-what-is-ai/), [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) steps 1 to 11 | Lesson 1: Wed Jan 20 |
-| 2 | Jan 21 | Your first repo and pull request, the plan, build, review workflow, then choose and plan your project | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) steps 12 to 16, [3. The agentic AI workflow](lessons/03-agentic-workflow/), [4. Planning a project](lessons/04-planning/) | Lessons 2, 3 and 4: Tue Jan 26 |
+| 1 | Jan 14 | What AI is, then setup: Claude Code | [1. What AI is](lessons/01-what-is-ai/), [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 1 (steps 1 to 7) | Lesson 1: Wed Jan 20 |
+| 2 | Jan 21 | Git and GitHub, your first repo and pull request, the plan, build, review workflow, then choose and plan your project | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16), [3. The agentic AI workflow](lessons/03-agentic-workflow/), [4. Planning a project](lessons/04-planning/) | Lessons 2, 3 and 4: Tue Jan 26 |
 | 3 | Jan 28 | Build the first version, with time in class to run the build | [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Tue Feb 2 |
 | 4 | Feb 4 | Review your build with three reviewers and fix what they find | [6. Reviewing code](lessons/06-reviewing-code/) | Lesson 6: Tue Feb 9 |
 | 5 | Feb 11 | Run it in Docker, then the midterm peer demo | [7. Running what you build](lessons/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](lessons/08-debugging/) | Lessons 7 and 8: Wed Feb 17 |
@@ -124,7 +124,7 @@ Mondays, 8:00 to 9:00 p.m., on Zoom, the night before most due dates. The link i
 Session 1 sets up the tools everything else depends on, so catch up before you come:
 
 1. Do everything under [Before the first class](#before-the-first-class).
-2. Work through [lesson 1](lessons/01-what-is-ai/) and steps 1 to 11 of [lesson 2](lessons/02-setup/) on your own. The pages are written to be followed without the lecture.
+2. Work through [lesson 1](lessons/01-what-is-ai/) and part 1 (steps 1 to 7) of [lesson 2](lessons/02-setup/) on your own. The pages are written to be followed without the lecture.
 3. If a step won't work, come to office hours, or ask in class: some of your classmates have used these tools before and can help.
 
 The lesson 1 assignment you missed is due with lessons 2, 3 and 4 (planned for Jan 26), with no late penalty. There is no extension on the lesson 4 plan: it's due with everyone's, because session 3 builds from it. If you join after session 2, talk to your instructor before you start.
