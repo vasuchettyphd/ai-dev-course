@@ -445,16 +445,34 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 <!-- _class: big -->
 
-## Companies still need people
+## So, will AI take the jobs?
 
-- Models make things up, so someone has to check the work
+What you saw today:
+
+- It writes a **likely** next word, fast and cheap
+- It makes things up, and has no "I don't know"
+
+So **someone who knows the work has to check it**. Companies still need people.
+
 - Amazon is hiring **11,000** interns and new graduates this year
-  - Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
-- But the **bar is higher** at every level, new hires included
-  - With AI, each person is expected to get more done
-- Learning AI now gives you a leg up. That is one goal of this course.
+- Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
 
 <p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
+
+---
+
+<!-- _class: big viz -->
+
+## But the bar is higher
+
+<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="4" y="20" font-size="17">WORK EXPECTED OF EACH PERSON</text><rect class="fade" style="--d:1.90" x="30" y="148" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="200" width="64" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="62" y="284" font-size="15" text-anchor="middle">New hire</text><path class="draw" style="--d:1.90" pathLength="1" d="M62 222 V162" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.15" x="122" y="110" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="122" y="162" width="64" height="100" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="154" y="284" font-size="15" text-anchor="middle">Mid-level</text><path class="draw" style="--d:2.15" pathLength="1" d="M154 184 V124" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.40" x="214" y="72" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="214" y="124" width="64" height="138" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="246" y="284" font-size="15" text-anchor="middle">Senior</text><path class="draw" style="--d:2.40" pathLength="1" d="M246 146 V86" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.65" x="306" y="34" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="306" y="86" width="64" height="176" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="338" y="284" font-size="15" text-anchor="middle">Lead</text><path class="draw" style="--d:2.65" pathLength="1" d="M338 108 V48" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><line x1="14" y1="262" x2="388" y2="262" stroke="#111" stroke-width="3"/><rect x="30" y="300" width="18" height="18" fill="var(--sky)" stroke="#111" stroke-width="2.5"/><text x="54" y="315" font-size="15">before AI</text><rect x="168" y="300" width="18" height="18" fill="var(--hl)" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/><text x="192" y="315" font-size="15">added with AI</text></svg><div class="cap">A sketch of the idea, not measured data.</div></div>
+
+The jobs stay. What each job asks for goes up.
+
+- With AI, each person is expected to **get more done**
+- That holds at **every level**, new hires included
+
+Learning AI now gives you a leg up. That is one goal of this course.
 
 ---
 
