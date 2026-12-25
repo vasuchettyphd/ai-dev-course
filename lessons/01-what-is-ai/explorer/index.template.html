@@ -84,7 +84,6 @@ fieldset label { font-weight: 400; margin-right: 1.25rem; display: inline-block;
 .atok.dead { cursor: default; background: #eceff5; color: #3d4452; border-style: dashed; }
 .atok.dead small { color: #3d4452; }
 .callout { background: var(--sky); border-left: 6px solid var(--ink); padding: .5rem .8rem; border-radius: .3rem; }
-.hidden { display: none; }
 footer { margin-top: 2rem; }
 @media (max-width: 600px) {
   main { padding: 1rem .75rem 2.5rem; }
@@ -327,7 +326,7 @@ function firstWordNote(item) {
   var f = item.focus, row = attnRow(item, f.layer, f.from, true);
   return "Here the first word is '" + item.tokens[0].trim() + "'. Tick 'Include the first word' and '"
     + item.tokens[f.from].trim() + "' puts " + pct(row[0], 0) + " on '" + item.tokens[0].trim() + "' and "
-    + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. The resting-place effect lands on whatever word comes first, so we set it aside.";
+    + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. In these sentences the resting place is the first word, so we set it aside.";
 }
 
 // Part A numbers for one trophy sentence, from data.json: how much of the last word's
@@ -335,7 +334,7 @@ function firstWordNote(item) {
 function predictSummary(item, includeFirst) {
   var f = item.focus, row = attnRow(item, f.layer, f.from, !!includeFirst);
   return { trophy: row[item.tokens.indexOf(" trophy")], suitcase: row[item.tokens.indexOf(" suitcase")],
-    next: item.next_word[0], layer: f.layer, row: row };
+    next: item.next_word[0], layer: f.layer };
 }
 // The bars shown in part A: the six words the last word looks at most, plus 'trophy' and
 // 'suitcase' if they are not among them, in sentence order.
@@ -344,7 +343,7 @@ function predictBars(item, includeFirst) {
   for (j = 0; j < f.from; j++) if (row[j] !== null) idx.push(j);
   var keep = idx.slice().sort(function (x, y) { return row[y] - row[x]; }).slice(0, 6);
   [" trophy", " suitcase"].forEach(function (t) { var k = item.tokens.indexOf(t); if (keep.indexOf(k) === -1) keep.push(k); });
-  return keep.sort(function (x, y) { return x - y; }).map(function (k) { return { index: k, token: item.tokens[k], p: row[k] }; });
+  return keep.sort(function (x, y) { return x - y; }).map(function (k) { return { token: item.tokens[k], p: row[k] }; });
 }
 
 function pct(x, digits) { return (x * 100).toFixed(digits === undefined ? 1 : digits) + "%"; }
@@ -574,7 +573,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
         ul.appendChild(barRow(tokLabel(r.token), r.p, w === "trophy" || w === "suitcase"));
       });
       box.appendChild(ul);
-      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase. The other words share the rest."));
+      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase. The rest goes to the other words and to the last word itself."));
       var looked = sm.trophy > sm.suitcase ? "trophy" : "suitcase";
       var chosen = document.querySelector("input[name=p-" + pair[0] + "]:checked");
       var text = "The model looked more at " + looked + " (trophy " + pct(sm.trophy, 0) + ", suitcase " + pct(sm.suitcase, 0)

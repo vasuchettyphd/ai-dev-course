@@ -41,7 +41,7 @@ class Page(unittest.TestCase):
         self.assertIn("two things change together: where the last word looks, and the word the model writes next.", HTML)
         self.assertIn("in the early layers the two sentences look the same, and the difference only appears late", HTML)
         self.assertIn("Try the slider in part C", HTML)
-        self.assertNotIn("slightly more", HTML)
+        self.assertNotIn("whatever word comes first", HTML)
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)

@@ -79,7 +79,7 @@ style: |
     @keyframes l1-gap { from { gap: 0; } }
     @keyframes l1-knob { from { left: 0; } 50% { left: 44%; } to { left: 100%; } }
     @keyframes l1-t2 { from { width: 4.6%; } 50% { width: 54%; } to { width: 73.5%; } }
-    @keyframes l1-t3 { from { width: .1%; } 50% { width: 17%; } to { width: 41.4%; } }
+    @keyframes l1-t3 { from { width: .02%; } 50% { width: 17%; } to { width: 41.4%; } }
     .bars .bar i { animation: l1-grow .7s .9s both; }
     .bars .bar:nth-child(2) i { animation-delay: 1.2s; }
     .bars .bar:nth-child(3) i { animation-delay: 1.5s; }
@@ -226,7 +226,7 @@ Older models let you turn this dial. The newest ones lock it (**lesson 9**). The
 
 ## Live demo: guess the next word
 
-<div class="fig photo" style="top:52px; width:390px"><img src="demo-guess.png" alt="The explorer's first tab after a guess: the model's top ten next words as bars, with the guessed word highlighted"><div class="cap">After Reveal: the blue row is your guess.</div></div>
+<div class="fig photo" style="top:52px; width:370px"><img src="demo-guess.png" alt="The explorer's first tab after a guess: the model's top ten next words as bars, with the guessed word highlighted"><div class="cap">After Reveal: the blue row is your guess.</div></div>
 
 Explorer, tab 1: "Guess the next word"
 
@@ -333,7 +333,7 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 **Thicker line, more attention.** The model scores every earlier word for how useful it is here, and learned how to score them in training.
 
-**The link to predicting the next word:** attention gathers what matters from the earlier words, and the model uses that to score what comes next. After "Paris is in France and Berlin is in", looking back at "Berlin" helps make "Germany" likely.
+**The link to predicting the next word:** attention gathers what matters from the earlier words, and the model uses that to score what comes next. After "Paris is in France and Berlin is in", looking back at "Berlin" fits with "Germany" coming next.
 
 ---
 
@@ -362,9 +362,9 @@ Were you right?
 
 Swap one word and **two things change together**: where the last word looks, and what the model writes next.
 
-**Why?** Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
+Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
 
-This is one layer of 28, and the rest of the attention is spread over other words.
+This is the clearest layer of 28. Even here, most of the attention is spread over other words.
 
 ---
 
@@ -381,7 +381,7 @@ This is one layer of 28, and the rest of the attention is spread over other word
 
 **C.** Pick a sentence, click a word, move the layer slider.
 
-<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place, whatever the word is (in A, the last word puts 53% on "I" at layer 23). Tick "Include the first word" to see it.</p>
+<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place (in A's "big" sentence, the last word puts 53% on "I" at layer 23). Tick "Include the first word" to see it.</p>
 
 ---
 
@@ -393,7 +393,7 @@ This is one layer of 28, and the rest of the attention is spread over other word
 
 - Not a readable explanation of what the model "thinks"
 - Spread across many words, not one neat arrow
-- In A it matched the answer at one layer of 28. A match is not proof of why
+- In A we showed the clearest layer of 28. A match is not proof of why
 
 **Attention shows where the model looked, not proof that it understood.**
 
@@ -431,7 +431,7 @@ There is **no search engine inside**. It only looks things up if given a **tool*
 
 ## Why models make things up
 
-<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Argentina</span><i></i><span>12.6%</span></div><div class="bar no" style="--w:46"><span>France</span><i></i><span>6.3%</span></div><div class="bar no" style="--w:39"><span>Brazil</span><i></i><span>5.3%</span></div><div class="bar no" style="--w:28"><span>Germany</span><i></i><span>3.9%</span></div><div class="bar no" style="--w:25"><span>Croatia</span><i></i><span>3.4%</span></div><div class="cap">The explorer's model on "The 2030 World Cup final was won by". That match had not been played. It names winners anyway.</div></div>
+<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Argentina</span><i></i><span>12.6%</span></div><div class="bar no" style="--w:46"><span>France</span><i></i><span>6.3%</span></div><div class="bar no" style="--w:39"><span>Brazil</span><i></i><span>5.3%</span></div><div class="bar no" style="--w:28"><span>Germany</span><i></i><span>3.9%</span></div><div class="bar no" style="--w:25"><span>Croatia</span><i></i><span>3.4%</span></div><div class="cap">The explorer's model on "The 2030 World Cup final was won by". After "the" and "a", these are its top words. That match had not been played.</div></div>
 
 The job is a **likely** next word, not a **true** one.
 

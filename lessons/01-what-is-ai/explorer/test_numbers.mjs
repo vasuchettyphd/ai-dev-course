@@ -24,11 +24,12 @@ for (const item of data.next_word) {
 }
 
 // Exact at other settings: the favourite word's share matches the model's full-vocabulary value.
-const exact = { "Two plus two equals": [1.0, 0.06993], "Roses are red, violets are": [1.0, 0.14192], "The capital of France is": [0.9999, 0.02472] };
+// compute.py stores that value (top_exact) from the whole vocabulary, separately from the
+// top-50 list and the "rest" numbers the page works from.
 for (const item of data.next_word) {
-  if (!exact[item.prompt]) continue;
-  const [cold, hot] = exact[item.prompt];
-  assert.ok(Math.abs(nextWordDist(item, 0.2).ranked[0].p - cold) < 0.002, item.prompt + " at 0.2");
+  const cold = item.top_exact["0.2"], hot = item.top_exact["2.0"];
+  assert.ok(cold > 0 && cold <= 1 && hot > 0 && hot < cold, item.prompt);
+  assert.ok(Math.abs(nextWordDist(item, 0.2).ranked[0].p - cold) < 0.0005, item.prompt + " at 0.2");
   assert.ok(Math.abs(nextWordDist(item, 2).ranked[0].p - hot) < 0.0005, item.prompt + " at 2.0");
   assert.equal(Object.keys(item.rest).length, 19);
 }
@@ -62,7 +63,7 @@ assert.equal(cap, `About ${sharePct}% of the last word's attention (setting asid
 const f = paris.focus;
 const full = m.exports.attnRow(paris, f.layer, f.from, true);
 const note = firstWordNote(paris);
-assert.equal(note, `Here the first word is 'Paris'. Tick 'Include the first word' and 'in' puts ${Math.round(full[0] * 100)}% on 'Paris' and ${Math.round(full[f.to] * 100)}% on 'Berlin'. The resting-place effect lands on whatever word comes first, so we set it aside.`);
+assert.equal(note, `Here the first word is 'Paris'. Tick 'Include the first word' and 'in' puts ${Math.round(full[0] * 100)}% on 'Paris' and ${Math.round(full[f.to] * 100)}% on 'Berlin'. In these sentences the resting place is the first word, so we set it aside.`);
 assert.ok(note.includes("73% on 'Paris'") && note.includes("11% on 'Berlin'"), note);
 
 // G8: a guess outside the top 50 is echoed back, with a full stop.

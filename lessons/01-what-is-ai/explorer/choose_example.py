@@ -49,6 +49,7 @@ def find(pieces, wanted, which):
     raise ValueError(f"{wanted!r} not in {pieces}")
 
 
+REVISION = "a09a35458c702b33eeacc393d103063234e8bc28"
 SECOND_TOKEN_LIMIT = 0.2
 
 
@@ -61,20 +62,30 @@ def load_model():
     layers is widened to float32 only while it runs, then narrowed again. Both
     steps are exact, so the results are the ones a full float32 copy gives.
     """
-    tok = AutoTokenizer.from_pretrained(MODEL)
+    tok = AutoTokenizer.from_pretrained(MODEL, revision=REVISION)
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL, attn_implementation="eager", dtype=torch.bfloat16)
+        MODEL, revision=REVISION, attn_implementation="eager", dtype=torch.bfloat16)
     model.eval()
     model.model.embed_tokens.float()
     model.model.norm.float()
     model.lm_head.float()
 
+    def wide(value):
+        if torch.is_tensor(value):
+            return value.float() if value.is_floating_point() else value
+        if isinstance(value, (tuple, list)):
+            return type(value)(wide(v) for v in value)
+        return value
+
     def widen(module, args, kwargs):
+        # Everything a layer is handed (the running numbers, the mask, the
+        # position signal) is float32 before it runs.
         module.float()
-        args = tuple(a.float() if torch.is_tensor(a) and a.is_floating_point() else a for a in args)
-        return args, kwargs
+        return tuple(wide(a) for a in args), {k: wide(v) for k, v in kwargs.items()}
 
     def narrow(module, args, output):
+        first = output[0] if isinstance(output, (tuple, list)) else output
+        assert first.dtype == torch.float32, first.dtype
         module.to(torch.bfloat16)
 
     for layer in model.model.layers:

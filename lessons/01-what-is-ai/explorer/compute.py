@@ -1,6 +1,6 @@
 """Compute the real model data for the Lesson 1 explorer page.
 
-Re-run (needs torch + transformers and about 16 GB of free memory; downloads
+Re-run (needs torch + transformers and about 18 GB of free memory; downloads
 Qwen/Qwen2.5-7B-Instruct, about 15 GB):
     HF_HOME=<cache dir> <venv>/bin/python lessons/01-what-is-ai/explorer/compute.py
 
@@ -21,9 +21,9 @@ import pathlib
 
 import huggingface_hub
 import torch
-from choose_example import SECOND_TOKEN_LIMIT, best_share, load_model, renorm_row, second_token_share
+from choose_example import (MODEL, REVISION, SECOND_TOKEN_LIMIT, best_share, load_model,
+                            renorm_row, second_token_share)
 
-MODEL = "Qwen/Qwen2.5-7B-Instruct"
 HERE = pathlib.Path(__file__).parent
 
 PROMPTS = [
@@ -50,6 +50,8 @@ TOKEN_TEXTS = [
     "antidisestablishmentarianism",
     "I can't believe it's not butter!",
 ]
+# Words whose embeddings the slides compare. The first is the one quoted in full.
+EMBEDDING_WORDS = ["refund", "invoice", "receipt", "payment", "apple", "pear"]
 # The same sentence twice, with "big" and then "small". The model is about to name
 # the thing that was too big (or too small), so its last word should look back at it.
 TROPHY = ("I couldn't fit the trophy in the suitcase because it was too {a}. "
@@ -58,16 +60,16 @@ ATTENTION_SENTENCES = [TROPHY.format(a="big"), TROPHY.format(a="small")]
 TROPHY_TARGETS = [" trophy", " suitcase"]
 # Third sentence: the winner picked by choose_example.py (see choose_example_results.json).
 CHOICE = json.loads((HERE / "choose_example_results.json").read_text(encoding="utf-8"))["winner"]
+assert CHOICE, "choose_example.py found no usable sentence; run it and check its output"
 ATTENTION_SENTENCES.append(CHOICE["sentence"])
 
 
 def main():
     tok, model = load_model()
-    # Resolved snapshot commit of the downloaded weights (transformers 5 no
-    # longer exposes config._commit_hash).
-    revision = pathlib.Path(
-        huggingface_hub.try_to_load_from_cache(MODEL, "config.json")
-    ).parent.name
+    # The weights on disk must be the pinned snapshot.
+    cached = huggingface_hub.try_to_load_from_cache(MODEL, "config.json", revision=REVISION)
+    assert cached and pathlib.Path(cached).parent.name == REVISION, cached
+    revision = REVISION
 
     next_word = []
     with torch.no_grad():
@@ -79,7 +81,8 @@ def main():
             cands = [
                 {
                     "token": tok.decode([int(i)]),
-                    "logit": round(float(logits[i]), 3),
+                    # five decimals: at temperature 0.2 any rounding here is multiplied by five
+                    "logit": round(float(logits[i]), 5),
                     "prob": round(float(probs[i]), 5),
                 }
                 for i in top.indices
@@ -89,10 +92,36 @@ def main():
             mask = torch.ones_like(logits, dtype=torch.bool)
             mask[top.indices] = False
             rest = {
-                f"{t:.1f}": round(float(torch.logsumexp(logits[mask].double() / t, 0)), 4)
+                f"{t:.1f}": round(float(torch.logsumexp(logits[mask].double() / t, 0)), 5)
                 for t in [round(0.2 + 0.1 * i, 1) for i in range(19)]
             }
-            next_word.append({"prompt": prompt, "candidates": cands, "rest": rest})
+            # The favourite word's exact share at the two ends of the slider, from
+            # the full vocabulary. The page's tests compare its own arithmetic to these.
+            top_exact = {
+                f"{t:.1f}": round(float(torch.softmax(logits.double() / t, 0).max()), 5)
+                for t in (0.2, 2.0)
+            }
+            next_word.append({"prompt": prompt, "candidates": cands, "rest": rest,
+                              "top_exact": top_exact})
+
+    # The model's own list of numbers (its embedding) for a few words, and how alike
+    # the lists are (cosine similarity: 1 is identical, 0 is unrelated). The slides
+    # quote the first numbers for "refund" and sketch these distances.
+    table = model.get_input_embeddings().weight.detach().float()
+    vecs = {}
+    for word in EMBEDDING_WORDS:
+        ids = tok(" " + word, add_special_tokens=False).input_ids
+        assert len(ids) == 1, (word, ids)
+        vecs[word] = table[ids[0]]
+    embedding = {
+        "word": EMBEDDING_WORDS[0],
+        "size": int(table.shape[1]),
+        "first": [round(float(x), 3) for x in vecs[EMBEDDING_WORDS[0]][:8]],
+        "words": EMBEDDING_WORDS,
+        "similarity": [[round(float(torch.cosine_similarity(vecs[a], vecs[b], 0)), 2)
+                        for b in EMBEDDING_WORDS] for a in EMBEDDING_WORDS],
+    }
+    parameters = sum(p.numel() for p in model.parameters())
 
     tokens = []
     for text in TOKEN_TEXTS:
@@ -109,7 +138,6 @@ def main():
             out = model(**enc, output_attentions=True)
             pieces = [tok.decode([int(i)]) for i in enc.input_ids[0]]
             raw = [a[0].float().mean(dim=0).tolist() for a in out.attentions]
-            assert second_token_share(raw, len(pieces) - 1) <= SECOND_TOKEN_LIMIT, sentence
             layers = [[[round(v, 4) for v in row] for row in mat] for mat in raw]
             # The model's top 5 next tokens after the full sentence (same
             # full-vocabulary softmax as the prompts above).
@@ -152,10 +180,17 @@ def main():
                   f"{pieces[tgt].strip()!r} in layer {best['layer'] + 1}."),
     }
 
+    # No sentence may park the attention on its second word: the page only sets the
+    # first word aside. Checked on the row each activity shows.
+    for item, raw in zip(attention, raws):
+        assert second_token_share(raw, item["focus"]["from"]) <= SECOND_TOKEN_LIMIT, item["sentence"]
+
     data = {
         "model": MODEL,
         "revision": revision,
         "generated": datetime.date.today().isoformat(),
+        "parameters": parameters,
+        "embedding": embedding,
         "next_word": next_word,
         "tokens": tokens,
         "attention": attention,

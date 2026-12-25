@@ -32,17 +32,17 @@ Keep the explorer open in one tab and this README in another. Each step below is
 
 A language model does one job: given some text, it scores every possible next piece of text. That's it. To write a paragraph, it does this job over and over, adding one piece at a time.
 
-A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has not had that extra training: it only carries on text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
+A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has had that extra training, but the page gives it plain text with no question, so it just carries on the text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
 
 The scores are probabilities. A probability is "how likely, out of 100 tries". If a weather forecast says 30% chance of rain, it means that on 100 days like today, about 30 would be rainy. When the model gives a word 11.4%, it means: in 100 tries at this sentence, about 11 would continue with that word.
 
-**Try it.** In the first tab of the explorer, "Guessing the next word", do this for 3 sentence starts:
+**Try it.** In the first tab of the explorer, "Guess the next word", do this for 3 sentence starts:
 
 1. Pick a sentence start from the list.
 2. Type the word you think comes next.
 3. Press **Reveal**. The page shows the model's top 10 words and where your word ranked.
 
-Leave the temperature at 1.0 for now. Here is what the same model gives for three sentence starts from the slides, which are not in the list:
+Leave the temperature at 1.0 for now. Here is what the same model gives for four sentence starts from the slides, which are not in the list:
 
 | Sentence start | Model's top words |
 |---|---|
@@ -55,7 +55,7 @@ Notice three things:
 
 - **No single answer.** For the small business sentence, even the favourite word gets only 11.4%. The model spreads its bets across many reasonable words.
 - **It learned from real text, including worksheets.** After "The capital of France is", the second choice is a blank line. Somewhere in what it read, that sentence probably appeared as a quiz question waiting for a student to fill in.
-- **Likely is not the same as true.** The word strawberry has three r's. After "The word strawberry contains the letter r exactly", the model gives "once" 44.4% and "twice" 24.0%. Together that's about 68 tries in 100 on a wrong answer. The right one, "three", gets 7.6%.
+- **Likely is not the same as true.** The word strawberry has three r's. After "The word strawberry contains the letter r exactly", the model gives "once" 44.4% and "twice" 24.0%. Together that's about 68 tries in 100 on a wrong answer. The word "three" gets 7.6%, and "thr", probably the start of "thrice", another 3.0%.
 
 **Discussion question:** Why might the model pick a likely word that's false?
 
@@ -115,13 +115,13 @@ Each sentence stops just before the model names the thing. A person knows the ne
 
 (The page rounds the summary to whole numbers.) Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
 
-Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late; try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
+Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
 **B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
 
-Here the first word is "Paris", and the page hides it just as it hid "I" in part A. Tick **Include the first word** and "in" puts 72.6% on "Paris" and 11.2% on "Berlin" (the page shows 73% and 11%). The resting-place effect lands on whatever word comes first, so we set it aside.
+Here the first word is "Paris", and the page hides it just as it hid "I" in part A. Tick **Include the first word** and "in" puts 72.6% on "Paris" and 11.2% on "Berlin" (the page shows 73% and 11%). In all three of these sentences the resting place is the first word, so we set it aside.
 
 **C. Explore on your own.** Pick any of the three sentences, click any word, and move the layer slider through all 28 layers. Darker shading means more attention.
 
@@ -140,7 +140,7 @@ This is why a model doesn't "look things up". When it answers you, there is no s
 
 ### 6. Why models make things up
 
-Go back to step 1. The model's job is to produce a likely next word, not a true one. Most of the time likely and true agree, because most of what it read was sensible. But the strawberry sentence still gave "once" 44.4%. And for "The 2030 World Cup final was won by", a match that had not been played when the model was made, it still offers "Argentina" 12.6%, "France" 6.3% and "Brazil" 5.3%. When the model doesn't have a strong answer, it still produces something fluent that sounds like the kind of thing that comes next. That is how a model can confidently invent a book that doesn't exist, a quote nobody said or a number that's off.
+Go back to step 1. The model's job is to produce a likely next word, not a true one. Most of the time likely and true agree, because most of what it read was sensible. But the strawberry sentence still gave "once" 44.4%. And for "The 2030 World Cup final was won by", a match that had not been played when the model was made, it still offers countries among its top words: "Argentina" 12.6%, "France" 6.3% and "Brazil" 5.3% (only "the" and "a" rank higher). When the model doesn't have a strong answer, it still produces something fluent that sounds like the kind of thing that comes next. That is how a model can confidently invent a book that doesn't exist, a quote nobody said or a number that's off.
 
 So you can't take a model's word for it. You have to check. Lesson 12, Evaluation, shows how to measure how often a model is right on the kind of task you care about, instead of trusting a few good-looking answers.
 
