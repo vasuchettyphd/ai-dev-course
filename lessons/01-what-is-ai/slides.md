@@ -172,7 +172,7 @@ So you need to **understand AI**. That is one goal of this course.
 
 <!-- _class: big -->
 
-## ChatGPT was not the first GPT
+## A quick history of LLMs
 
 <style scoped>section { font-size: 26px; } table { font-size: 23px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
 
