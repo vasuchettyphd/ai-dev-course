@@ -591,22 +591,6 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 
 ---
 
-<!-- _class: sky -->
-
-## Coming up: lessons 2-14
-
-| Lesson | Topic | Lesson | Topic |
-|---|---|---|---|
-| 2 | Setup: Claude Code, git and GitHub | 9 | Calling a model from code |
-| 3 | The agentic AI workflow | 10 | Embeddings and RAG |
-| 4 | Planning a project | 11 | Tools, agents and MCP |
-| 5 | Building with AI | 12 | Evaluation |
-| 6 | Reviewing code | 13 | Security and responsible use |
-| 7 | Running what you build | 14 | Final demos |
-| 8 | Debugging, midterm check-in | | |
-
----
-
 <!-- _class: sky big -->
 
 ## This lesson's assignment: 20 business ideas
