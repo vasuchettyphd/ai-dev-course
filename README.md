@@ -93,7 +93,7 @@ The oral walkthrough below is the one part scored on skill: you explain how you 
 
 ### Oral walkthrough
 
-Once in the semester, in one of sessions 6 to 10, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four students go each session, during work time; the course site has the order.
+Once in the semester, in one of sessions 6 to 9, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four or five students go each session, during work time; the course site has the order.
 
 | Criterion | Points |
 |---|---|
