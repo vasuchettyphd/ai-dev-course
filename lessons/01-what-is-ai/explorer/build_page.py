@@ -1,8 +1,9 @@
 """python3 build_page.py - embed data.json into index.template.html and write index.html."""
-import json, pathlib
+import base64, json, pathlib
 
 HERE = pathlib.Path(__file__).parent
 PLACEHOLDER = "__DATA__"
+MERGES = "__MERGES__"
 
 
 def build():
@@ -10,7 +11,12 @@ def build():
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
     template = (HERE / "index.template.html").read_text(encoding="utf-8")
     assert template.count(PLACEHOLDER) == 1, "template must contain the __DATA__ placeholder exactly once"
-    (HERE / "index.html").write_text(template.replace(PLACEHOLDER, blob), encoding="utf-8")
+    # The tokenizer's merge list (qwen-merges.txt.gz, from the model's own merges.txt) lets the
+    # second tab split any text the reader types, with no network.
+    assert template.count(MERGES) == 1, "template must contain the __MERGES__ placeholder exactly once"
+    merges = base64.b64encode((HERE / "qwen-merges.txt.gz").read_bytes()).decode("ascii")
+    page = template.replace(PLACEHOLDER, blob).replace(MERGES, merges)
+    (HERE / "index.html").write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":

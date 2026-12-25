@@ -1,5 +1,5 @@
 {
- "model": "Qwen/Qwen2.5-0.5B",
+ "model": "Qwen/Qwen2.5-7B-Instruct",
  "candidates": [
   {
    "sentence": "Maria paid the bill because she",
@@ -15,6 +15,7 @@
    "target_index": 0,
    "source": " she",
    "target": "Maria",
+   "second_token_share": 0.0592,
    "layer": null,
    "share": null,
    "margin": null,
@@ -40,10 +41,11 @@
    "target_index": 1,
    "source": " the",
    "target": " keys",
-   "layer": 20,
-   "share": 0.2434,
-   "margin": -0.008,
-   "note": ""
+   "second_token_share": 0.4835,
+   "layer": null,
+   "share": null,
+   "margin": null,
+   "note": "the second token soaks up the attention here (see the module docstring)"
   },
   {
    "sentence": "Apples are red and bananas are yellow, so a banana is",
@@ -66,9 +68,10 @@
    "target_index": 7,
    "source": " is",
    "target": " yellow",
-   "layer": 16,
-   "share": 0.3192,
-   "margin": 0.1472,
+   "second_token_share": 0.0124,
+   "layer": 19,
+   "share": 0.2368,
+   "margin": 0.0597,
    "note": ""
   },
   {
@@ -89,9 +92,10 @@
    "target_index": 2,
    "source": " Anna",
    "target": " Anna",
-   "layer": 7,
-   "share": 0.3783,
-   "margin": 0.2077,
+   "second_token_share": 0.0332,
+   "layer": 8,
+   "share": 0.2824,
+   "margin": 0.1646,
    "note": ""
   },
   {
@@ -110,9 +114,10 @@
    "target_index": 5,
    "source": " in",
    "target": " Berlin",
-   "layer": 20,
-   "share": 0.5071,
-   "margin": 0.3651,
+   "second_token_share": 0.0341,
+   "layer": 22,
+   "share": 0.41,
+   "margin": 0.183,
    "note": ""
   },
   {
@@ -138,10 +143,11 @@
    "target_index": 4,
    "source": "ip",
    "target": "ip",
-   "layer": 7,
-   "share": 0.2659,
-   "margin": -0.0097,
-   "note": ""
+   "second_token_share": 0.4689,
+   "layer": null,
+   "share": null,
+   "margin": null,
+   "note": "the second token soaks up the attention here (see the module docstring)"
   }
  ],
  "winner": {
@@ -160,9 +166,10 @@
   "target_index": 5,
   "source": " in",
   "target": " Berlin",
-  "layer": 20,
-  "share": 0.5071,
-  "margin": 0.3651,
+  "second_token_share": 0.0341,
+  "layer": 22,
+  "share": 0.41,
+  "margin": 0.183,
   "note": ""
  }
 }

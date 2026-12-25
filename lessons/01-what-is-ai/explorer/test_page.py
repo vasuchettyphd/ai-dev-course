@@ -18,6 +18,7 @@ class Page(unittest.TestCase):
 
     def test_no_network(self):
         page = re.sub(r'<script id="data" type="application/json">.*?</script>', "", HTML, flags=re.S)
+        page = re.sub(r'<script id="merges" type="application/octet-stream">.*?</script>', "", page, flags=re.S)
         for pattern in (r"https?://", r"\bfetch\(", r"XMLHttpRequest", r"<link[^>]+href=", r"<script[^>]+src="):
             self.assertIsNone(re.search(pattern, page), pattern)
 
@@ -36,23 +37,19 @@ class Page(unittest.TestCase):
         self.assertIn("Include the first word", HTML)
         self.assertIn("it is not a readable explanation", HTML)
 
-    def test_trophy_takeaway_honest_across_layers(self):
-        self.assertIn("'big' and 'small' look back in almost the same way at every layer, "
-                      "so attention is not showing which object each word describes.", HTML)
-        self.assertIn("' gets about as much more in both", HTML)
-        self.assertIn("Try the slider in part C.", HTML)
-        self.assertNotIn("slightly more", HTML)
+    def test_trophy_takeaway_wording(self):
+        self.assertIn("two things change together: where the last word looks, and the word the model writes next.", HTML)
+        self.assertIn("in the early layers the two sentences look the same, and the difference only appears late", HTML)
+        self.assertIn("Try the slider in part C", HTML)
+        self.assertNotIn("whatever word comes first", HTML)
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)
         self.assertIn("The attention fits the right answer, but it is not proof of why.", HTML)
 
     def test_temperature_estimate_wording(self):
-        self.assertIn("At 1.0 these are the model's real numbers. At other settings the page estimates them, "
-                      "treating each word outside the top 50 as if it scored like the 50th word, so at high "
-                      "settings it understates how often rare words get picked.", HTML)
-        self.assertIn("The model's numbers were computed ahead of time; numbers at other temperatures are "
-                      "estimates made in your browser.", HTML)
+        self.assertIn("Every setting shows the model's real numbers.", HTML)
+        self.assertNotIn("estimate", HTML)
 
     def test_enter_reveals(self):
         self.assertRegex(HTML, r'guess\.addEventListener\("keydown"')

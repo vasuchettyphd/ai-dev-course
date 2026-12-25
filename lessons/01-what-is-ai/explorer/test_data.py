@@ -14,6 +14,12 @@ PROMPTS = [
     "The capital of France is",
     "Two plus two equals",
     "Once upon a time, there was a",
+    "Roses are red, violets are",
+    "The first president of the United States was",
+    "The opposite of hot is",
+    "To get a refund, the customer must",
+    "The 2030 World Cup final was won by",
+    "The word strawberry contains the letter r exactly",
 ]
 TOKEN_TEXTS = [
     "The best way to start a small business is to",
@@ -26,14 +32,14 @@ TOKEN_TEXTS = [
     "I can't believe it's not butter!",
 ]
 TROPHY = [
-    "The trophy didn't fit in the suitcase because it was too big.",
-    "The trophy didn't fit in the suitcase because it was too small.",
+    "I couldn't fit the trophy in the suitcase because it was too big. To be clear, what was too big was the",
+    "I couldn't fit the trophy in the suitcase because it was too small. To be clear, what was too small was the",
 ]
 
 
 class DataShape(unittest.TestCase):
     def test_header(self):
-        self.assertEqual(DATA["model"], "Qwen/Qwen2.5-0.5B")
+        self.assertEqual(DATA["model"], "Qwen/Qwen2.5-7B-Instruct")
         self.assertRegex(DATA["revision"], r"^[0-9a-f]{40}$")
 
     def test_next_word(self):
@@ -88,25 +94,108 @@ class DataShape(unittest.TestCase):
     def test_attention_extra(self):
         for item in DATA["attention"]:
             self.assertEqual("".join(item["tokens"]), item["sentence"])
-            self.assertEqual(len(item["layers"]), 24)
+            self.assertEqual(len(item["layers"]), 28)
             f = item["focus"]
             n = len(item["tokens"])
             self.assertTrue(0 <= f["to"] < f["from"] < n)
             self.assertTrue(0 <= f["layer"] < len(item["layers"]))
             self.assertTrue(f["label"].strip())
         big, small = DATA["attention"][0], DATA["attention"][1]
-        self.assertEqual(big["tokens"][big["focus"]["from"]], " big")
-        self.assertEqual(small["tokens"][small["focus"]["from"]], " small")
-        for a in (big, small):
-            self.assertEqual(a["tokens"][a["focus"]["to"]], " trophy")
+        # the last word looks back at the object the model is about to name, at one shared layer
+        for a, want in ((big, " trophy"), (small, " suitcase")):
+            self.assertEqual(a["focus"]["from"], len(a["tokens"]) - 1)
+            self.assertEqual(a["tokens"][a["focus"]["to"]], want)
+            self.assertEqual(a["next_word"][0]["token"], want)
+        self.assertEqual(big["focus"]["layer"], small["focus"]["layer"])
         win = CHOICE["winner"]
         ex = DATA["attention"][2]
         self.assertEqual(ex["focus"]["from"], win["source_index"])
         self.assertEqual(ex["focus"]["to"], win["target_index"])
         self.assertEqual(ex["focus"]["layer"], win["layer"])
-        # the two trophy sentences share every token before the last word, so rows 0..11 match
+        # the two trophy sentences share every token before the first "big"/"small", so those rows match
+        first = big["tokens"].index(" big")
+        self.assertEqual(small["tokens"].index(" small"), first)
         for lb, ls in zip(big["layers"], small["layers"]):
-            self.assertEqual(lb[:12], ls[:12])
+            self.assertEqual(lb[:first], ls[:first])
+
+    def test_second_token_is_not_a_resting_place(self):
+        # the page only sets the first word aside, so no sentence may park attention on its second word
+        for item in DATA["attention"]:
+            src = item["focus"]["from"]
+            share = sum(layer[src][1] for layer in item["layers"]) / len(item["layers"])
+            self.assertLess(share, 0.2, item["sentence"])
+
+    def trophy_lead(self, k, layer):
+        # how far the right object leads the other one, for the last word, first word set aside
+        item = DATA["attention"][k]
+        row = item["layers"][layer][item["focus"]["from"]]
+        total = sum(row[1:item["focus"]["from"] + 1])
+        want, other = (" trophy", " suitcase") if k == 0 else (" suitcase", " trophy")
+        return (row[item["tokens"].index(want)] - row[item["tokens"].index(other)]) / total
+
+    def test_part_a_layer_is_the_clearest(self):
+        # the page says "where the switch is clearest": the weaker sentence's lead peaks at the focus layer
+        n = len(DATA["attention"][0]["layers"])
+        weaker = [min(self.trophy_lead(0, L), self.trophy_lead(1, L)) for L in range(n)]
+        self.assertEqual(weaker.index(max(weaker)), DATA["attention"][0]["focus"]["layer"])
+        self.assertGreater(max(weaker), 0.15)
+
+    def test_part_a_difference_appears_late(self):
+        # the page says the early layers look the same and the difference only appears late
+        big, small = DATA["attention"][0], DATA["attention"][1]
+        src = big["focus"]["from"]
+        def gap(L):
+            out = 0
+            for t in (" trophy", " suitcase"):
+                j = big["tokens"].index(t)
+                rb, rs = big["layers"][L][src], small["layers"][L][src]
+                out = max(out, abs(rb[j] / sum(rb[1:src + 1]) - rs[j] / sum(rs[1:src + 1])))
+            return out
+        self.assertLess(max(gap(L) for L in range(8)), 0.02)
+        self.assertLess(max(gap(L) for L in range(16)), 0.05)
+        self.assertGreater(gap(big["focus"]["layer"]), 0.15)
+
+    def test_embedding(self):
+        e = DATA["embedding"]
+        self.assertEqual(e["word"], "refund")
+        self.assertEqual(e["size"], 3584)
+        self.assertEqual(len(e["first"]), 8)
+        self.assertEqual(e["words"], ["refund", "invoice", "receipt", "payment", "apple", "pear"])
+        sim = e["similarity"]
+        for i in range(6):
+            self.assertEqual(sim[i][i], 1.0)
+            for j in range(6):
+                self.assertEqual(sim[i][j], sim[j][i])
+        # the slide's sketch: "refund" is nearer to the three money words than to the two fruits
+        self.assertGreater(min(sim[0][1:4]), max(sim[0][4:6]))
+        self.assertGreater(sim[4][5], max(sim[4][0:4]))
+        self.assertEqual(round(DATA["parameters"] / 1e9, 1), 7.6)
+
+    def test_slides_and_lesson_page_quote_the_data(self):
+        lesson = pathlib.Path(__file__).resolve().parent.parent
+        slides = (lesson / "slides.md").read_text(encoding="utf-8")
+        readme = (lesson / "README.md").read_text(encoding="utf-8")
+        e = DATA["embedding"]
+        self.assertIn(", ".join(f"{v:.3f}" for v in e["first"][:4]), readme)
+        for v in e["first"]:
+            self.assertIn(f"{v:.3f}", slides)
+        self.assertIn(f"{e['size']:,} numbers", slides)
+        self.assertIn(f"{e['size']:,} numbers", readme)
+        self.assertIn(f"{len(DATA['attention'][0]['layers'])} layers", readme)
+        def top(prompt, token):
+            item = next(x for x in DATA["next_word"] if x["prompt"] == prompt)
+            return next(c["prob"] for c in item["candidates"] if c["token"] == token)
+        for prompt, token in (("The word strawberry contains the letter r exactly", " once"),
+                              ("The word strawberry contains the letter r exactly", " three"),
+                              ("The 2030 World Cup final was won by", " Argentina"),
+                              ("The capital of France is", " Paris"),
+                              ("Two plus two equals", " four")):
+            quoted = f"{top(prompt, token) * 100:.1f}%"
+            self.assertIn(quoted, slides, (prompt, token))
+            self.assertIn(quoted, readme, (prompt, token))
+        for k in (0, 1):
+            item = DATA["attention"][k]
+            self.assertIn(f"({item['next_word'][0]['prob'] * 100:.1f}%)", readme)
 
     def test_attention_next_word(self):
         for item in DATA["attention"]:

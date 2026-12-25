@@ -6,31 +6,55 @@
 <title>What AI is: an explorer</title>
 <style>
 :root {
-  --bg: #f6f7fb; --card: #ffffff; --ink: #1b1f24; --muted: #4a5360; --line: #c9cfdb;
-  --accent: #1d4ed8; --accent-ink: #ffffff; --bar: #3b6fe0; --hit: #fff1b8; --hit-line: #8a6100;
+  --bg: #f6eaa4; --card: #ffffff; --ink: #111111; --muted: #3d3d3d; --line: #111111; --pink: #f5b9cf; --sky: #b3def0; --peach: #f9c9a3;
+  --accent: #f59ac0; --accent-ink: #111111; --bar: #f59ac0; --hit: #b3def0; --hit-line: #111111;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-main { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
-h1 { font-size: 2rem; margin: 0 0 .5rem; }
-h2 { font-size: 1.5rem; margin: 0 0 .25rem; }
+main { max-width: 96rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+h1 { font-size: 2rem; margin: 0 0 .75rem; display: inline-block; background: var(--ink); color: var(--bg); padding: .15rem .9rem; rotate: -1deg; font-weight: 800; }
+h2 { font-size: 1.5rem; margin: 0 0 .5rem; display: inline-block; background: var(--pink); padding: 0 .5rem; font-weight: 800; }
 h3 { font-size: 1.15rem; margin: 0 0 .5rem; }
 p { margin: .5rem 0; }
-section { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: 1.25rem; margin-top: 1.5rem; }
-.lead { font-size: 1.15rem; max-width: 46rem; }
+section { background: var(--card); border: 3px solid var(--line); box-shadow: 8px 8px 0 var(--ink); border-radius: 0; padding: 1.25rem; margin-top: 1.5rem; }
+.lead { font-size: 1.15rem; }
 .muted, .note { color: var(--muted); font-size: .95rem; }
 .mono, .tok { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
 label { font-weight: 600; }
-select, input[type=text], button { font: inherit; color: var(--ink); background: #fff; border: 2px solid #6b7488; border-radius: .5rem; padding: .45rem .7rem; min-height: 2.75rem; }
+select, input[type=text], button { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; border-radius: 0; padding: .45rem .7rem; min-height: 2.75rem; }
 input[type=text] { width: 100%; max-width: 20rem; }
-select { max-width: 100%; }
+textarea { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; padding: .5rem .7rem; width: 100%; display: block; margin: .3rem 0 .6rem; resize: vertical; }
+#tok-try button { min-height: 2.2rem; padding: .2rem .6rem; font-size: .95rem; }
+#tok-chips { margin-bottom: 1rem; }
+.chip.nl { opacity: .75; }
+select { max-width: 100%; -webkit-appearance: none; appearance: none; padding-right: 2.6rem; background: linear-gradient(45deg, transparent 50%, #1c2233 50%) calc(100% - 1.2rem) 50% / .42rem .42rem no-repeat, linear-gradient(135deg, #1c2233 50%, transparent 50%) calc(100% - .78rem) 50% / .42rem .42rem no-repeat, #fff; }
 button { cursor: pointer; }
-button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.tabs button { font-weight: 700; box-shadow: 4px 4px 0 var(--ink); }
+.tabs button:nth-child(1) { background: var(--sky); } .tabs button:nth-child(2) { background: var(--pink); } .tabs button:nth-child(3) { background: var(--peach); }
+.tabs button[aria-selected=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; translate: 4px 4px; }
+.tabs + section, .tabs ~ section { margin-top: .75rem; }
+#attention .row { margin: 1rem 0 1.4rem; }
+#attention .keep-row { margin: 1.4rem 0 .4rem; }
+#p-result:empty { display: none; }
+#clear-guess { margin: .6rem 0 1.2rem; gap: .5rem; }
+#clear-guess { align-items: center; }
+#clear-guess .chip { background: #fff; font-size: 1.05rem; min-height: 2.6rem; padding: .3rem .7rem; display: inline-flex; align-items: center; }
+#clear-guess .guessable { cursor: pointer; }
+#clear-guess .guessable:hover { background: var(--sky); }
+#clear-guess .guessable[aria-pressed=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+#clear-guess .blank { border-style: dashed; background: #fff; min-width: 3rem; text-align: center; }
+#clear-verdict { font-weight: 700; margin: 0 0 .8rem; }
+.subtabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .25rem; }
+.subtabs button { font-weight: 700; min-height: 2.4rem; padding: .25rem .9rem; background: #fff; }
+.subtabs button[aria-selected=true] { background: var(--pink); box-shadow: 3px 3px 0 var(--ink); }
+@media print { .tabs, .subtabs { display: none; } section[hidden], .sub[hidden] { display: block !important; } }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; box-shadow: 4px 4px 0 var(--ink); border-color: var(--ink); }
 :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
 .controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; margin: 1rem 0; }
 .row { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 input[type=range] { width: 16rem; max-width: 100%; min-height: 2.25rem; accent-color: var(--accent); }
-fieldset { border: 1px solid var(--line); border-radius: .5rem; margin: .5rem 0; padding: .5rem .9rem .7rem; }
+fieldset { border: 2px solid var(--line); border-radius: 0; margin: .5rem 0; padding: .5rem .9rem .7rem; }
 legend { font-weight: 600; padding: 0 .3rem; }
 fieldset label { font-weight: 400; margin-right: 1.25rem; display: inline-block; min-height: 2rem; }
 .bars { list-style: none; margin: .75rem 0; padding: 0; display: grid; gap: .3rem; }
@@ -39,7 +63,7 @@ fieldset label { font-weight: 400; margin-right: 1.25rem; display: inline-block;
 .bars .name { overflow-wrap: anywhere; }
 .bars .name .tok { white-space: pre-wrap; }
 .track, .fill { display: block; }
-.track { background: #e4e8f1; border-radius: .3rem; height: 1.15rem; overflow: hidden; }
+.track { background: #f3eed2; border: 2px solid #111; border-radius: 0; height: 1.15rem; overflow: hidden; }
 .fill { background: var(--bar); height: 100%; min-width: 2px; }
 .bars .pct { text-align: right; font-variant-numeric: tabular-nums; }
 .bars li.rest .fill { background: #6b7488; }
@@ -59,8 +83,7 @@ fieldset label { font-weight: 400; margin-right: 1.25rem; display: inline-block;
 .atok[aria-pressed=true] { border-color: #111; box-shadow: 0 0 0 3px #b45309; font-weight: 700; }
 .atok.dead { cursor: default; background: #eceff5; color: #3d4452; border-style: dashed; }
 .atok.dead small { color: #3d4452; }
-.callout { background: #eef3ff; border-left: 4px solid var(--accent); padding: .5rem .8rem; border-radius: .3rem; }
-.hidden { display: none; }
+.callout { background: var(--sky); border-left: 6px solid var(--ink); padding: .5rem .8rem; border-radius: .3rem; }
 footer { margin-top: 2rem; }
 @media (max-width: 600px) {
   main { padding: 1rem .75rem 2.5rem; }
@@ -80,16 +103,21 @@ footer { margin-top: 2rem; }
 <main>
 <header>
   <h1>What AI is: an explorer</h1>
-  <p class="lead">Everything on this page comes from a real AI model (Qwen2.5-0.5B, a small open model). Nothing here is made up. Try the three activities below. You do not need to install anything, and you do not need to be online.</p>
+  <p class="lead">Everything on this page comes from a real AI model (Qwen2.5-7B-Instruct, an open model with about 7.6 billion learned numbers). It has had chat training, but here it is given plain text, so you can watch the next-word step by itself. Nothing here is made up. Try the three activities using the tabs below. You do not need to install anything, and you do not need to be online.</p>
 </header>
 
-<section id="next-word" aria-labelledby="h-next">
+<div class="tabs" role="tablist" aria-label="Activities">
+  <button type="button" role="tab" id="tab-next-word" aria-controls="next-word" aria-selected="true">1. Guess the next word</button>
+  <button type="button" role="tab" id="tab-tokens" aria-controls="tokens" aria-selected="false">2. How it sees text</button>
+  <button type="button" role="tab" id="tab-attention" aria-controls="attention" aria-selected="false">3. Where it looks</button>
+</div>
+
+<section id="next-word" role="tabpanel" aria-labelledby="h-next">
   <h2 id="h-next">1. Guessing the next word</h2>
   <p>A language model does one thing: it scores every possible next piece of text. Pick a sentence start, type the word <em>you</em> think comes next, then press Reveal to see what the model thought.</p>
   <div class="controls">
     <div class="row"><label for="prompt-pick">Sentence start</label>
       <select id="prompt-pick"></select></div>
-    <p class="status mono" id="prompt-text" style="white-space:normal"></p>
     <div class="row"><label for="guess">Type the word you think comes next</label>
       <input type="text" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
     <div class="row"><button type="button" id="reveal" class="primary">Reveal</button></div>
@@ -97,34 +125,41 @@ footer { margin-top: 2rem; }
       <input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
       <output id="temp-out" for="temp">1.0</output></div>
   </div>
-  <p class="note">Temperature is a dial for how adventurous the model is. Low means it sticks to its favourite word. High means it spreads its bets. At 1.0 these are the model's real numbers. At other settings the page estimates them, treating each word outside the top 50 as if it scored like the 50th word, so at high settings it understates how often rare words get picked.</p>
+  <p class="note">Temperature is a dial for how adventurous the model is. Low means it sticks to its favourite word. High means it spreads its bets. At 1.0 the model's scores are left as they are. Every setting shows the model's real numbers.</p>
   <div id="next-result" aria-live="polite"></div>
 </section>
 
-<section id="tokens" aria-labelledby="h-tokens">
+<section id="tokens" role="tabpanel" aria-labelledby="h-tokens">
   <h2 id="h-tokens">2. How the model sees text</h2>
-  <p>Before a model reads anything, it chops the text into pieces called tokens. Each coloured chip below is one token. A dot (<span class="mono">&middot;</span>) marks a space at the start of a piece.</p>
+  <p>Before a model reads anything, it chops the text into pieces called tokens. Type anything in the box: your name, a price, a sentence in another language. Each coloured chip is one token. A dot (<span class="mono">&middot;</span>) marks a space at the start of a piece.</p>
+  <div id="tok-live" hidden>
+    <label for="tok-input">Your text</label>
+    <textarea id="tok-input" rows="3" spellcheck="false">Type your own text here.</textarea>
+    <div class="row" id="tok-try"><span class="muted">Or try one:</span></div>
+    <p class="status" id="tok-count" aria-live="polite"></p>
+    <div class="chips" id="tok-chips"></div>
+  </div>
   <div id="token-list"></div>
   <p class="callout">Models read tokens, not letters or words. That's why counting the r's in strawberry can trip them up.</p>
 </section>
 
-<section id="attention" aria-labelledby="h-att">
+<section id="attention" role="tabpanel" aria-labelledby="h-att">
   <h2 id="h-att">3. Where the model looks</h2>
-  <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments follow.</p>
-  <div class="row keep-row">
-    <input type="checkbox" id="incl-first" style="width:1.4rem;height:1.4rem">
-    <label for="incl-first">Include the first word</label>
+  <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments, one at a time: A, B, then C.</p>
+  <div class="subtabs" role="tablist" aria-label="Attention experiments">
+    <button type="button" role="tab" id="st-predict" aria-controls="att-predict" aria-selected="true">A. Predict first</button>
+    <button type="button" role="tab" id="st-clear" aria-controls="att-clear" aria-selected="false">B. Guess where it looks</button>
+    <button type="button" role="tab" id="st-explore" aria-controls="att-explore" aria-selected="false">C. Explore</button>
   </div>
-  <p class="note">Models park a lot of attention on the first word as a kind of resting place; we hide it by default so the rest is easier to see.</p>
 
-  <div class="sub" id="att-predict">
+  <div class="sub" id="att-predict" role="tabpanel" aria-labelledby="st-predict">
     <h3>A. Make a prediction first</h3>
-    <p>When the model reads &quot;big&quot;, which earlier word do you expect it to look at most: trophy or suitcase? And for &quot;small&quot;?</p>
+    <p>Each sentence stops just before the model names the thing that was too big, or too small. To write that next word, which earlier word will it look back at most: trophy or suitcase?</p>
     <div class="grid2">
-      <fieldset><legend>The trophy didn't fit in the suitcase because it was too <b>big</b>.</legend>
+      <fieldset><legend>I couldn't fit the trophy in the suitcase because it was too <b>big</b>. To be clear, what was too <b>big</b> was the ...</legend>
         <label><input type="radio" name="p-big" value="trophy"> trophy</label>
         <label><input type="radio" name="p-big" value="suitcase"> suitcase</label></fieldset>
-      <fieldset><legend>The trophy didn't fit in the suitcase because it was too <b>small</b>.</legend>
+      <fieldset><legend>I couldn't fit the trophy in the suitcase because it was too <b>small</b>. To be clear, what was too <b>small</b> was the ...</legend>
         <label><input type="radio" name="p-small" value="trophy"> trophy</label>
         <label><input type="radio" name="p-small" value="suitcase"> suitcase</label></fieldset>
     </div>
@@ -132,25 +167,36 @@ footer { margin-top: 2rem; }
     <div id="p-result" aria-live="polite"></div>
   </div>
 
-  <div class="sub" id="att-clear">
-    <h3>B. A pattern that is easy to see</h3>
-    <div id="clear-widget"></div>
-    <p class="callout" id="clear-caption"></p>
+  <div class="sub" id="att-clear" role="tabpanel" aria-labelledby="st-clear">
+    <h3>B. Guess where it looks</h3>
+    <p>The model is about to write the next word of this sentence. To get it right, which earlier word should it look at most? <b>Click your guess.</b></p>
+    <div class="chips" id="clear-guess"></div>
+    <div id="clear-result" hidden>
+      <p class="status" id="clear-verdict" aria-live="polite"></p>
+      <div id="clear-widget"></div>
+      <p class="callout" id="clear-caption"></p>
+    </div>
   </div>
 
-  <div class="sub" id="att-explore">
+  <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
     <h3>C. Explore on your own</h3>
-    <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 24 layers, from early to late.</p>
+    <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 28 layers, from early to late.</p>
     <fieldset id="sent-pick"><legend>Sentence</legend></fieldset>
     <div id="explore-widget"></div>
   </div>
+  <div class="row keep-row">
+    <input type="checkbox" id="incl-first" style="width:1.4rem;height:1.4rem">
+    <label for="incl-first">Include the first word</label>
+  </div>
+  <p class="note">Models park a lot of attention on the first word as a kind of resting place; we hide it by default so the rest is easier to see.</p>
   <p class="callout">Attention shows where the model looked when reading each word. It is not proof that the model understands the sentence.</p>
 </section>
 
-<footer class="note">Model: <span id="model-name"></span>. The model's numbers were computed ahead of time; numbers at other temperatures are estimates made in your browser.</footer>
+<footer class="note">Model: <span id="model-name"></span>. The model's numbers were computed ahead of time, for every temperature setting.</footer>
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="merges" type="application/octet-stream">__MERGES__</script>
 <script>
 // BEGIN softmax
 function softmax(logits, temperature) {
@@ -162,7 +208,65 @@ function softmax(logits, temperature) {
   return exps.map(function (x) { return x / total; });
 }
 // END softmax
-if (typeof module !== "undefined") module.exports = { softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, suitcaseLayers: suitcaseLayers };
+// ---- The model's own tokenizer, in the page: byte-level BPE with the model's merge list. ----
+var BYTE2U = (function () {
+  var bs = [], i, n = 0, m = {};
+  for (i = 33; i <= 126; i++) bs.push(i);
+  for (i = 161; i <= 172; i++) bs.push(i);
+  for (i = 174; i <= 255; i++) bs.push(i);
+  var cs = bs.slice();
+  for (i = 0; i < 256; i++) if (bs.indexOf(i) < 0) { bs.push(i); cs.push(256 + n); n++; }
+  bs.forEach(function (b, k) { m[b] = String.fromCharCode(cs[k]); });
+  return m;
+})();
+var U2BYTE = (function () { var m = {}, b; for (b in BYTE2U) m[BYTE2U[b]] = +b; return m; })();
+var PRETOK = /'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD]|[^\r\n\p{L}\p{N}]?\p{L}+|\p{N}| ?[^\s\p{L}\p{N}]+[\r\n]*|\s*[\r\n]+|\s+(?!\S)|\s+/gu;
+function makeTokenizer(mergesText) {
+  var rank = new Map(), lines = mergesText.split("\n"), i, n = 0, cache = new Map();
+  for (i = 0; i < lines.length; i++) {
+    if (!lines[i] || lines[i].charAt(0) === "#" && lines[i].indexOf("version") > 0) continue;
+    rank.set(lines[i], n++);
+  }
+  var enc = new TextEncoder(), dec = new TextDecoder("utf-8");
+  function bpe(chunk) {
+    if (cache.has(chunk)) return cache.get(chunk);
+    var bytes = enc.encode(chunk), w = [], k;
+    for (k = 0; k < bytes.length; k++) w.push(BYTE2U[bytes[k]]);
+    while (w.length > 1) {
+      var best = Infinity, r;
+      for (k = 0; k < w.length - 1; k++) { r = rank.get(w[k] + " " + w[k + 1]); if (r !== undefined && r < best) best = r; }
+      if (best === Infinity) break;
+      var out = [];
+      for (k = 0; k < w.length; k++) {
+        if (k < w.length - 1 && rank.get(w[k] + " " + w[k + 1]) === best) { out.push(w[k] + w[k + 1]); k++; }
+        else out.push(w[k]);
+      }
+      w = out;
+    }
+    var pieces = w.map(function (s) {
+      var b = new Uint8Array(s.length), j;
+      for (j = 0; j < s.length; j++) b[j] = U2BYTE[s.charAt(j)];
+      return dec.decode(b);
+    });
+    if (cache.size < 5000) cache.set(chunk, pieces);
+    return pieces;
+  }
+  return function (text) {
+    var out = [], m, last = 0;
+    text = text.normalize("NFC");
+    PRETOK.lastIndex = 0;
+    while ((m = PRETOK.exec(text)) !== null) {
+      if (m.index > last) out = out.concat(bpe(text.slice(last, m.index)));
+      if (m[0] === "") { PRETOK.lastIndex++; continue; }
+      out = out.concat(bpe(m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out = out.concat(bpe(text.slice(last)));
+    return out;
+  };
+}
+
+if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
 
 // Show invisible characters so students can see them.
 function vis(tok) {
@@ -170,22 +274,18 @@ function vis(tok) {
 }
 function isBlankLine(tok) { return /^_+$/.test(tok.trim()) && tok.indexOf("_") >= 0; }
 
-// Next-word probabilities at a temperature. The words outside the stored top 50 are one extra
-// "everything else" group, so at temperature 1 these are the model's real numbers.
+// Next-word probabilities at a temperature, exact at every slider setting. item.rest holds,
+// for each setting, the log of the summed weight of every word outside the stored top 50,
+// computed from the model's full scores ahead of time.
 function nextWordDist(item, temp) {
-  var c = item.candidates;
-  var logZ = c[0].logit - Math.log(c[0].prob);
-  var seen = c.reduce(function (a, x) { return a + x.prob; }, 0);
-  // The outside words are many words, each scored no higher than the lowest stored one (lo).
-  // Their total weight at temperature 1 is exactly what is left over, and it shrinks when the
-  // model gets pickier (low temperature) and grows when it gets looser (high temperature).
-  var lo = Math.min.apply(null, c.map(function (x) { return x.logit; }));
-  var logRest = logZ + Math.log(Math.max(1 - seen, 1e-12));
-  var restLogit = lo + temp * (logRest - lo);
-  var p = softmax(c.map(function (x) { return x.logit; }).concat([restLogit]), temp);
-  var ranked = c.map(function (x, i) { return { token: x.token, p: p[i] }; })
+  var c = item.candidates, key = (Math.round(temp * 10) / 10).toFixed(1);
+  var t = +key, top = c[0].logit / t;
+  var w = c.map(function (x) { return Math.exp(x.logit / t - top); });
+  var rest = Math.exp(item.rest[key] - top);
+  var z = w.reduce(function (a, x) { return a + x; }, rest);
+  var ranked = c.map(function (x, i) { return { token: x.token, p: w[i] / z }; })
     .sort(function (a, b) { return b.p - a.p; });
-  return { ranked: ranked, rest: p[c.length] };
+  return { ranked: ranked, rest: rest / z };
 }
 
 // Attention weights for token `from` (0-based layer). Earlier tokens and itself only.
@@ -220,28 +320,30 @@ function clearCaption(item) {
   var next = item.next_word[0];
   return "About " + pct(focusShare(item), 0) + " of the last word's attention (setting aside the first word) goes to '"
     + item.tokens[item.focus.to].trim() + "', and the model's next word here is '" + next.token.trim() + "' ("
-    + pct(next.prob, 0) + "). The attention fits the right answer, but it is not proof of why.";
+    + pct(next.prob, next.prob > 0.995 ? 1 : 0) + "). The attention fits the right answer, but it is not proof of why.";
 }
 function firstWordNote(item) {
   var f = item.focus, row = attnRow(item, f.layer, f.from, true);
   return "Here the first word is '" + item.tokens[0].trim() + "'. Tick 'Include the first word' and '"
     + item.tokens[f.from].trim() + "' puts " + pct(row[0], 0) + " on '" + item.tokens[0].trim() + "' and "
-    + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. The resting-place effect lands on whatever word comes first, so we set it aside.";
+    + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. In these sentences the resting place is the first word, so we set it aside.";
 }
 
-// The two layers where 'suitcase' gets the most more than 'trophy' in both trophy sentences
-// (first word set aside), in layer order. 0-based layers.
-function suitcaseLayers(big, small) {
-  var n = big.layers.length, out = [], L;
-  for (L = 0; L < n; L++) {
-    var lead = Math.min.apply(null, [big, small].map(function (it) {
-      var row = attnRow(it, L, it.focus.from, false);
-      return row[it.tokens.indexOf(" suitcase")] - row[it.tokens.indexOf(" trophy")];
-    }));
-    if (lead > 0) out.push({ layer: L, lead: lead });
-  }
-  return out.sort(function (a, b) { return b.lead - a.lead; }).slice(0, 2)
-    .sort(function (a, b) { return a.layer - b.layer; });
+// Part A numbers for one trophy sentence, from data.json: how much of the last word's
+// attention goes to 'trophy' and to 'suitcase' at the focus layer, and the model's next word.
+function predictSummary(item, includeFirst) {
+  var f = item.focus, row = attnRow(item, f.layer, f.from, !!includeFirst);
+  return { trophy: row[item.tokens.indexOf(" trophy")], suitcase: row[item.tokens.indexOf(" suitcase")],
+    next: item.next_word[0], layer: f.layer };
+}
+// The bars shown in part A: the six words the last word looks at most, plus 'trophy' and
+// 'suitcase' if they are not among them, in sentence order.
+function predictBars(item, includeFirst) {
+  var f = item.focus, row = attnRow(item, f.layer, f.from, !!includeFirst), idx = [], j;
+  for (j = 0; j < f.from; j++) if (row[j] !== null) idx.push(j);
+  var keep = idx.slice().sort(function (x, y) { return row[y] - row[x]; }).slice(0, 6);
+  [" trophy", " suitcase"].forEach(function (t) { var k = item.tokens.indexOf(t); if (keep.indexOf(k) === -1) keep.push(k); });
+  return keep.sort(function (x, y) { return x - y; }).map(function (k) { return { token: item.tokens[k], p: row[k] }; });
 }
 
 function pct(x, digits) { return (x * 100).toFixed(digits === undefined ? 1 : digits) + "%"; }
@@ -265,12 +367,14 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   /* ---------- 1. next word ---------- */
   var pick = $("prompt-pick"), guess = $("guess"), temp = $("temp"), out = $("next-result");
   var revealed = false;
+  // These are worked through on the lesson's slides and page, so the list leaves them out.
+  var SHOWN = ["The best way to start a small business is to", "The capital of France is", "Two plus two equals", "The word strawberry contains the letter r exactly"];
   DATA.next_word.forEach(function (n, i) {
+    if (SHOWN.indexOf(n.prompt) !== -1) return;
     var o = el("option", "", n.prompt); o.value = i; pick.appendChild(o);
   });
   function renderNext() {
     var item = DATA.next_word[+pick.value];
-    $("prompt-text").textContent = item.prompt + " ...";
     $("temp-out").textContent = (+temp.value).toFixed(1);
     out.textContent = "";
     if (!revealed) return;
@@ -305,6 +409,38 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
 
   /* ---------- 2. tokens ---------- */
   var tl = $("token-list");
+  // Live tokenizer: unpack the model's merge list, then split whatever is typed.
+  function chipFor(p, i) {
+    var c = el("span", "chip tok c" + (i % 6), vis(p).replace(/\n/g, "\u21b5").replace(/\t/g, "\u21e5"));
+    if (/^[\s]+$/.test(p)) c.classList.add("nl");
+    return c;
+  }
+  function startLive(tokenize) {
+    var box = $("tok-input"), chips = $("tok-chips"), count = $("tok-count");
+    function render() {
+      var text = box.value, pieces = tokenize(text);
+      chips.textContent = "";
+      pieces.forEach(function (p, i) { chips.appendChild(chipFor(p, i)); });
+      var words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      count.textContent = pieces.length + (pieces.length === 1 ? " token, " : " tokens, ") + words + (words === 1 ? " word, " : " words, ") + text.length + (text.length === 1 ? " character" : " characters");
+    }
+    ["Contact me at jane.doe@example.com", "Strawberry STRAWBERRY strawberries", "antidisestablishmentarianism", "I can't believe it's not butter!", "$1,299.99 per month", "\u65e5\u672c\u8a9e\u306e\u30c6\u30ad\u30b9\u30c8"].forEach(function (t) {
+      var b = el("button", "", t); b.type = "button";
+      b.addEventListener("click", function () { box.value = t; render(); box.focus(); });
+      $("tok-try").appendChild(b);
+    });
+    box.addEventListener("input", render);
+    box.addEventListener("focus", function once() { if (box.value === "Type your own text here.") box.select(); box.removeEventListener("focus", once); });
+    $("tok-live").hidden = false; tl.hidden = true;
+    render();
+  }
+  try {
+    var bin = atob($("merges").textContent.trim()), buf = new Uint8Array(bin.length), bi;
+    for (bi = 0; bi < bin.length; bi++) buf[bi] = bin.charCodeAt(bi);
+    new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream("gzip"))).text()
+      .then(function (txt) { startLive(makeTokenizer(txt)); })
+      .catch(function () {});
+  } catch (e) { /* older browser: the ready-made examples below stay */ }
   DATA.tokens.forEach(function (t) {
     var row = el("div", "textrow");
     row.appendChild(el("div", "original", t.text));
@@ -360,9 +496,9 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
         if (v === null) { b.classList.add("dead"); small.textContent = "hidden"; b.title = "first word hidden (see the checkbox above)"; }
         else if (v !== undefined) {
           small.textContent = pct(v, 0);
-          // white to a mid blue; dark text keeps contrast above 4.5:1
+          // white to pink; dark text keeps contrast above 4.5:1
           var a = v / mx;
-          var r = Math.round(255 - a * (255 - 110)), g = Math.round(255 - a * (255 - 165)), bl = 255;
+          var r = Math.round(255 - a * 10), g = Math.round(255 - a * 101), bl = Math.round(255 - a * 63);
           b.style.background = "rgb(" + r + "," + g + "," + bl + ")";
         }
         b.appendChild(small);
@@ -399,8 +535,24 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   $("clear-caption").textContent = clearCaption(clearItem);
   var share = focusShare(clearItem);
   var shareNote = el("p", "note", "In this sentence, \"" + clearItem.tokens[clearItem.focus.from].trim() + "\" gives \"" + clearItem.tokens[clearItem.focus.to].trim() + "\" " + pct(share, 0) + " of its attention at layer " + (clearItem.focus.layer + 1) + ", with the first word set aside.");
-  $("att-clear").appendChild(shareNote);
-  $("att-clear").appendChild(el("p", "note", firstWordNote(clearItem)));
+  $("clear-result").appendChild(shareNote);
+  $("clear-result").appendChild(el("p", "note", firstWordNote(clearItem)));
+  var guessRow = $("clear-guess"), target = clearItem.tokens[clearItem.focus.to].trim();
+  clearItem.tokens.forEach(function (t, i) {
+    var last = i === clearItem.focus.from;
+    var b = el(last ? "span" : "button", "chip tok" + (last ? "" : " guessable"), vis(t));
+    if (!last) {
+      b.type = "button";
+      b.addEventListener("click", function () {
+        [].forEach.call(guessRow.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        var g = t.trim();
+        $("clear-verdict").textContent = (g === target ? "Yes. " : "You picked \"" + g + "\". ") + "The model looked most at \"" + target + "\": " + pct(share, 0) + " of its attention, with the first word set aside.";
+        $("clear-result").hidden = false;
+      });
+    }
+    guessRow.appendChild(b);
+  });
+  guessRow.appendChild(el("span", "chip tok blank", "?"));
 
   inclFirst.addEventListener("change", function () { widgets.forEach(function (w) { w.render(); }); renderPredict(); });
 
@@ -409,53 +561,61 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   function renderPredict() {
     var res = $("p-result"); res.textContent = "";
     if (!pRevealed) return;
-    var grid = el("div", "grid2"), vals = {};
+    var grid = el("div", "grid2"), sums = {};
     [["big", 0], ["small", 1]].forEach(function (pair) {
-      var item = DATA.attention[pair[1]], f = item.focus;
-      var row = attnRow(item, f.layer, f.from, inclFirst.checked);
+      var item = DATA.attention[pair[1]], sm = predictSummary(item, inclFirst.checked);
+      sums[pair[0]] = sm;
       var box = el("div");
-      box.appendChild(el("h3", "", "\"" + pair[0] + "\" at layer " + (f.layer + 1)));
-      box.appendChild(el("p", "note", "Layer " + (f.layer + 1) + " is the layer where this word looks at 'trophy' the most."));
+      box.appendChild(el("h3", "", "\"" + pair[0] + "\": the last word, at layer " + (sm.layer + 1)));
       var ul = el("ul", "bars");
-      row.forEach(function (v, j) {
-        if (v === null || j === f.from) return;
-        var isKey = item.tokens[j].trim() === "trophy" || item.tokens[j].trim() === "suitcase";
-        ul.appendChild(barRow(tokLabel(item.tokens[j]), v, isKey));
+      predictBars(item, inclFirst.checked).forEach(function (r) {
+        var w = r.token.trim();
+        ul.appendChild(barRow(tokLabel(r.token), r.p, w === "trophy" || w === "suitcase"));
       });
       box.appendChild(ul);
-      box.appendChild(el("p", "note", "The word itself is left out, so these bars add up to less than 100%."));
-      var tw = row[item.tokens.indexOf(" trophy")], sw = row[item.tokens.indexOf(" suitcase")];
-      vals[pair[0]] = [tw, sw];
+      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase. The rest goes to the other words and to the last word itself."));
+      var looked = sm.trophy > sm.suitcase ? "trophy" : "suitcase";
       var chosen = document.querySelector("input[name=p-" + pair[0] + "]:checked");
-      var text = "trophy " + pct(tw, 0) + ", suitcase " + pct(sw, 0) + ".";
-      if (chosen) text = "You expected " + chosen.value + ". The model gave " + text;
-      else text = "The model gave " + text;
+      var text = "The model looked more at " + looked + " (trophy " + pct(sm.trophy, 0) + ", suitcase " + pct(sm.suitcase, 0)
+        + "). Its next word: \"" + sm.next.token.trim() + "\" (" + pct(sm.next.prob, 0) + ").";
+      if (chosen) text = (chosen.value === looked ? "Yes. " : "You expected " + chosen.value + ". ") + text;
       box.appendChild(el("p", "status", text));
       grid.appendChild(box);
     });
     res.appendChild(grid);
-    var more = vals.big[0] > vals.big[1] && vals.small[0] > vals.small[1];
-    var shownLayer = DATA.attention[0].focus.layer + 1;
-    var nums = " (" + pct(vals.big[0], 0) + " vs " + pct(vals.big[1], 0) + " for 'big', " + pct(vals.small[0], 0) + " vs " + pct(vals.small[1], 0) + " for 'small').";
-    var other = suitcaseLayers(DATA.attention[0], DATA.attention[1]);
-    var otherText = "";
-    if (other.length) {
-      var L0 = other[0].layer, sv = [0, 1].map(function (k) {
-        var it = DATA.attention[k], row = attnRow(it, L0, it.focus.from, inclFirst.checked);
-        return [row[it.tokens.indexOf(" suitcase")], row[it.tokens.indexOf(" trophy")]];
-      });
-      otherText = " At layer" + (other.length > 1 ? "s " : " ") + other.map(function (x) { return x.layer + 1; }).join(" and ")
-        + " 'suitcase' gets about as much more in both (at layer " + (L0 + 1) + ": " + pct(sv[0][0], 0) + " vs " + pct(sv[0][1], 0)
-        + " for 'big', " + pct(sv[1][0], 0) + " vs " + pct(sv[1][1], 0) + " for 'small').";
-    }
-    res.appendChild(el("p", "callout", "'big' and 'small' look back in almost the same way at every layer, so attention is not showing which object each word describes. "
-      + (more
-        ? "At layer " + shownLayer + ", for example, 'trophy' gets a bit more than 'suitcase' in both" + nums
-        : "At layer " + shownLayer + ", for example, 'trophy' and 'suitcase' get" + nums)
-      + otherText + " Try the slider in part C."
-      + " Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
+    res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
+      + "Attention is how the earlier words reach the step that scores the next word. "
+      + "This is layer " + (sums.big.layer + 1) + " of " + DATA.attention[0].layers.length + ", where the switch is clearest. Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late. "
+      + "Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
+})();
+</script>
+<script>
+(function () {
+  var subs = [].slice.call(document.querySelectorAll('.subtabs [role=tab]'));
+  function showSub(id) {
+    subs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  subs.forEach(function (t) { t.addEventListener('click', function () { showSub(t.getAttribute('aria-controls')); }); });
+  showSub('att-predict');
+  var tabs = [].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+  function show(id, push) {
+    if (!document.getElementById(id) || !tabs.some(function (t) { return t.getAttribute('aria-controls') === id; })) id = 'next-word';
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (push) history.replaceState(null, '', '#' + id);
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('aria-controls'), true); }); });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
 })();
 </script>
 </body>

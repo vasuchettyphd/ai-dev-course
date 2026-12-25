@@ -9,6 +9,93 @@ style: |
   table { font-size: 24px; }
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
+  section.viz { padding-right: 560px; }
+  .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
+  .fig .cap { font-size: 18px; color: #333; margin-top: 12px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .bar { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; margin: 12px 0; font-weight: 600; }
+  .bar i { display: block; height: 30px; width: calc(var(--w) * 1%); background: var(--sky); border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .bar.no i { background: var(--hl); }
+  .bars.wc .bar { grid-template-columns: 112px 1fr 80px; }
+  .dots { position: relative; width: 390px; height: 390px; background: radial-gradient(circle, #fff 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
+  .dots::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 30%; background: radial-gradient(circle, var(--hl) 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
+  .track { position: relative; height: 8px; background: var(--toner); margin: 26px 12px 8px; }
+  .track b { position: absolute; top: -11px; left: 44%; width: 24px; height: 24px; margin-left: -12px; border: 3px solid var(--toner); background: var(--hl); border-radius: 50%; }
+  .ends { display: flex; justify-content: space-between; font-size: 18px; font-weight: 600; }
+  .idea { padding: 10px 0 14px; border-bottom: 2.5px dashed var(--toner); }
+  .idea:nth-of-type(3) { border-bottom: 0; }
+  .idea span { display: block; }
+  .idea b { display: inline-block; margin-top: 6px; padding: 0 12px; border: 3px solid var(--toner); background: var(--sky); rotate: -3deg; font-size: 20px; letter-spacing: .04em; }
+  .idea b.no { background: var(--pink); rotate: 3deg; }
+  .step { margin: 0 0 30px; padding: 6px 14px; border: 3px solid var(--toner); background: var(--butter); font-weight: 600; text-align: center; position: relative; }
+  .step:nth-child(even) { background: var(--pink); }
+  .step + .step::before { content: "\2193"; position: absolute; left: 50%; top: -34px; translate: -50% 0; font-size: 26px; }
+  .step:nth-child(5) { margin-bottom: 0; background: #fff; box-shadow: 4px 4px 0 var(--toner); }
+  .fig.photo { padding: 10px 10px 12px; }
+  .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .fig small { font-size: 14px; color: #555; }
+  .turk { position: relative; overflow: hidden; border: 2.5px solid var(--toner); }
+  .fig.photo .turk img { border: 0; }
+  .fig.photo .turk .arm { position: absolute; left: 18%; top: 10.977%; width: 26%; height: 36.224%; transform-origin: 87.69% 55.45%; }
+  .turk .flame { position: absolute; width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(rgba(255,214,110,.95), rgba(255,170,60,.45) 35%, transparent 68%); mix-blend-mode: screen; opacity: 0; }
+  .skybox { position: relative; overflow: hidden; aspect-ratio: 900 / 507; border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .skybox .sky { position: absolute; top: 0; bottom: 0; left: 0; width: 400%; background: url(air-canada-sky.jpg) 0 0 / 50% 100% repeat-x; }
+  .fig.photo .skybox img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tokrow { margin: 0 0 12px; }
+  .toklabel { font-size: 21px; margin-bottom: 4px; }
+  .toklabel b { background: var(--toner); color: #fff; padding: 0 8px; margin-left: 8px; font-size: 18px; }
+  .toks { display: flex; flex-wrap: wrap; gap: 5px; }
+  .toks span { font-family: monospace; font-size: 23px; font-weight: 700; padding: 1px 9px; border: 2.5px solid var(--toner); background: var(--sky); white-space: pre; }
+  .toks span:nth-child(4n+2) { background: var(--hl); }
+  .toks span:nth-child(4n+3) { background: var(--peach); }
+  .toks span:nth-child(4n) { background: #fff; }
+  .embed { display: flex; align-items: center; gap: 16px; padding: 16px 18px; font-family: monospace; font-size: 25px; }
+  .embed .tokchip { font-weight: 700; padding: 4px 16px; border: 3px solid var(--toner); background: var(--hl); box-shadow: 4px 4px 0 var(--toner); }
+  .embed .arrow { font-size: 40px; font-family: sans-serif; }
+  .embed .nums { display: flex; flex-wrap: wrap; gap: 6px; }
+  .embed .nums span { padding: 2px 9px; border: 2.5px solid var(--toner); background: var(--sky); }
+  .embed .nums span:nth-child(even) { background: var(--butter); }
+  .embed .nums span.more { background: #fff; border-style: dashed; }
+  .chips { display: flex; gap: 12px; margin: 6px 0 14px; }
+  .chips span { font-family: monospace; font-weight: 700; padding: 2px 16px; border: 3px solid var(--toner); background: var(--sky); box-shadow: 4px 4px 0 var(--toner); }
+  .chips span:nth-child(2) { background: var(--hl); }
+  .chips span:nth-child(3) { background: var(--peach); }
+  .wide-fig { background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 8px 14px; margin: 6px 0 14px; }
+  .wide-fig svg { display: block; width: 100%; height: auto; }
+  svg text { font-weight: 600; fill: #111; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes l1-grow { from { width: 0; } }
+    @keyframes l1-arm { 0%, 14% { rotate: 6deg; } 34%, 78% { rotate: 0deg; } 94%, 100% { rotate: 6deg; } }
+    .fig.photo .turk .arm { animation: l1-arm 8s ease-in-out infinite; }
+    @keyframes l1-flame { 0% { opacity: .55; scale: .9; } 20% { opacity: .9; scale: 1.08; } 45% { opacity: .6; scale: .95; } 70% { opacity: 1; scale: 1.12; } 100% { opacity: .55; scale: .9; } }
+      .turk .flame { animation: l1-flame 1.7s ease-in-out infinite both; }
+    .turk .flame.b { animation-duration: 2.3s; }
+    @keyframes l1-sky { from { translate: -50% 0; } to { translate: 0 0; } }
+    .skybox .sky { animation: l1-sky 50s linear infinite; }
+    @keyframes l1-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes l1-pop { from { opacity: 0; scale: 0; } }
+    @keyframes l1-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+    @keyframes l1-in { from { opacity: 0; } }
+    @keyframes l1-gap { from { gap: 0; } }
+    @keyframes l1-knob { from { left: 0; } 50% { left: 44%; } to { left: 100%; } }
+    @keyframes l1-t2 { from { width: 4.6%; } 50% { width: 54%; } to { width: 73.5%; } }
+    @keyframes l1-t3 { from { width: .02%; } 50% { width: 17%; } to { width: 41.4%; } }
+    .bars .bar i { animation: l1-grow .7s .9s both; }
+    .bars .bar:nth-child(2) i { animation-delay: 1.2s; }
+    .bars .bar:nth-child(3) i { animation-delay: 1.5s; }
+    .dots::after { animation: l1-wipe 1.6s 1s both steps(10); }
+    .temp .track b { animation: l1-knob 4.5s 1s ease-in-out infinite alternate both; }
+    .temp .bar:nth-child(2) i { animation: l1-t2 4.5s 1s ease-in-out infinite alternate both; }
+    .temp .bar:nth-child(3) i { animation: l1-t3 4.5s 1s ease-in-out infinite alternate both; }
+    .idea b { animation: l1-pop .4s both; animation-delay: calc(var(--d) * 1s); }
+    .step { animation: l1-in .45s both; animation-delay: calc(var(--d) * 1s); }
+    .chips { animation: l1-gap .7s 1.1s both !important; }
+    @keyframes l1-sort { from, 72% { translate: var(--dx) var(--dy); } to { translate: 0 0; } }
+    .mv { animation: l1-sort 6.5s cubic-bezier(.6,0,.3,1) both; }
+    .pop { transform-box: fill-box; transform-origin: center; animation: l1-pop .4s both; animation-delay: calc(var(--d) * 1s); }
+    .draw { stroke-dasharray: 1; animation: l1-draw .7s both; animation-delay: calc(var(--d) * 1s); }
+    .fade { animation: l1-in .4s both; animation-delay: calc(var(--d) * 1s); }
+  }
 ---
 
 <!-- _class: lead -->
@@ -19,59 +106,56 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: sky bigger clip -->
-<!-- _paginate: skip -->
-
-## AI won't take your job
-
-Someone who **understands AI** will.
-
-Like the people who learned computers, then Microsoft Office, before everyone else did.
-
-<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
-
-<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
-
----
-
-<!-- _class: why big -->
+<!-- _class: why big viz -->
 
 ## Why it matters for your venture
 
+<style scoped>section { font-size: 31px; }</style>
+
+<div class="fig photo" style="top:150px"><div class="skybox"><div class="sky"></div><img src="air-canada-plane.webp" alt="An Air Canada Boeing 787 in flight"></div><div class="cap"><b>2024:</b> Air Canada's chatbot made up a refund policy. A tribunal made the airline honour it.<br><small>Photo: Steve Knight, CC BY 2.0</small></div></div>
+
 Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**This lesson's readings:**
+**Optional, before class:**
 
-- Thinking Like an AI (Ethan Mollick, 10 min)
-- 15 Times to use AI, and 5 Not to (Ethan Mollick, 8 min)
+- How LLMs Work (TheHowPage, interactive, 20 min)
+- AI, tools and transformation (Benedict Evans, 10 min)
 
 ---
 
-<!-- _class: sky big -->
+<!-- _class: sky viz -->
 
 ## Today
+
+<style scoped>section { font-size: 31px; }</style>
+
+<div class="fig photo" style="top:120px"><div class="turk"><img src="mechanical-turk-bg.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><img class="arm" src="mechanical-turk-arm.webp" alt=""><div class="flame" style="left:38%;top:77.2%"></div><div class="flame b" style="left:62.5%;top:76.2%"></div></div><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
 
 - What a language model actually does: predict the next word
 - Temperature: how adventurous it is
 - Tokens and embeddings: how it sees text
 - Attention, and the 2017 paper behind today's AI
-- Training vs. using a model
+- Training vs. inference (using a model)
 - Why models make things up
 - Hands-on: the lesson 1 explorer, then the assignment
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## Probability: how likely, out of 100 tries
 
+<div class="fig" style="top:112px"><svg viewBox="0 0 390 390"><circle class="mv" style="--dx:0px;--dy:-117px" cx="19.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:0px;--dy:-117px" cx="58.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:0px;--dy:-117px" cx="97.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:0px;--dy:-117px" cx="136.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:156px;--dy:0px"><path class="pop" style="--d:1.00" transform="translate(19.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:39px;--dy:-117px" cx="175.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:195px;--dy:0px"><path class="pop" style="--d:1.05" transform="translate(58.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:195px;--dy:0px"><path class="pop" style="--d:1.10" transform="translate(97.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:195px;--dy:0px"><path class="pop" style="--d:1.15" transform="translate(136.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:195px;--dy:0px"><path class="pop" style="--d:1.20" transform="translate(175.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-195px;--dy:-78px" cx="214.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-156px;--dy:39px"><path class="pop" style="--d:1.25" transform="translate(214.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:-156px;--dy:39px"><path class="pop" style="--d:1.30" transform="translate(253.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-117px;--dy:-78px" cx="253.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-117px;--dy:-78px" cx="292.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-78px;--dy:39px"><path class="pop" style="--d:1.35" transform="translate(292.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-78px;--dy:-78px" cx="331.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-78px" cx="370.5" cy="136.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:312px;--dy:-117px" cx="19.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:39px;--dy:39px"><path class="pop" style="--d:1.40" transform="translate(331.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-39px;--dy:-78px" cx="58.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="97.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="136.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="175.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="214.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="253.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-78px" cx="292.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-78px;--dy:78px"><path class="pop" style="--d:1.45" transform="translate(370.5 19.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:312px;--dy:39px"><path class="pop" style="--d:1.50" transform="translate(19.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:39px;--dy:-78px" cx="331.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-39px;--dy:78px"><path class="pop" style="--d:1.55" transform="translate(58.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-312px;--dy:-39px" cx="370.5" cy="175.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="19.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="58.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="97.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="136.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="175.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="214.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="253.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:78px;--dy:-78px" cx="292.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-312px;--dy:-39px" cx="331.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-39px;--dy:117px"><path class="pop" style="--d:1.60" transform="translate(97.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-273px;--dy:-39px" cx="370.5" cy="214.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:117px;--dy:-78px" cx="19.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:117px;--dy:-78px" cx="58.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:117px;--dy:-78px" cx="97.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:117px;--dy:117px"><path class="pop" style="--d:1.65" transform="translate(136.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:156px;--dy:-78px" cx="136.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:156px;--dy:-78px" cx="175.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:156px;--dy:-78px" cx="214.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-156px;--dy:156px"><path class="pop" style="--d:1.70" transform="translate(175.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-195px;--dy:-39px" cx="253.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-195px;--dy:-39px" cx="292.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-78px;--dy:156px"><path class="pop" style="--d:1.75" transform="translate(214.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:-78px;--dy:156px"><path class="pop" style="--d:1.80" transform="translate(253.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:-78px;--dy:156px"><path class="pop" style="--d:1.85" transform="translate(292.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-78px;--dy:-39px" cx="331.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-39px" cx="370.5" cy="253.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:312px;--dy:-78px" cx="19.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:312px;--dy:-78px" cx="58.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-39px" cx="97.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-39px" cx="136.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-39px" cx="175.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:-39px" cx="214.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-156px;--dy:195px"><path class="pop" style="--d:1.90" transform="translate(331.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-39px;--dy:-39px" cx="253.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-39px" cx="292.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-39px;--dy:-39px" cx="331.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-39px;--dy:195px"><path class="pop" style="--d:1.95" transform="translate(370.5 58.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:0px;--dy:-39px" cx="370.5" cy="292.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:0px;--dy:195px"><path class="pop" style="--d:2.00" transform="translate(19.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:39px;--dy:-39px" cx="19.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:39px;--dy:195px"><path class="pop" style="--d:2.05" transform="translate(58.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:78px;--dy:-39px" cx="58.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:78px;--dy:195px"><path class="pop" style="--d:2.10" transform="translate(97.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:117px;--dy:-39px" cx="97.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:117px;--dy:-39px" cx="136.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:156px;--dy:195px"><path class="pop" style="--d:2.15" transform="translate(136.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:156px;--dy:-39px" cx="175.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:156px;--dy:-39px" cx="214.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-234px;--dy:0px" cx="253.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-234px;--dy:0px" cx="292.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-234px;--dy:0px" cx="331.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-39px;--dy:234px"><path class="pop" style="--d:2.20" transform="translate(175.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-195px;--dy:0px" cx="370.5" cy="331.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:0px;--dy:234px"><path class="pop" style="--d:2.25" transform="translate(214.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:234px;--dy:-39px" cx="19.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:234px;--dy:-39px" cx="58.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:234px;--dy:-39px" cx="97.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:117px;--dy:234px"><path class="pop" style="--d:2.30" transform="translate(253.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><g class="mv" style="--dx:-273px;--dy:273px"><path class="pop" style="--d:2.35" transform="translate(292.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-78px;--dy:0px" cx="136.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:0px" cx="175.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:0px" cx="214.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:-78px;--dy:0px" cx="253.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-117px;--dy:273px"><path class="pop" style="--d:2.40" transform="translate(331.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:-39px;--dy:0px" cx="292.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><g class="mv" style="--dx:-78px;--dy:273px"><path class="pop" style="--d:2.45" transform="translate(370.5 97.5)" d="M0 -14C6 -5 10 0 10 4A10 10 0 1 1 -10 4C-10 0 -6 -5 0 -14Z" fill="#4aa8d8" stroke="#111" stroke-width="2.5"/></g><circle class="mv" style="--dx:0px;--dy:0px" cx="331.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/><circle class="mv" style="--dx:0px;--dy:0px" cx="370.5" cy="370.5" r="7" fill="var(--butter)" stroke="#111" stroke-width="2.5"/></svg><div class="cap">100 days like today. It rained on 30.</div></div>
+
 A forecast says **30% chance of rain**.
 
-On 100 days like today, about 30 would be rainy.
+**"Days like today"** means days with the same conditions:
 
-A fair die lands on six about **1 roll in 6**.
+- Overcast, humid, air pressure dropping, wind picking up
 
-Neither tells you what happens *this* time. Only how often, over many tries.
+Of 100 past days like that, about **30** were rainy.
+
+It can't tell you what happens *this* time. Only how often, over many tries.
 
 ---
 
@@ -81,49 +165,49 @@ Given some text, it scores every possible next piece.
 
 | Sentence start | Model's top words |
 |---|---|
-| The best way to start a small business is to | have 6.4%, get 5.8%, find 5.5% |
-| The capital of France is | Paris 31.6%, then a blank line `______` 11.5% |
-| Two plus two equals | four 22.7%, three 10.9%, five 6.0% |
+| The best way to start a small business is to | have [11.4%], start [7.3%], first [5.7%] |
+| The capital of France is | Paris [49.9%], then a blank `__` [7.3%] |
+| Two plus two equals | four [81.0%], then a space [4.5%], what [2.3%] |
 
-A chatbot does this over and over, one piece at a time.
+To write a paragraph, it does this over and over, one piece at a time.
 
-<p class="small">Real numbers from Qwen2.5-0.5B at temperature 1.0.</p>
+<p class="small">Real numbers from the explorer's model, Qwen2.5-7B-Instruct, at temperature 1.0.</p>
 
 ---
 
-<!-- _class: big -->
+<!-- _class: butter -->
+
+## A language model is not yet a chatbot
+
+<div class="wide-fig"><svg viewBox="0 0 1110 318"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="345" y="18" font-size="17">YOU GIVE IT</text><text x="790" y="18" font-size="17">IT GIVES BACK</text><g class="fade" style="--d:0.8"><rect x="4" y="30" width="300" height="80" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="20" y="64" font-size="25">Language model</text><text x="20" y="91" font-size="17" style="font-weight:400">carries on any text</text><rect x="340" y="42" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="77" font-size="21" style="font-weight:400">The capital of France is ...</text><path d="M726 70 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="42" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="77" font-size="21">Paris, or a blank line ______</text></g><g class="fade" style="--d:1.7"><rect x="4" y="128" width="300" height="80" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="20" y="162" font-size="25">Chatbot</text><text x="20" y="189" font-size="17" style="font-weight:400">same model + training on Q and A</text><rect x="340" y="140" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="175" font-size="21" style="font-weight:400">What is the capital of France?</text><path d="M726 168 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="140" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="175" font-size="19">The capital of France is Paris.</text></g><g class="fade" style="--d:2.6"><rect x="4" y="226" width="300" height="80" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="20" y="260" font-size="25">Masked model</text><text x="20" y="287" font-size="17" style="font-weight:400">fills in a hidden word</text><rect x="340" y="238" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="273" font-size="21" style="font-weight:400">The [ ? ] of France is Paris.</text><path d="M726 266 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="238" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="273" font-size="21">capital</text></g></svg></div>
+
+The language model and the chatbot both **write one piece at a time**. The masked model doesn't write: it is built for searching and sorting text.
+
+The explorer's model has had this chat training. We feed it plain text to watch the next-word step.
+
+---
+
+<!-- _class: big viz -->
 
 ## Likely is not the same as true
 
-"Two plus two equals"
+<div class="fig bars"><div class="bar no" style="--w:89"><span>once</span><i></i><span>44.4%</span></div><div class="bar no" style="--w:48"><span>twice</span><i></i><span>24.0%</span></div><div class="bar" style="--w:15"><span>three</span><i></i><span>7.6%</span></div><div class="cap">What the model gave each next word. Pink is wrong.</div></div>
 
-- four: 22.7%
-- three: 10.9%
-- five: 6.0%
+"The word strawberry contains the letter r exactly"
 
-"three" or "five": about **17 tries in 100**, roughly 1 in 6.
+"once" or "twice": about **68 tries in 100**.
+
+The right answer, "three": about **8**.
 
 **Why might the model pick a likely word that's false?**
 
 ---
 
-<!-- _class: big -->
-
-## Live demo: guess the next word
-
-Explorer, section 1
-
-1. Pick a sentence start
-2. Type the word **you** think comes next
-3. Press **Reveal**
-
-Do it for 3 sentence starts. Where did your guess rank?
-
----
-
-<!-- _class: big -->
+<!-- _class: viz -->
 
 ## Temperature
+
+<div class="fig temp"><div class="bar no" style="--w:100"><span>once</span><i></i><span></span></div><div class="bar no" style="--w:54"><span>twice</span><i></i><span></span></div><div class="bar" style="--w:17"><span>three</span><i></i><span></span></div><div class="track"><b></b></div><div class="ends"><span>0.2 low</span><span>high 2.0</span></div><div class="cap">Each word next to the favourite, as temperature slides up and down.</div></div>
 
 The model picks at random, using the probabilities like weighted dice.
 
@@ -132,9 +216,26 @@ The model picks at random, using the probabilities like weighted dice.
 - **Low:** favourite words get even more favoured. Choices sharpen.
 - **High:** differences flatten. Choices spread.
 
-Try it: "Two plus two equals", slide from 0.2 to 2.0.
+At **1.0** the model's scores are left as they are.
 
-<p class="small">Only at 1.0 are the page's numbers the model's own. Elsewhere they are estimates.</p>
+Older models let you turn this dial. The newest ones lock it (**lesson 9**). The randomness is still there, which is why the same question can get different answers.
+
+---
+
+<!-- _class: big viz -->
+
+## Live demo: guess the next word
+
+<div class="fig photo" style="top:52px; width:370px"><img src="demo-guess.png" alt="The explorer's first tab after a guess: the model's top ten next words as bars, with the guessed word highlighted"><div class="cap">After Reveal: the blue row is your guess.</div></div>
+
+Explorer, tab 1: "Guess the next word"
+
+1. Pick a sentence start
+2. Type the word **you** think comes next
+3. Press **Reveal**
+4. Play with the **temperature**. How do the probabilities change?
+
+Do it for 3 sentence starts. Where did your guess rank?
 
 ---
 
@@ -144,46 +245,63 @@ Try it: "Two plus two equals", slide from 0.2 to 2.0.
 
 The model chops text into pieces called **tokens**.
 
-| Text | Tokens |
-|---|---|
-| strawberry | 3: `str` `aw` `berry` |
-| Revenue grew 12.5% to $3,450,000 in Q3. | 23 (7 words) |
-| El cliente quiere un reembolso. | 9 |
-| The best way to start a small business is to | 10 (10 words) |
+<div class="tokrow fade" style="--d:0.8"><div class="toklabel">strawberry <b>3 tokens</b>, 1 word</div><div class="toks"><span>str</span><span>aw</span><span>berry</span></div></div>
+<div class="tokrow fade" style="--d:1.3"><div class="toklabel">Revenue grew 12.5% to $3,450,000 in Q3. <b>23 tokens</b>, 7 words</div><div class="toks"><span>Revenue</span><span>·grew</span><span>·</span><span>1</span><span>2</span><span>.</span><span>5</span><span>%</span><span>·to</span><span>·$</span><span>3</span><span>,</span><span>4</span><span>5</span><span>0</span><span>,</span><span>0</span><span>0</span><span>0</span><span>·in</span><span>·Q</span><span>3</span><span>.</span></div></div>
+<div class="tokrow fade" style="--d:1.8"><div class="toklabel">El cliente quiere un reembolso. <b>9 tokens</b>, 5 words</div><div class="toks"><span>El</span><span>·cliente</span><span>·quiere</span><span>·un</span><span>·re</span><span>emb</span><span>ol</span><span>so</span><span>.</span></div></div>
+<div class="tokrow fade" style="--d:2.3"><div class="toklabel">The best way to start a small business is to <b>10 tokens</b>, 10 words</div><div class="toks"><span>The</span><span>·best</span><span>·way</span><span>·to</span><span>·start</span><span>·a</span><span>·small</span><span>·business</span><span>·is</span><span>·to</span></div></div>
+
+<p class="small">A dot (·) marks a space at the start of a piece. Real splits from the explorer's model.</p>
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big -->
 
-## Why tokens matter
+## Why tokens matter to you
 
-**Strawberry:** "How many r's?" is hard when you never see letters, only `str` `aw` `berry`.
-
-**Cost:** when your own code calls a model (lessons 9-11), you pay **per token**, for what you send and what comes back.
-
-Numbers, rare words and some languages take more tokens for the same idea.
+1. **You pay by the token.** When your code calls a model (lessons 9-11), you are billed for every token you send and every token that comes back.
+   - The revenue sentence has fewer words than the small business one (7 vs. 10) but costs more than twice as much: **23 tokens vs. 10**
+2. **There is a limit.** A model can only read so many tokens at once. A long document may not fit.
+3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## Live demo: tokens
 
-Explorer, section 2
+<div class="fig photo" style="top:190px; width:460px"><img src="demo-tokens.png" alt="The explorer's second tab: a typed sentence split into coloured token chips, 29 tokens for 6 words"><div class="cap">Type in the box. The chips change as you type.</div></div>
 
-Find the most surprising token split.
+Explorer, tab 2: "How it sees text"
 
-A dot (`·`) marks a space at the start of a piece.
+1. Type your **name**. How many tokens?
+2. Type a **price**, a date, an email address
+3. Try a sentence in **another language**
+
+Find the most surprising split. What takes the most tokens per word?
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big -->
 
-## From tokens to lists of numbers
+## Computers work with numbers, not words
 
-Each token is turned into a long list of numbers: an **embedding**.
+A computer can't do anything with the word "refund". All it can do is **arithmetic**.
 
-Words used in similar ways end up with similar lists.
+So before the model does any work, each token is swapped for a long list of numbers: its **embedding**.
+
+<div class="wide-fig embed"><span class="tokchip">·refund</span><span class="arrow">→</span><span class="nums"><span class="fade" style="--d:1.60">-0.012</span><span class="fade" style="--d:1.78">-0.019</span><span class="fade" style="--d:1.96">-0.015</span><span class="fade" style="--d:2.14">-0.013</span><span class="fade" style="--d:2.32">0.009</span><span class="fade" style="--d:2.50">-0.001</span><span class="fade" style="--d:2.68">-0.010</span><span class="fade" style="--d:2.86">-0.004</span><span class="fade more" style="--d:3.2">... 3,576 more</span></span></div>
+
+That is the real list for "refund" in the explorer's model: **3,584 numbers**. The model learned them in training. No person chose them.
+
+---
+
+<!-- _class: big viz -->
+
+## Similar meaning, similar numbers
+
+<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.2" pathLength="1" d="M60 115 L175 55" stroke="#111" stroke-width="3" fill="none"/><path class="draw" style="--d:3.4" pathLength="1" d="M60 115 L160 175" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="60" cy="115" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="30" y="95" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="175" cy="55" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="192" y="62" font-size="21">invoice</text></g><g class="pop" style="--d:1.6"><circle cx="160" cy="175" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="177" y="182" font-size="21">receipt</text></g><g class="pop" style="--d:2.0"><circle cx="245" cy="120" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="262" y="127" font-size="21">payment</text></g><g class="pop" style="--d:2.4"><circle cx="215" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="232" y="277" font-size="21">apple</text></g><g class="pop" style="--d:2.7"><circle cx="285" cy="235" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="302" y="242" font-size="21">pear</text></g></svg><div class="cap">A sketch of real distances in the explorer's model: "refund" is nearer to "invoice", "receipt" and "payment" than to "apple" or "pear".</div></div>
+
+Words used in similar ways end up with **similar lists**.
 
 So the model can treat "refund" and "money back" alike, with no letters in common.
 
@@ -209,64 +327,73 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 ## Before vs. after attention
 
-```text
-BEFORE: one word at a time, passing a running summary along
+<style scoped>section { font-size: 26px; }</style>
 
-  The  ->  trophy  ->  didn't  ->  fit  ->  ...  ->  it
-           (each step waits for the one before it)
+<div class="wide-fig"><svg viewBox="0 0 1110 272"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="40" y="24" font-size="23">BEFORE: one word at a time, passing a running summary along</text><g class="fade" style="--d:0.80"><rect x="40" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="105" y="68" font-size="25" text-anchor="middle">The</text></g><g class="fade" style="--d:1.25"><rect x="220" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="285" y="68" font-size="25" text-anchor="middle">trophy</text><path d="M172 59 H216" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:1.70"><rect x="400" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="465" y="68" font-size="25" text-anchor="middle">didn't</text><path d="M352 59 H396" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.15"><rect x="580" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="645" y="68" font-size="25" text-anchor="middle">fit</text><path d="M532 59 H576" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.60"><rect x="760" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="825" y="68" font-size="25" text-anchor="middle">...</text><path d="M712 59 H756" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:3.05"><rect x="940" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="1005" y="68" font-size="25" text-anchor="middle">it</text><path d="M892 59 H936" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><text class="fade" style="--d:3.8" x="40" y="122" font-size="23">AFTER: each word looks back at all the earlier ones at once, never ahead</text><g class="fade" style="--d:3.8"><rect x="40" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="105" y="252" font-size="25" text-anchor="middle">The</text></g><g class="fade" style="--d:3.8"><rect x="220" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="285" y="252" font-size="25" text-anchor="middle">trophy</text></g><g class="fade" style="--d:3.8"><rect x="400" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="465" y="252" font-size="25" text-anchor="middle">didn't</text></g><g class="fade" style="--d:3.8"><rect x="580" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="645" y="252" font-size="25" text-anchor="middle">fit</text></g><g class="fade" style="--d:3.8"><rect x="760" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="825" y="252" font-size="25" text-anchor="middle">...</text></g><g class="fade" style="--d:3.8"><rect x="940" y="220" width="130" height="46" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="1005" y="252" font-size="25" text-anchor="middle">it</text></g><path class="draw" style="--d:5.80" pathLength="1" d="M969 218 Q537 70 105 216" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.45" pathLength="1" d="M978 218 Q632 96 285 216" stroke="#111" stroke-width="9" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.10" pathLength="1" d="M987 218 Q726 122 465 216" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.75" pathLength="1" d="M996 218 Q820 148 645 216" stroke="#111" stroke-width="6" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.40" pathLength="1" d="M1005 218 Q915 174 825 216" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/></svg></div>
 
-AFTER (models like the explorer's): each word looks back at earlier words
+**Thicker line, more attention.** The model scores every earlier word for how useful it is here, and learned how to score them in training.
 
-  The   trophy   didn't   fit   ...   it
-   ^      ^        ^       ^           |
-   +------+--------+-------+-----------+
-          "how much does each one matter?"
-```
-
-The model in the explorer is a Transformer with 24 layers. It reads **left to right**: it looks back, never ahead.
+**The link to predicting the next word:** attention gathers what matters from the earlier words, and the model uses that to score what comes next. After "Paris is in France and Berlin is in", looking back at "Berlin" fits with "Germany" coming next.
 
 ---
 
 ## Live demo: where the model looks
 
-Explorer, section 3
+Explorer, tab 3: "Where it looks"
 
-**A. Predict first.** "The trophy didn't fit in the suitcase because it was too **big** / **small**."
+**A. Predict first.** Two sentences, one word apart.
 
-At "it", the model hasn't seen "big" or "small" yet, so its attention at "it" is identical in both.
+<div class="wide-fig"><svg viewBox="0 0 1110 212"><defs><marker id="ah17" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="8" y="43" font-size="24">I couldn't fit the</text><rect x="212" y="10" width="104" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="264" y="43" font-size="24" text-anchor="middle">trophy</text><text x="328" y="43" font-size="24">in the</text><rect x="404" y="10" width="124" height="48" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="466" y="43" font-size="24" text-anchor="middle">suitcase</text><text x="540" y="43" font-size="24">because it was too</text><rect x="782" y="10" width="150" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="857" y="43" font-size="24" text-anchor="middle">big / small</text><text x="938" y="43" font-size="24">.</text><text x="8" y="189" font-size="24">To be clear, what was too</text><rect x="304" y="156" width="150" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="379" y="189" font-size="24" text-anchor="middle">big / small</text><text x="466" y="189" font-size="24">was</text><rect x="522" y="156" width="64" height="48" fill="#fff" stroke="#111" stroke-width="3"/><text x="554" y="189" font-size="24" text-anchor="middle">the</text><rect x="598" y="156" width="150" height="48" fill="#fff" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><text x="673" y="189" font-size="24" text-anchor="middle">next word</text><path class="draw" style="--d:1.0" pathLength="1" d="M540 154 Q380 120 272 64" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:1.9"><circle cx="372" cy="112" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="372" y="121" font-size="26" text-anchor="middle">?</text></g><path class="draw" style="--d:1.6" pathLength="1" d="M566 154 Q540 110 478 64" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:2.5"><circle cx="536" cy="108" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="536" y="117" font-size="26" text-anchor="middle">?</text></g></svg></div>
 
-After you press **Reveal**:
+1. Each sentence stops just before the model names what was too big, or too small
+2. To write that word, which earlier word will it look back at most: **trophy** or **suitcase**?
+3. Choose for both sentences, then press **Reveal**
 
-| Layer 6, one example | trophy | suitcase |
-|---|---|---|
-| big | 25.4% | 17.9% |
-| small | 27.9% | 16.5% |
-
-"big" and "small" look back **almost the same at every layer**. At layer 6 trophy gets a bit more in both; at layers 7 and 10 suitcase gets about as much more in both.
+Were you right?
 
 ---
 
-## Live demo: a clear pattern, then explore
+## What we found in A
 
-**B.** "Paris is in France and Berlin is in"
+| Layer 23 of 28 | looks at trophy | looks at suitcase | next word |
+|---|---|---|---|
+| too **big** | **24%** | 3% | trophy (43%) |
+| too **small** | 7% | **38%** | suitcase (49%) |
 
-At layer 21, the last "in" gives **50.7%** of its attention to "Berlin". The model's next word: "Germany" (93.8%). The attention fits the right answer, but it is not proof of why.
+Swap one word and **two things change together**: where the last word looks, and what the model writes next.
 
-The hidden first word here is "Paris". Include it and "in" puts **64.3%** on "Paris", 18.1% on "Berlin".
+Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
+
+This is the clearest layer of 28. Even here, most of the attention is spread over other words.
+
+---
+
+## Live demo: guess where it looks, then explore
+
+<style scoped>section { font-size: 27px; }</style>
+
+**B. Guess where it looks.** The model is about to write the next word.
+
+<div class="wide-fig"><svg viewBox="0 0 1110 180"><defs><marker id="ah19" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect x="60" y="120" width="110" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="115" y="153" font-size="25" text-anchor="middle">Paris</text><text x="237" y="153" font-size="25" text-anchor="middle">is in</text><rect x="304" y="120" width="120" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="364" y="153" font-size="25" text-anchor="middle">France</text><text x="481" y="153" font-size="25" text-anchor="middle">and</text><rect x="538" y="120" width="120" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="598" y="153" font-size="25" text-anchor="middle">Berlin</text><text x="705" y="153" font-size="25" text-anchor="middle">is</text><rect x="752" y="120" width="70" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="787" y="153" font-size="25" text-anchor="middle">in</text><rect x="844" y="120" width="90" height="48" fill="#fff" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><text x="889" y="153" font-size="25" text-anchor="middle">?</text><path class="draw" style="--d:1.0" pathLength="1" d="M771 118 Q443 -60 115 116" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah19)"/><g class="pop" style="--d:1.8"><circle cx="443" cy="28" r="17" fill="#fff" stroke="#111" stroke-width="3"/><text x="443" y="36" font-size="24" text-anchor="middle">?</text></g><path class="draw" style="--d:1.6" pathLength="1" d="M785 118 Q574 -18 364 116" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah19)"/><g class="pop" style="--d:2.4"><circle cx="574" cy="49" r="17" fill="#fff" stroke="#111" stroke-width="3"/><text x="574" y="57" font-size="24" text-anchor="middle">?</text></g><path class="draw" style="--d:2.2" pathLength="1" d="M799 118 Q698 33 598 116" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah19)"/><g class="pop" style="--d:3.0"><circle cx="698" cy="74" r="17" fill="#fff" stroke="#111" stroke-width="3"/><text x="698" y="82" font-size="24" text-anchor="middle">?</text></g></svg></div>
+
+1. Which earlier word should the model look at **most** to get the next word right? Click your guess
+2. Tick **Include the first word**. What changes?
 
 **C.** Pick a sentence, click a word, move the layer slider.
 
-<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place, whatever the word is ("big" puts 52.8% on "The" at layer 6). Tick "Include the first word" to see it.</p>
+<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place (in A's "big" sentence, the last word puts 53% on "I" at layer 23). Tick "Include the first word" to see it.</p>
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: big viz -->
 
 ## What attention is not
 
+<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah20" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="21">What we picture</text><rect x="14" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="105" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/><path class="draw" style="--d:.8" pathLength="1" d="M340 103 Q228 20 115 101" stroke="#111" stroke-width="7" fill="none" marker-end="url(#ah20)"/><line x1="14" y1="160" x2="386" y2="160" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:1.8" x="14" y="194" font-size="21">What it really is</text><g class="fade" style="--d:1.8"><rect x="14" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="282" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/></g><path class="draw" style="--d:2.4" pathLength="1" d="M325 280 Q182 132 40 278" stroke="#111" stroke-width="5" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:2.7" pathLength="1" d="M334 280 Q224 161 115 278" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.0" pathLength="1" d="M343 280 Q266 190 190 278" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.3" pathLength="1" d="M352 280 Q308 222 265 278" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah20)"/></svg><div class="cap">Not one neat arrow. Attention is spread over many words, a little here and a little there.</div></div>
+
 - Not a readable explanation of what the model "thinks"
 - Spread across many words, not one neat arrow
-- In the trophy sentences, it doesn't show which object "big" or "small" describes
+- In A we showed the clearest layer of 28. A match is not proof of why
 
 **Attention shows where the model looked, not proof that it understood.**
 
@@ -274,29 +401,75 @@ The hidden first word here is "Paris". Include it and "in" puts **64.3%** on "Pa
 
 <!-- _class: big -->
 
-## Training vs. using
+## It is all one model
 
-**Training** (before you meet the model)
-Read huge amounts of text, predict the next token, nudge the internal numbers. The explorer's model has about half a billion of them.
+<style scoped>section { font-size: 28px; }</style>
 
-**Using** (when you type a question)
-Numbers are fixed. Predict one token, add it, predict the next.
+There is no separate "attention model" and "next-word model". Attention is **one step inside** the model that predicts the next word. The white boxes follow "Paris is in France and Berlin is in" through it.
 
-No search engine inside. It only looks things up if given a **tool** (lesson 11).
+<div class="wide-fig"><svg viewBox="0 0 1110 292"><defs><marker id="ah21" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="fade" style="--d:0.5"><rect x="14" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="26" y="46" font-size="22" font-weight="700">1. Tokens</text><text x="26" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Chop the text</text><text x="26" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">into pieces.</text><path d="M112 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="22" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="112" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Berlin | is | in</text></g><g class="fade" style="--d:1.2"><rect x="234" y="16" width="196" height="124" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="246" y="46" font-size="22" font-weight="700">2. Numbers</text><text x="246" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Swap each piece for</text><text x="246" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">a list of 3,584 numbers.</text><path d="M332 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="242" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="332" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">in = 3,584 numbers</text></g><path class="fade" style="--d:1.2" d="M210 78 H231" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:1.9"><rect x="454" y="16" width="196" height="124" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="466" y="46" font-size="22" font-weight="700">3. Attention</text><text x="466" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">The last word mixes</text><text x="466" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">in earlier words'</text><text x="466" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">numbers. 28 rounds.</text><path d="M552 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="462" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="552" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">&quot;in&quot; + &quot;Berlin&quot;</text></g><path class="fade" style="--d:1.9" d="M430 78 H451" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:2.6"><rect x="674" y="16" width="196" height="124" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="686" y="46" font-size="22" font-weight="700">4. Scores</text><text x="686" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Compare its numbers</text><text x="686" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">with every token.</text><text x="686" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">Good fit, high score.</text><path d="M772 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="682" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="772" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany 99.7%</text></g><path class="fade" style="--d:2.6" d="M650 78 H671" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:3.3"><rect x="894" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="906" y="46" font-size="22" font-weight="700">5. Pick one</text><text x="906" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Choose a word</text><text x="906" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">by its score.</text><path d="M992 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="902" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="992" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany</text></g><path class="fade" style="--d:3.3" d="M870 78 H891" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><path class="draw" style="--d:4.2" pathLength="1" d="M992 194 V238 H112 V198" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah21)"/><text class="fade" style="--d:4.8" x="555" y="274" font-size="21" text-anchor="middle">Add the new word to the text and go round again</text></svg></div>
+
+Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole paragraph is this loop, once per token.
 
 ---
 
 <!-- _class: big -->
 
+## Training vs. inference
+
+<style scoped>section { font-size: 28px; }</style>
+
+<div class="wide-fig"><svg viewBox="0 0 1110 270"><defs><marker id="ah22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="23">TRAINING: before you meet the model</text><g class="fade" style="--d:0.5"><rect x="14" y="44" width="232" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="26" y="74" font-size="17" font-weight="700">The capital of France is ...</text></g><g class="fade" style="--d:1.1"><rect x="290" y="44" width="110" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="302" y="74" font-size="22" font-weight="700">London</text></g><g class="fade" style="--d:1.7"><rect x="444" y="44" width="90" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="456" y="74" font-size="22" font-weight="700">Paris</text></g><text class="fade" style="--d:1.1" x="345" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">its guess</text><text class="fade" style="--d:1.7" x="489" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">real word</text><path class="fade" style="--d:1.1" d="M250 72 H286" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><text class="fade" style="--d:1.7" x="422" y="80" font-size="24" text-anchor="middle">vs</text><g class="fade" style="--d:2.4"><rect x="14" y="150" width="520" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="26" y="180" font-size="22" font-weight="700">Learn from the miss</text><text x="26" y="208" font-size="17" font-weight="400" font-family="sans-serif">Wrong? Nudge the model's numbers a tiny bit.</text><text x="26" y="231" font-size="17" font-weight="400" font-family="sans-serif">Repeat billions of times, on huge amounts of text.</text></g><line x1="555" y1="8" x2="555" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:3.2" x="578" y="28" font-size="23">INFERENCE: when you type a question</text><g class="fade" style="--d:3.2"><rect x="578" y="44" width="170" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="590" y="74" font-size="22" font-weight="700">Your text</text></g><g class="fade" style="--d:3.8"><rect x="800" y="44" width="130" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="812" y="74" font-size="22" font-weight="700">Model</text></g><g class="fade" style="--d:4.4"><rect x="982" y="44" width="114" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="994" y="74" font-size="22" font-weight="700">1 token</text></g><path class="fade" style="--d:3.8" d="M752 72 H796" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="fade" style="--d:4.4" d="M934 72 H978" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="draw" style="--d:5" pathLength="1" d="M1040 102 V128 H662 V104" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah22)"/><g class="fade" style="--d:5.6"><rect x="578" y="150" width="518" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="590" y="180" font-size="22" font-weight="700">The numbers are frozen</text><text x="590" y="208" font-size="17" font-weight="400" font-family="sans-serif">It adds the token and goes again.</text><text x="590" y="231" font-size="17" font-weight="400" font-family="sans-serif">It learns nothing new from your conversation.</text></g></svg></div>
+
+**Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
+
+There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
+
+---
+
+<!-- _class: big viz -->
+
 ## Why models make things up
+
+<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Argentina</span><i></i><span>12.6%</span></div><div class="bar no" style="--w:46"><span>France</span><i></i><span>6.3%</span></div><div class="bar no" style="--w:39"><span>Brazil</span><i></i><span>5.3%</span></div><div class="bar no" style="--w:28"><span>Germany</span><i></i><span>3.9%</span></div><div class="bar no" style="--w:25"><span>Croatia</span><i></i><span>3.4%</span></div><div class="cap">The explorer's model on "The 2030 World Cup final was won by". After "the" and "a", these are its top words. That match had not been played.</div></div>
 
 The job is a **likely** next word, not a **true** one.
 
 - Usually likely and true agree
-- "Two plus two equals": "three" still got 10.9%
-- With no strong answer, it still writes something fluent
+- When it has no real answer, it still writes something that **sounds right**
+- It has no built-in "I don't know"
 
 So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
+
+---
+
+<!-- _class: big -->
+
+## Companies still need people
+
+- Models make things up, so someone has to check the work
+- Amazon is hiring **11,000** interns and new graduates this year
+  - Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
+- But the **bar is higher** at every level, new hires included
+  - With AI, each person is expected to get more done
+- Learning AI now gives you a leg up. That is one goal of this course.
+
+<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
+
+---
+
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Someone who **understands AI** will.
+
+Like the people who learned computers, then Microsoft Office, before everyone else did.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
 
 ---
 
