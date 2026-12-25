@@ -172,7 +172,7 @@ Like the people who learned computers, then Microsoft Office, before everyone el
 
 ## ChatGPT was not the first GPT
 
-<style scoped>section { font-size: 27px; } table { font-size: 25px; }</style>
+<style scoped>section { font-size: 26px; } table { font-size: 23px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
 
 | Year | What came out | What it learned from |
 |---|---|---|
@@ -182,19 +182,27 @@ Like the people who learned computers, then Microsoft Office, before everyone el
 | 2020 | GPT-3, over **100 times** bigger | A filtered copy of much of the public web, plus books and Wikipedia |
 | Nov 2022 | **ChatGPT**, built on GPT-3.5 | The same kind of model, with a chat box anyone could use |
 
+<div class="left">
+
 Same recipe each time: predict the next word. What changed was **how much text** and **how big a model**.
 
 ChatGPT reached about **100 million** monthly users in two months.
+
+</div>
+
+<img class="corner-shot" src="chatgpt-launch.jpg" alt="OpenAI's post of 30 November 2022, titled Introducing ChatGPT">
 
 <p class="small">Sources: the GPT-1, GPT-2 and GPT-3 papers (OpenAI, 2018 to 2020). User figure: UBS estimate, reported by Reuters, Feb 2023.</p>
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## The jump took money and writers' work
 
-<style scoped>section { font-size: 29px; }</style>
+<style scoped>section { font-size: 25px; }</style>
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">MODEL SIZE (NUMBERS INSIDE)</text><rect class="fade" style="--d:0.4" x="20" y="283.9" width="6.1" height="6.1" fill="var(--hl)" stroke="#111" stroke-width="2"/><text class="fade" style="--d:0.4" x="6" y="312" font-size="14">GPT-1</text><text class="fade" style="--d:0.4" x="6" y="327" font-size="12" font-family="sans-serif" font-weight="400">117 million</text><rect class="fade" style="--d:1.0" x="78" y="268.2" width="21.8" height="21.8" fill="var(--hl)" stroke="#111" stroke-width="2.5"/><text class="fade" style="--d:1.0" x="70" y="312" font-size="14">GPT-2</text><text class="fade" style="--d:1.0" x="70" y="327" font-size="12" font-family="sans-serif" font-weight="400">1.5 billion</text><rect class="fade" style="--d:1.7" x="150" y="54.0" width="236" height="236" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.7" x="268" y="170" font-size="26" text-anchor="middle">GPT-3</text><text class="fade" style="--d:1.7" x="268" y="198" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">175 billion</text></svg><div class="cap">Each square's area is the model's size. Sizes from the three OpenAI papers.</div></div>
 
 - **Money:** OpenAI never published what GPT-3 cost to train
   - Outside estimates for the final training run alone: **$4.6 million to $12 million**
@@ -208,30 +216,33 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## Who has led, and when
 
-<style scoped>section { font-size: 29px; }</style>
+<style scoped>section { font-size: 24px; }</style>
+
+<div class="fig photo" style="top:150px"><img src="bard-npr.jpg" alt="NPR headline, 9 February 2023: Google shares drop $100 billion after its new AI chatbot makes a mistake"><div class="cap">NPR, 9 February 2023</div></div>
 
 - **Google** invented the Transformer in 2017, then was slow to ship
-  - Its answer to ChatGPT, Bard, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
+  - Bard, its answer to ChatGPT, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
 - **OpenAI** shipped ChatGPT in November 2022 and made the splash
 - **Anthropic** shipped **Claude Code** in February 2025
   - A **harness**: the model can read your files, write code and run it
   - OpenAI and Google released their own within months
-- **Today** nobody is far ahead. Each model has its own strengths
-  - The top models from four companies are nearly tied
+- **Today** nobody is far ahead: the top models from four companies are nearly tied, each with its own strengths
 
 <p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## Don't be dazzled by benchmark scores
 
-<style scoped>section { font-size: 29px; }</style>
+<style scoped>section { font-size: 25px; }</style>
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">TOP SCORE ON ONE CODING TEST</text><line x1="40" y1="60" x2="380" y2="60" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><text x="380" y="52" font-size="14" text-anchor="end">100%, the most it can show</text><rect class="fade" style="--d:0.5" x="80" y="140" width="90" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="125" y="130" font-size="22" text-anchor="middle">60%</text><rect class="fade" style="--d:1.3" x="230" y="66" width="90" height="194" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="275" y="100" font-size="20" text-anchor="middle">near</text><text class="fade" style="--d:1.3" x="275" y="124" font-size="20" text-anchor="middle">100%</text><line x1="40" y1="260" x2="380" y2="260" stroke="#111" stroke-width="3"/><text x="125" y="284" font-size="15" text-anchor="middle">a year before</text><text x="275" y="284" font-size="15" text-anchor="middle">a year later</text></svg><div class="cap">SWE-bench Verified, a set of coding tasks. Once a test is nearly full marks, it stops telling models apart. Stanford AI Index 2026.</div></div>
 
 A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
 
@@ -583,11 +594,14 @@ So check its work. **Lesson 11, Evaluation:** measure how often it is right on y
 
 <!-- _class: sky big -->
 
-## This lesson's assignment
+## This lesson's assignment: 100 business ideas
 
-1. List **3 problems** from your work, studies or life where AI might help. Tag each **good fit** or **poor fit** for a next-word predictor, with one sentence why.
-2. One paragraph on the **most surprising thing** you saw in the explorer, quoting a number from it.
+Write down **100 business ideas**, one line each. They do not have to be good.
 
-Hand in one document, about one page. 10 points.
+- AI lets you try an idea in an afternoon, so you can **fail faster**
+- Failing faster gets you to the idea that works **sooner**
+- Use AI to help you reach 100 if you like
 
-Explorer: vasuchettyphd.github.io/ai-dev-course/lessons/01-what-is-ai/explorer/
+Then **star 3** you would most like to build, with a sentence on who would use each. You bring those to lesson 3.
+
+One document. 10 points.
