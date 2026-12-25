@@ -34,6 +34,9 @@ style: |
   .fig.photo { padding: 10px 10px 12px; }
   .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
   .fig small { font-size: 14px; color: #555; }
+  .skybox { position: relative; overflow: hidden; aspect-ratio: 900 / 507; border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .skybox .sky { position: absolute; top: 0; bottom: 0; left: 0; width: 400%; background: url(air-canada-sky.jpg) 0 0 / 50% 100% repeat-x; }
+  .fig.photo .skybox img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .tokrow { margin: 0 0 12px; }
   .toklabel { font-size: 21px; margin-bottom: 4px; }
   .toklabel b { background: var(--toner); color: #fff; padding: 0 8px; margin-left: 8px; font-size: 18px; }
@@ -58,6 +61,8 @@ style: |
   svg text { font-weight: 600; fill: #111; }
   @media screen and (prefers-reduced-motion: no-preference) {
     @keyframes l1-grow { from { width: 0; } }
+    @keyframes l1-sky { from { translate: -50% 0; } to { translate: 0 0; } }
+    .skybox .sky { animation: l1-sky 50s linear infinite; }
     @keyframes l1-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
     @keyframes l1-pop { from { opacity: 0; scale: 0; } }
     @keyframes l1-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
@@ -98,7 +103,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig photo" style="top:150px"><img src="air-canada-787.jpg" alt="An Air Canada Boeing 787 in flight"><div class="cap"><b>2024:</b> Air Canada's chatbot made up a refund policy. A tribunal made the airline honour it.<br><small>Photo: Steve Knight, CC BY 2.0</small></div></div>
+<div class="fig photo" style="top:150px"><div class="skybox"><div class="sky"></div><img src="air-canada-plane.webp" alt="An Air Canada Boeing 787 in flight"></div><div class="cap"><b>2024:</b> Air Canada's chatbot made up a refund policy. A tribunal made the airline honour it.<br><small>Photo: Steve Knight, CC BY 2.0</small></div></div>
 
 Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
