@@ -196,6 +196,7 @@ footer { margin-top: 2rem; }
 </main>
 
 <script id="data" type="application/json">__DATA__</script>
+<script id="small" type="application/json">__SMALL__</script>
 <script id="merges" type="application/octet-stream">__MERGES__</script>
 <script>
 // BEGIN softmax
@@ -584,10 +585,31 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
     });
     res.appendChild(grid);
     res.appendChild(el("p", "note", "The two percentages measure different things, so they do not match. The first is where the last word looked among the earlier words, at this one layer. The second is the model's pick from every possible next word, after all its layers."));
-    res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
+    res.appendChild(el("p", "callout", "In the large model, swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
       + "Attention is how the earlier words reach the step that scores the next word. "
       + "This is layer " + (sums.big.layer + 1) + " of " + DATA.attention[0].layers.length + ", where the switch is clearest. Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late. "
       + "Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
+    // The same test on a model about 15 times smaller (small_model.json, from compute_small.py).
+    var SMALL = JSON.parse(document.getElementById("small").textContent);
+    var times = Math.round(DATA.parameters / SMALL.parameters);
+    res.appendChild(el("h3", "", "Now the same test on a model " + times + " times smaller"));
+    var sgrid = el("div", "grid2");
+    [["big", 0], ["small", 1]].forEach(function (pair) {
+      var s = SMALL.sentences[pair[1]], look = s.looks[SMALL.layer], box = el("div");
+      box.appendChild(el("h3", "", "\"" + pair[0] + "\": the last word, at layer " + (SMALL.layer + 1) + " of " + SMALL.layers));
+      var ul = el("ul", "bars");
+      ul.appendChild(barRow(tokLabel(" trophy"), look.trophy, true));
+      ul.appendChild(barRow(tokLabel(" suitcase"), look.suitcase, true));
+      box.appendChild(ul);
+      var looked = look.trophy > look.suitcase ? "trophy" : "suitcase";
+      box.appendChild(el("p", "status", "The small model looked more at " + looked + " (trophy " + pct(look.trophy, 0) + ", suitcase " + pct(look.suitcase, 0)
+        + "). Its next word: \"" + s.next_word[0].token.trim() + "\" (" + pct(s.next_word[0].prob, 0) + "). It gave \"suitcase\" " + pct(s.object_prob.suitcase, 0) + "."));
+      sgrid.appendChild(box);
+    });
+    res.appendChild(sgrid);
+    res.appendChild(el("p", "note", "The small model has about " + (SMALL.parameters / 1e9).toFixed(1) + " billion internal numbers and the main one about " + (DATA.parameters / 1e9).toFixed(1) + " billion. Same family, same two sentences, same measurement. This is the layer where the small model looks hardest at the two objects. These two rows always set the first word aside."));
+    res.appendChild(el("p", "callout", "The small model looks at trophy in both sentences. Swapping 'big' for 'small' changes nothing: at none of its " + SMALL.layers + " layers does it look more at trophy in the first sentence and more at suitcase in the second, and it never puts suitcase first. "
+      + "It looked at the two objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. The bigger model was trained the same way, on next-word prediction, with far more internal numbers. That is the difference between a small language model and a large one."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
 })();

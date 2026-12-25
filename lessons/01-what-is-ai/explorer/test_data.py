@@ -197,6 +197,37 @@ class DataShape(unittest.TestCase):
             item = DATA["attention"][k]
             self.assertIn(f"({item['next_word'][0]['prob'] * 100:.1f}%)", readme)
 
+    def test_small_model_comparison(self):
+        """Part A's small model: it never switches, and the slides and lesson page quote it."""
+        small = json.loads((pathlib.Path(__file__).parent / "small_model.json").read_text(encoding="utf-8"))
+        lesson = pathlib.Path(__file__).resolve().parent.parent
+        slides = (lesson / "slides.md").read_text(encoding="utf-8")
+        readme = (lesson / "README.md").read_text(encoding="utf-8")
+        self.assertEqual(small["model"], "Qwen/Qwen2.5-0.5B")
+        self.assertEqual(round(small["parameters"] / 1e9, 1), 0.5)
+        self.assertEqual(round(DATA["parameters"] / small["parameters"]), 15)
+        self.assertEqual([s["sentence"] for s in small["sentences"]],
+                         [a["sentence"] for a in DATA["attention"][:2]])
+        big, little = small["sentences"]
+        self.assertEqual(len(big["looks"]), small["layers"])
+        # No layer looks more at trophy for "big" and more at suitcase for "small".
+        for L in range(small["layers"]):
+            self.assertFalse(big["looks"][L]["trophy"] > big["looks"][L]["suitcase"]
+                             and little["looks"][L]["suitcase"] > little["looks"][L]["trophy"], L)
+        # It never puts suitcase first, and the shown layer is where it looks hardest at the objects.
+        self.assertNotEqual(little["next_word"][0]["token"].strip(), "suitcase")
+        total = lambda L: sum(sum(s["looks"][L].values()) for s in small["sentences"])
+        self.assertEqual(small["layer"], max(range(small["layers"]), key=total))
+        self.assertIn(f"layer {small['layer'] + 1} of {small['layers']}", slides)
+        self.assertIn(f"layer {small['layer'] + 1} of its {small['layers']} layers", readme)
+        for s in small["sentences"]:
+            look, nxt = s["looks"][small["layer"]], s["next_word"][0]
+            self.assertIn(f"| {look['trophy'] * 100:.1f}% | {look['suitcase'] * 100:.1f}% | "
+                          f"{nxt['token'].strip()} ({nxt['prob'] * 100:.1f}%) |", readme)
+            self.assertIn(f"| **{look['trophy'] * 100:.0f}%** | {look['suitcase'] * 100:.0f}% | "
+                          f"{nxt['token'].strip()} ({nxt['prob'] * 100:.0f}%) |", slides)
+        self.assertIn(f"only {little['object_prob']['suitcase'] * 100:.1f}%", readme)
+
     def test_attention_next_word(self):
         for item in DATA["attention"]:
             nw = item["next_word"]

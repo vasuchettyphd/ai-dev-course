@@ -117,6 +117,15 @@ Each sentence stops just before the model names the thing. A person knows the ne
 
 Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
+**Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion internal numbers, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
+
+| Sentence | looks at trophy | looks at suitcase | the small model's next word |
+|---|---|---|---|
+| too big | 36.5% | 15.8% | trophy (14.0%) |
+| too small | 35.5% | 15.8% | size (19.0%) |
+
+The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
+
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
 **B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.

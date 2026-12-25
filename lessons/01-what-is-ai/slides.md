@@ -485,22 +485,31 @@ Explorer, tab 3: "Where it looks"
 2. To write that word, which earlier word will it look back at most: **trophy** or **suitcase**?
 3. Choose for both sentences, then press **Reveal**
 
-Were you right?
+Were you right? Now scroll down: the same test on a model **15 times smaller**.
 
 ---
 
 ## What we found in A
 
-| Layer 23 of 28 | looks at trophy | looks at suitcase | next word |
+<style scoped>section { font-size: 25px; } table { font-size: 22px; margin: 4px 0 10px; } p { margin: 8px 0; }</style>
+
+**The large model** (7.6 billion numbers), at layer 23 of 28:
+
+| | looks at trophy | looks at suitcase | next word |
 |---|---|---|---|
 | too **big** | **24%** | 3% | trophy (43%) |
 | too **small** | 7% | **38%** | suitcase (49%) |
 
-Swap one word and **two things change together**: where the last word looks, and what the model writes next.
+**A model 15 times smaller** (0.5 billion numbers), at layer 21 of 24:
 
-Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
+| | looks at trophy | looks at suitcase | next word |
+|---|---|---|---|
+| too **big** | **37%** | 16% | trophy (14%) |
+| too **small** | **36%** | 16% | size (19%) |
 
-This is the clearest layer of 28. Even here, most of the attention is spread over other words.
+The large model **switches**: where it looks, and what it writes. The small one looks at trophy both times, in all 24 layers, and never gets to suitcase.
+
+Both were trained the same way, to predict the next word. The difference is **size**. That is the "large" in large language model.
 
 ---
 
@@ -525,11 +534,14 @@ This is the clearest layer of 28. Even here, most of the attention is spread ove
 
 ## What attention is not
 
+<style scoped>section { font-size: 31px; }</style>
+
 <div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah20" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="21">What we picture</text><rect x="14" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="105" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/><path class="draw" style="--d:.8" pathLength="1" d="M340 103 Q228 20 115 101" stroke="#111" stroke-width="7" fill="none" marker-end="url(#ah20)"/><line x1="14" y1="160" x2="386" y2="160" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:1.8" x="14" y="194" font-size="21">What it really is</text><g class="fade" style="--d:1.8"><rect x="14" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="282" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/></g><path class="draw" style="--d:2.4" pathLength="1" d="M325 280 Q182 132 40 278" stroke="#111" stroke-width="5" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:2.7" pathLength="1" d="M334 280 Q224 161 115 278" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.0" pathLength="1" d="M343 280 Q266 190 190 278" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.3" pathLength="1" d="M352 280 Q308 222 265 278" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah20)"/></svg><div class="cap">Not one neat arrow. Attention is spread over many words, a little here and a little there.</div></div>
 
 - Not a readable explanation of what the model "thinks"
 - Spread across many words, not one neat arrow
-- In A we showed the clearest layer of 28. A match is not proof of why
+- The small model in A **looked** at both objects and still got it wrong
+- For the large model we showed its clearest layer. A match is not proof of why
 
 **Attention shows where the model looked, not proof that it understood.**
 
