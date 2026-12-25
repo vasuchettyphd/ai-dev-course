@@ -123,6 +123,21 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ---
 
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Someone who **understands AI** will.
+
+Like the people who learned computers, then Microsoft Office, before everyone else did.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
+
+---
+
 <!-- _class: sky big viz -->
 
 ## Someone has to check it
@@ -152,21 +167,6 @@ The jobs stay. What each job asks for goes up.
 - That holds at **every level**, new hires included
 
 So you need to **understand AI**. That is one goal of this course.
-
----
-
-<!-- _class: sky bigger clip -->
-<!-- _paginate: skip -->
-
-## AI won't take your job
-
-Someone who **understands AI** will.
-
-Like the people who learned computers, then Microsoft Office, before everyone else did.
-
-<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
-
-<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
 
 ---
 
