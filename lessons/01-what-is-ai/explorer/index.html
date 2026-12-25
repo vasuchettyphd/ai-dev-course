@@ -583,6 +583,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       grid.appendChild(box);
     });
     res.appendChild(grid);
+    res.appendChild(el("p", "note", "The two percentages measure different things, so they do not match. The first is where the last word looked among the earlier words, at this one layer. The second is the model's pick from every possible next word, after all its layers."));
     res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
       + "Attention is how the earlier words reach the step that scores the next word. "
       + "This is layer " + (sums.big.layer + 1) + " of " + DATA.attention[0].layers.length + ", where the switch is clearest. Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late. "

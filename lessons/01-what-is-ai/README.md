@@ -113,7 +113,7 @@ Each sentence stops just before the model names the thing. A person knows the ne
 | too big | 23.9% | 3.1% | trophy (42.5%) |
 | too small | 6.9% | 37.9% | suitcase (48.6%) |
 
-(The page rounds the summary to whole numbers.) Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
+(The page rounds the summary to whole numbers.) The attention figures and the next-word figures measure different things, so they do not match: the first is where the last word looked among the earlier words, at this one layer, and the second is the model's pick from every possible next word, after all 28 layers. Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
 
 Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
