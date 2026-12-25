@@ -174,15 +174,15 @@ So you need to **understand AI**. That is one goal of this course.
 
 ## A quick history of LLMs
 
-<style scoped>section { font-size: 26px; } table { font-size: 23px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
+<style scoped>section { font-size: 25px; } table { font-size: 21px; } p.small { max-width: 760px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
 
-| Year | What came out | What it learned from |
-|---|---|---|
-| 2017 | Google's attention paper | Translated sentences |
-| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books |
-| 2019 | GPT-2 | 8 million web pages that Reddit users linked to |
-| 2020 | GPT-3, over **100 times** bigger | A filtered copy of much of the public web, plus books and Wikipedia |
-| Nov 2022 | **ChatGPT**, built on GPT-3.5 | The same kind of model, with a chat box anyone could use |
+| Year | What came out | What it learned from | Cost to train |
+|---|---|---|---|
+| 2017 | Google's attention paper | Translated sentences | 3.5 days on 8 chips |
+| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books | A month on 8 chips |
+| 2019 | GPT-2 | 8 million web pages linked from Reddit | About **$43,000** |
+| 2020 | GPT-3, over **100 times** bigger | Much of the public web, plus books and Wikipedia | **$4.6 to $12 million** |
+| Nov 2022 | **ChatGPT**, on GPT-3.5 | The same kind of model, with a chat box | Not published |
 
 <div class="left">
 
@@ -194,7 +194,7 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 <img class="corner-shot" src="chatgpt-launch.jpg" alt="OpenAI's post of 30 November 2022, titled Introducing ChatGPT">
 
-<p class="small">Sources: the GPT-1, GPT-2 and GPT-3 papers (OpenAI, 2018 to 2020). User figure: UBS estimate, reported by Reuters, Feb 2023.</p>
+<p class="small">Sources: the papers (Google 2017; OpenAI 2018 to 2020). Dollar costs are outside estimates, not OpenAI figures (GPT-2: Andrej Karpathy; GPT-3: Lambda and a later analysis). Users: UBS estimate, Reuters, Feb 2023.</p>
 
 ---
 
