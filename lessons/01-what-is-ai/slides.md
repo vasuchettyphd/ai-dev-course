@@ -34,14 +34,9 @@ style: |
   .fig.photo { padding: 10px 10px 12px; }
   .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
   .fig small { font-size: 14px; color: #555; }
-  .turk { position: relative; }
-  .turk .doors { position: absolute; inset: 0; clip-path: polygon(13.6% 52.7%, 17.3% 45.6%, 70.2% 45.6%, 75.6% 57%, 75.6% 95.6%, 13.6% 95.6%); }
-  .turk .door { position: absolute; top: 45.6%; bottom: 4.4%; width: 31.1%; box-sizing: border-box; border: 2px solid #3a2a1c; scale: 0 1; background: repeating-linear-gradient(0deg, rgba(58,42,28,.22) 0 1px, transparent 1px 5px), linear-gradient(#c9a274, #b08455); }
-  .turk .door.l { left: 13.6%; transform-origin: left center; }
-  .turk .door.r { left: 44.6%; transform-origin: right center; }
-  .turk .door::after { content: ""; position: absolute; top: 52%; width: 7px; height: 7px; border-radius: 50%; background: #3a2a1c; }
-  .turk .door.l::after { right: 8px; }
-  .turk .door.r::after { left: 8px; }
+  .turk { position: relative; overflow: hidden; border: 2.5px solid var(--toner); }
+  .fig.photo .turk img { border: 0; }
+  .fig.photo .turk .arm { position: absolute; left: 18%; top: 10.977%; width: 26%; height: 36.224%; transform-origin: 87.69% 55.45%; }
   .turk .flame { position: absolute; width: 9%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(rgba(255,214,110,.95), rgba(255,170,60,.45) 35%, transparent 68%); mix-blend-mode: screen; opacity: 0; }
   .skybox { position: relative; overflow: hidden; aspect-ratio: 900 / 507; border: 2.5px solid var(--toner); box-sizing: border-box; }
   .skybox .sky { position: absolute; top: 0; bottom: 0; left: 0; width: 400%; background: url(air-canada-sky.jpg) 0 0 / 50% 100% repeat-x; }
@@ -70,10 +65,10 @@ style: |
   svg text { font-weight: 600; fill: #111; }
   @media screen and (prefers-reduced-motion: no-preference) {
     @keyframes l1-grow { from { width: 0; } }
-    @keyframes l1-door { from, 30% { scale: 1 1; } to { scale: 0 1; } }
+    @keyframes l1-arm { 0%, 14% { rotate: 6deg; } 34%, 78% { rotate: 0deg; } 94%, 100% { rotate: 6deg; } }
+    .fig.photo .turk .arm { animation: l1-arm 8s ease-in-out infinite; }
     @keyframes l1-flame { 0% { opacity: .55; scale: .9; } 20% { opacity: .9; scale: 1.08; } 45% { opacity: .6; scale: .95; } 70% { opacity: 1; scale: 1.12; } 100% { opacity: .55; scale: .9; } }
-    .turk .door { animation: l1-door 4.2s cubic-bezier(.6,0,.3,1) both; }
-    .turk .flame { animation: l1-flame 1.7s 4s ease-in-out infinite both; }
+      .turk .flame { animation: l1-flame 1.7s ease-in-out infinite both; }
     .turk .flame.b { animation-duration: 2.3s; }
     @keyframes l1-sky { from { translate: -50% 0; } to { translate: 0 0; } }
     .skybox .sky { animation: l1-sky 50s linear infinite; }
@@ -134,7 +129,7 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig photo" style="top:120px"><div class="turk"><img src="mechanical-turk.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><div class="flame" style="left:38%;top:77.2%"></div><div class="flame b" style="left:62.5%;top:76.2%"></div><div class="doors"><div class="door l"></div><div class="door r"></div></div></div><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
+<div class="fig photo" style="top:120px"><div class="turk"><img src="mechanical-turk-bg.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><img class="arm" src="mechanical-turk-arm.webp" alt=""><div class="flame" style="left:38%;top:77.2%"></div><div class="flame b" style="left:62.5%;top:76.2%"></div></div><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
 
 - What a language model actually does: predict the next word
 - Temperature: how adventurous it is
