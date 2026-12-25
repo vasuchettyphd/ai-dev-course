@@ -125,13 +125,13 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 <!-- _class: sky big viz -->
 
-## So, will AI take the jobs?
+## Someone has to check it
 
 <div class="fig photo" style="top:160px"><img src="garman-reinvent.jpg" alt="Matt Garman on stage with his arms spread wide, in front of a screen showing his name and AWS"><div class="cap">Matt Garman, CEO of Amazon Web Services, at its 2024 conference.<br><small>Photo: Amazon Web Services / Noah Berge</small></div></div>
 
-AI writes fast and cheap. It also **makes things up**, as you will see today.
+Nobody checked Air Canada's chatbot. AI is fast and cheap, and it **makes things up**.
 
-So **someone who knows the work has to check it**. Companies still need people.
+So **someone who knows the work has to check it**. That is why the jobs stay:
 
 - Amazon is hiring **11,000** interns and new graduates this year
 - Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
