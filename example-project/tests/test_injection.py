@@ -1,4 +1,4 @@
-"""Tests for the prompt injection set (lesson 12). A fake client stands in for the model:
+"""Tests for the prompt injection set (lesson 13). A fake client stands in for the model:
 no network, no key, no credit."""
 import json
 import os
@@ -81,7 +81,7 @@ class MainInjectionTest(unittest.TestCase):
         self.assertTrue(self.lines[-1].endswith(f"{evaluate.today()}-injection.md"))
 
     def test_the_usage_names_the_injection_flag(self):
-        self.assertIn("  --injection the 8 hostile listings (lesson 12)", evaluate.USAGE)
+        self.assertIn("  --injection the 8 hostile listings (lesson 13)", evaluate.USAGE)
 
     def test_an_unknown_flag_still_returns_2(self):
         self.assertEqual(self.run_main(["--hostile"]), 2)

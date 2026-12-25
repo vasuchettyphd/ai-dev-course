@@ -68,7 +68,7 @@ Your instructor pays for a Claude **Team** plan for the class and invites your *
 
 **c. Check it.** At <https://claude.ai>, your account menu should show your instructor's team.
 
-What it covers: Claude Code, at no cost to you. Lessons 8 to 13 also use an API key that your instructor's account pays for (lesson 8 sets it up). Your seat has usage limits: a limit for each session of a few hours and a weekly one, and step 6 shows you how to check how much you've used. If you often run out, the way to get more is your own Claude plan, at your own cost.
+What it covers: Claude Code, at no cost to you. Lessons 9 to 14 also use an API key that your instructor's account pays for (lesson 9 sets it up). Your seat has usage limits: a limit for each session of a few hours and a weekly one, and step 6 shows you how to check how much you've used. If you often run out, the way to get more is your own Claude plan, at your own cost.
 
 **Using your own Claude Pro or Max plan instead?** Tell your instructor, so they don't hold a seat for you. Everything in the course works the same way; in step 4, sign in with your own account.
 
@@ -876,7 +876,7 @@ You're done when:
 - The history (ask Claude Code "Show me the git history") includes a line starting with `Revert "`.
 - In your repo's **Settings > Collaborators**, `vasuchettyphd` is listed. (Exactly how a pending invitation looks is being tested.)
 
-The [assignment](assignment.md) has two parts, one for each part of this lesson. Next lesson, [Planning a project](../03-planning/), you choose the tool you'll build this term. Next lesson you'll make a new private repo for your project the same way (steps 13 and 16). `my-first-project` stays as your practice repo.
+The [assignment](assignment.md) has two parts, one for each part of this lesson. Next lesson, [The agentic AI workflow](../03-agentic-workflow/), you see the plan, build, review loop you'll use all term. In lesson 4 you'll make a new private repo for your project the same way (steps 13 and 16). `my-first-project` stays as your practice repo.
 
 ## Troubleshooting
 

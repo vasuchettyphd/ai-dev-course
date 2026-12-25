@@ -612,7 +612,7 @@ Your instructor accepts from the invitation email. **Don't make the repo public.
 
 <style scoped>section { font-size: 25px; } table { font-size: 21px; }</style>
 
-One document, two parts, **20 points**.
+One document, two parts, **10 points**.
 
 **Part 1:** screenshots of `claude --version` and a permission prompt, your CLAUDE.md with three preferences, one paragraph on the prompt you saw.
 
@@ -620,21 +620,21 @@ One document, two parts, **20 points**.
 
 | Criterion | Points |
 |---|---|
-| Part 1: installed and running, both screenshots | 4 |
-| Part 1: CLAUDE.md with three meaningful preferences | 3 |
-| Part 1: permission paragraph shows understanding | 3 |
-| Part 2: repo exists, screenshot shows Private (2), collaborator added (2) | 4 |
-| Part 2: merged PR with a sensible title and description | 3 |
-| Part 2: reflection: a real branch situation, the risk, a safe undo | 3 |
+| Part 1: installed and running, both screenshots | 2 |
+| Part 1: CLAUDE.md with three meaningful preferences | 1 |
+| Part 1: permission paragraph shows understanding | 2 |
+| Part 2: repo exists, screenshot shows Private (1), collaborator added (1) | 2 |
+| Part 2: merged PR with a sensible title and description | 2 |
+| Part 2: reflection: a real branch situation, the risk, a safe undo | 1 |
 
 ---
 
 <!-- _class: sky bigger -->
 
-## Next lesson: Planning a project
+## Next lesson: The agentic AI workflow
 
-You choose the tool you'll build this term.
+Plan, build, review: the loop you'll use all term.
 
-Next lesson you'll make a new private repo for your project the same way (steps 13 and 16).
+In lesson 4 you'll make a new private repo for your project the same way (steps 13 and 16).
 
 `my-first-project` stays as your practice repo.

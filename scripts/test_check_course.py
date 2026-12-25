@@ -33,9 +33,9 @@ class CheckCourse(unittest.TestCase):
         self.assertEqual(check(self.root), [])
 
     def test_missing_lesson_folder(self):
-        (self.root / "lessons" / "04-building-with-ai" / "README.md").unlink()
-        (self.root / "lessons" / "04-building-with-ai").rmdir()
-        self.assertTrue(any("04-building-with-ai" in p for p in check(self.root)))
+        (self.root / "lessons" / "05-building-with-ai" / "README.md").unlink()
+        (self.root / "lessons" / "05-building-with-ai").rmdir()
+        self.assertTrue(any("05-building-with-ai" in p for p in check(self.root)))
 
     def test_finished_lesson_needs_slides_and_assignment(self):
         (self.root / "lessons" / "01-what-is-ai" / "README.md").write_text("# Lesson 1\n")
@@ -52,9 +52,9 @@ class CheckCourse(unittest.TestCase):
         (w / "assignment.md").write_text(RUBRIC10)
         self.assertEqual(check(self.root), [])
 
-    def test_lesson_13_rubric_totals_30(self):
-        w = self.root / "lessons" / "13-final-demos"
-        (w / "README.md").write_text("# Lesson 13\n")
+    def test_lesson_14_rubric_totals_30(self):
+        w = self.root / "lessons" / "14-final-demos"
+        (w / "README.md").write_text("# Lesson 14\n")
         (w / "slides.md").write_text("# s\n")
         (w / "assignment.md").write_text(RUBRIC30)
         self.assertEqual(check(self.root), [])

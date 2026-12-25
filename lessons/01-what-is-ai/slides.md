@@ -251,7 +251,7 @@ A **benchmark** is a fixed set of test questions. Every new model is announced w
 - A review of 445 benchmarks found many do not measure what they claim to
 - New models now score near the top of many tests, so the scores barely tell them apart
 
-A high score does not mean it is good at **your** task. Try it on your task. **Lesson 11, Evaluation.**
+A high score does not mean it is good at **your** task. Try it on your task. **Lesson 12, Evaluation.**
 
 <p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
 
@@ -352,7 +352,7 @@ The model picks at random, using the probabilities like weighted dice.
 
 At **1.0** the model's scores are left as they are.
 
-Older models let you turn this dial. The newest ones lock it (**lesson 8**). The randomness is still there, which is why the same question can get different answers.
+Older models let you turn this dial. The newest ones lock it (**lesson 9**). The randomness is still there, which is why the same question can get different answers.
 
 ---
 
@@ -392,7 +392,7 @@ The model chops text into pieces called **tokens**.
 
 ## Why tokens matter to you
 
-1. **You pay by the token.** When your code calls a model (lessons 8-10), you are billed for every token you send and every token that comes back.
+1. **You pay by the token.** When your code calls a model (lessons 9-11), you are billed for every token you send and every token that comes back.
    - The revenue sentence has fewer words than the small business one (7 vs. 10) but costs more than twice as much: **23 tokens vs. 10**
 2. **There is a limit.** A model can only read so many tokens at once. A long document may not fit.
 3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
@@ -439,7 +439,7 @@ Words used in similar ways end up with **similar lists**.
 
 So the model can treat "refund" and "money back" alike, with no letters in common.
 
-**Lesson 9** builds a search tool on this: finding text by meaning, not exact words.
+**Lesson 10** builds a search tool on this: finding text by meaning, not exact words.
 
 ---
 
@@ -557,7 +557,7 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 **Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
-There is **no search engine inside**. It only looks things up if given a **tool** (lesson 10).
+There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
 
 ---
 
@@ -573,22 +573,23 @@ The job is a **likely** next word, not a **true** one.
 - When it has no real answer, it still writes something that **sounds right**
 - It has no built-in "I don't know"
 
-So check its work. **Lesson 11, Evaluation:** measure how often it is right on your task.
+So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
 
 ---
 
 <!-- _class: sky -->
 
-## Coming up: lessons 2-13
+## Coming up: lessons 2-14
 
 | Lesson | Topic | Lesson | Topic |
 |---|---|---|---|
-| 2 | Setup: Claude Code, git and GitHub | 8 | Calling a model from code |
-| 3 | Planning a project | 9 | Embeddings and RAG |
-| 4 | Building with AI | 10 | Tools, agents and MCP |
-| 5 | Reviewing code | 11 | Evaluation |
-| 6 | Running what you build | 12 | Security and responsible use |
-| 7 | Debugging, midterm check-in | 13 | Final demos |
+| 2 | Setup: Claude Code, git and GitHub | 9 | Calling a model from code |
+| 3 | The agentic AI workflow | 10 | Embeddings and RAG |
+| 4 | Planning a project | 11 | Tools, agents and MCP |
+| 5 | Building with AI | 12 | Evaluation |
+| 6 | Reviewing code | 13 | Security and responsible use |
+| 7 | Running what you build | 14 | Final demos |
+| 8 | Debugging, midterm check-in | | |
 
 ---
 
@@ -602,6 +603,6 @@ Write down **20 business ideas**, one line each. They do not have to be good.
 - Failing faster gets you to the idea that works **sooner**
 - Use AI to help if you like
 
-Then **star 3** you would most like to build, with a sentence on who would use each. You bring those to lesson 3.
+Then **star 3** you would most like to build, with a sentence on who would use each. You use those in lessons 3 and 4.
 
 One document. 10 points. **Bonus: 100 ideas earns 2 extra points.**

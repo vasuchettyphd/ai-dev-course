@@ -1,4 +1,4 @@
-"""Ask questions of your own investor notes (lesson 9).
+"""Ask questions of your own investor notes (lesson 10).
 
   python3 -m dealscreener.notes index              reads notes/ and saves notes-index.json
   python3 -m dealscreener.notes ask "your question"  finds the best notes and asks Claude
@@ -367,7 +367,7 @@ def run_ask(question, print_fn, embed_factory, claude_factory) -> int:
         result = answer(question, matches, claude_factory())
     except (NotesError, extract.ExtractionError) as problem:
         return show_notes_instead(str(problem), matches, print_fn)
-    except Exception as error:  # a failed Claude call: the lesson 8 sentences
+    except Exception as error:  # a failed Claude call: the lesson 9 sentences
         return show_notes_instead(extract.describe_error(error), matches, print_fn)
     print_fn("")
     print_fn(result.text)

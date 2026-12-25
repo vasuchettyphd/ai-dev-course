@@ -1,4 +1,4 @@
-"""The screen_listing tool (lesson 10): the deal screener's calculator, ready for a model to call.
+"""The screen_listing tool (lesson 11): the deal screener's calculator, ready for a model to call.
 
 A model never works the numbers out itself: it asks this tool, and the tool answers with
 the same numbers the program prints. Every input is checked first, with the same rules

@@ -44,9 +44,9 @@ Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (We
 
 | Criterion | Points |
 |---|---|
-| Part 1: Claude Code is installed and running: 2 points for the `claude --version` screenshot, 2 points for the permission prompt screenshot | 4 |
-| Part 1: CLAUDE.md with three meaningful preferences (specific, about how Claude Code should work with you, not filler) | 3 |
-| Part 1: The permission paragraph shows you understood what you approved | 3 |
-| Part 2: The repo exists and the screenshot shows it is private (2 points), and `vasuchettyphd` is added as a collaborator (2 points) | 4 |
-| Part 2: A merged pull request with a sensible title and a description that says what changed and why | 3 |
-| Part 2: The reflection describes a real situation for a branch, what could go wrong without it, and a safe undo | 3 |
+| Part 1: Claude Code is installed and running: the `claude --version` screenshot and the permission prompt screenshot | 2 |
+| Part 1: CLAUDE.md with three meaningful preferences (specific, about how Claude Code should work with you, not filler) | 1 |
+| Part 1: the permission paragraph shows you understood what you approved | 2 |
+| Part 2: the repo exists and the screenshot shows it is private (1 point), and `vasuchettyphd` is added as a collaborator (1 point) | 2 |
+| Part 2: a merged pull request with a sensible title and a description that says what changed and why | 2 |
+| Part 2: the reflection describes a real situation for a branch, what could go wrong without it, and a safe undo | 1 |

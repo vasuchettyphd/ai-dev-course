@@ -202,7 +202,7 @@ class ListingStepTest(unittest.TestCase):
         self.assertIn("Purchase price ($) [from the listing: 150000]: ", console.prompts)
         self.assertIn("Monthly HOA fee ($, 0 if none) [from the listing: 0]: ", console.prompts)
         self.assertIn("Used 400 input and 60 output tokens", console.output())
-        # Lesson 12: the listing now goes to the model JSON encoded, so the new lines are escaped.
+        # Lesson 13: the listing now goes to the model JSON encoded, so the new lines are escaped.
         self.assertIn(encode_listing("line one\n\nline two"), client.calls[0]["messages"][0]["content"])
         self.assertEqual(len(client.calls), 1)
 

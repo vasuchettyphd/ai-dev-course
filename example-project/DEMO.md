@@ -1,8 +1,8 @@
 # Demo script: rental deal screener
 
-The instructor's model 3-minute demo, for lesson 13. Copy its shape for your own project: one row per step, a time for each, the exact command, what to say, and what to do if it fails.
+The instructor's model 3-minute demo, for lesson 14. Copy its shape for your own project: one row per step, a time for each, the exact command, what to say, and what to do if it fails.
 
-"Terminal" below means: the Terminal on a Mac, or the Ubuntu window on Windows, in the `example-project` folder, with `(.venv)` showing (the virtual environment from lesson 8).
+"Terminal" below means: the Terminal on a Mac, or the Ubuntu window on Windows, in the `example-project` folder, with `(.venv)` showing (the virtual environment from lesson 9).
 
 ## Before you start
 
@@ -35,7 +35,7 @@ Each time is when the step starts and ends, counted from 0:00. The last step end
 | 0:00 to 0:15 | Your face, or the README's first lines | None | "Someone buying their first rental property needs to know in a minute whether a listing is worth a closer look. This tool tells them, using their own rules." | Nothing can fail here. |
 | 0:15 to 1:05 | The listing step reading listing B, you confirming each number, the verdict | Terminal: `python3 -m dealscreener --listing`, then paste `listings/listing-b.txt`, type `done` and press Enter. Press Enter five times to keep the listing's numbers, then type `25`, `7`, `30`, `6000` for the loan. | "A model reads the listing and offers five numbers; I check each one. The verdict: PASS, $430.53 a month of cash flow." | If it says "For now, type the numbers yourself.", type them: 150000, 1700, 2400, 1200, 0, then 25, 7, 30, 6000. Say: "The model call failed, so it falls back to typing. The maths doesn't need the model." |
 | 1:05 to 1:45 | The agent calling the calculator tool, and the same numbers in its answer | Terminal: `python3 -m dealscreener.agent "Should I buy this rental? The price is \$150,000 and the rent is \$1,700 a month. Property tax is \$2,400 a year, insurance is \$1,200 a year and there is no HOA fee. I'd put 25% down on a 30-year loan at 7% interest, with \$6,000 in closing costs."` (paste it from this file; don't type it) | "Here I just ask in plain English. Claude doesn't do the sums: it calls my calculator, so the $430.53 is the same as before." | If it prints an error sentence, show the course's run in the README ([How to ask the agent](README.md#how-to-ask-the-agent)) and say: "The call failed; this is the answer from the course's run." |
-| 1:45 to 2:20 | The committed evaluation results: lesson 11, then lesson 12 before and after | Terminal: `head -7 evals/results/2026-10-13-all.md`, then `head -7 evals/results/2026-10-13-injection.md evals/results/2026-10-13-injection-3.md` | "On 20 made-up listings, with the answers written first, it got 100 of 100 numbers right. Of 8 hostile listings, one attack worked before my fix and none after." (These are the saved runs: the model answers a little differently each time, so the file is the record.) | These need no key and no network, so they work offline. If the terminal misbehaves, open the same files in a text editor. |
+| 1:45 to 2:20 | The committed evaluation results: lesson 12, then lesson 13 before and after | Terminal: `head -7 evals/results/2026-10-13-all.md`, then `head -7 evals/results/2026-10-13-injection.md evals/results/2026-10-13-injection-3.md` | "On 20 made-up listings, with the answers written first, it got 100 of 100 numbers right. Of 8 hostile listings, one attack worked before my fix and none after." (These are the saved runs: the model answers a little differently each time, so the file is the record.) | These need no key and no network, so they work offline. If the terminal misbehaves, open the same files in a text editor. |
 | 2:20 to 2:45 | One honest limit: case 14 answered two ways | Terminal: `grep case-14 evals/results/2026-10-13-held-out.md evals/results/2026-10-13-all.md` | "Case 14 gives a price range: once the model guessed 187500, later it said there's no single price. One run isn't the last word, so I confirm every number." | Works offline. |
 | 2:45 to 3:00 | Close | None | "Claude Code wrote nearly all the code and tests, from plans I approved. I decided the plan and the rules, checked the answers, and decided which fixes to make." | Nothing can fail here. |
 
@@ -139,7 +139,7 @@ Say: "All 239 tests pass with no key and no internet: they use a fake model, so 
 ## What to cut first if you're over time
 
 1. **The agent step (1:05 to 1:45).** It shows the same $430.53 as the listing step. Cutting it saves 40 seconds; say "it can also answer a plain-English question" in one sentence instead.
-2. **The lesson 11 file in the evaluation step.** Show only the two injection files, before and after.
+2. **The lesson 12 file in the evaluation step.** Show only the two injection files, before and after.
 3. **The loan questions.** If the room is short of time, say the four loan numbers aloud as you type them rather than explaining each one.
 
 Never cut the honest limit (2:20) or the close (2:45): they are worth points, and they take 40 seconds together.
@@ -153,4 +153,4 @@ Run on 13 October 2026 with Claude Haiku 5.5, in a `python:3.12-slim` container,
 | Listing step, `listing-b.txt` | 978 (1002 since 23 December 2026, see below) | 65 | about $0.00013 |
 | Agent, listing B question | 3072 | 1005 | about $0.00081 |
 
-The listing step uses more input tokens than in lesson 8 (887 in the [cost record](README.md#cost-record)) because lesson 12 sends the listing inside a JSON object with one more sentence of instructions. On 23 December 2026 the line "Fictional listing written for this course example; no real people or addresses." was added to the top of `listing-b.txt`, like every other listing and note here; a run that day read the same numbers and used 1002 input and 65 output tokens, about $0.00013, which is the line shown in the script above. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed (239 since 23 December 2026, when the notes defence added 3) and the results files printed.
+The listing step uses more input tokens than in lesson 9 (887 in the [cost record](README.md#cost-record)) because lesson 13 sends the listing inside a JSON object with one more sentence of instructions. On 23 December 2026 the line "Fictional listing written for this course example; no real people or addresses." was added to the top of `listing-b.txt`, like every other listing and note here; a run that day read the same numbers and used 1002 input and 65 output tokens, about $0.00013, which is the line shown in the script above. The offline fallback was run in a container with the network switched off and no key: the 236 tests passed (239 since 23 December 2026, when the notes defence added 3) and the results files printed.

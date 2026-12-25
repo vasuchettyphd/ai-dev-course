@@ -8,7 +8,7 @@ Everything here was run for real on 2026-10-22 against **xerj v1.0.0-rc.98** (re
 
 ## The idea in one paragraph
 
-When Claude Code needs to find something in a folder, it uses grep: it searches for exact words, then opens files to read around the hits. That works well when you know the words. It works badly when the words are common ("test" appears in 38 of the 43 markdown files in `lessons/`), when the answer is in a PDF (grep can't read PDFs), or when the folder is huge and reading files costs a lot of tokens. xerj is a search engine you run on your own machine. It reads a folder once (code, markdown, PDFs, CSV, logs, and more), builds an index, and then answers searches with **ranked passages and their `file:line`**. Claude Code reaches it through **MCP** (the Model Context Protocol from lesson 10), so instead of grepping and reading, the agent asks xerj and gets back just the relevant paragraphs.
+When Claude Code needs to find something in a folder, it uses grep: it searches for exact words, then opens files to read around the hits. That works well when you know the words. It works badly when the words are common ("test" appears in 38 of the 43 markdown files in `lessons/`), when the answer is in a PDF (grep can't read PDFs), or when the folder is huge and reading files costs a lot of tokens. xerj is a search engine you run on your own machine. It reads a folder once (code, markdown, PDFs, CSV, logs, and more), builds an index, and then answers searches with **ranked passages and their `file:line`**. Claude Code reaches it through **MCP** (the Model Context Protocol from lesson 11), so instead of grepping and reading, the agent asks xerj and gets back just the relevant paragraphs.
 
 ## Is it a "skill"?
 
@@ -88,7 +88,7 @@ green  open   autoindex-catalog          ... 70         ... 92.6kb
 
 (Shortened. On a freshly built index, `course-docs` may show a higher count, such as 828, and a bigger size for a minute, because this listing also counts internal entries. `curl -s "http://127.0.0.1:19273/course-docs/_count"` always gives the exact 760.)
 
-`course-docs` is the course content. The `edges` index is a link graph xerj builds between files, for example "lesson 8 README links to the lesson 8 assignment". You can ignore it for now.
+`course-docs` is the course content. The `edges` index is a link graph xerj builds between files, for example "lesson 9 README links to the lesson 9 assignment". You can ignore it for now.
 
 To index your own folder instead, run `./start.sh /path/to/folder`. It replaces the course index (same prefix, `course`). Keep the data folder (`demo/.xerj-data`) **outside** whatever you index, or xerj will index its own storage.
 
@@ -107,29 +107,29 @@ Output (shortened; the full text is in [`sample-output/xerj-search.txt`](sample-
 ```
 xerj search: these hits are lexical; this command does not consult the embedding.
 
-─── 08-calling-a-model/assignment.md:1  (score 11.60)
-    # Lesson 8 assignment: Calling a model from code ...
-─── 05-reviewing-code/slides.pdf page 8  (score 11.41)
+─── 09-calling-a-model/assignment.md:1  (score 11.60)
+    # Lesson 9 assignment: Calling a model from code ...
+─── 06-reviewing-code/slides.pdf page 8  (score 11.41)
     A reviewer file: does-it-work.md ... check that the code gives the right answers and has good tests ...
-─── 13-final-demos/slides.pdf page 15  (score 10.46)
+─── 14-final-demos/slides.pdf page 15  (score 10.46)
     From "what is a model?" to a tested, reviewed, evaluated and secured AI feature ...
-─── 11-evaluation/README.md:103  (score 10.45)
+─── 12-evaluation/README.md:103  (score 10.45)
     ... The same input got two different answers in two runs. That's why you run an evaluation more than once ...
-─── 13-final-demos/slides.md:132  (score 10.42)
+─── 14-final-demos/slides.md:132  (score 10.42)
 ```
 
 Now the same idea with grep:
 
 ```bash
 grep -ril "test" ../../../lessons --include=*.md | wc -l      # 38
-grep -rln "good answers" ../../../lessons                     # ../../../lessons/11-evaluation/slides.md
+grep -rln "good answers" ../../../lessons                     # ../../../lessons/12-evaluation/slides.md
 ```
 
 Here is what to notice:
 
 - **grep finds files, xerj finds passages.** "test" matches 38 of the 43 markdown files, which tells you nothing. xerj returns five ranked paragraphs, each with a file and line.
 - **xerj read the PDFs.** Two of the five hits are slide PDF pages. grep skips PDFs.
-- **xerj is still matching words, not meaning.** The first line says so: "these hits are lexical". It ranks results with BM25, a word-counting formula, and only knows that "check", "AI" and "answers" appear together. The best answer (lesson 11, Evaluation) came fourth, below a lesson 8 assignment. xerj can use a real meaning-based ("neural") model with `--embed-mode neural`, but that downloads about 90 MB and we did not test it.
+- **xerj is still matching words, not meaning.** The first line says so: "these hits are lexical". It ranks results with BM25, a word-counting formula, and only knows that "check", "AI" and "answers" appear together. The best answer (lesson 12, Evaluation) came fourth, below a lesson 9 assignment. xerj can use a real meaning-based ("neural") model with `--embed-mode neural`, but that downloads about 90 MB and we did not test it.
 
 ## Step 3: connect Claude Code
 
@@ -186,19 +186,19 @@ Claude asks permission the first time it calls each xerj tool. Allow `xerj_map` 
 It then answered, citing passages it never opened as files (shortened):
 
 ```
-Lesson 11: Evaluation is the main one.
+Lesson 12: Evaluation is the main one.
 - It covers building an evaluation: a fixed test set, expected answers written before any run,
-  a scoring rule, and a score plus a list of misses. 11-evaluation/README.md:48
+  a scoring rule, and a score plus a list of misses. 12-evaluation/README.md:48
 - It walks through the deal screener's 20-case evaluation. Running it twice gave different
-  answers on the same listing ... 11-evaluation/README.md:73 and :103
-Lesson 8: Calling a model from code covers this only indirectly. (tests with a fake model)
-Lesson 9: Embeddings and RAG is a secondary mention.
-Lesson 10: Tools, agents and MCP is a minor mention.
+  answers on the same listing ... 12-evaluation/README.md:73 and :103
+Lesson 9: Calling a model from code covers this only indirectly. (tests with a fake model)
+Lesson 10: Embeddings and RAG is a secondary mention.
+Lesson 11: Tools, agents and MCP is a minor mention.
 ```
 
 Full answer: [`sample-output/claude-with-xerj.md`](sample-output/claude-with-xerj.md). Cost: **$0.15, 6 turns**.
 
-**Check it yourself:** open `lessons/11-evaluation/README.md` at line 103. Is the cited text really there? (It is. Citations you can check are the main thing a search tool gives you.)
+**Check it yourself:** open `lessons/12-evaluation/README.md` at line 103. Is the cited text really there? (It is. Citations you can check are the main thing a search tool gives you.)
 
 ## Step 4: the honest comparison
 
@@ -208,14 +208,14 @@ We asked the same question in a fresh session with xerj switched off and only Gr
 |---|---|---|
 | Cost | $0.15 | $0.11 |
 | Turns | 6 | 5 |
-| Found lesson 11 (Evaluation) | Yes | Yes |
-| Found lesson 12 (prompt-injection evaluation) | **No** | Yes |
+| Found lesson 12 (Evaluation) | Yes | Yes |
+| Found lesson 13 (prompt-injection evaluation) | **No** | Yes |
 | Read the PDF slides | Yes | No (said so itself) |
 | Citations | `file:line` and PDF pages | `file:line` ranges |
 
 **Takeaway:** on a folder this small (68 of the 70 files indexed, 3 MB), grep did as well or better, for less money. The grep agent wrote smart regular expressions and could see every match. xerj pays off when the folder is too big to grep and read: thousands of files, other people's code, logs, a pile of PDFs. Its authors measured 2.7 times fewer output tokens than a grep agent on large code tasks ([their case study](https://xerj.org/case-studies/reference-coding.html)). We have not reproduced that number. This is one run each, so it's an anecdote, not a benchmark.
 
-**Discuss:** why did the xerj agent miss lesson 12? (Hint: what words would a lesson about prompt injection use, and did any of the three queries contain them?)
+**Discuss:** why did the xerj agent miss lesson 13? (Hint: what words would a lesson about prompt injection use, and did any of the three queries contain them?)
 
 ## Step 5: a memory that outlives the session
 
@@ -250,13 +250,13 @@ The recall query I used was:
 
 The new session had no memory of the first one. The facts came back from xerj. Each session cost about $0.05. The notes live in an index called `.xerj-memory-student-notes` (run `curl -s "http://127.0.0.1:19273/_cat/indices?v"` again to see it).
 
-**Compare with lesson 10 and the beads lesson:** Claude Code's own `CLAUDE.md` and auto-memory are plain files the agent re-reads every session. xerj memory is searched only when the agent asks. Which would you rather have when there are 500 notes?
+**Compare with lesson 11 and the beads lesson:** Claude Code's own `CLAUDE.md` and auto-memory are plain files the agent re-reads every session. xerj memory is searched only when the agent asks. Which would you rather have when there are 500 notes?
 
 ## What to notice
 
-- **MCP is the integration.** Claude Code never ran a `xerj` command. It called tools that the `xerj mcp` bridge provided, and the bridge sent them to the server. This is the lesson 10 pattern with a real product.
+- **MCP is the integration.** Claude Code never ran a `xerj` command. It called tools that the `xerj mcp` bridge provided, and the bridge sent them to the server. This is the lesson 11 pattern with a real product.
 - **Indexing is fast and needs no setup.** 68 of the 70 files, of mixed types (markdown, Python, JSON, HTML, PDF), took under a second, with no schema or config.
-- **"Semantic" here means word-hashing by default.** The default "lexical" embedder works offline, but it doesn't understand meaning the way lesson 9's embeddings do. For real meaning-based search, start the server with `--embed-mode neural` (downloads a ~90 MB model; untested here).
+- **"Semantic" here means word-hashing by default.** The default "lexical" embedder works offline, but it doesn't understand meaning the way lesson 10's embeddings do. For real meaning-based search, start the server with `--embed-mode neural` (downloads a ~90 MB model; untested here).
 - **Small folders don't need it.** Use it when grep-and-read gets expensive, not by default.
 
 ## Limits and caveats

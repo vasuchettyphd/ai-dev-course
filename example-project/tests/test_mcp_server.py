@@ -1,4 +1,4 @@
-"""Tests for the MCP server (lesson 10). They start the real server as a separate program and
+"""Tests for the MCP server (lesson 11). They start the real server as a separate program and
 talk to it over stdio with the MCP package's own client, the way Claude Code would. No key
 and no network. Skipped if the MCP package isn't installed (it needs Python 3.11 or newer).
 """

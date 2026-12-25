@@ -21,7 +21,7 @@ You may use an AI chat tool to help you, for the 20 or for the 100. That is part
 
 **Going for the bonus?** Keep numbering up to 100.
 
-**(b) Your three.** Put a star next to the **3 ideas** you would most like to build, and for each one write a sentence saying who would use it. You'll bring these to lesson 3, where you choose your project for the term.
+**(b) Your three.** Put a star next to the **3 ideas** you would most like to build, and for each one write a sentence saying who would use it. You'll use them in lesson 3, and in lesson 4 you choose your project for the term.
 
 ## What to hand in
 

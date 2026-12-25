@@ -6,8 +6,8 @@ FROM python:3.12-slim
 # Work in a folder called /app inside the container.
 WORKDIR /app
 
-# Copy the list of packages first, on its own, and install them. The listing step (lesson 8),
-# the notes command (lesson 9) and the agent and MCP server (lesson 10) need three packages:
+# Copy the list of packages first, on its own, and install them. The listing step (lesson 9),
+# the notes command (lesson 10) and the agent and MCP server (lesson 11) need three packages:
 # anthropic (for Claude), google-genai (for Google's embeddings) and mcp (for the MCP
 # server). Doing this before
 # copying the code lets Docker reuse this slow step when only your code changes.
