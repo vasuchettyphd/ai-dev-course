@@ -128,12 +128,12 @@ Attention shows where the model looked, not proof that it understood.
 
 **How attention and next-word prediction fit together.** They are not two models. Attention is one step inside the model that predicts the next word. The whole thing runs in five steps: (1) chop the text into tokens, (2) swap each token for its list of numbers, (3) let each word gather what matters from the earlier words, which is attention, done 24 times over in the explorer's model, (4) turn the result into a score for every possible next word, and (5) pick one. Then the new word is added to the text and the loop runs again. Steps 1 to 3 are how the model reads. Steps 4 and 5 are how it writes.
 
-### 5. Training vs. using a model
+### 5. Training vs. inference (using a model)
 
 There are two very different moments in a model's life.
 
 - **Training** happens once, before you ever meet the model. It reads a huge amount of text and, over and over, tries to predict the next token, then nudges its internal numbers to do a little better next time. The model in the explorer has about half a billion of these numbers. The big chatbots have far more.
-- **Using** the model is what happens when you type a question. The numbers are now fixed. The model predicts one token, adds it to the text, predicts the next, and so on until it stops.
+- **Inference** is the industry's word for using the model. It is what happens when you type a question. The numbers are now fixed. The model predicts one token, adds it to the text, predicts the next, and so on until it stops.
 
 This is why a model doesn't "look things up". When it answers you, there is no search engine and no database inside it, only those fixed numbers, tuned on text it read in the past. If what it read was out of date or wrong, its answer can be too. A model can only check a website, a file or a calculator if someone gives it a **tool** to do that. Lesson 11 teaches exactly that: tools, agents and MCP.
 
