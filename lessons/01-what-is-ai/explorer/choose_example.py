@@ -11,6 +11,13 @@ layer's share; the margin is that share minus the next-highest non-first token
 in the same layer. The winner is the highest score with a positive margin.
 Every candidate is written to choose_example_results.json (committed).
 Same package versions as compute.py.
+
+This model parks its resting-place attention on the first token of most
+sentences, but on the SECOND token when a sentence opens with "The". The page
+only sets the first token aside, so a candidate is skipped (with a note) when
+its second token soaks up more than SECOND_TOKEN_LIMIT of the source token's
+attention, averaged over the layers. compute.py checks the same thing for
+every sentence it puts on the page.
 """
 import json
 import pathlib
@@ -18,7 +25,7 @@ import pathlib
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-MODEL = "Qwen/Qwen2.5-0.5B"
+MODEL = "Qwen/Qwen2.5-7B-Instruct"
 HERE = pathlib.Path(__file__).parent
 
 # (sentence, source piece, which source occurrence, target piece, which target occurrence)
@@ -42,6 +49,45 @@ def find(pieces, wanted, which):
     raise ValueError(f"{wanted!r} not in {pieces}")
 
 
+SECOND_TOKEN_LIMIT = 0.2
+
+
+def load_model():
+    """The model with float32 arithmetic and about 18 GB of memory.
+
+    The weights are published in bfloat16. Doing the arithmetic in bfloat16 too
+    moves some percentages by several points, and all of it in float32 needs
+    about 30 GB. So the weights stay in bfloat16 in memory and each of the
+    layers is widened to float32 only while it runs, then narrowed again. Both
+    steps are exact, so the results are the ones a full float32 copy gives.
+    """
+    tok = AutoTokenizer.from_pretrained(MODEL)
+    model = AutoModelForCausalLM.from_pretrained(
+        MODEL, attn_implementation="eager", dtype=torch.bfloat16)
+    model.eval()
+    model.model.embed_tokens.float()
+    model.model.norm.float()
+    model.lm_head.float()
+
+    def widen(module, args, kwargs):
+        module.float()
+        args = tuple(a.float() if torch.is_tensor(a) and a.is_floating_point() else a for a in args)
+        return args, kwargs
+
+    def narrow(module, args, output):
+        module.to(torch.bfloat16)
+
+    for layer in model.model.layers:
+        layer.register_forward_pre_hook(widen, with_kwargs=True)
+        layer.register_forward_hook(narrow)
+    return tok, model
+
+
+def second_token_share(layers, src):
+    """Raw attention from `src` to token 1, averaged over the layers."""
+    return sum(mat[src][1] for mat in layers) / len(layers)
+
+
 def renorm_row(row):
     """Drop column 0 and renormalise the rest of the row to sum 1."""
     rest = row[1:]
@@ -54,7 +100,7 @@ def head_avg_layers(tok, model, sentence):
     with torch.no_grad():
         out = model(**enc, output_attentions=True)
     pieces = [tok.decode([int(i)]) for i in enc.input_ids[0]]
-    return pieces, [a[0].mean(dim=0).tolist() for a in out.attentions]
+    return pieces, [a[0].float().mean(dim=0).tolist() for a in out.attentions]
 
 
 def best_share(layers, src, tgt):
@@ -71,17 +117,19 @@ def best_share(layers, src, tgt):
 
 
 def main():
-    tok = AutoTokenizer.from_pretrained(MODEL)
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL, attn_implementation="eager", dtype=torch.float32)
-    model.eval()
+    tok, model = load_model()
     rows = []
     for sentence, sp, sw, tp, tw in CANDIDATES:
         pieces, layers = head_avg_layers(tok, model, sentence)
         src, tgt = find(pieces, sp, sw), find(pieces, tp, tw)
         row = {"sentence": sentence, "tokens": pieces, "source_index": src,
                "target_index": tgt, "source": pieces[src], "target": pieces[tgt]}
-        if tgt == 0 or tgt >= src:
+        second = second_token_share(layers, src)
+        row["second_token_share"] = round(second, 4)
+        if second > SECOND_TOKEN_LIMIT:
+            row.update(layer=None, share=None, margin=None,
+                       note="the second token soaks up the attention here (see the module docstring)")
+        elif tgt == 0 or tgt >= src:
             row.update(layer=None, share=None, margin=None,
                        note="target is the first token (excluded as attention sink) or not before the source")
         else:

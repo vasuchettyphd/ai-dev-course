@@ -104,7 +104,7 @@ footer { margin-top: 2rem; }
 <main>
 <header>
   <h1>What AI is: an explorer</h1>
-  <p class="lead">Everything on this page comes from a real AI model (Qwen2.5-0.5B, a small open model). Nothing here is made up. Try the three activities using the tabs below. You do not need to install anything, and you do not need to be online.</p>
+  <p class="lead">Everything on this page comes from a real AI model (Qwen2.5-7B-Instruct, an open model with about 7.6 billion learned numbers). It has had chat training, but here it is given plain text, so you can watch the next-word step by itself. Nothing here is made up. Try the three activities using the tabs below. You do not need to install anything, and you do not need to be online.</p>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Activities">
@@ -155,12 +155,12 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-predict" role="tabpanel" aria-labelledby="st-predict">
     <h3>A. Make a prediction first</h3>
-    <p>When the model reads &quot;big&quot;, which earlier word do you expect it to look at most: trophy or suitcase? And for &quot;small&quot;?</p>
+    <p>Each sentence stops just before the model names the thing that was too big, or too small. To write that next word, which earlier word will it look back at most: trophy or suitcase?</p>
     <div class="grid2">
-      <fieldset><legend>The trophy didn't fit in the suitcase because it was too <b>big</b>.</legend>
+      <fieldset><legend>I couldn't fit the trophy in the suitcase because it was too <b>big</b>. To be clear, what was too <b>big</b> was the ...</legend>
         <label><input type="radio" name="p-big" value="trophy"> trophy</label>
         <label><input type="radio" name="p-big" value="suitcase"> suitcase</label></fieldset>
-      <fieldset><legend>The trophy didn't fit in the suitcase because it was too <b>small</b>.</legend>
+      <fieldset><legend>I couldn't fit the trophy in the suitcase because it was too <b>small</b>. To be clear, what was too <b>small</b> was the ...</legend>
         <label><input type="radio" name="p-small" value="trophy"> trophy</label>
         <label><input type="radio" name="p-small" value="suitcase"> suitcase</label></fieldset>
     </div>
@@ -181,7 +181,7 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
     <h3>C. Explore on your own</h3>
-    <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 24 layers, from early to late.</p>
+    <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 28 layers, from early to late.</p>
     <fieldset id="sent-pick"><legend>Sentence</legend></fieldset>
     <div id="explore-widget"></div>
   </div>
@@ -267,7 +267,7 @@ function makeTokenizer(mergesText) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, suitcaseLayers: suitcaseLayers };
+if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
 
 // Show invisible characters so students can see them.
 function vis(tok) {
@@ -321,7 +321,7 @@ function clearCaption(item) {
   var next = item.next_word[0];
   return "About " + pct(focusShare(item), 0) + " of the last word's attention (setting aside the first word) goes to '"
     + item.tokens[item.focus.to].trim() + "', and the model's next word here is '" + next.token.trim() + "' ("
-    + pct(next.prob, 0) + "). The attention fits the right answer, but it is not proof of why.";
+    + pct(next.prob, next.prob > 0.995 ? 1 : 0) + "). The attention fits the right answer, but it is not proof of why.";
 }
 function firstWordNote(item) {
   var f = item.focus, row = attnRow(item, f.layer, f.from, true);
@@ -330,19 +330,21 @@ function firstWordNote(item) {
     + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. The resting-place effect lands on whatever word comes first, so we set it aside.";
 }
 
-// The two layers where 'suitcase' gets the most more than 'trophy' in both trophy sentences
-// (first word set aside), in layer order. 0-based layers.
-function suitcaseLayers(big, small) {
-  var n = big.layers.length, out = [], L;
-  for (L = 0; L < n; L++) {
-    var lead = Math.min.apply(null, [big, small].map(function (it) {
-      var row = attnRow(it, L, it.focus.from, false);
-      return row[it.tokens.indexOf(" suitcase")] - row[it.tokens.indexOf(" trophy")];
-    }));
-    if (lead > 0) out.push({ layer: L, lead: lead });
-  }
-  return out.sort(function (a, b) { return b.lead - a.lead; }).slice(0, 2)
-    .sort(function (a, b) { return a.layer - b.layer; });
+// Part A numbers for one trophy sentence, from data.json: how much of the last word's
+// attention goes to 'trophy' and to 'suitcase' at the focus layer, and the model's next word.
+function predictSummary(item, includeFirst) {
+  var f = item.focus, row = attnRow(item, f.layer, f.from, !!includeFirst);
+  return { trophy: row[item.tokens.indexOf(" trophy")], suitcase: row[item.tokens.indexOf(" suitcase")],
+    next: item.next_word[0], layer: f.layer, row: row };
+}
+// The bars shown in part A: the six words the last word looks at most, plus 'trophy' and
+// 'suitcase' if they are not among them, in sentence order.
+function predictBars(item, includeFirst) {
+  var f = item.focus, row = attnRow(item, f.layer, f.from, !!includeFirst), idx = [], j;
+  for (j = 0; j < f.from; j++) if (row[j] !== null) idx.push(j);
+  var keep = idx.slice().sort(function (x, y) { return row[y] - row[x]; }).slice(0, 6);
+  [" trophy", " suitcase"].forEach(function (t) { var k = item.tokens.indexOf(t); if (keep.indexOf(k) === -1) keep.push(k); });
+  return keep.sort(function (x, y) { return x - y; }).map(function (k) { return { index: k, token: item.tokens[k], p: row[k] }; });
 }
 
 function pct(x, digits) { return (x * 100).toFixed(digits === undefined ? 1 : digits) + "%"; }
@@ -366,8 +368,8 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   /* ---------- 1. next word ---------- */
   var pick = $("prompt-pick"), guess = $("guess"), temp = $("temp"), out = $("next-result");
   var revealed = false;
-  // These three are worked through on the lesson's slides and page, so the list leaves them out.
-  var SHOWN = ["The best way to start a small business is to", "The capital of France is", "Two plus two equals"];
+  // These are worked through on the lesson's slides and page, so the list leaves them out.
+  var SHOWN = ["The best way to start a small business is to", "The capital of France is", "Two plus two equals", "The word strawberry contains the letter r exactly"];
   DATA.next_word.forEach(function (n, i) {
     if (SHOWN.indexOf(n.prompt) !== -1) return;
     var o = el("option", "", n.prompt); o.value = i; pick.appendChild(o);
@@ -560,51 +562,32 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   function renderPredict() {
     var res = $("p-result"); res.textContent = "";
     if (!pRevealed) return;
-    var grid = el("div", "grid2"), vals = {};
+    var grid = el("div", "grid2"), sums = {};
     [["big", 0], ["small", 1]].forEach(function (pair) {
-      var item = DATA.attention[pair[1]], f = item.focus;
-      var row = attnRow(item, f.layer, f.from, inclFirst.checked);
+      var item = DATA.attention[pair[1]], sm = predictSummary(item, inclFirst.checked);
+      sums[pair[0]] = sm;
       var box = el("div");
-      box.appendChild(el("h3", "", "\"" + pair[0] + "\" at layer " + (f.layer + 1)));
-      box.appendChild(el("p", "note", "Layer " + (f.layer + 1) + " is the layer where this word looks at 'trophy' the most."));
+      box.appendChild(el("h3", "", "\"" + pair[0] + "\": the last word, at layer " + (sm.layer + 1)));
       var ul = el("ul", "bars");
-      row.forEach(function (v, j) {
-        if (v === null || j === f.from) return;
-        var isKey = item.tokens[j].trim() === "trophy" || item.tokens[j].trim() === "suitcase";
-        ul.appendChild(barRow(tokLabel(item.tokens[j]), v, isKey));
+      predictBars(item, inclFirst.checked).forEach(function (r) {
+        var w = r.token.trim();
+        ul.appendChild(barRow(tokLabel(r.token), r.p, w === "trophy" || w === "suitcase"));
       });
       box.appendChild(ul);
-      box.appendChild(el("p", "note", "The word itself is left out, so these bars add up to less than 100%."));
-      var tw = row[item.tokens.indexOf(" trophy")], sw = row[item.tokens.indexOf(" suitcase")];
-      vals[pair[0]] = [tw, sw];
+      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase. The other words share the rest."));
+      var looked = sm.trophy > sm.suitcase ? "trophy" : "suitcase";
       var chosen = document.querySelector("input[name=p-" + pair[0] + "]:checked");
-      var text = "trophy " + pct(tw, 0) + ", suitcase " + pct(sw, 0) + ".";
-      if (chosen) text = "You expected " + chosen.value + ". The model gave " + text;
-      else text = "The model gave " + text;
+      var text = "The model looked more at " + looked + " (trophy " + pct(sm.trophy, 0) + ", suitcase " + pct(sm.suitcase, 0)
+        + "). Its next word: \"" + sm.next.token.trim() + "\" (" + pct(sm.next.prob, 0) + ").";
+      if (chosen) text = (chosen.value === looked ? "Yes. " : "You expected " + chosen.value + ". ") + text;
       box.appendChild(el("p", "status", text));
       grid.appendChild(box);
     });
     res.appendChild(grid);
-    var more = vals.big[0] > vals.big[1] && vals.small[0] > vals.small[1];
-    var shownLayer = DATA.attention[0].focus.layer + 1;
-    var nums = " (" + pct(vals.big[0], 0) + " vs " + pct(vals.big[1], 0) + " for 'big', " + pct(vals.small[0], 0) + " vs " + pct(vals.small[1], 0) + " for 'small').";
-    var other = suitcaseLayers(DATA.attention[0], DATA.attention[1]);
-    var otherText = "";
-    if (other.length) {
-      var L0 = other[0].layer, sv = [0, 1].map(function (k) {
-        var it = DATA.attention[k], row = attnRow(it, L0, it.focus.from, inclFirst.checked);
-        return [row[it.tokens.indexOf(" suitcase")], row[it.tokens.indexOf(" trophy")]];
-      });
-      otherText = " At layer" + (other.length > 1 ? "s " : " ") + other.map(function (x) { return x.layer + 1; }).join(" and ")
-        + " 'suitcase' gets about as much more in both (at layer " + (L0 + 1) + ": " + pct(sv[0][0], 0) + " vs " + pct(sv[0][1], 0)
-        + " for 'big', " + pct(sv[1][0], 0) + " vs " + pct(sv[1][1], 0) + " for 'small').";
-    }
-    res.appendChild(el("p", "callout", "'big' and 'small' look back in almost the same way at every layer, so attention is not showing which object each word describes. "
-      + (more
-        ? "At layer " + shownLayer + ", for example, 'trophy' gets a bit more than 'suitcase' in both" + nums
-        : "At layer " + shownLayer + ", for example, 'trophy' and 'suitcase' get" + nums)
-      + otherText + " Try the slider in part C."
-      + " Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
+    res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
+      + "Attention is how the earlier words reach the step that scores the next word. "
+      + "This is layer " + (sums.big.layer + 1) + " of " + DATA.attention[0].layers.length + ", where the switch is clearest. Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late. "
+      + "Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
 })();

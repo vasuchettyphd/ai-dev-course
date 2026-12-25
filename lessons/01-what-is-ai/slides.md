@@ -16,7 +16,7 @@ style: |
   .bar { display: grid; grid-template-columns: 78px 1fr 78px; align-items: center; gap: 10px; margin: 12px 0; font-weight: 600; }
   .bar i { display: block; height: 30px; width: calc(var(--w) * 1%); background: var(--sky); border: 2.5px solid var(--toner); box-sizing: border-box; }
   .bar.no i { background: var(--hl); }
-  .bars.wc .bar { grid-template-columns: 112px 1fr 62px; }
+  .bars.wc .bar { grid-template-columns: 112px 1fr 80px; }
   .dots { position: relative; width: 390px; height: 390px; background: radial-gradient(circle, #fff 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
   .dots::after { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 30%; background: radial-gradient(circle, var(--hl) 0 11px, #111 11.5px 14px, transparent 14.5px) 0 0 / 39px 39px; }
   .track { position: relative; height: 8px; background: var(--toner); margin: 26px 12px 8px; }
@@ -78,8 +78,8 @@ style: |
     @keyframes l1-in { from { opacity: 0; } }
     @keyframes l1-gap { from { gap: 0; } }
     @keyframes l1-knob { from { left: 0; } 50% { left: 44%; } to { left: 100%; } }
-    @keyframes l1-t2 { from { width: 2.5%; } 50% { width: 48%; } to { width: 69%; } }
-    @keyframes l1-t3 { from { width: .4%; } 50% { width: 26%; } to { width: 51%; } }
+    @keyframes l1-t2 { from { width: 4.6%; } 50% { width: 54%; } to { width: 73.5%; } }
+    @keyframes l1-t3 { from { width: .1%; } 50% { width: 17%; } to { width: 41.4%; } }
     .bars .bar i { animation: l1-grow .7s .9s both; }
     .bars .bar:nth-child(2) i { animation-delay: 1.2s; }
     .bars .bar:nth-child(3) i { animation-delay: 1.5s; }
@@ -165,13 +165,13 @@ Given some text, it scores every possible next piece.
 
 | Sentence start | Model's top words |
 |---|---|
-| The best way to start a small business is to | have [6.4%], get [5.8%], find [5.5%] |
-| The capital of France is | Paris [31.6%], then a blank line `______` [11.5%] |
-| Two plus two equals | four [22.7%], three [10.9%], five [6.0%] |
+| The best way to start a small business is to | have [11.4%], start [7.3%], first [5.7%] |
+| The capital of France is | Paris [49.9%], then a blank `__` [7.3%] |
+| Two plus two equals | four [81.0%], then a space [4.5%], what [2.3%] |
 
 To write a paragraph, it does this over and over, one piece at a time.
 
-<p class="small">Real numbers from Qwen2.5-0.5B at temperature 1.0.</p>
+<p class="small">Real numbers from the explorer's model, Qwen2.5-7B-Instruct, at temperature 1.0.</p>
 
 ---
 
@@ -183,17 +183,21 @@ To write a paragraph, it does this over and over, one piece at a time.
 
 The language model and the chatbot both **write one piece at a time**. The masked model doesn't write: it is built for searching and sorting text.
 
+The explorer's model has had this chat training. We feed it plain text to watch the next-word step.
+
 ---
 
 <!-- _class: big viz -->
 
 ## Likely is not the same as true
 
-<div class="fig bars"><div class="bar" style="--w:91"><span>four</span><i></i><span>22.7%</span></div><div class="bar no" style="--w:44"><span>three</span><i></i><span>10.9%</span></div><div class="bar no" style="--w:24"><span>five</span><i></i><span>6.0%</span></div><div class="cap">What the model gave each next word. Pink is wrong.</div></div>
+<div class="fig bars"><div class="bar no" style="--w:89"><span>once</span><i></i><span>44.4%</span></div><div class="bar no" style="--w:48"><span>twice</span><i></i><span>24.0%</span></div><div class="bar" style="--w:15"><span>three</span><i></i><span>7.6%</span></div><div class="cap">What the model gave each next word. Pink is wrong.</div></div>
 
-"Two plus two equals"
+"The word strawberry contains the letter r exactly"
 
-"three" or "five": about **17 tries in 100**, roughly 1 in 6.
+"once" or "twice": about **68 tries in 100**.
+
+The right answer, "three": about **8**.
 
 **Why might the model pick a likely word that's false?**
 
@@ -203,7 +207,7 @@ The language model and the chatbot both **write one piece at a time**. The maske
 
 ## Temperature
 
-<div class="fig temp"><div class="bar" style="--w:100"><span>four</span><i></i><span></span></div><div class="bar no" style="--w:48"><span>three</span><i></i><span></span></div><div class="bar no" style="--w:26"><span>five</span><i></i><span></span></div><div class="track"><b></b></div><div class="ends"><span>0.2 low</span><span>high 2.0</span></div><div class="cap">Each word next to the favourite, as temperature slides up and down.</div></div>
+<div class="fig temp"><div class="bar no" style="--w:100"><span>once</span><i></i><span></span></div><div class="bar no" style="--w:54"><span>twice</span><i></i><span></span></div><div class="bar" style="--w:17"><span>three</span><i></i><span></span></div><div class="track"><b></b></div><div class="ends"><span>0.2 low</span><span>high 2.0</span></div><div class="cap">Each word next to the favourite, as temperature slides up and down.</div></div>
 
 The model picks at random, using the probabilities like weighted dice.
 
@@ -285,9 +289,9 @@ A computer can't do anything with the word "refund". All it can do is **arithmet
 
 So before the model does any work, each token is swapped for a long list of numbers: its **embedding**.
 
-<div class="wide-fig embed"><span class="tokchip">·refund</span><span class="arrow">→</span><span class="nums"><span class="fade" style="--d:1.60">0.017</span><span class="fade" style="--d:1.78">-0.009</span><span class="fade" style="--d:1.96">-0.001</span><span class="fade" style="--d:2.14">0.010</span><span class="fade" style="--d:2.32">-0.005</span><span class="fade" style="--d:2.50">0.021</span><span class="fade" style="--d:2.68">-0.010</span><span class="fade" style="--d:2.86">0.010</span><span class="fade more" style="--d:3.2">... 888 more</span></span></div>
+<div class="wide-fig embed"><span class="tokchip">·refund</span><span class="arrow">→</span><span class="nums"><span class="fade" style="--d:1.60">-0.012</span><span class="fade" style="--d:1.78">-0.019</span><span class="fade" style="--d:1.96">-0.015</span><span class="fade" style="--d:2.14">-0.013</span><span class="fade" style="--d:2.32">0.009</span><span class="fade" style="--d:2.50">-0.001</span><span class="fade" style="--d:2.68">-0.010</span><span class="fade" style="--d:2.86">-0.004</span><span class="fade more" style="--d:3.2">... 3,576 more</span></span></div>
 
-That is the real list for "refund" in the explorer's model: **896 numbers**. The model learned them in training. No person chose them.
+That is the real list for "refund" in the explorer's model: **3,584 numbers**. The model learned them in training. No person chose them.
 
 ---
 
@@ -295,7 +299,7 @@ That is the real list for "refund" in the explorer's model: **896 numbers**. The
 
 ## Similar meaning, similar numbers
 
-<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.2" pathLength="1" d="M60 115 L175 55" stroke="#111" stroke-width="3" fill="none"/><path class="draw" style="--d:3.4" pathLength="1" d="M60 115 L160 175" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="60" cy="115" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="30" y="95" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="175" cy="55" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="192" y="62" font-size="21">invoice</text></g><g class="pop" style="--d:1.6"><circle cx="160" cy="175" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="177" y="182" font-size="21">receipt</text></g><g class="pop" style="--d:2.0"><circle cx="245" cy="120" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="262" y="127" font-size="21">customer</text></g><g class="pop" style="--d:2.4"><circle cx="215" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="232" y="277" font-size="21">apple</text></g><g class="pop" style="--d:2.7"><circle cx="285" cy="235" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="302" y="242" font-size="21">banana</text></g></svg><div class="cap">A sketch of real distances in the explorer's model: "refund" is nearer to "invoice" and "receipt" than to "apple" or "banana".</div></div>
+<div class="fig"><svg viewBox="0 0 400 310"><path class="draw" style="--d:3.2" pathLength="1" d="M60 115 L175 55" stroke="#111" stroke-width="3" fill="none"/><path class="draw" style="--d:3.4" pathLength="1" d="M60 115 L160 175" stroke="#111" stroke-width="3" fill="none"/><g class="pop" style="--d:1.0"><circle cx="60" cy="115" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="30" y="95" font-size="21">refund</text></g><g class="pop" style="--d:1.3"><circle cx="175" cy="55" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="192" y="62" font-size="21">invoice</text></g><g class="pop" style="--d:1.6"><circle cx="160" cy="175" r="11" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="177" y="182" font-size="21">receipt</text></g><g class="pop" style="--d:2.0"><circle cx="245" cy="120" r="11" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="262" y="127" font-size="21">payment</text></g><g class="pop" style="--d:2.4"><circle cx="215" cy="270" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="232" y="277" font-size="21">apple</text></g><g class="pop" style="--d:2.7"><circle cx="285" cy="235" r="11" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="302" y="242" font-size="21">pear</text></g></svg><div class="cap">A sketch of real distances in the explorer's model: "refund" is nearer to "invoice", "receipt" and "payment" than to "apple" or "pear".</div></div>
 
 Words used in similar ways end up with **similar lists**.
 
@@ -339,26 +343,28 @@ Explorer, tab 3: "Where it looks"
 
 **A. Predict first.** Two sentences, one word apart.
 
-<div class="wide-fig"><svg viewBox="0 0 1110 190"><defs><marker id="ah17" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="50.0" y="161" font-size="25" text-anchor="middle">The</text><rect x="94" y="128" width="110" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="149.0" y="161" font-size="25" text-anchor="middle">trophy</text><text x="333.0" y="161" font-size="25" text-anchor="middle">didn't fit in the</text><rect x="462" y="128" width="130" height="48" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="527.0" y="161" font-size="25" text-anchor="middle">suitcase</text><text x="731.0" y="161" font-size="25" text-anchor="middle">because it was too</text><rect x="870" y="128" width="170" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="955.0" y="161" font-size="25" text-anchor="middle">big / small</text><path class="draw" style="--d:1.0" pathLength="1" d="M935.0 126 Q542 -75 149.0 124" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:1.9"><circle cx="542" cy="26" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="542" y="35" font-size="26" text-anchor="middle">?</text></g><path class="draw" style="--d:1.6" pathLength="1" d="M965.0 126 Q746 7 527.0 124" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:2.5"><circle cx="746" cy="66" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="746" y="76" font-size="26" text-anchor="middle">?</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 212"><defs><marker id="ah17" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="8" y="43" font-size="24">I couldn't fit the</text><rect x="212" y="10" width="104" height="48" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="264" y="43" font-size="24" text-anchor="middle">trophy</text><text x="328" y="43" font-size="24">in the</text><rect x="404" y="10" width="124" height="48" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="466" y="43" font-size="24" text-anchor="middle">suitcase</text><text x="540" y="43" font-size="24">because it was too</text><rect x="782" y="10" width="150" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="857" y="43" font-size="24" text-anchor="middle">big / small</text><text x="938" y="43" font-size="24">.</text><text x="8" y="189" font-size="24">To be clear, what was too</text><rect x="304" y="156" width="150" height="48" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="379" y="189" font-size="24" text-anchor="middle">big / small</text><text x="466" y="189" font-size="24">was</text><rect x="522" y="156" width="64" height="48" fill="#fff" stroke="#111" stroke-width="3"/><text x="554" y="189" font-size="24" text-anchor="middle">the</text><rect x="598" y="156" width="150" height="48" fill="#fff" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><text x="673" y="189" font-size="24" text-anchor="middle">next word</text><path class="draw" style="--d:1.0" pathLength="1" d="M540 154 Q380 120 272 64" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:1.9"><circle cx="372" cy="112" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="372" y="121" font-size="26" text-anchor="middle">?</text></g><path class="draw" style="--d:1.6" pathLength="1" d="M566 154 Q540 110 478 64" stroke="#111" stroke-width="4" stroke-dasharray="1" fill="none" marker-end="url(#ah17)"/><g class="pop" style="--d:2.5"><circle cx="536" cy="108" r="19" fill="#fff" stroke="#111" stroke-width="3"/><text x="536" y="117" font-size="26" text-anchor="middle">?</text></g></svg></div>
 
-1. When the model reads "big", which earlier word does it look at most: **trophy** or **suitcase**?
-2. And when it reads "small"?
-3. Choose both, then press **Reveal**
+1. Each sentence stops just before the model names what was too big, or too small
+2. To write that word, which earlier word will it look back at most: **trophy** or **suitcase**?
+3. Choose for both sentences, then press **Reveal**
 
-Were you right? Did anything surprise you?
+Were you right?
 
 ---
 
 ## What we found in A
 
-| Layer 6, one example | trophy | suitcase |
-|---|---|---|
-| big | 25.4% | 17.9% |
-| small | 27.9% | 16.5% |
+| Layer 23 of 28 | looks at trophy | looks at suitcase | next word |
+|---|---|---|---|
+| too **big** | **24%** | 3% | trophy (43%) |
+| too **small** | 7% | **38%** | suitcase (49%) |
 
-"big" and "small" look back **almost the same at every layer**. At layer 6 trophy gets a bit more in both; at layers 7 and 10 suitcase gets about as much more in both.
+Swap one word and **two things change together**: where the last word looks, and what the model writes next.
 
-**Why?** To the model, "big" and "small" are nearly the same kind of word, and everything before them is identical. Attention shows where the model **looked**, not what it **concluded**.
+**Why?** Attention is how the earlier words reach the step that scores the next word. In the early layers the two sentences look the same. The switch only appears late.
+
+This is one layer of 28, and the rest of the attention is spread over other words.
 
 ---
 
@@ -375,7 +381,7 @@ Were you right? Did anything surprise you?
 
 **C.** Pick a sentence, click a word, move the layer slider.
 
-<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place, whatever the word is ("big" puts 52.8% on "The" at layer 6). Tick "Include the first word" to see it.</p>
+<p class="small">Numbers set the first word aside: models park a lot of attention there as a resting place, whatever the word is (in A, the last word puts 53% on "I" at layer 23). Tick "Include the first word" to see it.</p>
 
 ---
 
@@ -387,7 +393,7 @@ Were you right? Did anything surprise you?
 
 - Not a readable explanation of what the model "thinks"
 - Spread across many words, not one neat arrow
-- In the trophy sentences, it doesn't show which object "big" or "small" describes
+- In A it matched the answer at one layer of 28. A match is not proof of why
 
 **Attention shows where the model looked, not proof that it understood.**
 
@@ -401,7 +407,7 @@ Were you right? Did anything surprise you?
 
 There is no separate "attention model" and "next-word model". Attention is **one step inside** the model that predicts the next word. The white boxes follow "Paris is in France and Berlin is in" through it.
 
-<div class="wide-fig"><svg viewBox="0 0 1110 292"><defs><marker id="ah21" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="fade" style="--d:0.5"><rect x="14" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="26" y="46" font-size="22" font-weight="700">1. Tokens</text><text x="26" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Chop the text</text><text x="26" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">into pieces.</text><path d="M112 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="22" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="112" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Berlin | is | in</text></g><g class="fade" style="--d:1.2"><rect x="234" y="16" width="196" height="124" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="246" y="46" font-size="22" font-weight="700">2. Numbers</text><text x="246" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Swap each piece for</text><text x="246" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">a list of 896 numbers.</text><path d="M332 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="242" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="332" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">in = 896 numbers</text></g><path class="fade" style="--d:1.2" d="M210 78 H231" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:1.9"><rect x="454" y="16" width="196" height="124" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="466" y="46" font-size="22" font-weight="700">3. Attention</text><text x="466" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">The last word mixes</text><text x="466" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">in earlier words'</text><text x="466" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">numbers. 24 rounds.</text><path d="M552 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="462" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="552" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">&quot;in&quot; + &quot;Berlin&quot;</text></g><path class="fade" style="--d:1.9" d="M430 78 H451" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:2.6"><rect x="674" y="16" width="196" height="124" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="686" y="46" font-size="22" font-weight="700">4. Scores</text><text x="686" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Compare its numbers</text><text x="686" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">with every token.</text><text x="686" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">Good fit, high score.</text><path d="M772 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="682" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="772" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany 94%</text></g><path class="fade" style="--d:2.6" d="M650 78 H671" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:3.3"><rect x="894" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="906" y="46" font-size="22" font-weight="700">5. Pick one</text><text x="906" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Choose a word</text><text x="906" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">by its score.</text><path d="M992 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="902" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="992" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany</text></g><path class="fade" style="--d:3.3" d="M870 78 H891" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><path class="draw" style="--d:4.2" pathLength="1" d="M992 194 V238 H112 V198" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah21)"/><text class="fade" style="--d:4.8" x="555" y="274" font-size="21" text-anchor="middle">Add the new word to the text and go round again</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 292"><defs><marker id="ah21" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="fade" style="--d:0.5"><rect x="14" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="26" y="46" font-size="22" font-weight="700">1. Tokens</text><text x="26" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Chop the text</text><text x="26" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">into pieces.</text><path d="M112 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="22" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="112" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Berlin | is | in</text></g><g class="fade" style="--d:1.2"><rect x="234" y="16" width="196" height="124" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="246" y="46" font-size="22" font-weight="700">2. Numbers</text><text x="246" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Swap each piece for</text><text x="246" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">a list of 3,584 numbers.</text><path d="M332 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="242" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="332" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">in = 3,584 numbers</text></g><path class="fade" style="--d:1.2" d="M210 78 H231" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:1.9"><rect x="454" y="16" width="196" height="124" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="466" y="46" font-size="22" font-weight="700">3. Attention</text><text x="466" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">The last word mixes</text><text x="466" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">in earlier words'</text><text x="466" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">numbers. 28 rounds.</text><path d="M552 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="462" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="552" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">&quot;in&quot; + &quot;Berlin&quot;</text></g><path class="fade" style="--d:1.9" d="M430 78 H451" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:2.6"><rect x="674" y="16" width="196" height="124" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="686" y="46" font-size="22" font-weight="700">4. Scores</text><text x="686" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Compare its numbers</text><text x="686" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">with every token.</text><text x="686" y="120" font-size="16.5" font-weight="400" font-family="sans-serif">Good fit, high score.</text><path d="M772 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="682" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="772" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany 99.7%</text></g><path class="fade" style="--d:2.6" d="M650 78 H671" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><g class="fade" style="--d:3.3"><rect x="894" y="16" width="196" height="124" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="906" y="46" font-size="22" font-weight="700">5. Pick one</text><text x="906" y="74" font-size="16.5" font-weight="400" font-family="sans-serif">Choose a word</text><text x="906" y="97" font-size="16.5" font-weight="400" font-family="sans-serif">by its score.</text><path d="M992 140 V154" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><rect x="902" y="154" width="180" height="38" fill="#fff" stroke="#111" stroke-width="2"/><text x="992" y="179" font-size="18" text-anchor="middle" font-family="sans-serif">Germany</text></g><path class="fade" style="--d:3.3" d="M870 78 H891" stroke="#111" stroke-width="4" marker-end="url(#ah21)"/><path class="draw" style="--d:4.2" pathLength="1" d="M992 194 V238 H112 V198" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah21)"/><text class="fade" style="--d:4.8" x="555" y="274" font-size="21" text-anchor="middle">Add the new word to the text and go round again</text></svg></div>
 
 Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole paragraph is this loop, once per token.
 
@@ -415,7 +421,7 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 <div class="wide-fig"><svg viewBox="0 0 1110 270"><defs><marker id="ah22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="23">TRAINING: before you meet the model</text><g class="fade" style="--d:0.5"><rect x="14" y="44" width="232" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="26" y="74" font-size="17" font-weight="700">The capital of France is ...</text></g><g class="fade" style="--d:1.1"><rect x="290" y="44" width="110" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="302" y="74" font-size="22" font-weight="700">London</text></g><g class="fade" style="--d:1.7"><rect x="444" y="44" width="90" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="456" y="74" font-size="22" font-weight="700">Paris</text></g><text class="fade" style="--d:1.1" x="345" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">its guess</text><text class="fade" style="--d:1.7" x="489" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">real word</text><path class="fade" style="--d:1.1" d="M250 72 H286" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><text class="fade" style="--d:1.7" x="422" y="80" font-size="24" text-anchor="middle">vs</text><g class="fade" style="--d:2.4"><rect x="14" y="150" width="520" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="26" y="180" font-size="22" font-weight="700">Learn from the miss</text><text x="26" y="208" font-size="17" font-weight="400" font-family="sans-serif">Wrong? Nudge the model's numbers a tiny bit.</text><text x="26" y="231" font-size="17" font-weight="400" font-family="sans-serif">Repeat billions of times, on huge amounts of text.</text></g><line x1="555" y1="8" x2="555" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:3.2" x="578" y="28" font-size="23">INFERENCE: when you type a question</text><g class="fade" style="--d:3.2"><rect x="578" y="44" width="170" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="590" y="74" font-size="22" font-weight="700">Your text</text></g><g class="fade" style="--d:3.8"><rect x="800" y="44" width="130" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="812" y="74" font-size="22" font-weight="700">Model</text></g><g class="fade" style="--d:4.4"><rect x="982" y="44" width="114" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="994" y="74" font-size="22" font-weight="700">1 token</text></g><path class="fade" style="--d:3.8" d="M752 72 H796" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="fade" style="--d:4.4" d="M934 72 H978" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="draw" style="--d:5" pathLength="1" d="M1040 102 V128 H662 V104" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah22)"/><g class="fade" style="--d:5.6"><rect x="578" y="150" width="518" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="590" y="180" font-size="22" font-weight="700">The numbers are frozen</text><text x="590" y="208" font-size="17" font-weight="400" font-family="sans-serif">It adds the token and goes again.</text><text x="590" y="231" font-size="17" font-weight="400" font-family="sans-serif">It learns nothing new from your conversation.</text></g></svg></div>
 
-**Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's small model has about **half a billion** of them.
+**Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
 There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
 
@@ -425,7 +431,7 @@ There is **no search engine inside**. It only looks things up if given a **tool*
 
 ## Why models make things up
 
-<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Brazil</span><i></i><span>2.6%</span></div><div class="bar no" style="--w:67"><span>Uruguay</span><i></i><span>1.9%</span></div><div class="bar no" style="--w:67"><span>Germany</span><i></i><span>1.9%</span></div><div class="bar no" style="--w:64"><span>Argentina</span><i></i><span>1.8%</span></div><div class="bar no" style="--w:39"><span>France</span><i></i><span>1.1%</span></div><div class="cap">The explorer's model on "The winner of the 2030 World Cup was". That match had not been played. It offers winners anyway.</div></div>
+<div class="fig bars wc"><div class="bar no" style="--w:92"><span>Argentina</span><i></i><span>12.6%</span></div><div class="bar no" style="--w:46"><span>France</span><i></i><span>6.3%</span></div><div class="bar no" style="--w:39"><span>Brazil</span><i></i><span>5.3%</span></div><div class="bar no" style="--w:28"><span>Germany</span><i></i><span>3.9%</span></div><div class="bar no" style="--w:25"><span>Croatia</span><i></i><span>3.4%</span></div><div class="cap">The explorer's model on "The 2030 World Cup final was won by". That match had not been played. It names winners anyway.</div></div>
 
 The job is a **likely** next word, not a **true** one.
 

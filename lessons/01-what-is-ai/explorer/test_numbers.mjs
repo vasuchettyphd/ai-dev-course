@@ -24,7 +24,7 @@ for (const item of data.next_word) {
 }
 
 // Exact at other settings: the favourite word's share matches the model's full-vocabulary value.
-const exact = { "Two plus two equals": [0.97204, 0.01572], "Roses are red, violets are": [0.98613, 0.15594], "The capital of France is": [0.9931, 0.02186] };
+const exact = { "Two plus two equals": [1.0, 0.06993], "Roses are red, violets are": [1.0, 0.14192], "The capital of France is": [0.9999, 0.02472] };
 for (const item of data.next_word) {
   if (!exact[item.prompt]) continue;
   const [cold, hot] = exact[item.prompt];
@@ -58,25 +58,37 @@ const cap = clearCaption(paris);
 const germany = paris.next_word[0];
 assert.equal(germany.token, " Germany");
 const sharePct = Math.round(m.exports.focusShare(paris) * 100);
-assert.equal(cap, `About ${sharePct}% of the last word's attention (setting aside the first word) goes to 'Berlin', and the model's next word here is 'Germany' (${Math.round(germany.prob * 100)}%). The attention fits the right answer, but it is not proof of why.`);
+assert.equal(cap, `About ${sharePct}% of the last word's attention (setting aside the first word) goes to 'Berlin', and the model's next word here is 'Germany' (${germany.prob > 0.995 ? (germany.prob * 100).toFixed(1) : Math.round(germany.prob * 100)}%). The attention fits the right answer, but it is not proof of why.`);
 const f = paris.focus;
 const full = m.exports.attnRow(paris, f.layer, f.from, true);
 const note = firstWordNote(paris);
 assert.equal(note, `Here the first word is 'Paris'. Tick 'Include the first word' and 'in' puts ${Math.round(full[0] * 100)}% on 'Paris' and ${Math.round(full[f.to] * 100)}% on 'Berlin'. The resting-place effect lands on whatever word comes first, so we set it aside.`);
-assert.ok(note.includes("64% on 'Paris'") && note.includes("18% on 'Berlin'"), note);
+assert.ok(note.includes("73% on 'Paris'") && note.includes("11% on 'Berlin'"), note);
 
 // G8: a guess outside the top 50 is echoed back, with a full stop.
 assert.equal(guessMessage("zebra", [], -1), "Your word \"zebra\" is not in the model's top 50.");
 
-// G5 follow-up: the layers where suitcase gets more in both trophy sentences are found from the data.
-const { suitcaseLayers } = m.exports;
-assert.equal(typeof suitcaseLayers, "function", "page must export suitcaseLayers");
-const sl = suitcaseLayers(data.attention[0], data.attention[1]);
-assert.deepEqual(sl.map(x => x.layer + 1), [7, 10]);
-for (const x of sl) {
-  for (const k of [0, 1]) {
-    const it = data.attention[k], row = m.exports.attnRow(it, x.layer, it.focus.from, false);
-    assert.ok(row[it.tokens.indexOf(" suitcase")] > row[it.tokens.indexOf(" trophy")]);
+// Part A: at the shared focus layer the last word looks more at the object the model then names.
+const { predictSummary, predictBars } = m.exports;
+assert.equal(typeof predictSummary, "function", "page must export predictSummary");
+const pb = predictSummary(data.attention[0], false), ps = predictSummary(data.attention[1], false);
+assert.ok(pb.trophy > pb.suitcase && pb.next.token === " trophy", "big: trophy");
+assert.ok(ps.suitcase > ps.trophy && ps.next.token === " suitcase", "small: suitcase");
+assert.equal(pb.layer, ps.layer);
+assert.deepEqual([pb.trophy, pb.suitcase, ps.trophy, ps.suitcase].map(v => Math.round(v * 100)), [24, 3, 7, 38]);
+for (const k of [0, 1]) {
+  const bars = predictBars(data.attention[k], false);
+  assert.ok(bars.length >= 6 && bars.length <= 8);
+  for (const t of [" trophy", " suitcase"]) assert.ok(bars.some(r => r.token === t), t);
+  assert.ok(sum(bars.map(r => r.p)) <= 1 + 1e-9);
+}
+// In the early layers the two sentences look the same to the last word (the page says so).
+for (let L = 0; L < 8; L++) {
+  const rb = m.exports.attnRow(data.attention[0], L, data.attention[0].focus.from, false);
+  const rs = m.exports.attnRow(data.attention[1], L, data.attention[1].focus.from, false);
+  for (const t of [" trophy", " suitcase"]) {
+    const j = data.attention[0].tokens.indexOf(t);
+    assert.ok(Math.abs(rb[j] - rs[j]) < 0.02, `layer ${L + 1} ${t}`);
   }
 }
 

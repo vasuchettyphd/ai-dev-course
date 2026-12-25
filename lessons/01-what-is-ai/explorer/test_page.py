@@ -37,11 +37,10 @@ class Page(unittest.TestCase):
         self.assertIn("Include the first word", HTML)
         self.assertIn("it is not a readable explanation", HTML)
 
-    def test_trophy_takeaway_honest_across_layers(self):
-        self.assertIn("'big' and 'small' look back in almost the same way at every layer, "
-                      "so attention is not showing which object each word describes.", HTML)
-        self.assertIn("' gets about as much more in both", HTML)
-        self.assertIn("Try the slider in part C.", HTML)
+    def test_trophy_takeaway_wording(self):
+        self.assertIn("two things change together: where the last word looks, and the word the model writes next.", HTML)
+        self.assertIn("in the early layers the two sentences look the same, and the difference only appears late", HTML)
+        self.assertIn("Try the slider in part C", HTML)
         self.assertNotIn("slightly more", HTML)
 
     def test_part_b_not_causal(self):
