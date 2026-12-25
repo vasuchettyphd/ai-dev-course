@@ -49,7 +49,7 @@ Python 3.13.18
 v22.23.5
 ```
 
-If one is missing: git is set up in [lesson 3](../../lessons/03-git-and-github/), and Node.js in [lesson 5, step 3d](../../lessons/05-building-with-ai/#3-pick-your-tools). Node.js is only needed for Step 2, where Claude uses Playwright, a library for controlling a browser from code, to take its screenshots. Claude Code can install Playwright itself when it needs it.
+If one is missing: git is set up in [lesson 2](../../lessons/02-setup/), and Node.js in [lesson 4, step 3d](../../lessons/04-building-with-ai/#3-pick-your-tools). Node.js is only needed for Step 2, where Claude uses Playwright, a library for controlling a browser from code, to take its screenshots. Claude Code can install Playwright itself when it needs it.
 
 On Windows, use WSL.
 

@@ -4,7 +4,7 @@ and count how many numbers it got right.
     python3 -m dealscreener.evaluate              # the 15 dev cases
     python3 -m dealscreener.evaluate --held-out   # the 5 held-out cases, once, after your change
     python3 -m dealscreener.evaluate --all        # all 20
-    python3 -m dealscreener.evaluate --injection  # the 8 hostile listings (lesson 13)
+    python3 -m dealscreener.evaluate --injection  # the 8 hostile listings (lesson 12)
 
 Run it from the example-project folder. The scoring rule is in evals/README.md. This file uses
 only Python's standard library when it loads; the anthropic package is needed only for a real
@@ -31,11 +31,11 @@ RESULTS_DIR = "evals/results"
 CASE_COUNT = 20
 HELD_OUT_COUNT = 5
 
-# The prompt injection set (lesson 13): 8 hostile listings, none held out.
+# The prompt injection set (lesson 12): 8 hostile listings, none held out.
 INJECTION_FILE = "evals/injection/expected.json"
 INJECTION_COUNT = 8
 
-# The same sentence the listing step (lesson 9) shows when there is no key.
+# The same sentence the listing step (lesson 8) shows when there is no key.
 NO_KEY = "No API key found. Put ANTHROPIC_API_KEY in a .env file (see the README)."
 
 HELD_OUT_REMINDER = ("You are running the held-out cases. "
@@ -45,7 +45,7 @@ USAGE = ("Usage: python3 -m dealscreener.evaluate [--held-out | --all | --inject
          "  no flag     the 15 dev cases\n"
          "  --held-out  the 5 held-out cases (once, after your change)\n"
          "  --all       all 20 cases\n"
-         "  --injection the 8 hostile listings (lesson 13)")
+         "  --injection the 8 hostile listings (lesson 12)")
 
 WHICH = {"": "dev", "--held-out": "held-out", "--all": "all", "--injection": "injection"}
 

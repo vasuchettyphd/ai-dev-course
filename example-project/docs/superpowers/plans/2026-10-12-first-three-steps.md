@@ -1,6 +1,6 @@
 # Deal Screener First Three Steps Implementation Plan
 
-> **Lesson 6 review fixes changed:** `buybox.py` gained `percent()` and `money()` now rounds before formatting, so a tiny negative number never shows as "-$0.00" or "-0.00%" (`__main__.py` uses both); new tests cover a $150 HOA, 10% vacancy with 5% repairs, and settings over 100%. The plan below is the lesson 5 version; see `REVIEW.md` for why.
+> **Lesson 5 review fixes changed:** `buybox.py` gained `percent()` and `money()` now rounds before formatting, so a tiny negative number never shows as "-$0.00" or "-0.00%" (`__main__.py` uses both); new tests cover a $150 HOA, 10% vacancy with 5% repairs, and settings over 100%. The plan below is the lesson 4 version; see `REVIEW.md` for why.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -349,7 +349,7 @@ Expected: `Ran 12 tests` and `OK`
 
 - [ ] **Step 5: Record the repairs reserve decision in `PLAN.md`**
 
-In "Must-haves", item 2, change "a repairs reserve as a % of monthly rent before vacancy (I pick the number; see open questions)" to "a repairs reserve of 8% of monthly rent before vacancy (decided in lesson 5, while building)". In "Data it uses", change "the repairs reserve" to "8% repairs reserve". In "Open questions", delete the line "How big should the repairs reserve be: 5%, 8% or 10% of rent?".
+In "Must-haves", item 2, change "a repairs reserve as a % of monthly rent before vacancy (I pick the number; see open questions)" to "a repairs reserve of 8% of monthly rent before vacancy (decided in lesson 4, while building)". In "Data it uses", change "the repairs reserve" to "8% repairs reserve". In "Open questions", delete the line "How big should the repairs reserve be: 5%, 8% or 10% of rent?".
 
 - [ ] **Step 6: Commit**
 

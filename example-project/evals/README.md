@@ -1,6 +1,6 @@
-# Evaluation of the listing step (lesson 12)
+# Evaluation of the listing step (lesson 11)
 
-This folder checks how well the listing step (`dealscreener/extract.py`, from lesson 9) reads a listing. It holds 20 made-up listings and, for each one, the five numbers a careful person would type in. The program runs the model on every listing and counts how many numbers it got right.
+This folder checks how well the listing step (`dealscreener/extract.py`, from lesson 8) reads a listing. It holds 20 made-up listings and, for each one, the five numbers a careful person would type in. The program runs the model on every listing and counts how many numbers it got right.
 
 Every listing is a **fictional listing written for this course example**: no real people, addresses or phone numbers.
 
@@ -23,7 +23,7 @@ Every listing is a **fictional listing written for this course example**: no rea
 | `extra_numbers` | 3 | 16 to 18 | numbers that aren't inputs: square feet, year built, bedrooms, a phone number, a security deposit, a seller credit (case 18 also gives the HOA per year) |
 | `no_hoa_words` | 2 | 19 and 20 | "no HOA" said in words: the answer is 0 |
 
-Two cases test rules the lesson 9 instructions don't spell out: a quarterly HOA (case 08) and a yearly HOA (case 18). The instructions say the HOA is per month, so the right answer is the monthly amount.
+Two cases test rules the lesson 8 instructions don't spell out: a quarterly HOA (case 08) and a yearly HOA (case 18). The instructions say the HOA is per month, so the right answer is the monthly amount.
 
 ## Dev cases and held-out cases
 

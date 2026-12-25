@@ -1,4 +1,4 @@
-"""Tests for the agent loop (lesson 11). A fake client plays the model from a script of
+"""Tests for the agent loop (lesson 10). A fake client plays the model from a script of
 replies: no network, no key, no credit, no packages."""
 import json
 import os

@@ -70,7 +70,7 @@ When a model writes, it doesn't always take its favourite word. It picks at rand
 
 At 1.0 the model's scores are left as they are. The numbers at every setting are the model's own.
 
-Older models let you set this dial yourself. The newest ones lock it, as you'll see in lesson 9. The randomness is still there, which is why the same question can get different answers.
+Older models let you set this dial yourself. The newest ones lock it, as you'll see in lesson 8. The randomness is still there, which is why the same question can get different answers.
 
 ### 3. Tokens
 
@@ -85,9 +85,9 @@ The model doesn't read letters or whole words. It first chops text into pieces c
 
 **Why the strawberry question trips models up.** People like to ask a chatbot "How many r's are in strawberry?" and some models get it wrong. Now you can see why: the model never sees the letters. It sees `str`, `aw`, `berry`, three chunks, and has to have learned from its reading how those chunks are spelled.
 
-**What this means for cost.** Services that let your own code call a model, like the ones you'll use in lessons 9-11, charge by the token, for both what you send and what comes back. Numbers, unusual words and some languages use more tokens for the same idea, so they cost more and fill up the model's reading space faster.
+**What this means for cost.** Services that let your own code call a model, like the ones you'll use in lessons 8-10, charge by the token, for both what you send and what comes back. Numbers, unusual words and some languages use more tokens for the same idea, so they cost more and fill up the model's reading space faster.
 
-**From tokens to lists of numbers.** A computer can't do anything with a word as it is. All it can do is arithmetic. So before the model does any work, each token is swapped for a long list of numbers, called an **embedding**. In the explorer's model the list for "refund" starts -0.012, -0.019, -0.015, -0.013 and runs to 3,584 numbers. The model learned them in training; no person chose them. Words that are used in similar ways end up with similar lists. That is how a model can treat "refund" and "money back" alike, even though they share no letters. In lesson 10 you'll build a search tool on this idea: finding text by what it means, not by its exact words.
+**From tokens to lists of numbers.** A computer can't do anything with a word as it is. All it can do is arithmetic. So before the model does any work, each token is swapped for a long list of numbers, called an **embedding**. In the explorer's model the list for "refund" starts -0.012, -0.019, -0.015, -0.013 and runs to 3,584 numbers. The model learned them in training; no person chose them. Words that are used in similar ways end up with similar lists. That is how a model can treat "refund" and "money back" alike, even though they share no letters. In lesson 9 you'll build a search tool on this idea: finding text by what it means, not by its exact words.
 
 ### 4. Attention, and *Attention Is All You Need*
 
@@ -136,13 +136,13 @@ There are two very different moments in a model's life.
 - **Training** happens once, before you ever meet the model. It reads a huge amount of text and, over and over, tries to predict the next token, then nudges its internal numbers to do a little better next time. The model in the explorer has about 7.6 billion of these numbers. The largest models have far more.
 - **Inference** is the industry's word for using the model. It is what happens when you type a question. The numbers are now fixed. The model predicts one token, adds it to the text, predicts the next, and so on until it stops.
 
-This is why a model doesn't "look things up". When it answers you, there is no search engine and no database inside it, only those fixed numbers, tuned on text it read in the past. If what it read was out of date or wrong, its answer can be too. A model can only check a website, a file or a calculator if someone gives it a **tool** to do that. Lesson 11 teaches exactly that: tools, agents and MCP.
+This is why a model doesn't "look things up". When it answers you, there is no search engine and no database inside it, only those fixed numbers, tuned on text it read in the past. If what it read was out of date or wrong, its answer can be too. A model can only check a website, a file or a calculator if someone gives it a **tool** to do that. Lesson 10 teaches exactly that: tools, agents and MCP.
 
 ### 6. Why models make things up
 
 Go back to step 1. The model's job is to produce a likely next word, not a true one. Most of the time likely and true agree, because most of what it read was sensible. But the strawberry sentence still gave "once" 44.4%. And for "The 2030 World Cup final was won by", a match that had not been played when the model was made, it still offers countries among its top words: "Argentina" 12.6%, "France" 6.3% and "Brazil" 5.3% (only "the" and "a" rank higher). When the model doesn't have a strong answer, it still produces something fluent that sounds like the kind of thing that comes next. That is how a model can confidently invent a book that doesn't exist, a quote nobody said or a number that's off.
 
-So you can't take a model's word for it. You have to check. Lesson 12, Evaluation, shows how to measure how often a model is right on the kind of task you care about, instead of trusting a few good-looking answers.
+So you can't take a model's word for it. You have to check. Lesson 11, Evaluation, shows how to measure how often a model is right on the kind of task you care about, instead of trusting a few good-looking answers.
 
 ## Check it worked
 

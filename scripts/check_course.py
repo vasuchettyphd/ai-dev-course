@@ -3,10 +3,10 @@
 import pathlib, re, subprocess, sys, urllib.parse
 
 LESSONS = [
-    "01-what-is-ai", "02-claude-code-setup", "03-git-and-github", "04-planning",
-    "05-building-with-ai", "06-reviewing-code", "07-running-with-docker", "08-debugging",
-    "09-calling-a-model", "10-embeddings-and-rag", "11-tools-agents-mcp", "12-evaluation",
-    "13-security-and-responsible-use", "14-final-demos",
+    "01-what-is-ai", "02-setup", "03-planning",
+    "04-building-with-ai", "05-reviewing-code", "06-running-with-docker", "07-debugging",
+    "08-calling-a-model", "09-embeddings-and-rag", "10-tools-agents-mcp", "11-evaluation",
+    "12-security-and-responsible-use", "13-final-demos",
 ]
 ADVANCED = [
     "dbt", "local-llm-docker", "jev", "wordle-agent", "grill-me-superpowers", "beads",
@@ -108,7 +108,7 @@ def check(root):
                 problems.append(f"lessons/{w}: missing {name}")
         a = d / "assignment.md"
         if a.is_file():
-            want = 30 if w == "14-final-demos" else 10
+            want = {"13-final-demos": 30, "02-setup": 20}.get(w, 10)
             got = rubric_total(read(a))
             if got is None:
                 problems.append(f"lessons/{w}/assignment.md: no ## Rubric table")

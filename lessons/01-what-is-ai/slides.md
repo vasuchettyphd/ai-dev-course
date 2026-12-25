@@ -123,6 +123,129 @@ Before you put AI into a product, you need to know what it does reliably and whe
 
 ---
 
+<!-- _class: sky big -->
+
+## So, will AI take the jobs?
+
+AI writes fast and cheap. It also **makes things up**, as you will see today.
+
+So **someone who knows the work has to check it**. Companies still need people.
+
+- Amazon is hiring **11,000** interns and new graduates this year
+- Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
+
+<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
+
+---
+
+<!-- _class: sky big viz -->
+
+## But the bar is higher
+
+<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="4" y="20" font-size="17">WORK EXPECTED OF EACH PERSON</text><rect class="fade" style="--d:1.90" x="30" y="148" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="200" width="64" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="62" y="284" font-size="15" text-anchor="middle">New hire</text><path class="draw" style="--d:1.90" pathLength="1" d="M62 222 V162" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.15" x="122" y="110" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="122" y="162" width="64" height="100" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="154" y="284" font-size="15" text-anchor="middle">Mid-level</text><path class="draw" style="--d:2.15" pathLength="1" d="M154 184 V124" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.40" x="214" y="72" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="214" y="124" width="64" height="138" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="246" y="284" font-size="15" text-anchor="middle">Senior</text><path class="draw" style="--d:2.40" pathLength="1" d="M246 146 V86" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.65" x="306" y="34" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="306" y="86" width="64" height="176" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="338" y="284" font-size="15" text-anchor="middle">Lead</text><path class="draw" style="--d:2.65" pathLength="1" d="M338 108 V48" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><line x1="14" y1="262" x2="388" y2="262" stroke="#111" stroke-width="3"/><rect x="30" y="300" width="18" height="18" fill="var(--sky)" stroke="#111" stroke-width="2.5"/><text x="54" y="315" font-size="15">before AI</text><rect x="168" y="300" width="18" height="18" fill="var(--hl)" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/><text x="192" y="315" font-size="15">added with AI</text></svg><div class="cap">A sketch of the idea, not measured data.</div></div>
+
+The jobs stay. What each job asks for goes up.
+
+- With AI, each person is expected to **get more done**
+- That holds at **every level**, new hires included
+
+So you need to **understand AI**. That is one goal of this course.
+
+---
+
+<!-- _class: sky bigger clip -->
+<!-- _paginate: skip -->
+
+## AI won't take your job
+
+Someone who **understands AI** will.
+
+Like the people who learned computers, then Microsoft Office, before everyone else did.
+
+<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
+
+<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
+
+---
+
+<!-- _class: big -->
+
+## ChatGPT was not the first GPT
+
+<style scoped>section { font-size: 27px; } table { font-size: 25px; }</style>
+
+| Year | What came out | What it learned from |
+|---|---|---|
+| 2017 | Google's attention paper | Translated sentences |
+| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books |
+| 2019 | GPT-2 | 8 million web pages that Reddit users linked to |
+| 2020 | GPT-3, over **100 times** bigger | A filtered copy of much of the public web, plus books and Wikipedia |
+| Nov 2022 | **ChatGPT**, built on GPT-3.5 | The same kind of model, with a chat box anyone could use |
+
+Same recipe each time: predict the next word. What changed was **how much text** and **how big a model**.
+
+ChatGPT reached about **100 million** monthly users in two months.
+
+<p class="small">Sources: the GPT-1, GPT-2 and GPT-3 papers (OpenAI, 2018 to 2020). User figure: UBS estimate, reported by Reuters, Feb 2023.</p>
+
+---
+
+<!-- _class: big -->
+
+## The jump took money and writers' work
+
+<style scoped>section { font-size: 29px; }</style>
+
+- **Money:** OpenAI never published what GPT-3 cost to train
+  - Outside estimates for the final training run alone: **$4.6 million to $12 million**
+- **Writing:** the text was copied from the web, and much of it is copyrighted
+  - The writers were not asked or paid
+- Authors and news publishers sued
+  - In 2025 Anthropic agreed to pay authors **$1.5 billion** over pirated books
+  - The New York Times case against OpenAI is still in court
+
+<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuits: Bartz v. Anthropic; The New York Times v. Microsoft and OpenAI.</p>
+
+---
+
+<!-- _class: big -->
+
+## Who has led, and when
+
+<style scoped>section { font-size: 29px; }</style>
+
+- **Google** invented the Transformer in 2017, then was slow to ship
+  - Its answer to ChatGPT, Bard, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
+- **OpenAI** shipped ChatGPT in November 2022 and made the splash
+- **Anthropic** shipped **Claude Code** in February 2025
+  - A **harness**: the model can read your files, write code and run it
+  - OpenAI and Google released their own within months
+- **Today** nobody is far ahead. Each model has its own strengths
+  - The top models from four companies are nearly tied
+
+<p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
+
+---
+
+<!-- _class: big -->
+
+## Don't be dazzled by benchmark scores
+
+<style scoped>section { font-size: 29px; }</style>
+
+A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
+
+- The model may have **seen the test** in its training text
+- Companies **tune** for the tests they will be judged on
+- A review of 445 benchmarks found many do not measure what they claim to
+- New models now score near the top of many tests, so the scores barely tell them apart
+
+A high score does not mean it is good at **your** task. Try it on your task. **Lesson 11, Evaluation.**
+
+<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
+
+---
+
 <!-- _class: sky viz -->
 
 ## Today
@@ -218,7 +341,7 @@ The model picks at random, using the probabilities like weighted dice.
 
 At **1.0** the model's scores are left as they are.
 
-Older models let you turn this dial. The newest ones lock it (**lesson 9**). The randomness is still there, which is why the same question can get different answers.
+Older models let you turn this dial. The newest ones lock it (**lesson 8**). The randomness is still there, which is why the same question can get different answers.
 
 ---
 
@@ -258,7 +381,7 @@ The model chops text into pieces called **tokens**.
 
 ## Why tokens matter to you
 
-1. **You pay by the token.** When your code calls a model (lessons 9-11), you are billed for every token you send and every token that comes back.
+1. **You pay by the token.** When your code calls a model (lessons 8-10), you are billed for every token you send and every token that comes back.
    - The revenue sentence has fewer words than the small business one (7 vs. 10) but costs more than twice as much: **23 tokens vs. 10**
 2. **There is a limit.** A model can only read so many tokens at once. A long document may not fit.
 3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
@@ -305,7 +428,7 @@ Words used in similar ways end up with **similar lists**.
 
 So the model can treat "refund" and "money back" alike, with no letters in common.
 
-**Lesson 10** builds a search tool on this: finding text by meaning, not exact words.
+**Lesson 9** builds a search tool on this: finding text by meaning, not exact words.
 
 ---
 
@@ -423,85 +546,7 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 **Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
-There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
-
----
-
-<!-- _class: big -->
-
-## ChatGPT was not the first GPT
-
-<style scoped>section { font-size: 27px; } table { font-size: 25px; }</style>
-
-| Year | What came out | What it learned from |
-|---|---|---|
-| 2017 | Google's attention paper | Translated sentences |
-| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books |
-| 2019 | GPT-2 | 8 million web pages that Reddit users linked to |
-| 2020 | GPT-3, over **100 times** bigger | A filtered copy of much of the public web, plus books and Wikipedia |
-| Nov 2022 | **ChatGPT**, built on GPT-3.5 | The same kind of model, with a chat box anyone could use |
-
-Same recipe each time: predict the next word. What changed was **how much text** and **how big a model**.
-
-ChatGPT reached about **100 million** monthly users in two months.
-
-<p class="small">Sources: the GPT-1, GPT-2 and GPT-3 papers (OpenAI, 2018 to 2020). User figure: UBS estimate, reported by Reuters, Feb 2023.</p>
-
----
-
-<!-- _class: big -->
-
-## The jump took money and writers' work
-
-<style scoped>section { font-size: 29px; }</style>
-
-- **Money:** OpenAI never published what GPT-3 cost to train
-  - Outside estimates for the final training run alone: **$4.6 million to $12 million**
-- **Writing:** the text was copied from the web, and much of it is copyrighted
-  - The writers were not asked or paid
-- Authors and news publishers sued
-  - In 2025 Anthropic agreed to pay authors **$1.5 billion** over pirated books
-  - The New York Times case against OpenAI is still in court
-
-<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuits: Bartz v. Anthropic; The New York Times v. Microsoft and OpenAI.</p>
-
----
-
-<!-- _class: big -->
-
-## Who has led, and when
-
-<style scoped>section { font-size: 29px; }</style>
-
-- **Google** invented the Transformer in 2017, then was slow to ship
-  - Its answer to ChatGPT, Bard, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
-- **OpenAI** shipped ChatGPT in November 2022 and made the splash
-- **Anthropic** shipped **Claude Code** in February 2025
-  - A **harness**: the model can read your files, write code and run it
-  - OpenAI and Google released their own within months
-- **Today** nobody is far ahead. Each model has its own strengths
-  - The top models from four companies are nearly tied
-
-<p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
-
----
-
-<!-- _class: big -->
-
-## Don't be dazzled by benchmark scores
-
-<style scoped>section { font-size: 29px; }</style>
-
-A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
-
-- The model may have **seen the test** in its training text
-- Companies **tune** for the tests they will be judged on
-- A review of 445 benchmarks found many do not measure what they claim to
-- New models now score near the top of many tests, so the scores barely tell them apart
-
-A high score does not mean it is good at **your** task. Try it on your task. **Lesson 12, Evaluation.**
-
-<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
+There is **no search engine inside**. It only looks things up if given a **tool** (lesson 10).
 
 ---
 
@@ -517,71 +562,22 @@ The job is a **likely** next word, not a **true** one.
 - When it has no real answer, it still writes something that **sounds right**
 - It has no built-in "I don't know"
 
-So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
-
----
-
-<!-- _class: big -->
-
-## So, will AI take the jobs?
-
-What you saw today:
-
-- It writes a **likely** next word, fast and cheap
-- It makes things up, and has no "I don't know"
-
-So **someone who knows the work has to check it**. Companies still need people.
-
-- Amazon is hiring **11,000** interns and new graduates this year
-- Its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
-
-<p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
-
----
-
-<!-- _class: big viz -->
-
-## But the bar is higher
-
-<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="4" y="20" font-size="17">WORK EXPECTED OF EACH PERSON</text><rect class="fade" style="--d:1.90" x="30" y="148" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="200" width="64" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="62" y="284" font-size="15" text-anchor="middle">New hire</text><path class="draw" style="--d:1.90" pathLength="1" d="M62 222 V162" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.15" x="122" y="110" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="122" y="162" width="64" height="100" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="154" y="284" font-size="15" text-anchor="middle">Mid-level</text><path class="draw" style="--d:2.15" pathLength="1" d="M154 184 V124" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.40" x="214" y="72" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="214" y="124" width="64" height="138" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="246" y="284" font-size="15" text-anchor="middle">Senior</text><path class="draw" style="--d:2.40" pathLength="1" d="M246 146 V86" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.65" x="306" y="34" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="306" y="86" width="64" height="176" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="338" y="284" font-size="15" text-anchor="middle">Lead</text><path class="draw" style="--d:2.65" pathLength="1" d="M338 108 V48" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><line x1="14" y1="262" x2="388" y2="262" stroke="#111" stroke-width="3"/><rect x="30" y="300" width="18" height="18" fill="var(--sky)" stroke="#111" stroke-width="2.5"/><text x="54" y="315" font-size="15">before AI</text><rect x="168" y="300" width="18" height="18" fill="var(--hl)" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/><text x="192" y="315" font-size="15">added with AI</text></svg><div class="cap">A sketch of the idea, not measured data.</div></div>
-
-The jobs stay. What each job asks for goes up.
-
-- With AI, each person is expected to **get more done**
-- That holds at **every level**, new hires included
-
-Learning AI now gives you a leg up. That is one goal of this course.
-
----
-
-<!-- _class: sky bigger clip -->
-<!-- _paginate: skip -->
-
-## AI won't take your job
-
-Someone who **understands AI** will.
-
-Like the people who learned computers, then Microsoft Office, before everyone else did.
-
-<p class="small">Prof. Scott Galloway, NYU Stern. <a href="https://www.instagram.com/reel/C-bD_KcvTlw/">Watch on Instagram</a></p>
-
-<iframe class="clip-frame" src="https://www.instagram.com/reel/C-bD_KcvTlw/embed/" title="Scott Galloway: AI won't take your job" scrolling="no" allowfullscreen allow="autoplay; encrypted-media; fullscreen"></iframe>
+So check its work. **Lesson 11, Evaluation:** measure how often it is right on your task.
 
 ---
 
 <!-- _class: sky -->
 
-## Coming up: lessons 2-14
+## Coming up: lessons 2-13
 
 | Lesson | Topic | Lesson | Topic |
 |---|---|---|---|
-| 2 | Setting up Claude Code | 9 | Calling a model from code |
-| 3 | Git and GitHub | 10 | Embeddings and RAG |
-| 4 | Planning a project | 11 | Tools, agents and MCP |
-| 5 | Building with AI | 12 | Evaluation |
-| 6 | Reviewing code | 13 | Security and responsible use |
-| 7 | Running what you build | 14 | Final demos |
-| 8 | Debugging, midterm check-in | | |
+| 2 | Setup: Claude Code, git and GitHub | 8 | Calling a model from code |
+| 3 | Planning a project | 9 | Embeddings and RAG |
+| 4 | Building with AI | 10 | Tools, agents and MCP |
+| 5 | Reviewing code | 11 | Evaluation |
+| 6 | Running what you build | 12 | Security and responsible use |
+| 7 | Debugging, midterm check-in | 13 | Final demos |
 
 ---
 
