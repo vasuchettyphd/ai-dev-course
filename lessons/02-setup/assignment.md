@@ -8,11 +8,11 @@ Follow the [lesson 2 README](README.md) on your own laptop. The assignment has t
 
 Collect four things.
 
-**(a) Installed.** A screenshot of your whole VS Code window with `my-first-project` open: the Explorer on the left showing your files, and the Claude Code panel signed in. On Windows, the bottom left corner must show **WSL: Ubuntu**.
+**(a) Installed.** A screenshot of your whole VS Code window after you run `claude --version` in its terminal panel, showing the version number followed by `(Claude Code)`. On Windows, the bottom left corner must show **WSL: Ubuntu**.
 
-**(b) First session.** A screenshot of your first session showing a permission prompt: the moment Claude Code asks you to approve creating `hello.md` (or another action). The buttons (Yes, No and so on) should be visible.
+**(b) First session.** A screenshot of your first session showing a permission prompt: the moment Claude Code asks you to approve creating `hello.md` (or another action). The choices (Yes, No and so on) should be visible.
 
-**(c) Your CLAUDE.md.** Copy and paste the text of the `CLAUDE.md` in `my-first-project`, including your three preferences. To get the text, click `CLAUDE.md` in the Explorer in VS Code (step 5e of the README shows where), select all of it and copy.
+**(c) Your CLAUDE.md.** Copy and paste the text of the `CLAUDE.md` in `my-first-project`, including your three preferences. To get the text, click `CLAUDE.md` in the Explorer in VS Code (step 5j of the README shows where), select all of it and copy.
 
 Make the preferences **meaningful**: specific, and about how you want Claude Code to work with you (how you like explanations, what it must check with you first, how long answers should be). Filler like "Be helpful" or "Do a good job" doesn't count. The README's examples are fine; your own are better.
 
@@ -44,7 +44,7 @@ Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (We
 
 | Criterion | Points |
 |---|---|
-| Part 1: Claude Code is installed and running: the VS Code screenshot and the permission prompt screenshot | 2 |
+| Part 1: Claude Code is installed and running: the `claude --version` screenshot and the permission prompt screenshot | 2 |
 | Part 1: CLAUDE.md with three meaningful preferences (specific, about how Claude Code should work with you, not filler) | 1 |
 | Part 1: the permission paragraph shows you understood what you approved | 2 |
 | Part 2: the repo exists and the screenshot shows it is private (1 point), and `vasuchettyphd` is added as a collaborator (1 point) | 2 |

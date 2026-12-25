@@ -49,7 +49,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Part 1 was rewritten on 25 December 2026 for Claude Code inside VS Code. Its steps follow Anthropic's and Microsoft's pages and are being tested on real laptops.</p>
+<p class="small">The Claude Code steps were tested in a terminal on Ubuntu (WSL 2) with Claude Code 2.1.312, and partly on a Mac with 2.1.357. Running them inside VS Code, the VS Code setup steps and /sandbox are being tested on real laptops.</p>
 
 ---
 
@@ -67,7 +67,7 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 
 **This lesson's readings:**
 
-- Use Claude Code in VS Code (Anthropic, 10 min)
+- Terminal guide for new users (Anthropic, 10 min)
 - Living dangerously with Claude (Simon Willison, 6 min)
 - Hello World and GitHub flow (GitHub Docs, 16 min)
 
@@ -83,7 +83,7 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 - VS Code: one window for everything
 - Setting up: Mac, and Windows with Ubuntu (WSL)
 - First session, permission prompts and modes
-- CLAUDE.md and staying safe
+- CLAUDE.md, staying safe, and the sandbox
 
 **Part 2: Git and GitHub**
 
@@ -116,7 +116,7 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 - Claude Code needs a paid plan. **The free plan has no Claude Code.**
 - Your instructor invites your **UVU email** to the class's Claude team: nothing to buy
 - Usage limits depend on your plan: <https://claude.com/pricing>
-- Check what you've used: type `/usage` in the Claude Code panel
+- Check what you've used: type `/usage` in Claude Code
 
 ---
 
@@ -131,8 +131,8 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 A free editor from Microsoft. You do **everything** in it.
 
 - **Explorer** (left): your files. Click one to read it.
-- **Claude Code panel**: you ask in plain English
-- **Terminal panel** (bottom): the few commands we need
+- **Terminal panel** (bottom): where you type
+- **Claude Code** runs in that terminal: type `claude`
 
 "Your terminal" = **Terminal > New Terminal** in VS Code.
 
@@ -142,7 +142,7 @@ A free editor from Microsoft. You do **everything** in it.
 
 ## Two setup paths
 
-<div class="wide-fig"><svg viewBox="0 0 1100 284"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="6" y="74" font-size="19" text-anchor="start" >MAC</text><text class="fade" style="--d:0.3" x="6" y="214" font-size="19" text-anchor="start" >WINDOWS</text><rect class="fade" style="--d:0.6" x="112" y="36" width="150" height="212" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="187" y="134" font-size="21" text-anchor="middle" >Install</text><text class="fade" style="--d:0.6" x="187" y="162" font-size="21" text-anchor="middle" >VS Code</text><rect class="fade" style="--d:1.2" x="300" y="166" width="210" height="82" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.2" x="405" y="200" font-size="18" text-anchor="middle" >PowerShell, as admin:</text><text class="fade" style="--d:1.2" x="405" y="228" font-size="20" text-anchor="middle" font-family="monospace">wsl --install</text><rect class="fade" style="--d:1.8" x="548" y="166" width="180" height="82" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.8" x="638" y="200" font-size="18" text-anchor="middle" >Restart, then make</text><text class="fade" style="--d:1.8" x="638" y="228" font-size="18" text-anchor="middle" >an Ubuntu user</text><rect class="fade" style="--d:2.4" x="766" y="166" width="160" height="82" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.4" x="846" y="200" font-size="18" text-anchor="middle" >Connect</text><text class="fade" style="--d:2.4" x="846" y="228" font-size="18" text-anchor="middle" >VS Code to WSL</text><rect class="fade" style="--d:3.0" x="964" y="36" width="126" height="212" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.0" x="1027" y="110" font-size="20" text-anchor="middle" >Add</text><text class="fade" style="--d:3.0" x="1027" y="138" font-size="20" text-anchor="middle" >Claude</text><text class="fade" style="--d:3.0" x="1027" y="166" font-size="20" text-anchor="middle" >Code,</text><text class="fade" style="--d:3.0" x="1027" y="194" font-size="20" text-anchor="middle" >sign in</text><path class="draw" style="--d:3.1" pathLength="1" d="M266 67L958 67" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.0" pathLength="1" d="M266 207L294 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.6" pathLength="1" d="M514 207L542 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.2" pathLength="1" d="M732 207L760 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.8" pathLength="1" d="M930 207L958 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 284"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="6" y="74" font-size="19" text-anchor="start" >MAC</text><text class="fade" style="--d:0.3" x="6" y="214" font-size="19" text-anchor="start" >WINDOWS</text><rect class="fade" style="--d:0.6" x="112" y="36" width="150" height="212" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="187" y="134" font-size="21" text-anchor="middle" >Install</text><text class="fade" style="--d:0.6" x="187" y="162" font-size="21" text-anchor="middle" >VS Code</text><rect class="fade" style="--d:1.2" x="300" y="166" width="210" height="82" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.2" x="405" y="200" font-size="18" text-anchor="middle" >PowerShell, as admin:</text><text class="fade" style="--d:1.2" x="405" y="228" font-size="20" text-anchor="middle" font-family="monospace">wsl --install</text><rect class="fade" style="--d:1.8" x="548" y="166" width="180" height="82" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.8" x="638" y="200" font-size="18" text-anchor="middle" >Restart, then make</text><text class="fade" style="--d:1.8" x="638" y="228" font-size="18" text-anchor="middle" >an Ubuntu user</text><rect class="fade" style="--d:2.4" x="766" y="166" width="160" height="82" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.4" x="846" y="200" font-size="18" text-anchor="middle" >Connect</text><text class="fade" style="--d:2.4" x="846" y="228" font-size="18" text-anchor="middle" >VS Code to WSL</text><rect class="fade" style="--d:3.0" x="964" y="36" width="126" height="212" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.0" x="1027" y="110" font-size="20" text-anchor="middle" >Install</text><text class="fade" style="--d:3.0" x="1027" y="138" font-size="20" text-anchor="middle" >Claude</text><text class="fade" style="--d:3.0" x="1027" y="166" font-size="20" text-anchor="middle" >Code in</text><text class="fade" style="--d:3.0" x="1027" y="194" font-size="20" text-anchor="middle" >VS Code</text><path class="draw" style="--d:3.1" pathLength="1" d="M266 67L958 67" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.0" pathLength="1" d="M266 207L294 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.6" pathLength="1" d="M514 207L542 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.2" pathLength="1" d="M732 207L760 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.8" pathLength="1" d="M930 207L958 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/></svg></div>
 
 After that, every step is the same.
 
@@ -154,24 +154,35 @@ After that, every step is the same.
 
 ## Where you type matters
 
-<div class="wins"><div><div class="term"><span class="tt">Claude Code panel</span><div style="--d:.5"><u>Create a file called hello.md</u></div></div><p><b>Plain English.</b> Almost everything you do this term.</p></div><div><div class="term"><span class="tt">Terminal panel, in VS Code</span><div style="--d:1.3"><b>you@laptop:~</b><u>$</u> gh auth login</div></div><p><b>Commands.</b> A few, mostly setup. The line ends in <code>$</code> or <code>%</code>.</p></div><div><div class="term"><span class="tt">PowerShell</span><div style="--d:2.1"><u>PS</u> <b>C:\Users\you&gt;</b></div></div><p><b>Windows, once.</b> Line starts with <code>PS</code>. Only for <code>wsl --install</code>.</p></div></div>
+<div class="wins"><div><div class="term"><span class="tt">VS Code terminal (Mac)</span><div style="--d:.5"><b>you@Mac my-first-project</b> <u>%</u></div></div><p><b>Mac.</b> <b>Terminal &gt; New Terminal</b> in VS Code. Used for everything.</p></div><div><div class="term"><span class="tt">VS Code terminal (Windows)</span><div style="--d:1.3"><b>you@PC:~/my-first-project</b><u>$</u></div></div><p><b>Windows.</b> The same menu. Line ends in <code>$</code>; the corner says <b>WSL: Ubuntu</b>.</p></div><div><div class="term"><span class="tt">PowerShell</span><div style="--d:2.1"><u>PS</u> <b>C:\Users\you&gt;</b></div></div><p><b>Windows, once.</b> Line starts with <code>PS</code>. Only for <code>wsl --install</code>.</p></div></div>
 
-Windows: the corner of VS Code must say **WSL: Ubuntu**.
+Inside Claude Code you type **plain English**. At the terminal's own line you type **commands**.
 
 ---
 
-## Live demo: install (being tested)
+## Live demo: install
 
-1. **VS Code:** download from `code.visualstudio.com`
-   - Mac: drag it to **Applications**. Windows: run the installer.
-2. **Windows only:** `wsl --install` in PowerShell, restart, make an Ubuntu user. Then in VS Code:
-   - Extensions: install **WSL** (Microsoft)
-   - `F1`, then **WSL: Connect to WSL**
-3. **Claude Code:** open Extensions (`Cmd/Ctrl + Shift + X`)
-   - search **Claude Code**, pick **Claude Code for VS Code** by **Anthropic**
-   - click **Install** (Windows: **Install in WSL: Ubuntu**)
+VS Code first (`code.visualstudio.com`). Windows: `wsl --install`, restart, then **WSL: Connect to WSL**.
 
-Nothing else to install: the extension brings Claude Code with it.
+Then in VS Code, **Terminal > New Terminal**:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+Look for: `✔ Claude Code successfully installed!`
+
+Open a **new** terminal (bin icon, then **Terminal > New Terminal**):
+
+```bash
+claude --version
+```
+
+```text
+2.1.296 (Claude Code)
+```
+
+<p class="small">Your number will be higher. "command not found"? See the PATH fix in the README.</p>
 
 ---
 
@@ -181,7 +192,7 @@ Nothing else to install: the extension brings Claude Code with it.
 - **Check the bottom left corner every time:** it must say **WSL: Ubuntu**.
 - Not there? `F1`, then **WSL: Connect to WSL**.
 - Your terminal line ends in `$`. If it starts with `PS`, you're in plain Windows.
-- WSL says it needs version 2? In PowerShell:
+- `Exec format error`? You're on WSL 1. In PowerShell:
 
 ```powershell
 wsl -l -v
@@ -192,34 +203,33 @@ wsl --set-version Ubuntu 2
 
 ---
 
-## Live demo: first session (being tested)
+## Live demo: first session
 
-1. Make a folder called `my-first-project` and open it
-   - **Mac:** **File > Open Folder...**, then **New Folder**
-   - **Windows**, in your terminal:
+<style scoped>section { font-size: 27px; }</style>
 
-```bash
-mkdir ~/my-first-project && code -r ~/my-first-project
-```
+Make `my-first-project` and open it. **Mac:** **File > Open Folder...**, **New Folder**. **Windows:** `mkdir ~/my-first-project && code -r ~/my-first-project`
 
-2. "Do you trust the authors?" Choose **Yes**: it's your own empty folder
-3. `Cmd/Ctrl + Shift + P`, type **Claude Code: Open in Side Bar**, Enter
-4. Click **Claude.ai subscription**
-5. Sign in in the browser with your **UVU email**; pick the class's **Team** if asked
+Then **Terminal > New Terminal**, and type `claude`.
+
+1. Pick a theme (any), press Enter
+2. "Select login method": **1. Claude account with subscription**
+3. Sign in in the browser with your **UVU email**; pick the class's **Team** if asked
+4. `Login successful`, press Enter
+5. Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits)
 
 ---
 
 <!-- _class: big -->
 
-## Signing in: if it gets stuck
+## Signing in on WSL
 
 The browser didn't open?
 
-- The panel shows a **link**. Copy it into your browser.
+- Press **`c`** to copy the sign-in link, paste it into your browser
 
 The browser shows a code?
 
-- Paste it into the panel, click **Continue**
+- Paste it at **`Paste code here if prompted >`**, press Enter
 
 You only sign in once per laptop.
 
@@ -227,15 +237,15 @@ You only sign in once per laptop.
 
 <!-- _class: big -->
 
-## Read the mode name
+## Read the bottom line
 
-The bottom of the box where you type shows the **permission mode**.
+The bottom of the screen shows the **permission mode**.
 
-New conversations normally start in **Auto**: fewer questions.
+Recent versions often start in **auto**: fewer questions.
 
-For today: **click the mode name** and choose **Manual**.
+For today: press **`Shift + Tab`** until it says `manual mode on`.
 
-<div class="wide-fig"><svg viewBox="0 0 1100 150"><rect class="fade" style="--d:0.4" x="40" y="44" width="230" height="58" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="155" y="81" font-size="22" text-anchor="middle" >Manual</text><rect class="fade" style="--d:0.9" x="300" y="44" width="230" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.9" x="415" y="81" font-size="22" text-anchor="middle" >Accept edits</text><rect class="fade" style="--d:1.4" x="560" y="44" width="230" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.4" x="675" y="81" font-size="22" text-anchor="middle" >Plan</text><rect class="fade" style="--d:1.9" x="820" y="44" width="230" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.9" x="935" y="81" font-size="22" text-anchor="middle" >Auto</text><text class="fade" style="--d:0.6" x="155" y="30" font-size="18" text-anchor="middle" >today</text><text class="fade" style="--d:2.4" x="545" y="136" font-size="19" text-anchor="middle" >the list you see when you click the mode name; check it in every new conversation</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 162"><defs><marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="40" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="140" y="71" font-size="22" text-anchor="middle" font-family="monospace">auto</text><path class="draw" style="--d:0.7" pathLength="1" d="M246 63L304 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.0" x="310" y="34" width="200" height="58" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="410" y="71" font-size="22" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2999999999999998" pathLength="1" d="M516 63L574 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.6" x="580" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.6" x="680" y="71" font-size="22" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.9" pathLength="1" d="M786 63L844 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:2.1999999999999997" x="850" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.1999999999999997" x="950" y="71" font-size="22" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:2.8" pathLength="1" d="M950 96C950 138 140 138 140 100" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><text class="fade" style="--d:3.2" x="545" y="152" font-size="19" text-anchor="middle" >each press of Shift + Tab moves one step</text><text class="fade" style="--d:1.2" x="410" y="22" font-size="18" text-anchor="middle" >today</text></svg></div>
 
 ---
 
@@ -248,12 +258,10 @@ Create a file called hello.md with three tips for
 staying organised, then explain what you did
 ```
 
-The file opens in the middle so you can read it. The panel shows buttons:
-
 | Choice | Means |
 |---|---|
 | **Yes** | do this once, ask next time |
-| a longer **Yes** ("... don't ask again") | stop asking about this kind of action |
+| **Yes, and switch to accept edits ...** / **don't ask again ...** | stop asking about this kind of action |
 | **No** | don't; tell it what to do instead |
 
 ---
@@ -262,7 +270,7 @@ The file opens in the middle so you can read it. The panel shows buttons:
 
 ## When to say No
 
-<div class="fig" style="top:160px"><div class="term" style="font-size:17px"><span class="tt">Claude Code panel</span><div style="--d:.5"><i>Create file</i> hello.md</div><div style="--d:1.2"> </div><div style="--d:1.2">Allow Claude to create hello.md?</div><div style="--d:1.9"><u> Yes </u>   <b>[ No ]</b></div></div><div class="cap">A sketch of a permission prompt, not a screenshot. The real wording differs.</div></div>
+<div class="fig" style="top:160px"><div class="term" style="font-size:17px"><span class="tt">Claude Code</span><div style="--d:.5"><i>Create file</i> hello.md</div><div style="--d:1.2"> </div><div style="--d:1.2">Do you want to create hello.md?</div><div style="--d:1.9"><u>&gt; 1. Yes</u></div><div style="--d:2.3">  2. Yes, and switch to accept edits</div><div style="--d:2.7">  3. No</div></div><div class="cap">A sketch of a permission prompt. The wording changes between versions.</div></div>
 
 - You don't understand what it wants to do
 - It wants to delete or change files you didn't mention
@@ -279,16 +287,16 @@ You can always say No, then ask **"What would that do?"**
 
 <style scoped>section { font-size: 26px; } table { font-size: 21px; } .wide-fig { margin: 2px 0 8px; }</style>
 
-<div class="wide-fig"><svg viewBox="0 0 1100 90"><defs><marker id="a16" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="52" font-size="17" text-anchor="start" >ASKS MORE</text><text class="fade" style="--d:0.3" x="1090" y="52" font-size="17" text-anchor="end" >ASKS LESS</text><rect class="fade" style="--d:0.5" x="150" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="240" y="54" font-size="21" text-anchor="middle" >Plan</text><path class="draw" style="--d:0.7" pathLength="1" d="M334 46L351 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.0" x="355" y="20" width="180" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="445" y="54" font-size="21" text-anchor="middle" >Manual</text><path class="draw" style="--d:1.2" pathLength="1" d="M539 46L556 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.5" x="560" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="650" y="54" font-size="21" text-anchor="middle" >Accept edits</text><path class="draw" style="--d:1.7" pathLength="1" d="M744 46L761 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:2.0" x="765" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.0" x="855" y="54" font-size="21" text-anchor="middle" >Auto</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 90"><defs><marker id="a16" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="52" font-size="17" text-anchor="start" >ASKS MORE</text><text class="fade" style="--d:0.3" x="1090" y="52" font-size="17" text-anchor="end" >ASKS LESS</text><rect class="fade" style="--d:0.5" x="150" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="240" y="54" font-size="21" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:0.7" pathLength="1" d="M334 46L351 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.0" x="355" y="20" width="180" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="445" y="54" font-size="21" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2" pathLength="1" d="M539 46L556 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.5" x="560" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="650" y="54" font-size="21" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.7" pathLength="1" d="M744 46L761 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:2.0" x="765" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.0" x="855" y="54" font-size="21" text-anchor="middle" font-family="monospace">auto</text></svg></div>
 
-| Mode | Without asking, it... |
+| Bottom line | Without asking, it... |
 |---|---|
-| **Manual** | only reads. Asks before every change and most commands. |
-| **Accept edits** | reads and edits files, and creates, moves or deletes files in this folder. Asks for the rest. |
-| **Plan** | only reads and plans, changes nothing |
-| **Auto** | does most things, with safety checks |
+| `manual mode on` | only reads. Asks before every change and most commands. |
+| `accept edits on` | reads and edits files, and creates, moves or deletes files in this folder. Asks for the rest. |
+| `plan mode on` | only reads and plans, changes nothing |
+| `auto mode on` | does most things, with safety checks |
 
-While learning: **Manual**. You see every change first.
+While learning: **manual**. You see every change first.
 
 ---
 
@@ -296,16 +304,16 @@ While learning: **Manual**. You see every change first.
 
 ## CLAUDE.md: standing instructions
 
-<div class="fig" style="top:170px"><div class="note"><b>CLAUDE.md</b><span style="--d:.8">- Explain things in plain English</span><span style="--d:1.5">- Ask before deleting files</span><span style="--d:2.2">- Keep answers short</span></div><div class="cap">A plain text file in your project folder. Claude Code reads it at the start of <b>every</b> conversation.</div></div>
+<div class="fig" style="top:170px"><div class="note"><b>CLAUDE.md</b><span style="--d:.8">- Explain things in plain English</span><span style="--d:1.5">- Ask before deleting files</span><span style="--d:2.2">- Keep answers short</span></div><div class="cap">A plain text file in your project folder. Claude Code reads it at the start of <b>every</b> session.</div></div>
 
-Each conversation starts fresh. CLAUDE.md is a note it reads **every time**.
+Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
-1. Ask Claude Code to create it, with three preferences:
+1. Type `/init` to create one
+2. Add three preferences:
    - Explain things in plain English
    - Ask before deleting files
    - Keep answers short
-2. Start a new conversation: **Claude Code: Open in New Tab**
-3. Ask a question, see the difference
+3. `/exit`, start `claude` again, see the difference
 
 ---
 
@@ -316,7 +324,31 @@ Each conversation starts fresh. CLAUDE.md is a note it reads **every time**.
 - **Never paste** passwords, API keys or other people's private data
 - **Read every prompt** before saying yes
 - Work in a **project folder**, not your whole laptop
-- The **Stop** button, or `Esc`, stops it
+- `Esc` stops it. `/exit` leaves.
+
+---
+
+<!-- _class: big -->
+
+## `/sandbox`: a fence around commands
+
+<style scoped>section { font-size: 27px; } table { font-size: 22px; }</style>
+
+Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
+
+| Choice | Means |
+|---|---|
+| Sandbox commands, with auto-allow | runs inside the fence **without asking**. Not today. |
+| **Sandbox commands, with regular permissions** | inside the fence, and still asks. **Pick this.** |
+| No sandbox | the fence is off |
+
+- Commands can **write** only in your project folder
+- A new **website** asks first: "Network request outside of sandbox"
+- Windows first: `sudo apt-get install bubblewrap socat`
+
+Not a guarantee: keep reading prompts. Turn it **off** again before part 2.
+
+<p class="small">From Anthropic's documentation; being tested on real laptops.</p>
 
 ---
 
@@ -404,7 +436,7 @@ Git is your **undo button**:
 
 ## How you'll work in part 2
 
-You ask Claude Code in **plain English**, in its panel. For each step the README shows:
+You ask Claude Code in **plain English**. For each step the README shows:
 
 1. **The prompt** to type
 2. **What Claude Code will probably do:** the commands, the permission prompts
@@ -414,7 +446,7 @@ You ask Claude Code in **plain English**, in its panel. For each step the README
 |---|---|
 | `git status`, `git log`, `git diff` | `git add`, `git commit`, `git push`, `git restore`, `git revert` |
 
-Use **Manual** mode: click the mode name, choose **Manual**.
+Use **manual mode**: `Shift + Tab` until `manual mode on`.
 
 For git, always pick plain **Yes**. Never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
 
@@ -422,7 +454,7 @@ For git, always pick plain **Yes**. Never "Yes, and don't ask again" or "Yes, an
 
 <!-- _class: big -->
 
-## Step 8: a GitHub account (being tested)
+## Step 8: a GitHub account
 
 - Sign up at <https://github.com/signup>, verify your email
 - **Settings > Emails**:
@@ -492,7 +524,7 @@ gh version 2.102.0 (2026-09-30)
 
 ---
 
-## Step 11: sign in with `gh` (being tested)
+## Step 11: sign in with `gh`
 
 ```bash
 gh auth login
@@ -515,7 +547,7 @@ Wrong username? `gh auth logout`, sign out of github.com in your browser (or use
 
 ## Live demo: make a repo
 
-VS Code has `my-first-project` open. In the Claude Code panel, in **Manual** mode:
+VS Code has `my-first-project` open. In a new terminal, type `claude` (manual mode):
 
 ```text
 Make this folder a git repository with the branch name main.
@@ -538,7 +570,7 @@ main
 
 <!-- _class: big -->
 
-## Live demo: a private GitHub copy (being tested)
+## Live demo: a private GitHub copy
 
 ```text
 Use gh to create a new PRIVATE GitHub repository called
@@ -573,7 +605,7 @@ Probably: `git switch -c add-goals`, `git add`, `git commit`, `git push -u origi
 
 ---
 
-## Merge on GitHub, then pull (being tested)
+## Merge on GitHub, then pull
 
 1. Open the PR's address. Read **Files changed**.
 2. Back on the **Conversation** tab: **Merge pull request**, then **Confirm merge**
@@ -609,7 +641,7 @@ A prompt with `--force` or `reset --hard`? Say **No**.
 
 <!-- _class: big -->
 
-## Invite your instructor (being tested)
+## Invite your instructor
 
 Your repo is private, so invite your instructor. On github.com:
 
@@ -630,7 +662,7 @@ Your instructor accepts from the invitation email. **Don't make the repo public.
 
 One document, two parts, **10 points**.
 
-**Part 1:** screenshots of VS Code with Claude Code signed in and of a permission prompt, your CLAUDE.md with three preferences, one paragraph on the prompt you saw.
+**Part 1:** screenshots of `claude --version` and a permission prompt, your CLAUDE.md with three preferences, one paragraph on the prompt you saw.
 
 **Part 2:** your **private** repo's address with `vasuchettyphd` added, a screenshot showing **Private**, the address of a **merged** pull request, one paragraph on when you would use a branch.
 
