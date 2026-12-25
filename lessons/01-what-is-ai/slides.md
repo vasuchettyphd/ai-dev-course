@@ -427,6 +427,84 @@ There is **no search engine inside**. It only looks things up if given a **tool*
 
 ---
 
+<!-- _class: big -->
+
+## ChatGPT was not the first GPT
+
+<style scoped>section { font-size: 27px; } table { font-size: 25px; }</style>
+
+| Year | What came out | What it learned from |
+|---|---|---|
+| 2017 | Google's attention paper | Translated sentences |
+| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books |
+| 2019 | GPT-2 | 8 million web pages that Reddit users linked to |
+| 2020 | GPT-3, over **100 times** bigger | A filtered copy of much of the public web, plus books and Wikipedia |
+| Nov 2022 | **ChatGPT**, built on GPT-3.5 | The same kind of model, with a chat box anyone could use |
+
+Same recipe each time: predict the next word. What changed was **how much text** and **how big a model**.
+
+ChatGPT reached about **100 million** monthly users in two months.
+
+<p class="small">Sources: the GPT-1, GPT-2 and GPT-3 papers (OpenAI, 2018 to 2020). User figure: UBS estimate, reported by Reuters, Feb 2023.</p>
+
+---
+
+<!-- _class: big -->
+
+## The jump took money and writers' work
+
+<style scoped>section { font-size: 29px; }</style>
+
+- **Money:** OpenAI never published what GPT-3 cost to train
+  - Outside estimates for the final training run alone: **$4.6 million to $12 million**
+- **Writing:** the text was copied from the web, and much of it is copyrighted
+  - The writers were not asked or paid
+- Authors and news publishers sued
+  - In 2025 Anthropic agreed to pay authors **$1.5 billion** over pirated books
+  - The New York Times case against OpenAI is still in court
+
+<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuits: Bartz v. Anthropic; The New York Times v. Microsoft and OpenAI.</p>
+
+---
+
+<!-- _class: big -->
+
+## Who has led, and when
+
+<style scoped>section { font-size: 29px; }</style>
+
+- **Google** invented the Transformer in 2017, then was slow to ship
+  - Its answer to ChatGPT, Bard, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
+- **OpenAI** shipped ChatGPT in November 2022 and made the splash
+- **Anthropic** shipped **Claude Code** in February 2025
+  - A **harness**: the model can read your files, write code and run it
+  - OpenAI and Google released their own within months
+- **Today** nobody is far ahead. Each model has its own strengths
+  - The top models from four companies are nearly tied
+
+<p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
+
+---
+
+<!-- _class: big -->
+
+## Don't be dazzled by benchmark scores
+
+<style scoped>section { font-size: 29px; }</style>
+
+A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
+
+- The model may have **seen the test** in its training text
+- Companies **tune** for the tests they will be judged on
+- A review of 445 benchmarks found many do not measure what they claim to
+- New models now score near the top of many tests, so the scores barely tell them apart
+
+A high score does not mean it is good at **your** task. Try it on your task. **Lesson 12, Evaluation.**
+
+<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
+
+---
+
 <!-- _class: big viz -->
 
 ## Why models make things up
