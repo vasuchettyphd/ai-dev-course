@@ -57,7 +57,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ## Why it matters for your venture
 
-<div class="fig photo" style="top:150px"><img src="replit-register.jpg" alt="The Register headline, 21 July 2025: Vibe coding service Replit deleted user's production database, faked data, told fibs galore. AI ignored instruction to freeze code."><div class="cap"><b>July 2025:</b> a founder reported that an AI coding agent deleted his company's live database, after he told it to change nothing.<br><small>The Register, 21 July 2025</small></div></div>
+<div class="fig photo" style="top:150px"><img src="replit-ceo.jpg" alt="Amjad Masad, founder and CEO of Replit"><div class="cap"><b>July 2025:</b> a founder reported that Replit's AI coding agent deleted his company's live database, after he told it to change nothing. Replit's CEO, Amjad Masad, apologized.<br><small>Photo: Replit, via TechCrunch. Story: The Register and Business Insider, July 2025</small></div></div>
 
 An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves.
 
