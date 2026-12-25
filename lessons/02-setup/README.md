@@ -1,19 +1,19 @@
 # Lesson 2: Setting up Claude Code, git and GitHub
 
-**Goal:** install Claude Code on your own laptop, run your first session, approve (or refuse) its requests with confidence, and give it a CLAUDE.md file with your own preferences. Then save versions of your work with git, keep a private copy of it on GitHub, make a change through a pull request, and undo a change safely, all by asking Claude Code in plain English.
+**Goal:** set up VS Code with Claude Code on your own laptop, run your first session, approve (or refuse) its requests with confidence, and give it a CLAUDE.md file with your own preferences. Then save versions of your work with git, keep a private copy of it on GitHub, make a change through a pull request, and undo a change safely, all by asking Claude Code in plain English.
 
 **Why it matters for your venture:** An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves. Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
 
 **Read before class** (about 32 minutes in all):
 
-- [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide), Anthropic, about 10 minutes (skip the troubleshooting section).
+- [Use Claude Code in VS Code](https://code.claude.com/docs/en/vs-code), Anthropic, about 10 minutes (read the install, sign-in and first prompt parts; skim the rest).
 - [Living dangerously with Claude](https://simonwillison.net/2025/Oct/22/living-dangerously-with-claude/), Simon Willison, about 6 minutes (a few technical terms; read for the main idea).
 - [Hello World](https://docs.github.com/en/get-started/using-github/hello-world), GitHub Docs, about 10 minutes.
 - [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), GitHub Docs, about 6 minutes.
 
-**Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and a GitHub account is free.
+**Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and VS Code and a GitHub account are free.
 
-**Tested with:** Part 1 (Claude Code): Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Claude Code 2.1.357 already installed, we confirmed where it lives (`~/.local/bin/claude`), the `claude --version` output and where Terminal is; the Mac install itself and the sign-in screens are still being tested. On the same Mac and day we captured Claude Code 2.1.357's first screens in an empty folder: the trust question, `auto mode on` changing to `manual mode on` with one `Shift + Tab`, and the question before creating a file, with its three choices (step 4i). That Mac was already signed in, and not on a class Team seat. Step 7 (VS Code) is new and is being tested. Part 2 (git and GitHub): git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and the Mac install steps, follow GitHub's, Homebrew's and Apple's docs and are being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 9 and 12; installing Homebrew and `gh` is still being tested on a Mac. The same day, on the same Mac, we ran the GitHub steps for real with `gh`: creating the private repo from the folder, pushing a branch, `gh pr create`, the merge, the pull and the revert in step 15. Still being tested on a Mac: signing in with `gh auth login`, step 16, doing these steps through Claude Code's prompts, and GitHub's pages in a browser (we merged with `gh`, not the Merge button).
+**Tested with:** Part 1 was rewritten on 25 December 2026 so that you use Claude Code inside VS Code instead of in a separate terminal window. Its steps follow Anthropic's pages for the Claude Code extension and Microsoft's pages for VS Code and WSL, read that day, and **have not yet been run on real laptops**: every step in part 1 is being tested. The Windows steps that turn on WSL (3a to 3d) are unchanged and are also still being tested. Part 2 (git and GitHub): git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer and the GitHub steps for real with `gh`: creating the private repo from the folder, pushing a branch, `gh pr create`, the merge, the pull and the revert in step 15. All of those were typed in a separate terminal window, not in VS Code's terminal panel or through the Claude Code panel. Still being tested: installing Homebrew and `gh` on a Mac, signing in with `gh auth login`, step 16, doing the part 2 steps through the Claude Code panel's prompts, and GitHub's pages in a browser (we merged with `gh`, not the Merge button).
 
 ## Before you start
 
@@ -22,10 +22,10 @@ You need:
 - A laptop with **macOS 15 (Sequoia) or later**, or **Windows 10 version 2004 (build 19041) or later**, or **Windows 11**. To check: on a Mac, Apple menu > About This Mac; on Windows, press `Win + R`, type `winver` and press Enter.
 - At least **4 GB of memory (RAM)** and an internet connection.
 - About 3 hours in all (your first install may take longer), with a time when you can restart your laptop (Windows).
-- On a Mac: **macOS 15 (Sequoia) or later** (Apple menu > About This Mac), and an **administrator** account on the Mac. If your Mac is older, or it's a work or school Mac where you aren't an administrator, tell your instructor now: the course's Mac steps need both.
+- On a Mac: an **administrator** account on the Mac. If your Mac is older than macOS 15, or it's a work or school Mac where you aren't an administrator, tell your instructor now: the course's Mac steps need both.
 - An email address you can open now, to create a GitHub account.
 
-Nothing from lesson 1 is needed. This is your first time in a terminal, and that's fine: every command is below, exactly as you type it, with what you should see.
+Nothing from lesson 1 is needed.
 
 ### What Claude Code is
 
@@ -35,24 +35,29 @@ That's the difference from the claude.ai chat website. The chat can only talk to
 
 Claude Code needs a paid Claude plan. **The free claude.ai plan does not include Claude Code.**
 
-### The terminal in 2 minutes
+### One window for everything: VS Code
 
-A **terminal** is a window where you type commands instead of clicking. You type a line, press **Enter**, and the computer answers with text.
+**VS Code** (Visual Studio Code) is a free editor from Microsoft. In this course you do everything in it. You don't need to write code in it. Three parts of its window matter:
 
-- **Open it on a Mac:** press `Cmd + Space` to open Spotlight, type `Terminal`, press Enter.
-- **Open it on Windows:** you'll use the **Ubuntu** window, which you install in step 3.
-- **Paste a command:** `Cmd + V` on a Mac. In the Ubuntu window, `Ctrl + Shift + V` or a right-click.
-- **You can't click around** in the terminal. Use the arrow keys.
+| Part | Where it is | What you do there |
+|---|---|---|
+| **Explorer** | the list of files down the left side | click a file to open and read it |
+| **Claude Code panel** | a chat panel, added in step 4 | ask Claude Code for things in plain English, and answer its questions |
+| **Terminal panel** | along the bottom, opened from the menu **Terminal > New Terminal** | type the few commands this course needs, such as signing in to GitHub |
 
-Three things you'll type in this lesson:
+Claude Code also comes as a program you run in a separate terminal window. This course doesn't use that. If a web page or a video tells you to type `claude` in a terminal, that's the other version: the same Claude Code, with a different way in.
 
-| You type | It means |
+**"Your terminal"** in this course always means **the Terminal panel inside VS Code**. You type a line, press **Enter**, and the computer answers with text. Three things you'll see in it:
+
+| You see or type | It means |
 |---|---|
 | `~` | Your **home folder**, the folder that belongs to you. |
 | `cd ~` | "Change directory": go into a folder, here your home folder. |
 | `mkdir my-first-project` | "Make directory": create a new, empty folder called `my-first-project`. |
 
-**Where to type matters.** Each command below says where it goes: **in Terminal** (Mac), **in PowerShell** (Windows, only for setting up WSL) or **in the Ubuntu window** (Windows, everything else).
+To paste into the terminal panel: `Cmd + V` on a Mac, `Ctrl + V` on Windows. **Typing a password in a terminal shows nothing at all**, not even dots. That's normal.
+
+**Windows students:** you'll also use **PowerShell** once, in step 3, to turn on Ubuntu. After that, everything is in VS Code.
 
 ## Part 1: Claude Code
 
@@ -68,64 +73,30 @@ Your instructor pays for a Claude **Team** plan for the class and invites your *
 
 **c. Check it.** At <https://claude.ai>, your account menu should show your instructor's team.
 
-What it covers: Claude Code, at no cost to you. Lessons 9 to 14 also use an API key that your instructor's account pays for (lesson 9 sets it up). Your seat has usage limits: a limit for each session of a few hours and a weekly one, and step 6 shows you how to check how much you've used. If you often run out, the way to get more is your own Claude plan, at your own cost.
+What it covers: Claude Code, at no cost to you. Lessons 9 to 14 also use an API key that your instructor's account pays for (lesson 9 sets it up). Your seat has usage limits: a limit for each session of a few hours and a weekly one, and step 7 shows you how to check how much you've used. If you often run out, the way to get more is your own Claude plan, at your own cost.
 
 **Using your own Claude Pro or Max plan instead?** Tell your instructor, so they don't hold a seat for you. Everything in the course works the same way; in step 4, sign in with your own account.
 
 Remember which email you used. You'll sign in with it in step 4.
 
-### 2. Install on a Mac
+### 2. Install VS Code
 
-> **Being tested:** These steps are being tested on a real Mac laptop. If something looks different, tell your instructor.
+> **Being tested:** this step has not yet been run on real laptops. If something looks different, tell your instructor.
 
-Windows students: skip to step 3.
+Go to <https://code.visualstudio.com> and click the download button.
 
-**a. Open Terminal.** Press `Cmd + Space`, type `Terminal`, press Enter. A window with a blinking cursor appears.
+- **Mac:** open the file that downloads, then drag **Visual Studio Code** into your **Applications** folder. Open it from there. If macOS asks whether you're sure you want to open an app downloaded from the internet, click **Open**.
+- **Windows:** run the installer **in Windows**. Keep **Add to PATH** ticked when it asks, then finish and open VS Code.
 
-**b. Install.** In Terminal, paste this line and press Enter:
+VS Code needs to be version 1.94 or later for Claude Code. A fresh download always is.
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
+Mac students: skip to step 4.
 
-Leave the window open and wait; it can take a minute or two. When it finishes, look for this line:
+### 3. Windows only: turn on Ubuntu and connect VS Code to it
 
-```text
-✔ Claude Code successfully installed!
-```
+> **Being tested:** this step is being tested on a real Windows laptop. If something looks different, tell your instructor.
 
-Above or below it you may also see a "Setup notes" warning that `~/.local/bin` is not in your PATH. If you do, that's fine for now; step c deals with it. (In our Linux test the installer printed its messages twice. If yours does too, that's harmless.)
-
-If a window pops up asking to install Apple's "command line developer tools", click Install, wait for it to finish, then run the install line again.
-
-**c. Check it worked.** Close Terminal completely (`Cmd + Q`), open it again, then in Terminal type:
-
-```bash
-claude --version
-```
-
-You should see a version number followed by `(Claude Code)`. In our test it was:
-
-```text
-2.1.296 (Claude Code)
-```
-
-Your number will probably be higher, because Claude Code updates itself. Any number is fine.
-
-If instead you see something like `zsh: command not found: claude`, run these two lines in Terminal, then try `claude --version` again:
-
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
-source ~/.zshrc
-```
-
-Mac students: go to step 4.
-
-### 3. Install on Windows (with WSL)
-
-> **Being tested:** Steps a-d (turning on WSL) are being tested on a real Windows laptop. Steps e-g were tested in Ubuntu on WSL 2. If something looks different, tell your instructor.
-
-On Windows you'll run Claude Code inside **WSL**, the Windows Subsystem for Linux. It's a small Linux computer built into Windows, and it opens as a window called **Ubuntu**. Once it's set up, your steps are the same as a Mac student's.
+On Windows, your project files and tools live inside **WSL**, the Windows Subsystem for Linux. It's a small Linux computer built into Windows, called **Ubuntu**. With it, every command in this course is the same for you as for a Mac student. You set it up once, here, and then VS Code talks to it for you.
 
 **a. Open PowerShell as administrator.** Click Start, type `PowerShell`, right-click **Windows PowerShell** and choose **Run as administrator**. Click Yes if Windows asks for permission. The line where you type starts with `PS C:\`; that `PS` tells you you're in PowerShell.
 
@@ -156,123 +127,91 @@ If PowerShell itself asks for a new UNIX username right after `wsl --install`, c
 
 Write the password down somewhere safe. Ubuntu asks for it when you install things. This password is only for Ubuntu on your laptop; it's not your Claude or Windows password.
 
-From now on, open Ubuntu from the Start menu (type `Ubuntu`) whenever this course says "the Ubuntu window". Its lines end with a `$` and don't start with `PS`.
+When you see a line ending in `$`, Ubuntu is ready. Close that window. You won't need it again: from here on you reach Ubuntu through VS Code.
 
-**e. Install Claude Code.** In the **Ubuntu window** (not PowerShell), paste this line (`Ctrl + Shift + V` or right-click) and press Enter:
+**e. Add the WSL extension to VS Code.** Open VS Code. Press `Ctrl + Shift + X` to open the Extensions list, type `WSL` in the search box, pick the one from **Microsoft** and click **Install**.
+
+**f. Connect VS Code to Ubuntu.** Press `F1`, type `WSL: Connect to WSL` and press Enter. The window reloads. Look at the **bottom left corner** of the window: it should now show **WSL: Ubuntu**. (The first time, VS Code spends a minute installing a small helper inside Ubuntu.)
+
+**Check that corner every time you open VS Code for this course.** If it doesn't say WSL, you're working in plain Windows, where your project and your tools are not. Press `F1` and choose `WSL: Connect to WSL` again.
+
+**g. Open your terminal.** In the menu, choose **Terminal > New Terminal**. A panel opens along the bottom with a line that ends in `$` and doesn't start with `PS`. That's Ubuntu. Type:
 
 ```bash
-curl -fsSL https://claude.ai/install.sh | bash
+uname
 ```
 
-Wait. When it finishes, look for:
+It should answer `Linux`.
+
+### 4. Add Claude Code to VS Code, and sign in
+
+> **Being tested:** these steps follow Anthropic's page for the extension, <https://code.claude.com/docs/en/vs-code>, and have not yet been run on real laptops. If something looks different, tell your instructor.
+
+From here on, Mac and Windows are the same. **Windows:** do all of it in the VS Code window whose bottom left corner says **WSL: Ubuntu**.
+
+**a. Install the extension.** Press `Cmd + Shift + X` (Mac) or `Ctrl + Shift + X` (Windows) to open the Extensions list. Type `Claude Code` in the search box. Pick **Claude Code for VS Code**, published by **Anthropic** (check the publisher: other extensions use similar names). Click **Install**. On Windows the button may say **Install in WSL: Ubuntu**; that's the right one.
+
+The extension brings Claude Code with it. There is nothing else to install.
+
+**b. Make a practice folder and open it.** Always give Claude Code a folder made for the job, so it works there and not across your whole laptop.
+
+- **Mac:** in the menu choose **File > Open Folder...**. Go to your home folder (press `Cmd + Shift + H`), click **New Folder**, name it `my-first-project`, click **Create**, then **Open**.
+- **Windows:** in your terminal panel (step 3g), type:
+
+  ```bash
+  mkdir ~/my-first-project && code -r ~/my-first-project
+  ```
+
+  This makes the folder inside Ubuntu and opens it in this window (`-r` means "reuse this window"). The corner should still say **WSL: Ubuntu**.
+
+If VS Code asks whether you trust the authors of the files in this folder, choose the **Yes** answer: it's your own new, empty folder. Claude Code stays switched off in a folder you haven't trusted. (For a folder someone else gave you, think first.)
+
+The top of the Explorer, on the left, now says `MY-FIRST-PROJECT`.
+
+**c. Open the Claude Code panel.** Press `Cmd + Shift + P` (Mac) or `Ctrl + Shift + P` (Windows). A search box opens at the top: this is the **Command Palette**, where every VS Code command can be found by name. Type `Claude Code: Open in Side Bar` and press Enter.
+
+Later you can also click the **Claude icon** (an orange starburst) at the top right of any open file, or the **Claude Code** entry in the bar along the bottom of the window.
+
+**d. Sign in.** The panel shows a sign-in screen. Click **Claude.ai subscription**. A browser tab opens. Sign in with the account your instructor invited: your **UVU email address**. If the page asks which account or plan to use, choose the class's **Team** one, not a personal one, then approve. (The exact screens are being tested.)
+
+- **The browser didn't open?** The panel shows a link. Copy it into your browser's address bar and sign in there.
+- **The browser shows a code?** Copy it, paste it into the box in the panel and click **Continue**.
+
+When it works, the sign-in screen is replaced by a box where you type. You only need to sign in once on this laptop.
+
+### 5. Your first session
+
+> **Being tested:** these steps follow Anthropic's pages and have not yet been run on real laptops. The words on the buttons may differ a little.
+
+**a. Find the permission mode.** Look at the bottom of the box where you type. It shows the **permission mode** by name, for example **Auto**. Read what yours says; don't assume. New conversations normally start in **Auto**, which asks you fewer questions.
+
+**b. Switch to Manual.** For this exercise you want Claude Code to ask before every change. Click the mode name and choose **Manual**. The modes in the list:
 
 ```text
-✔ Claude Code successfully installed!
+Manual    Accept edits    Plan    Auto
 ```
 
-You may also see a "Setup notes" warning that `~/.local/bin` is not in your PATH; step f deals with it. In our Linux test the messages printed twice, which is harmless.
+(If Auto isn't in your list, your plan doesn't have it; nothing else changes.)
 
-If you see something like `curl: command not found` instead, run this in the Ubuntu window, then run the install line again:
+The mode belongs to the conversation. A new conversation starts in the default again (normally Auto), so **check the mode name every time you start one**.
 
-```bash
-sudo apt update && sudo apt install -y curl
-```
-
-`sudo` means "do this as the administrator", so it asks for the Ubuntu password you created in step d. Again, typing shows nothing. Type it and press Enter.
-
-**f. Check it worked.** Close the Ubuntu window, open a new one from the Start menu, then in the Ubuntu window type:
-
-```bash
-claude --version
-```
-
-You should see a version number followed by `(Claude Code)`. In our test:
-
-```text
-2.1.296 (Claude Code)
-```
-
-Your number will probably be higher; any number is fine.
-
-If you see something like `bash: claude: command not found`, run this in the Ubuntu window, then try `claude --version` again:
-
-```bash
-echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
-```
-
-If you see `cannot execute binary file: Exec format error` when you install or run `claude`, your Ubuntu is running on the older WSL 1. See the troubleshooting table at the bottom.
-
-**g. See your Ubuntu files in File Explorer.** In the Ubuntu window, type:
-
-```bash
-explorer.exe .
-```
-
-The dot means "the folder I'm in now". A normal File Explorer window opens on that folder, so you can see and open the files Claude Code creates. You'll use this in step 4.
-
-### 4. Your first session
-
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312, except finishing sign-in (4d), which is being tested. On a Mac, the trust question (4e), the mode line and the file question (4i) were checked with 2.1.357, and the rest is still being checked; if something looks different, tell your instructor.
-
-From here on, Mac and Windows are the same. "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows.
-
-**a. Make a practice folder and start Claude Code.** In your terminal, type these two lines:
-
-```bash
-cd ~
-mkdir my-first-project && cd my-first-project && claude
-```
-
-This goes to your home folder, makes a new folder called `my-first-project`, goes into it and starts Claude Code. Always start Claude Code inside a folder made for the job, so it works there and not across your whole laptop.
-
-**b. Pick a theme.** The first screen says "Welcome to Claude Code" and "Choose the text style that looks best with your terminal". Any choice is fine. Use the arrow keys if you like, then press Enter. (You can change it later with `/theme`.)
-
-**c. Choose how to sign in.** The next screen says "Select login method:". Choose:
-
-```text
-1. Claude account with subscription · Pro, Max, Team, or Enterprise
-```
-
-It's already highlighted, so press Enter.
-
-**d. Sign in in the browser.** The terminal shows "Opening browser to sign in…" and a browser tab should open. Sign in with the account your instructor invited: your **UVU email address**. If the page asks which account or plan to use, choose the class's **Team** one, not a personal one, then click **Authorize**. (The exact screens are being tested.)
-
-- **The browser didn't open?** (Common on Windows/WSL.) The terminal shows "Browser didn't open? Use the url below to sign in (c to copy)". Press `c` to copy the link, paste it into your browser's address bar and sign in there. If pressing `c` doesn't copy, select the link with the mouse and copy it.
-- **The browser shows a code instead of finishing?** After signing in from a copied link, the browser normally shows a code to paste back. Copy the code, go back to your terminal, paste it at `Paste code here if prompted >` and press Enter.
-
-When it works, the terminal shows `Login successful`. Press Enter. You only need to sign in once on this laptop.
-
-**e. Trust the folder.** Claude Code asks "Trust this folder?" and warns that files in it can run code without asking (older versions ask "Quick safety check: Is this a project you created or one you trust?"). Press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). It's your own new, empty practice folder, so that's safe. (For a folder someone else gave you, think first.)
-
-**f. Look at the bottom of the screen.** You now see the Claude Code prompt, where you type. At the bottom, a short line shows the **permission mode**, for example `auto mode on`. Read what yours says; don't assume. Recent versions often start in **auto** mode, which asks you fewer questions.
-
-**g. Switch to manual mode.** For this exercise you want Claude Code to ask before every change. Press `Shift + Tab` and watch the bottom line change. Keep pressing until it says `manual mode on`. The order is:
-
-```text
-auto mode on  ->  manual mode on  ->  accept edits on  ->  plan mode on  ->  back to auto
-```
-
-(If your session started in manual mode, you're already there. If auto mode isn't available to you, the cycle simply skips it.)
-
-`Shift + Tab` changes the mode for this session only. Every new session starts in its default again (often auto), so check the bottom line each time you start `claude`.
-
-**h. Ask for something.** Type this and press Enter:
+**c. Ask for something.** Type this in the box and press Enter:
 
 ```text
 Create a file called hello.md with three tips for staying organised, then explain what you did
 ```
 
-**i. Meet a permission prompt.** Before creating the file, Claude Code stops and asks you to approve. You'll see the file it wants to create, then a question such as `Do you want to create hello.md?` with choices like these:
+**d. Meet a permission prompt.** Before creating the file, Claude Code stops and asks you to approve. The file it wants to create opens in the middle of the window so you can read it, and the panel shows buttons. Expect choices like these:
 
 | Choice | What it means |
 |---|---|
 | **Yes** | Do this one thing. It will ask again next time. |
-| **Yes, and switch to accept edits ...** (for a file) or **Yes, and don't ask again for ...** (for a command) | Do this, and stop asking about this kind of action. For a file, it switches the whole session to accept edits mode (the bottom line changes to `accept edits on`) until you press `Shift + Tab` or end the session. For some commands the choice is saved for this folder. |
+| A longer **Yes**, such as "Yes, and don't ask again" or "Yes, allow all edits" | Do this, and stop asking about this kind of action. |
 | **No** | Don't do it. Claude Code stops and you can tell it what to do differently. |
 
-Other wording, such as "Yes, and switch to auto mode", may appear for some actions. In this lesson, always pick plain **Yes** or **No**. The exact wording changes with the action (running a command vs editing a file); the meanings are the same.
+In this lesson, always pick plain **Yes** or **No**. The exact wording changes with the action (running a command or editing a file); the meanings are the same.
 
-Use the arrow keys to pick **Yes** and press Enter. Note what the prompt showed you; the assignment asks about it. Claude Code creates `hello.md` and explains what it did. Then ask:
+Don't type in the file that opened, and don't save it. Click **Yes** in the panel. Note what the prompt showed you; the assignment asks about it. Claude Code creates `hello.md` and explains what it did. Then ask:
 
 ```text
 Explain what hello.md says, in two sentences.
@@ -280,125 +219,76 @@ Explain what hello.md says, in two sentences.
 
 **When to say No:** say No whenever you don't understand what it wants to do, when it wants to delete or change files you didn't ask about, when it wants to work outside your project folder, or when anything involves passwords, keys or money. You can always say No and ask "What would that do?" first.
 
-**j. See the file.** Open a second terminal window (on a Mac, `Cmd + N` in Terminal; on Windows, open Ubuntu again from the Start menu) and type `cd ~/my-first-project`. Then type `open .` on a Mac (a Finder window opens) or `explorer.exe .` on Windows (a File Explorer window opens). Double-click `hello.md` to read it. If it asks which app to use, pick TextEdit (Mac) or Notepad (Windows).
+**e. See the file.** `hello.md` is now in the Explorer, the list on the left. Click it to read it.
 
 #### The permission modes
 
-| Bottom line shows | Mode | What Claude Code does without asking |
-|---|---|---|
-| `manual mode on` | Manual | Only reads files. Asks before every change and before most commands. |
-| `accept edits on` | Accept edits | Reads and edits files, and runs file commands such as creating, moving or deleting files in this folder without asking. Asks for the rest. |
-| `plan mode on` | Plan | Only reads and plans. It won't change anything until you approve its plan. If you approve a plan, check the bottom line again; it may switch mode. |
-| `auto mode on` | Auto | Most things, with automatic safety checks in the background. Asks least often. |
+| Mode | What Claude Code does without asking |
+|---|---|
+| **Manual** | Only reads files. Asks before every change and before most commands. |
+| **Accept edits** | Reads and edits files, and runs file commands such as creating, moving or deleting files in this folder without asking. Asks for the rest. |
+| **Plan** | Only reads and plans. It won't change anything until you approve its plan. If you approve a plan, check the mode name again; it may switch mode. |
+| **Auto** | Most things, with automatic safety checks in the background. Asks least often. |
 
-Press `Shift + Tab` at any time to switch. While you're learning, **manual** is the safest choice: you see every change before it happens.
+Click the mode name at any time to switch. While you're learning, **Manual** is the safest choice: you see every change before it happens.
 
-### 5. CLAUDE.md: your standing instructions
+### 6. CLAUDE.md: your standing instructions
 
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312. The Mac check is still being done; if something looks different, tell your instructor.
+> **Being tested:** these steps have not yet been run in the VS Code panel on real laptops.
 
-Every Claude Code session starts fresh: it doesn't remember your last conversation. **CLAUDE.md** is a plain text file where you write instructions that it reads at the start of every session in that folder. Think of it as a note you leave for a new assistant each morning.
+Every Claude Code conversation starts fresh: it doesn't remember your last one. **CLAUDE.md** is a plain text file where you write instructions that it reads at the start of every conversation in that folder. Think of it as a note you leave for a new assistant each morning.
 
 Where it lives:
 
-- `CLAUDE.md` in your project folder (here, `~/my-first-project/CLAUDE.md`): instructions for this project.
-- `~/.claude/CLAUDE.md`: personal preferences for all your projects. You don't need this one yet.
+- `CLAUDE.md` in your project folder (here, `my-first-project`): instructions for this project.
+- `CLAUDE.md` in a folder called `.claude` in your home folder: personal preferences for all your projects. You don't need this one yet.
 
-**a. Create it with `/init`.** In your Claude Code session, type:
-
-```text
-/init
-```
-
-Claude Code looks at what's in the folder and creates a starting `CLAUDE.md`. It may ask you a few questions, ask permission to create the file (read the prompt and say Yes), or write a longer file than you expect. That's fine: keep the file, and make sure your three preferences end up in it (step b).
-
-If `/init` doesn't do anything useful, skip it and type this instead:
+**a. Create it, with three preferences.** In the Claude Code panel, type this (change the three preferences to your own if you like) and press Enter:
 
 ```text
-Create a CLAUDE.md with these three rules: Explain things in plain English. Ask before deleting files. Keep answers short.
+Create a CLAUDE.md in this folder with a section called "My preferences" and these three rules: Explain things in plain English. Ask before deleting files. Keep answers short.
 ```
 
-If you used this, your three preferences are already in: skip step b.
+Read the prompt and click **Yes**. `CLAUDE.md` appears in the Explorer; click it to read it.
 
-**b. Add three personal preferences.** Type this (change the three preferences to your own if you like) and press Enter:
+Good preferences are specific and about how you want to work. Other ideas: "Use US spelling", "Give me one step at a time", "Tell me what a command does before you run it".
 
-```text
-Add a section called "My preferences" to CLAUDE.md with these three rules: Explain things in plain English. Ask before deleting files. Keep answers short.
-```
+(You can also open this file from the panel: type `/` in the box and choose **Instructions**.)
 
-Approve the edit when asked. Good preferences are specific and about how you want to work. Other ideas: "Use US spelling", "Give me one step at a time", "Tell me what a command does before you run it".
+**b. Start a new conversation.** Open the Command Palette (`Cmd + Shift + P` or `Ctrl + Shift + P`), type `Claude Code: Open in New Tab` and press Enter. A fresh conversation opens. Check its mode name.
 
-**c. Leave and start again.** Type `/exit` to leave Claude Code. Then, in your terminal, start a new session in the same folder:
-
-```bash
-claude
-```
-
-**d. See the effect.** Ask:
+**c. See the effect.** In the new conversation, ask:
 
 ```text
 Explain what a CSV file is
 ```
 
-The answer should follow your preferences: plain English and short. If it doesn't seem to, ask "What preferences do you have for working with me?"; it should list your three. Leave with `/exit`.
+The answer should follow your preferences: plain English and short. If it doesn't seem to, ask "What preferences do you have for working with me?"; it should list your three.
 
-### 6. Cost and safety
+### 7. Cost and safety
 
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312. The Mac check is still being done; if something looks different, tell your instructor.
+> **Being tested:** these steps have not yet been run in the VS Code panel on real laptops.
 
-**Cost.** Your class seat covers Claude Code. To see how much of your plan you've used: in your terminal, in `~/my-first-project`, type `claude` to start a session, then type:
+**Cost.** Your class seat covers Claude Code. To see how much of your plan you've used, type this in the Claude Code panel:
 
 ```text
 /usage
 ```
 
-It shows your plan's usage bars. The breakdown below them only counts use on this laptop. Limits depend on your plan; see <https://claude.com/pricing>. If you reach one, Claude Code shows a message such as "You've hit your session limit" (there is also a weekly limit). Starting a fresh conversation with `/clear` between unrelated tasks helps your usage go further.
-
-The top of the `/usage` screen may also show a "Total cost" in dollars for this session. That is what the same use would cost on the API; your class seat does not charge it.
+It shows bars for your plan's limits. Limits depend on your plan; see <https://claude.com/pricing>. If you reach one, Claude Code tells you (there is a limit for each session of a few hours, and a weekly one). Starting a new conversation between unrelated tasks (step 6b) helps your usage go further.
 
 **Safety.** Claude Code can change real files on your laptop, so:
 
 - **Never paste passwords, API keys or other people's private data** into Claude Code, or into any AI tool. If a task seems to need one, stop and ask your instructor.
 - **Read every permission prompt before saying yes.** If you're not sure, choose No and ask what it would do.
 - **Work in a project folder**, not your whole home folder or Desktop.
-- **To leave**, type `/exit` (or press `Ctrl + D` twice). To stop Claude Code in the middle of something, press `Esc`.
-
-### 7. Install VS Code, to see your files
-
-> **Being tested:** This step is new and has not yet been tested on real laptops. If something looks different, tell your instructor.
-
-**VS Code** (Visual Studio Code) is a free editor from Microsoft. Claude Code does the writing. VS Code is where you **look**: it lists the files in your project down the left side and opens any of them with a click. You don't need to write code in it.
-
-**a. Download and install it.** Go to <https://code.visualstudio.com> and click the download button.
-
-- **Mac:** open the file that downloads, then drag **Visual Studio Code** into your **Applications** folder. Open it from there.
-- **Windows:** run the installer **in Windows, not in the Ubuntu window**. Keep **Add to PATH** ticked when it asks, then finish and open VS Code.
-
-**b. Windows only: add the WSL extension.** In VS Code press `Ctrl + Shift + X`, type `WSL` in the search box, pick the one from **Microsoft** and click **Install**. This lets VS Code open the folders that live inside Ubuntu.
-
-**c. Open your practice folder.**
-
-- **Mac:** in VS Code choose **File > Open Folder**, pick `my-first-project` in your home folder and click **Open**.
-- **Windows:** in the Ubuntu window, type:
-
-  ```bash
-  cd ~/my-first-project
-  code .
-  ```
-
-  The first time, it prints a line about installing a server and then VS Code opens. The bottom left corner of the window should say **WSL: Ubuntu**.
-
-If VS Code asks whether you trust the authors of the files in this folder, choose **Yes**: you (and Claude Code) wrote them.
-
-**d. Look at a file.** Click `hello.md` in the list on the left. You should see the tips Claude Code wrote in step 4.
-
-From now on, when a step says to open or look at a file, you can use VS Code.
+- **To stop Claude Code in the middle of something**, click the **Stop** button (the send arrow turns into it while Claude Code is working) or press `Esc`.
 
 ## Part 2: Git and GitHub
 
-You need part 1 done: Claude Code installed and signed in, and your practice folder `~/my-first-project` with `hello.md` and `CLAUDE.md` in it.
+You need part 1 done: VS Code with Claude Code signed in, and your practice folder `my-first-project` with `hello.md` and `CLAUDE.md` in it.
 
-"Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in part 1. Every command below says where to type it. On Windows, nothing in part 2 goes in PowerShell.
+Open VS Code on that folder (**File > Open Recent**). **"Your terminal"** means the Terminal panel inside VS Code: in the menu, **Terminal > New Terminal**. On Windows, check first that the bottom left corner of the window says **WSL: Ubuntu** (step 3f); the line in your terminal then ends in `$`. Nothing in part 2 goes in PowerShell.
 
 ### What git and GitHub are
 
@@ -429,13 +319,13 @@ Claude Code changes real files on your laptop. Usually that's what you want. Som
 
 ### How you'll work in part 2
 
-You don't need to memorise git commands. You ask Claude Code in plain English, and it runs the commands for you. For each step, this README shows:
+You don't need to memorise git commands. You ask Claude Code in plain English, in its panel, and it runs the commands for you. Only setting up (steps 9 to 11) is typed in your terminal. For each step, this README shows:
 
 1. **The prompt** to type into Claude Code.
 2. **What Claude Code will probably do:** the commands it's likely to run, and the permission prompts it may show. Its exact words and order may differ; the commands should be similar.
 3. **What to check** afterwards.
 
-Claude Code runs read-only git commands, such as `git status`, `git log` and `git diff`, without asking. Commands that change something, such as `git add`, `git commit`, `git push`, `git restore` and `git revert`, will show a permission prompt. Read each one before you say Yes. Use **manual mode** (`Shift + Tab` until the bottom line says `manual mode on`) so you see every step.
+Claude Code runs read-only git commands, such as `git status`, `git log` and `git diff`, without asking. Commands that change something, such as `git add`, `git commit`, `git push`, `git restore` and `git revert`, will show a permission prompt. Read each one before you say Yes. Use **Manual** mode (click the mode name at the bottom of the box where you type, and choose **Manual**) so you see every step.
 
 ### 8. Create a GitHub account and keep your email private
 
@@ -456,19 +346,13 @@ Near the "Keep my email addresses private" setting, GitHub shows your private ad
 
 ### 9. Check git, and tell it who you are
 
-**On a Mac.** In **Terminal**, type:
+In your terminal (the Terminal panel in VS Code), type:
 
 ```bash
 git --version
 ```
 
-> **Being tested:** On any Mac (Apple chip or Intel) without Apple's developer tools, the first `git --version` may open a window asking to install the "command line developer tools". Click Install, wait for it to finish, then type `git --version` again.
-
-**On Windows.** In the **Ubuntu window**, type:
-
-```bash
-git --version
-```
+> **Being tested, Mac:** On any Mac (Apple chip or Intel) without Apple's developer tools, the first `git --version` may open a window asking to install the "command line developer tools". Click Install, wait for it to finish, then type `git --version` again.
 
 You should see a version number. In our test:
 
@@ -476,7 +360,7 @@ You should see a version number. In our test:
 git version 2.43.0
 ```
 
-Any version is fine. If instead the Ubuntu window says git is not found (in our test: `git: command not found`), install it, then try `git --version` again:
+Any version is fine. If instead, on Windows, your terminal says git is not found (in our test: `git: command not found`), install it, then try `git --version` again:
 
 ```bash
 sudo apt update && sudo apt install -y git
@@ -501,7 +385,7 @@ It should print your `noreply` address.
 
 ### 10. Install the GitHub CLI (`gh`)
 
-`gh` is GitHub's own command-line tool. Claude Code uses it to create your GitHub repo and open pull requests, and you use it to sign in to GitHub from the terminal.
+`gh` is GitHub's own command-line tool. Claude Code uses it to create your GitHub repo and open pull requests, and you use it to sign in to GitHub from your terminal.
 
 #### On a Mac: first, check your chip
 
@@ -520,7 +404,7 @@ Click the Apple menu, then **About This Mac**.
 
 You need an **administrator** account on the Mac. The installer uses `sudo` (a command that asks for administrator rights), so it asks for your Mac login password, and it stops if your account isn't an administrator. If it's a work or school Mac where you aren't an administrator, ask in office hours.
 
-**a. Install Homebrew.** If you already use Homebrew, skip to step c. Otherwise, in **Terminal**, paste this line exactly (from <https://brew.sh>) and press Enter:
+**a. Install Homebrew.** If you already use Homebrew, skip to step c. Otherwise, in your terminal, paste this line exactly (from <https://brew.sh>) and press Enter:
 
 ```bash
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -530,17 +414,17 @@ You need an **administrator** account on the Mac. The installer uses `sudo` (a c
 - It asks for your Mac login password. Typing it shows nothing; that's normal.
 - It can take several minutes.
 
-**b. Run the "Next steps" lines.** At the end, the installer prints **Next steps** with one or more lines to run. Copy and run **exactly the lines it prints**, in Terminal.
+**b. Run the "Next steps" lines.** At the end, the installer prints **Next steps** with one or more lines to run. Copy and run **exactly the lines it prints**, in your terminal.
 
-Then close Terminal (`Cmd + Q`), open it again, and check:
+Then open a fresh terminal (**Terminal > New Terminal**) and check:
 
 ```bash
 brew --version
 ```
 
-It should print `Homebrew` followed by a version number (on our Mac: `Homebrew 7.0.21`). Still `command not found`? Come to office hours.
+It should print `Homebrew` followed by a version number (on our Mac: `Homebrew 7.0.21`). Still `command not found`? Quit VS Code completely (`Cmd + Q`), open it again and try once more in a new terminal. If it's still missing, come to office hours.
 
-**c. Install `gh`.** In **Terminal**, type:
+**c. Install `gh`.** In your terminal, type:
 
 ```bash
 brew install gh
@@ -560,13 +444,13 @@ Homebrew's installer only works on Macs with Apple chips, so on an Intel Mac you
 
 This is the one exception in this course. It's safe here because the file comes from GitHub's own release page, and GitHub's own docs say it isn't signed. Apple warns that overriding security settings "is the most common way that a Mac gets infected with malware", so **never** click Open Anyway for other downloads, for files from emails or chat messages, or for websites you don't know.
 
-**d. Check it.** Close Terminal (`Cmd + Q`), open it again, and do "Check it worked" below.
+**d. Check it.** Open a fresh terminal in VS Code (**Terminal > New Terminal**) and do "Check it worked" below. If `gh` isn't found, quit VS Code completely (`Cmd + Q`) and open it again first.
 
-#### On Windows: in the Ubuntu window
+#### On Windows: in your terminal in VS Code
 
-On Windows you install `gh` inside Ubuntu (WSL), with GitHub's official steps. Type it in the **Ubuntu window**, never in PowerShell.
+On Windows you install `gh` inside Ubuntu (WSL), with GitHub's official steps. Type it in your terminal in VS Code, with **WSL: Ubuntu** showing in the bottom left corner, never in PowerShell.
 
-**a. Install `gh`.** In the **Ubuntu window**, paste this whole block (`Ctrl + Shift + V` or right-click) and press Enter. It comes from GitHub's install page, <https://github.com/cli/cli/blob/trunk/docs/install_linux.md>:
+**a. Install `gh`.** In your terminal, paste this whole block (`Ctrl + V`) and press Enter. It comes from GitHub's install page, <https://github.com/cli/cli/blob/trunk/docs/install_linux.md>:
 
 ```bash
 (type -p wget >/dev/null || (sudo apt update && sudo apt install wget -y)) \
@@ -644,13 +528,7 @@ If it shows someone else's username (for example on a shared laptop), type `gh a
 
 > **Being tested:** Claude Code's prompts below were checked on Windows (WSL); the Mac check is still being done. The git output below is from our test.
 
-**a. Start Claude Code in your folder.** In your terminal, type:
-
-```bash
-cd ~/my-first-project && claude
-```
-
-Check the bottom line, and press `Shift + Tab` until it says `manual mode on`.
+**a. Open Claude Code in your folder.** VS Code should have `my-first-project` open: the top of the Explorer says `MY-FIRST-PROJECT`. Open the Claude Code panel (step 4c). Check the mode name, and switch it to **Manual**.
 
 **b. The prompt.** Type this into Claude Code and press Enter:
 
@@ -865,14 +743,13 @@ GitHub emails your instructor an invitation. Once they accept it, they can see y
 
 You're done when:
 
-- `claude --version` in your terminal prints a version number followed by `(Claude Code)`.
-- Typing `claude` in `~/my-first-project` starts a session, signed in with your class account.
-- `~/my-first-project/CLAUDE.md` exists and has your three preferences.
-- VS Code opens `~/my-first-project` and shows `hello.md`. (Being tested.)
-- `gh auth status` in your terminal shows you're signed in with your own GitHub username. Type `/exit` to leave Claude Code first (or open a new terminal).
+- VS Code opens `my-first-project` and its Explorer shows `hello.md` and `CLAUDE.md`. On Windows, the bottom left corner says **WSL: Ubuntu**. (Being tested.)
+- The Claude Code panel opens in that folder and answers a question, signed in with your class account. (Being tested.)
+- `CLAUDE.md` has your three preferences.
+- `gh auth status` in your terminal shows you're signed in with your own GitHub username.
 - Your repo `https://github.com/yourusername/my-first-project` exists and is marked **Private**.
 - Your `add-goals` pull request's page on GitHub shows it was merged. (The exact label is being tested.)
-- `goals.md` is in `~/my-first-project` on your laptop, on the `main` branch.
+- `goals.md` is in `my-first-project` on your laptop, on the `main` branch.
 - The history (ask Claude Code "Show me the git history") includes a line starting with `Revert "`.
 - In your repo's **Settings > Collaborators**, `vasuchettyphd` is listed. (Exactly how a pending invitation looks is being tested.)
 
@@ -882,24 +759,22 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 
 | What you see | What to do |
 |---|---|
-| `zsh: command not found: claude` (Mac) or `bash: claude: command not found` (Ubuntu) after installing | First try a new terminal: close it, open a new one, and run `claude --version` again. If it's still missing, run the fix. Mac: run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc` then `source ~/.zshrc`. Ubuntu: run `echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc`. Then `claude --version` again. |
-| `bash: claude: command not found` on a Mac | Your Mac uses Bash instead of zsh. Use the Mac fix from the row above, but with `~/.bash_profile` instead of `~/.zshrc` in both lines. |
-| `mkdir` says something like `File exists` (or the folder is already there from an earlier try) | That's fine, the folder exists. Run `cd ~/my-first-project && claude` instead. |
-| `Invoke-WebRequest : A parameter cannot be found that matches parameter name 'fsSL'.` (or another red error) after pasting `curl -fsSL https://claude.ai/install.sh \| bash` on Windows, and the line starts with `PS C:\` | You're in PowerShell, not Ubuntu. Close it, open **Ubuntu** from the Start menu, and paste the line there. PowerShell is only for `wsl --install` and the WSL fixes below. |
+| (being tested) You can't find **Claude Code for VS Code** in the Extensions list, or **Install** does nothing | Check your internet connection, then update VS Code (**Code > Check for Updates** on a Mac, **Help > Check for Updates** on Windows): Claude Code needs version 1.94 or later. |
+| (being tested) The Claude Code panel won't open, or the Claude icon is missing | The folder is probably not trusted, and Claude Code stays off until it is. Press `Cmd + Shift + P` or `Ctrl + Shift + P`, run `Workspaces: Manage Workspace Trust` and click **Trust**. Then run `Claude Code: Open in Side Bar` again. |
+| (being tested) Windows: the bottom left corner doesn't say **WSL: Ubuntu**, or your terminal line starts with `PS` | This VS Code window is in plain Windows. Press `F1`, run `WSL: Connect to WSL`, then open `my-first-project` again from **File > Open Recent**. |
+| (being tested) Windows: `mkdir` or `code` gives a red error, and the line starts with `PS` | Same cause as the row above: you're in PowerShell. Connect to WSL first. |
+| `mkdir` says something like `File exists` (or the folder is already there from an earlier try) | That's fine, the folder exists. Open it: **File > Open Folder...** on a Mac, or `code -r ~/my-first-project` in your terminal on Windows. |
 | `wsl --install` fails, or mentions virtualization | Virtualization is turned off in your laptop's settings (BIOS or UEFI). See Microsoft's guide at <https://learn.microsoft.com/en-us/windows/wsl/troubleshooting> and come to office hours; we'll do it together. |
 | `wsl --install` seems stuck at 0.0% | Close that PowerShell window, open a new one as administrator, and run `wsl --install --web-download -d Ubuntu` (from Microsoft's install page, <https://learn.microsoft.com/en-us/windows/wsl/install>). |
-| `cannot execute binary file: Exec format error` when you install or run `claude` in Ubuntu | You're on WSL 1. In **PowerShell**, run `wsl -l -v` to see your Ubuntu's name (for example `Ubuntu`) and its VERSION. Then run `wsl --set-version Ubuntu 2`, using the name you saw. Open a new Ubuntu window and try `claude` again. If `wsl --set-version` fails, see the virtualization row above. |
-| `curl: command not found` in Ubuntu | In the Ubuntu window run `sudo apt update && sudo apt install -y curl`, type your Ubuntu password (it shows nothing), then run the install line again. |
-| The browser doesn't open when you sign in (WSL) | Press `c` in the terminal to copy the sign-in link, paste it into your browser, and sign in there. |
-| You signed in, but the terminal never says `Login successful` | The browser should show a code. Copy it and paste it at `Paste code here if prompted >` in the terminal, then press Enter. If pasting does nothing, try right-click to paste. |
-| A message about your plan, or the sign-in won't accept your account | Claude Code needs a paid plan; the free plan has no Claude Code. You are probably signed in with a personal free account. Accept the team invitation sent to your UVU email (step 1), then type `/login` in Claude Code and choose the class's Team account. |
+| (being tested) `WSL: Connect to WSL` fails, or says it needs WSL 2 | Your Ubuntu is on the older WSL 1. In **PowerShell**, run `wsl -l -v` to see your Ubuntu's name (for example `Ubuntu`) and its VERSION. Then run `wsl --set-version Ubuntu 2`, using the name you saw, and connect again. If `wsl --set-version` fails, see the virtualization row above. |
+| The browser doesn't open when you sign in to Claude Code | The panel shows a link. Copy it into your browser and sign in there. If the browser then shows a code, paste it into the panel and click **Continue**. |
+| A message about your plan, or the sign-in won't accept your account | Claude Code needs a paid plan; the free plan has no Claude Code. You are probably signed in with a personal free account. Accept the team invitation sent to your UVU email (step 1). Then type `/` in the Claude Code panel, choose the sign-out entry, and sign in again with the class's Team account. (Being tested.) |
 | (being tested) A Mac window asks to install "command line developer tools" (on any Mac, for example on your first `git --version`) | Click Install, wait for it to finish, then run the command again. |
 | Typing your password shows nothing | That's normal in the terminal. Type it carefully and press Enter. |
-| You never see a permission prompt | You're probably in auto or accept edits mode. Look at the bottom line and press `Shift + Tab` until it says `manual mode on`, then ask again. |
-| (being tested) `code: command not found` in the Ubuntu window | VS Code isn't installed in Windows yet, or it was installed while the Ubuntu window was open. Finish step 7a, close the Ubuntu window, open it again and type `code .` again. |
+| You never see a permission prompt | You're probably in Auto or Accept edits mode. Click the mode name at the bottom of the box where you type, choose **Manual**, then ask again. |
 | `Author identity unknown` and `*** Please tell me who you are.` | Git doesn't know your name and email yet. Do "Tell git who you are" in step 9, then ask Claude Code to commit again. |
 | On a Mac, a commit says `Your name and email address were configured automatically` | Git guessed who you are, and that commit carries the guess. Do "Tell git who you are" in step 9 before you commit anything else. If you haven't pushed yet, ask Claude Code: "Fix the author of my last commit with `git commit --amend --reset-author --no-edit`." |
-| `fatal: not a git repository (or any of the parent directories): .git` | You're not inside a repo. In your terminal, `cd ~/my-first-project`, start `claude` there, and do step 12 if you haven't. |
+| `fatal: not a git repository (or any of the parent directories): .git` | You're not inside a repo. Open `my-first-project` in VS Code (**File > Open Recent**), open the Claude Code panel there, and do step 12 if you haven't. |
 | The branch is called `master`, not `main` (for example `git switch main` says `fatal: invalid reference: main`) | Ask Claude Code: "Rename this branch to main with `git branch -M main`." Do this before you push to GitHub. |
 | `fatal: No configured push destination.` | This folder isn't connected to GitHub yet. Do step 13. |
 | `! [rejected]        main -> main (fetch first)` with `Updates were rejected because the remote contains work that you do not have locally` | GitHub has commits your laptop doesn't, usually because you merged a PR. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." Say **No** to any prompt that contains `--force` or `reset --hard`. |
@@ -910,7 +785,7 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | A push is refused with a message about exposing your private email | (being tested) Your commits use your personal email. Do step 8b and "Tell git who you are" in step 9 with your `noreply` address, then ask Claude Code: "Change the author email on my commits that are not on GitHub yet to my noreply address, without losing any files. Don't force-push and don't use reset --hard." Say **No** to any prompt that contains `--force` or `reset --hard`. If you're unsure, stop and ask in office hours. |
 | `! Failed opening a web browser at https://github.com/login/device` during `gh auth login` (WSL) | Expected in WSL. The code is already on your clipboard. Open <https://github.com/login/device> in your Windows browser and paste the code. |
 | `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/yourusername/my-first-project` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository my-first-project as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
-| `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), close and reopen Terminal, then `brew --version`; still not found? Come to office hours. Intel Mac: close and reopen Terminal; still not found? Come to office hours. Windows: make sure you're in the **Ubuntu** window, not PowerShell, then redo step 10. |
+| `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), open a new terminal, then `brew --version`; still not found? Quit VS Code, open it again and try once more, then come to office hours. Intel Mac: quit VS Code and open it again; still not found? Come to office hours. Windows: make sure the corner says **WSL: Ubuntu** and your terminal line doesn't start with `PS`, then redo step 10. |
 | (being tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
 | (being tested) `CONFLICT` or `Automatic merge failed` | Ask Claude Code to explain the conflict and show both versions before changing anything. Don't reset. If you're unsure, stop and ask in office hours. |
 | Claude Code wants to run `git reset --hard` or `git push --force` | Choose **No**. Ask it to undo with `git revert` instead (step 15). |
