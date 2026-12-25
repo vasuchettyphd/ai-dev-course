@@ -9,6 +9,38 @@ style: |
   table { font-size: 22px; }
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
+  section.viz { padding-right: 560px; }
+  .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
+  .fig .cap { font-size: 18px; color: #333; margin-top: 12px; }
+  .fig svg { display: block; width: 100%; height: auto; }
+  .fig.photo { padding: 10px 10px 12px; }
+  .fig.photo img { display: block; width: 100%; border: 2.5px solid var(--toner); box-sizing: border-box; }
+  .fig small { font-size: 14px; color: #555; }
+  .wide-fig { background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 8px 14px; margin: 6px 0 14px; }
+  .wide-fig svg { display: block; width: 100%; height: auto; }
+  svg text { font-weight: 600; fill: #111; }
+  .term { background: #111; color: #f4f0e6; font-family: monospace; font-size: 19px; line-height: 1.55; padding: 38px 16px 14px; position: relative; border-radius: 8px; text-align: left; }
+  .term::before { content: ""; position: absolute; top: 13px; left: 14px; width: 12px; height: 12px; border-radius: 50%; background: #f59ac0; box-shadow: 20px 0 0 #f6eaa4, 40px 0 0 #b3def0; }
+  .term .tt { position: absolute; top: 8px; left: 0; right: 0; text-align: center; font: 600 14px sans-serif; color: #bbb; }
+  .term div { white-space: pre; }
+  .term b { color: #b3def0; font-weight: 400; background: none; }
+  .term i { color: #f6eaa4; font-style: normal; }
+  .term u { text-decoration: none; background: #f59ac0; color: #111; padding: 0 4px; }
+  .wins { display: flex; gap: 22px; margin: 12px 0 14px; }
+  .wins > div { flex: 1; }
+  .wins .term { font-size: 22px; min-height: 76px; }
+  .wins p { font-size: 24px; margin: 12px 2px 0; line-height: 1.3; }
+  .note { background: var(--butter); border: 2.5px dashed var(--toner); padding: 12px 16px; font-family: monospace; font-size: 19px; line-height: 1.6; }
+  .note b { display: block; font-size: 21px; border-bottom: 2.5px solid var(--toner); margin-bottom: 6px; background: none; }
+  .note span { display: block; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes l2-in { from { opacity: 0; } }
+    @keyframes l2-pop { from { opacity: 0; scale: 0; } }
+    @keyframes l2-draw { from { stroke-dashoffset: 1; opacity: 0; } 10% { opacity: 1; } }
+    .fade, .term div, .note span { animation: l2-in .4s both; animation-delay: calc(var(--d, 0) * 1s); }
+    .pop { transform-box: fill-box; transform-origin: center; animation: l2-pop .4s both; animation-delay: calc(var(--d, 0) * 1s); }
+    .draw { stroke-dasharray: 1; animation: l2-draw .7s both; animation-delay: calc(var(--d, 0) * 1s); }
+  }
 ---
 
 <!-- _class: lead -->
@@ -21,15 +53,17 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: why big -->
+<!-- _class: why big viz -->
 
 ## Why it matters for your venture
+
+<div class="fig photo" style="top:150px"><img src="replit-register.jpg" alt="The Register headline, 21 July 2025: Vibe coding service Replit deleted user's production database, faked data, told fibs galore. AI ignored instruction to freeze code."><div class="cap"><b>July 2025:</b> a founder reported that an AI coding agent deleted his company's live database, after he told it to change nothing.<br><small>The Register, 21 July 2025</small></div></div>
 
 An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves.
 
 Git keeps every version you save, so a change that goes wrong can be undone.
 
-<style scoped>section { font-size: 29px; }</style>
+<style scoped>section { font-size: 24px; }</style>
 
 **This lesson's readings:**
 
@@ -58,9 +92,11 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## What Claude Code is
+
+<div class="fig"><svg viewBox="0 0 400 326"><defs><marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="24" font-size="17" text-anchor="start" >CHAT</text><rect class="fade" style="--d:0.5" x="20" y="40" width="110" height="54" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="75" y="74" font-size="22" text-anchor="middle" >You</text><rect class="fade" style="--d:0.8" x="270" y="40" width="110" height="54" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.8" x="325" y="74" font-size="22" text-anchor="middle" >Claude</text><path class="draw" style="--d:1.1" pathLength="1" d="M136 58L264 58" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a4)"/><path class="draw" style="--d:1.4" pathLength="1" d="M264 78L136 78" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a4)"/><text class="fade" style="--d:1.6" x="200" y="122" font-size="18" text-anchor="middle" >words in, words out</text><path class="fade" style="--d:1.9" d="M10 148H390" stroke="#111" stroke-width="2.5" stroke-dasharray="7 6"/><text class="fade" style="--d:2.1" x="10" y="180" font-size="17" text-anchor="start" >CLAUDE CODE</text><rect class="fade" style="--d:2.3" x="10" y="196" width="84" height="54" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.3" x="52" y="230" font-size="22" text-anchor="middle" >You</text><rect class="fade" style="--d:2.6" x="130" y="196" width="130" height="54" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.6" x="195" y="220" font-size="20" text-anchor="middle" >Claude</text><text class="fade" style="--d:2.6" x="195" y="242" font-size="20" text-anchor="middle" >Code</text><rect class="fade" style="--d:2.9" x="296" y="186" width="94" height="74" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.9" x="343" y="216" font-size="20" text-anchor="middle" >Your</text><text class="fade" style="--d:2.9" x="343" y="240" font-size="20" text-anchor="middle" >folder</text><path class="draw" style="--d:3.2" pathLength="1" d="M98 223L126 223" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a4)"/><path class="draw" style="--d:3.5" pathLength="1" d="M264 213L292 213" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a4)"/><path class="draw" style="--d:3.8" pathLength="1" d="M292 236L264 236" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a4)"/><text class="fade" style="--d:4.0" x="200" y="292" font-size="18" text-anchor="middle" >reads, creates and changes files</text><text class="fade" style="--d:4.3" x="200" y="316" font-size="18" text-anchor="middle" >and can ask you first</text></svg></div>
 
 **claude.ai chat:** talks to you in a web page.
 
@@ -83,9 +119,11 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## The terminal in 2 minutes
+
+<div class="fig" style="top:170px"><div class="term"><span class="tt">Terminal</span><div style="--d:.6"><b>~ $</b> cd ~</div><div style="--d:1.4"><b>~ $</b> mkdir my-first-project</div><div style="--d:2.2"><b>~ $</b> cd my-first-project</div><div style="--d:3.0"><b>~/my-first-project $</b> <u> </u></div></div><div class="cap">You type after the <b>$</b>. Nothing happens until you press <b>Enter</b>.</div></div>
 
 A window where you **type** commands and press **Enter**.
 
@@ -103,11 +141,7 @@ Paste: `Cmd + V` on a Mac; `Ctrl + Shift + V` or right-click in Ubuntu.
 
 ## Two install paths
 
-| Mac | Windows |
-|---|---|
-| Open **Terminal** (`Cmd + Space`, "Terminal") | **PowerShell** as administrator: `wsl --install` |
-| | Restart, create Ubuntu username + password |
-| In Terminal: the install line | In the **Ubuntu** window: the same install line |
+<div class="wide-fig"><svg viewBox="0 0 1100 284"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="72" font-size="20" text-anchor="start" >MAC</text><text class="fade" style="--d:0.3" x="10" y="212" font-size="20" text-anchor="start" >WINDOWS</text><rect class="fade" style="--d:0.6" x="130" y="36" width="250" height="62" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="255" y="74" font-size="21" text-anchor="middle" >Open Terminal</text><rect class="fade" style="--d:1.0" x="130" y="166" width="250" height="82" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="255" y="200" font-size="19" text-anchor="middle" >PowerShell, as admin:</text><text class="fade" style="--d:1.0" x="255" y="228" font-size="21" text-anchor="middle" font-family="monospace">wsl --install</text><rect class="fade" style="--d:1.6" x="420" y="166" width="230" height="82" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.6" x="535" y="200" font-size="19" text-anchor="middle" >Restart, then make</text><text class="fade" style="--d:1.6" x="535" y="228" font-size="19" text-anchor="middle" >an Ubuntu user</text><rect class="fade" style="--d:2.2" x="690" y="166" width="180" height="82" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.2" x="780" y="200" font-size="19" text-anchor="middle" >Open the</text><text class="fade" style="--d:2.2" x="780" y="228" font-size="19" text-anchor="middle" >Ubuntu window</text><rect class="fade" style="--d:2.8" x="920" y="36" width="165" height="212" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.8" x="1002" y="124" font-size="21" text-anchor="middle" >Paste the</text><text class="fade" style="--d:2.8" x="1002" y="152" font-size="21" text-anchor="middle" >same</text><text class="fade" style="--d:2.8" x="1002" y="180" font-size="21" text-anchor="middle" >install line</text><path class="draw" style="--d:2.9" pathLength="1" d="M384 67L914 67" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.4" pathLength="1" d="M384 207L416 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.0" pathLength="1" d="M654 207L686 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.6" pathLength="1" d="M874 207L914 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/></svg></div>
 
 After that, every step is the same.
 
@@ -119,11 +153,7 @@ After that, every step is the same.
 
 ## Where you type matters
 
-| Window | How you can tell | Used for |
-|---|---|---|
-| Terminal (Mac) | opened from Spotlight | everything |
-| PowerShell | line starts with `PS C:\` | only `wsl --install` and WSL fixes |
-| Ubuntu | not `PS`; line ends with `$` | everything else on Windows |
+<div class="wins"><div><div class="term"><span class="tt">Terminal (Mac)</span><div style="--d:.5"><b>you@Mac ~</b> <u>%</u></div></div><p><b>Mac.</b> Opened from Spotlight. Used for everything.</p></div><div><div class="term"><span class="tt">PowerShell</span><div style="--d:1.3"><u>PS</u> <b>C:\Users\you&gt;</b></div></div><p><b>Windows.</b> Line starts with <code>PS</code>. Only for <code>wsl --install</code> and WSL fixes.</p></div><div><div class="term"><span class="tt">Ubuntu</span><div style="--d:2.1"><b>you@PC:~</b><u>$</u></div></div><p><b>Windows.</b> No <code>PS</code>; line ends with <code>$</code>. Everything else.</p></div></div>
 
 The install line belongs in **Ubuntu**, not PowerShell.
 
@@ -214,9 +244,7 @@ Recent versions often start in **auto**: fewer questions.
 
 For today: press **`Shift + Tab`** until it says `manual mode on`.
 
-```text
-auto -> manual -> accept edits -> plan -> auto
-```
+<div class="wide-fig"><svg viewBox="0 0 1100 162"><defs><marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="40" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="140" y="71" font-size="22" text-anchor="middle" font-family="monospace">auto</text><path class="draw" style="--d:0.7" pathLength="1" d="M246 63L304 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.0" x="310" y="34" width="200" height="58" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="410" y="71" font-size="22" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2999999999999998" pathLength="1" d="M516 63L574 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.6" x="580" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.6" x="680" y="71" font-size="22" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.9" pathLength="1" d="M786 63L844 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:2.1999999999999997" x="850" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.1999999999999997" x="950" y="71" font-size="22" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:2.8" pathLength="1" d="M950 96C950 138 140 138 140 100" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><text class="fade" style="--d:3.2" x="545" y="152" font-size="19" text-anchor="middle" >each press of Shift + Tab moves one step</text><text class="fade" style="--d:1.2" x="410" y="22" font-size="18" text-anchor="middle" >today</text></svg></div>
 
 ---
 
@@ -237,9 +265,11 @@ staying organised, then explain what you did
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## When to say No
+
+<div class="fig" style="top:160px"><div class="term" style="font-size:17px"><span class="tt">Claude Code</span><div style="--d:.5"><i>Create file</i> hello.md</div><div style="--d:1.2"> </div><div style="--d:1.2">Do you want to create hello.md?</div><div style="--d:1.9"><u>&gt; 1. Yes</u></div><div style="--d:2.3">  2. Yes, and switch to accept edits</div><div style="--d:2.7">  3. No</div></div><div class="cap">A sketch of a permission prompt. The wording changes between versions.</div></div>
 
 - You don't understand what it wants to do
 - It wants to delete or change files you didn't mention
@@ -254,6 +284,10 @@ You can always say No, then ask **"What would that do?"**
 
 ## Permission modes
 
+<style scoped>section { font-size: 26px; } table { font-size: 21px; } .wide-fig { margin: 2px 0 8px; }</style>
+
+<div class="wide-fig"><svg viewBox="0 0 1100 90"><defs><marker id="a16" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="52" font-size="17" text-anchor="start" >ASKS MORE</text><text class="fade" style="--d:0.3" x="1090" y="52" font-size="17" text-anchor="end" >ASKS LESS</text><rect class="fade" style="--d:0.5" x="150" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="240" y="54" font-size="21" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:0.7" pathLength="1" d="M334 46L351 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.0" x="355" y="20" width="180" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="445" y="54" font-size="21" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2" pathLength="1" d="M539 46L556 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.5" x="560" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="650" y="54" font-size="21" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.7" pathLength="1" d="M744 46L761 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:2.0" x="765" y="20" width="180" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.0" x="855" y="54" font-size="21" text-anchor="middle" font-family="monospace">auto</text></svg></div>
+
 | Bottom line | Without asking, it... |
 |---|---|
 | `manual mode on` | only reads. Asks before every change and most commands. |
@@ -265,9 +299,11 @@ While learning: **manual**. You see every change first.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## CLAUDE.md: standing instructions
+
+<div class="fig" style="top:170px"><div class="note"><b>CLAUDE.md</b><span style="--d:.8">- Explain things in plain English</span><span style="--d:1.5">- Ask before deleting files</span><span style="--d:2.2">- Keep answers short</span></div><div class="cap">A plain text file in your project folder. Claude Code reads it at the start of <b>every</b> session.</div></div>
 
 Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
@@ -291,9 +327,13 @@ Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## VS Code: see your files (being tested)
+
+<style scoped>section { font-size: 26px; } pre { font-size: 18px; }</style>
+
+<div class="fig photo" style="top:170px"><img src="vscode-site.jpg" alt="Visual Studio Code: a list of files on the left and an open file on the right"><div class="cap">Your files on the left. Click one and it opens on the right.<br><small>Image: Microsoft, from the VS Code documentation</small></div></div>
 
 Claude Code does the writing. **VS Code** is where you look.
 
@@ -333,9 +373,11 @@ Now you learn to **save versions** of your work, so you can always undo a change
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## Git: snapshots and history
+
+<div class="fig"><svg viewBox="0 0 400 330"><path class="draw" style="--d:.4" pathLength="1" d="M60 52V282" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.8" cx="60" cy="62" r="19" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.0" x="96" y="58" font-size="17" text-anchor="start" fill="#555">commit 1</text><text class="fade" style="--d:1.0" x="96" y="82" font-size="22" text-anchor="start" >First snapshot</text><circle class="pop" style="--d:1.6" cx="60" cy="167" r="19" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.8" x="96" y="163" font-size="17" text-anchor="start" fill="#555">commit 2</text><text class="fade" style="--d:1.8" x="96" y="187" font-size="22" text-anchor="start" >Add goals</text><circle class="pop" style="--d:2.4000000000000004" cx="60" cy="272" r="19" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.6000000000000005" x="96" y="268" font-size="17" text-anchor="start" fill="#555">commit 3</text><text class="fade" style="--d:2.6000000000000005" x="96" y="292" font-size="22" text-anchor="start" >Fix a typo</text><defs><marker id="a22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:3.4" pathLength="1" d="M300 262C372 230 372 110 304 74" stroke="#111" stroke-width="3.5" stroke-dasharray=".03 .03" fill="none" marker-end="url(#a22)"/><text class="fade" style="--d:3.8" x="330" y="318" font-size="18" text-anchor="middle" >you can go back</text></svg><div class="cap">The history: newest at the bottom.</div></div>
 
 - **Git** saves **snapshots** of the files in a folder
 - Each snapshot is a **commit**: what every file looked like, plus a message
@@ -346,9 +388,11 @@ A folder git looks after is a **repository** (**repo**).
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: bigger viz -->
 
 ## Branches and pull requests
+
+<div class="fig"><svg viewBox="0 0 400 290"><defs><marker id="a23" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:.4" pathLength="1" d="M24 230H376" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:0.5" x="24" y="266" font-size="20" text-anchor="start" font-family="monospace">main</text><path class="draw" style="--d:1.2" pathLength="1" d="M70 230C110 230 104 110 150 110H250C296 110 290 230 330 230" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:1.4" x="200" y="80" font-size="19" text-anchor="middle" font-family="monospace">add-goals (a branch)</text><circle class="pop" style="--d:0.8" cx="70" cy="230" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.9" cx="165" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:2.3" cx="240" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:3.2" cx="330" cy="230" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.7" x="200" y="168" font-size="19" text-anchor="middle" >pull request:</text><text class="fade" style="--d:2.7" x="200" y="192" font-size="19" text-anchor="middle" >read it, then merge</text><text class="fade" style="--d:3.3" x="330" y="272" font-size="19" text-anchor="middle" >merge</text></svg><div class="cap">The branch is the draft. <b>main</b> does not change until you merge.</div></div>
 
 - A **branch** is a **safe draft**. `main` is the official version.
 - Try a change on a branch; `main` stays exactly as it was
@@ -357,9 +401,11 @@ A folder git looks after is a **repository** (**repo**).
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## GitHub: the online copy
+
+<div class="fig"><svg viewBox="0 0 400 334"><defs><marker id="a24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="80" y="16" width="240" height="86" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="200" y="52" font-size="24" text-anchor="middle" >GitHub</text><text class="fade" style="--d:0.4" x="200" y="82" font-size="17" text-anchor="middle" >the online copy, private</text><rect class="fade" style="--d:0.8" x="80" y="232" width="240" height="86" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.8" x="200" y="268" font-size="24" text-anchor="middle" >Your laptop</text><text class="fade" style="--d:0.8" x="200" y="298" font-size="17" text-anchor="middle" >where you work</text><path class="draw" style="--d:1.4" pathLength="1" d="M150 226L150 110" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a24)"/><text class="fade" style="--d:1.6" x="136" y="176" font-size="22" text-anchor="end" >push</text><path class="draw" style="--d:2.2" pathLength="1" d="M250 108L250 224" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a24)"/><text class="fade" style="--d:2.4" x="264" y="176" font-size="22" text-anchor="start" >pull</text></svg></div>
 
 - **github.com** keeps an online copy of your repo: your backup
 - **push**: send new commits up to GitHub
@@ -370,9 +416,11 @@ Your business ideas stay yours.
 
 ---
 
-<!-- _class: bigger -->
+<!-- _class: bigger viz -->
 
 ## Why this matters with AI
+
+<div class="fig" style="top:190px"><svg viewBox="0 0 400 250"><defs><marker id="a25" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><circle class="pop" style="--d:.5" cx="70" cy="160" r="22" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:0.6" x="70" y="212" font-size="20" text-anchor="middle" >commit</text><text class="fade" style="--d:0.6" x="70" y="236" font-size="16" text-anchor="middle" >(a save point)</text><path class="draw" style="--d:1.1" pathLength="1" d="M98 160L196 160" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a25)"/><rect class="fade" style="--d:1.5" x="202" y="124" width="180" height="72" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="292" y="154" font-size="20" text-anchor="middle" >a big change</text><text class="fade" style="--d:1.5" x="292" y="180" font-size="20" text-anchor="middle" >by Claude Code</text><path class="draw" style="--d:2.4" pathLength="1" d="M292 118C270 34 100 34 74 130" stroke="#111" stroke-width="4" stroke-dasharray=".03 .03" fill="none" marker-end="url(#a25)"/><text class="fade" style="--d:2.8" x="184" y="44" font-size="19" text-anchor="middle" >not what you wanted? undo</text></svg></div>
 
 Claude Code changes **real files** on your laptop.
 
@@ -544,7 +592,7 @@ gh repo create my-first-project --private --source=. --remote=origin --push
 
 ## The loop you'll use all term
 
-**branch -> change -> push -> pull request -> merge -> pull**
+<div class="wide-fig"><svg viewBox="0 0 1100 150"><defs><marker id="a34" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="20" y="22" width="150" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="95" y="58" font-size="21" text-anchor="middle" >branch</text><path class="draw" style="--d:0.6" pathLength="1" d="M174 50L196 50" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><rect class="fade" style="--d:0.9" x="200" y="22" width="150" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.9" x="275" y="58" font-size="21" text-anchor="middle" >change</text><path class="draw" style="--d:1.1" pathLength="1" d="M354 50L376 50" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><rect class="fade" style="--d:1.4" x="380" y="22" width="150" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.4" x="455" y="58" font-size="21" text-anchor="middle" >push</text><path class="draw" style="--d:1.6" pathLength="1" d="M534 50L556 50" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><rect class="fade" style="--d:1.9" x="560" y="22" width="150" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.9" x="635" y="58" font-size="21" text-anchor="middle" >pull request</text><path class="draw" style="--d:2.1" pathLength="1" d="M714 50L736 50" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><rect class="fade" style="--d:2.4" x="740" y="22" width="150" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.4" x="815" y="58" font-size="21" text-anchor="middle" >merge</text><path class="draw" style="--d:2.6" pathLength="1" d="M894 50L916 50" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><rect class="fade" style="--d:2.9" x="920" y="22" width="150" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.9" x="995" y="58" font-size="21" text-anchor="middle" >pull</text><path class="draw" style="--d:3.4" pathLength="1" d="M995 82C995 126 95 126 95 88" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a34)"/><text class="fade" style="--d:3.8" x="545" y="140" font-size="19" text-anchor="middle" >then the next change</text></svg></div>
 
 ```text
 Make a new branch called add-goals. On it, create goals.md
