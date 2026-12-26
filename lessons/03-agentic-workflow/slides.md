@@ -23,7 +23,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">New lesson, written 25 December 2026. Its steps are being tested.</p>
+<p class="small">New lesson. Its steps are being tested.</p>
 
 ---
 

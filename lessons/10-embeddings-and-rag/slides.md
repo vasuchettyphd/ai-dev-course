@@ -19,7 +19,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Search by meaning, and answers from your own documents
 
-<p class="small">Tested with google-genai 2.30.0 and gemini-embedding-001, anthropic 1.13.0 and claude-haiku-5-5, the deal screener's offline tests and real calls, 13 October 2026. AI Studio, school accounts, GitHub and Macs are being tested; the terminal steps and a signed-in session were run in Windows (WSL) on 29 October 2026.</p>
+<p class="small">Tested with google-genai 2.30.0 and gemini-embedding-001, anthropic 1.13.0 and claude-haiku-5-5, the deal screener's offline tests and real calls. AI Studio, school accounts, GitHub and Macs are being tested; the terminal steps and a signed-in session were run in Windows (WSL).</p>
 
 ---
 

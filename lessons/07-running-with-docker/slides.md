@@ -17,7 +17,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested with Docker Engine 29.8.0 on Linux (WSL 2, Intel/AMD chip), not Docker Desktop, and the official python:3.12-slim image (Python 3.12.15), 12 October 2026. Also tested signed in on Windows (WSL 2) with Docker Desktop 4.97.0, 29 October 2026. Installing Docker Desktop, the Mac, Windows Home and GitHub are being tested.</p>
+<p class="small">Tested with Docker Engine 29.8.0 on Linux (WSL 2, Intel/AMD chip), not Docker Desktop, and the official python:3.12-slim image (Python 3.12.15). Also tested signed in on Windows (WSL 2) with Docker Desktop 4.97.0. Installing Docker Desktop, the Mac, Windows Home and GitHub are being tested.</p>
 
 ---
 

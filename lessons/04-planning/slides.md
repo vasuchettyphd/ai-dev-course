@@ -17,7 +17,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested on Ubuntu Linux (12 October 2026) and, signed in, on Windows (WSL) with Claude Code 2.1.312 (29 October 2026). GitHub steps, AI-DLC runs and the Mac are being tested.</p>
+<p class="small">Tested on Ubuntu Linux and, signed in, on Windows (WSL) with Claude Code 2.1.312. GitHub steps, AI-DLC runs and the Mac are being tested.</p>
 
 ---
 

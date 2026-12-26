@@ -19,7 +19,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Midterm check-in: the peer demo
 
-<p class="small">Tested with Superpowers 6.4.1 (its systematic-debugging skill), Claude Code 2.1.296 and the deal screener's real bug, fixed test first: Python 3.14.4, and Docker Engine 29.8.0 with python:3.12-slim (Python 3.12.15), 12 October 2026. The peer demo, everything inside a signed-in session, everything on GitHub, and Mac and Windows laptops are being tested.</p>
+<p class="small">Tested with Superpowers 6.4.1 (its systematic-debugging skill), Claude Code 2.1.296 and the deal screener's real bug, fixed test first: Python 3.14.4, and Docker Engine 29.8.0 with python:3.12-slim (Python 3.12.15). The peer demo, everything inside a signed-in session, everything on GitHub, and Mac and Windows laptops are being tested.</p>
 
 ---
 
