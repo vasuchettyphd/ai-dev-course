@@ -4,12 +4,10 @@
 
 **Why it matters for your venture:** An AI agent can change files on your laptop. Knowing what you are approving is the difference between a tool you control and one you hope behaves. Git keeps every version you save, so a change that goes wrong can be undone. That is what lets you move fast without betting the business on each change.
 
-**Read before class** (about 32 minutes in all):
+**Read before class** (about 16 minutes in all):
 
-- [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide), Anthropic, about 10 minutes (skip the troubleshooting section).
-- [Living dangerously with Claude](https://simonwillison.net/2025/Oct/22/living-dangerously-with-claude/), Simon Willison, about 6 minutes (a few technical terms; read for the main idea).
-- [Hello World](https://docs.github.com/en/get-started/using-github/hello-world), GitHub Docs, about 10 minutes.
-- [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), GitHub Docs, about 6 minutes.
+- Before part 1: [Terminal guide for new users](https://code.claude.com/docs/en/terminal-guide), Anthropic, about 10 minutes (skip the troubleshooting section).
+- Before part 2: [GitHub flow](https://docs.github.com/en/get-started/using-github/github-flow), GitHub Docs, about 6 minutes.
 
 **Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and VS Code and a GitHub account are free.
 

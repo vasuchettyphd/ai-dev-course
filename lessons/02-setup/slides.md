@@ -70,9 +70,8 @@ Git keeps every version you save, so a change that goes wrong can be undone.
 
 **This lesson's readings:**
 
-- Terminal guide for new users (Anthropic, 10 min)
-- Living dangerously with Claude (Simon Willison, 6 min)
-- Hello World and GitHub flow (GitHub Docs, 16 min)
+- Before part 1: Terminal guide for new users (Anthropic, 10 min)
+- Before part 2: GitHub flow (GitHub Docs, 6 min)
 
 ---
 
