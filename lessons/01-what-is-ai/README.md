@@ -4,12 +4,12 @@
 
 **Why it matters for your venture:** Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**Before class, optional** (about 30 minutes in all):
+**Before class** (about 30 minutes in all):
 
 - [How LLMs Work](https://www.thehowpage.com/technology/how-llms-work), TheHowPage, an interactive explainer you click through, about 20 minutes. Steps 3 to 5 get mathematical: skim them.
 - [AI, tools and transformation](https://ben-evans.com/benedictevans/2026/9/3/ai-tools-and-transformation), Benedict Evans, September 2026, about 10 minutes.
 
-**Time:** about 75 minutes. **Cost:** nothing beyond your browser.
+**Time:** about 90 minutes. **Cost:** nothing beyond your browser.
 
 **Tested with:** the model Qwen/Qwen2.5-7B-Instruct (revision `a09a35458c702b33eeacc393d103063234e8bc28`), numbers computed 24 December 2026.
 
@@ -25,6 +25,30 @@ In this lesson you use the **explorer**, a single web page made for this course:
 Every number on the page comes from a real AI model, Qwen2.5-7B-Instruct, an open model with about 7.6 billion internal numbers. It has had the extra training that turns a language model into a chatbot, but the page gives it plain text, so you see the next-word step by itself. The numbers were worked out ahead of time and stored inside the page, so it also works downloaded, with no internet.
 
 Keep the explorer open in one tab and this README in another. Each step below is a short explanation followed by something to try.
+
+## First, the bigger picture
+
+Class opens with a few slides before the explorer. If you missed them, here is what they say.
+
+- **AI won't take your job, but someone who understands AI might.** AI is a skill, like computers and then Microsoft Office were. The people who learned those first got ahead.
+- **Someone has to check it.** AI is fast and cheap, and it makes things up, so someone who knows the work has to check what it writes. That is why the jobs stay. Amazon hired 11,000 interns and new graduates in 2026, and in 2025 the head of its cloud business called replacing junior staff with AI "one of the dumbest things I've ever heard" ([Platformer, June 2026](https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/)).
+- **But the bar is higher.** With AI, each person is expected to get more done, at every level. So you need to understand AI. That is one goal of this course.
+
+**A quick history of LLMs.** LLM stands for large language model. The recipe was the same each time: predict the next word. What changed was how much text and how big a model.
+
+| Year | What came out | What it learned from | Cost to train (estimates) |
+|---|---|---|---|
+| 2017 | Google's attention paper | Translated sentences | About $1,000 |
+| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books | Under $10,000 |
+| 2019 | GPT-2 | 8 million web pages linked from Reddit | About $43,000 |
+| 2020 | GPT-3, over 100 times bigger | Much of the public web, plus books and Wikipedia | $4.6 to $12 million |
+| Nov 2022 | ChatGPT, on GPT-3.5 | The same text, plus example chats | A few million, at a guess |
+
+No company published a cost: these are outside estimates. ChatGPT reached about 100 million monthly users in two months.
+
+- **The jump took money and writers' work.** The text was copied from the web, and much of it is copyrighted. The writers were not asked or paid. Authors and news publishers sued: in 2025 Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times case against OpenAI was still in court when this was written.
+- **Who has led, and when.** Google invented the Transformer in 2017, then was slow to ship. OpenAI shipped ChatGPT in November 2022. Anthropic shipped Claude Code in February 2025, a tool that lets the model read your files, write code and run it, and OpenAI and Google released their own within months. Today the top models from four companies are nearly tied (Stanford AI Index 2026).
+- **Don't be dazzled by benchmark scores.** A benchmark is a fixed set of test questions. The model may have seen the test in its training text, companies tune for the tests they are judged on, and top models now score so close together that the scores barely tell them apart. A high score does not mean a model is good at your task. Try it on your task (lesson 12).
 
 ## Steps
 
