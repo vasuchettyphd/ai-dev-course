@@ -478,6 +478,8 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 **The link to the next word:** after "Paris is in France and Berlin is in", looking back at "Berlin" fits with "Germany" coming next.
 
+<span class="small">This is the simplified picture. Inside a real model the mechanics are far more complicated.</span>
+
 ---
 
 ## Live demo: where the model looks
