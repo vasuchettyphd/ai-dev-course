@@ -452,7 +452,7 @@ So the model can treat "refund" and "money back" alike, with no letters in commo
 
 ## The 2017 paper
 
-<div class="fig photo" style="top:56px; width:312px"><img src="transformer-figure.png" alt="The Transformer diagram from the paper: two stacks of boxes labelled attention and feed forward, with inputs at the bottom and output probabilities at the top"><div class="cap">The Transformer, Figure 1 of the paper. You don't need to read it: note how often "attention" appears.<br><small>Vaswani et al., 2017</small></div></div>
+<div class="fig photo" style="top:52px; width:296px"><img src="transformer-figure.png" alt="The Transformer diagram from the paper: two stacks of boxes labelled attention and feed forward, with inputs at the bottom and output probabilities at the top"><div class="cap">The Transformer, Figure 1 of the paper. You don't need to read it: note how often "attention" appears.<br><small>Vaswani et al., 2017</small></div></div>
 
 ### *Attention Is All You Need*
 
@@ -518,6 +518,8 @@ The large model **switches**. The small one never does, at any layer.
 
 Same training. The difference is **size**: the "large" in large language model.
 
+The small model looked at both objects and still got it wrong: **looking is not understanding**.
+
 ---
 
 ## Live demo: guess where it looks, then explore
@@ -534,23 +536,6 @@ Same training. The difference is **size**: the "large" in large language model.
 **C. Explore.** Pick a sentence, click a word, move the **layer** slider.
 
 <p class="small">Models park a lot of attention on the first word, so the numbers leave it out unless you tick the box.</p>
-
----
-
-<!-- _class: big viz -->
-
-## What attention is not
-
-<style scoped>section { font-size: 31px; }</style>
-
-<div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah20" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="21">What we picture</text><rect x="14" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="105" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="105" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/><path class="draw" style="--d:.8" pathLength="1" d="M340 103 Q228 20 115 101" stroke="#111" stroke-width="7" fill="none" marker-end="url(#ah20)"/><line x1="14" y1="160" x2="386" y2="160" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:1.8" x="14" y="194" font-size="21">What it really is</text><g class="fade" style="--d:1.8"><rect x="14" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="89" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="164" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="239" y="282" width="52" height="34" fill="var(--sky)" stroke="#111" stroke-width="3"/><rect x="314" y="282" width="52" height="34" fill="var(--hl)" stroke="#111" stroke-width="3"/></g><path class="draw" style="--d:2.4" pathLength="1" d="M325 280 Q182 132 40 278" stroke="#111" stroke-width="5" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:2.7" pathLength="1" d="M334 280 Q224 161 115 278" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.0" pathLength="1" d="M343 280 Q266 190 190 278" stroke="#111" stroke-width="2" fill="none" marker-end="url(#ah20)"/><path class="draw" style="--d:3.3" pathLength="1" d="M352 280 Q308 222 265 278" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah20)"/></svg><div class="cap">Not one neat arrow. Attention is spread over many words, a little here and a little there.</div></div>
-
-- Not a readable explanation of what the model "thinks"
-- Spread across many words, not one neat arrow
-- The small model in A **looked** at both objects and still got it wrong
-- For the large model we showed its clearest layer. A match is not proof of why
-
-**Attention shows where the model looked, not proof that it understood.**
 
 ---
 
