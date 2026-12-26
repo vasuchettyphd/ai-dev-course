@@ -182,7 +182,7 @@ So you need to **understand AI**. That is one goal of this course.
 | Year | What came out | What it learned from | Cost to train (estimates) |
 |---|---|---|---|
 | 2017 | Google's attention paper | Translated sentences | About **$1,000** |
-| 2018 | GPT-1, from OpenAI | About 7,000 unpublished books | Under **$10,000** |
+| 2018 | GPT-1, from OpenAI | 7,000 self-published novels, scraped | Under **$10,000** |
 | 2019 | GPT-2 | 8 million web pages linked from Reddit | About **$43,000** |
 | 2020 | GPT-3, over **100 times** bigger | Much of the public web, plus books and Wikipedia | **$4.6 to $12 million** |
 | Nov 2022 | **ChatGPT**, on GPT-3.5 | The same text, plus example chats | A few **million**, at a guess |
@@ -477,6 +477,8 @@ Tested on translation: English to German, English to French. Better quality, muc
 **Thicker line, more attention.** The model scores every earlier word for how useful it is here. A model that writes, like ours, only looks back, never ahead.
 
 **The link to the next word:** after "Paris is in France and Berlin is in", looking back at "Berlin" fits with "Germany" coming next.
+
+<span class="small">This is the simplified picture. Inside a real model the mechanics are far more complicated.</span>
 
 ---
 
