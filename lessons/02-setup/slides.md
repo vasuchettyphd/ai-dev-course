@@ -637,6 +637,16 @@ Before **Yes**: find `--private` in the command.
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: the repo on GitHub
+
+![h:505](shots/s13-repo.png)
+
+Your files, and a **Private** label next to the name.
+
+---
+
 <!-- _class: big -->
 
 ## The loop you'll use all term
@@ -679,6 +689,26 @@ Probably: `git switch -c add-goals`, `git add`, `git commit`, `git push -u origi
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: the pull request on GitHub
+
+![h:505](shots/s14-prpage.png)
+
+Read the title and description, then open **Files changed**.
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: the Merge button
+
+![h:505](shots/s14-merge.png)
+
+At the bottom of the Conversation tab: **Merge pull request**, then **Confirm merge**.
+
+---
+
 <!-- _class: big -->
 
 ## Undo safely
@@ -686,6 +716,16 @@ Probably: `git switch -c add-goals`, `git add`, `git commit`, `git push -u origi
 <div class="wide-fig"><svg viewBox="0 0 1100 320"><defs><marker id="g6" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="270" y="34" font-size="19" text-anchor="middle">NOT COMMITTED YET</text><text class="fade" style="--d:0.3" x="830" y="34" font-size="19" text-anchor="middle">ALREADY COMMITTED</text><path class="fade" style="--d:.3" d="M550 16V300" stroke="#111" stroke-width="2.5" stroke-dasharray="7 6"/><path class="draw" style="--d:0.5" pathLength="1" d="M70 150H250" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.6" cx="90" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:0.8" cx="230" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><rect class="fade" style="--d:1.3" x="320" y="118" width="150" height="64" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><text class="fade" style="--d:1.3" x="395" y="92" font-size="18" text-anchor="middle">a change you don't want</text><path class="draw" style="--d:2.0" pathLength="1" d="M330 124L460 176" stroke="#111" stroke-width="5" fill="none"/><path class="draw" style="--d:2.2" pathLength="1" d="M460 124L330 176" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:2.6" x="270" y="246" font-size="24" text-anchor="middle" font-family="monospace">git restore</text><text class="fade" style="--d:2.8" x="270" y="278" font-size="18" text-anchor="middle">file back to the last snapshot.</text><text class="fade" style="--d:2.8" x="270" y="302" font-size="18" text-anchor="middle">That change is gone for good.</text><path class="draw" style="--d:0.5" pathLength="1" d="M620 150H1040" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.6" cx="650" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="790" cy="150" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.6" x="790" y="112" font-size="17" text-anchor="middle">the mistake</text><circle class="pop" style="--d:2.4" cx="990" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.5" x="990" y="112" font-size="17" text-anchor="middle">the undo</text><path class="draw" style="--d:3.0" pathLength="1" d="M966 176C920 214 850 214 812 178" stroke="#111" stroke-width="3.5" fill="none" stroke-dasharray=".02 .02" marker-end="url(#g6)"/><text class="fade" style="--d:3.3" x="830" y="246" font-size="24" text-anchor="middle" font-family="monospace">git revert</text><text class="fade" style="--d:3.5" x="830" y="278" font-size="18" text-anchor="middle">a new commit that does the opposite.</text><text class="fade" style="--d:3.5" x="830" y="302" font-size="18" text-anchor="middle">History keeps both.</text></svg></div>
 
 **Never `git reset --hard` or `git push --force` on pushed work.** See one in a prompt? Say **No**.
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: the history after a revert
+
+![h:505](shots/s15-history-pane.png)
+
+The newest line starts with **Revert**. The commit it undid is still there, below it.
 
 ---
 

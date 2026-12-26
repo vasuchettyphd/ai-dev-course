@@ -694,7 +694,7 @@ If it shows someone else's username (for example on a shared laptop), type `gh a
 
 ### 12. Make `my-first-project` a git repository
 
-> **Being tested:** Claude Code's prompts below were checked on Windows (WSL); the Mac check is still being done. The git output below is from our test.
+> **Tested on a Mac:** we ran this step through Claude Code's prompts on a Mac with Claude Code 2.1.358 on 25 December 2026. The prompts were also checked on Windows (WSL). The git output below is from an earlier test.
 
 **a. Start Claude Code in your folder.** VS Code should have `my-first-project` open: the top of the Explorer says `MY-FIRST-PROJECT` (if not, **File > Open Recent**). Open a terminal (**Terminal > New Terminal**) and type:
 
@@ -773,7 +773,7 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 ### 13. Put it on GitHub, as a private repo
 
-> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
+> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The GitHub page in a browser is from the same run.
 
 **a. The prompt.** In Claude Code, type:
 
@@ -801,11 +801,15 @@ When it finishes, Claude Code should show the new repo's address, like `https://
 
 *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
-**b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`) and a **Private** label next to the repo's name. (The label's exact look is being tested.) If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
+**b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`) and a **Private** label next to the repo's name. If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
+
+![The repo's page on GitHub: the files CLAUDE.md and hello.md, and a Private label next to the name my-first-project](shots/s13-repo.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 ### 14. Change something through a pull request
 
-> **Being tested:** This step's commands were run against real GitHub on a Mac on 23 December 2026; GitHub's pages in a browser and Claude Code's prompts are still being tested. If something looks different, tell your instructor.
+> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The GitHub pages are from the same run, but we merged from the command line, so clicking **Merge pull request**, **Confirm merge** and **Delete branch** is still being tested.
 
 This is the loop you'll use all term: **branch, change, push, pull request, merge, pull.**
 
@@ -839,8 +843,25 @@ It may ask you what your three goals are; tell it. When `gh pr create` works, it
 **b. Review and merge on GitHub.** Open the PR's address in your browser.
 
 1. Read the title and description. Click **Files changed** to see exactly what's different. This is the "review before it becomes official" part.
+
+   ![The pull request's page on GitHub: the title, an Open label, and the description under What changed and Why](shots/s14-prpage.png)
+
+   *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+   ![The Files changed tab: goals.md with every new line in green](shots/s14-files.png)
+
+   *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 2. Go back to the **Conversation** tab. At the bottom of it, click **Merge pull request**, then **Confirm merge**. (Depending on the repo's settings the button may say "Squash and merge" instead; that's fine too.)
 3. GitHub offers **Delete branch**. You can click it: the draft's work is now in `main`.
+
+![Near the bottom of the Conversation tab: No conflicts with base branch, and the green Merge pull request button](shots/s14-merge.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+![After merging: a purple Merged label, the message Pull request successfully merged and closed, and a Delete branch button](shots/s14-merged.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **c. Pull the merged result back to your laptop.** The merge happened on GitHub, so your laptop doesn't have it yet. In Claude Code, type:
 
@@ -849,6 +870,10 @@ Switch back to main and pull the latest changes from GitHub.
 ```
 
 It will probably run `git switch main` then `git pull`. Then check: ask "Is goals.md in this folder, and what does the history look like now?". `goals.md` should be there, on `main`.
+
+![Claude Code reports that you are back on main and that goals.md is now part of main](shots/s14-pull.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **Rule of thumb: pull after you merge.** If you forget and commit on `main`, GitHub will refuse your next push with `rejected ... (fetch first)`. The fix is this prompt:
 
@@ -902,9 +927,19 @@ On branch main
 nothing to commit, working tree clean
 ```
 
+In our run Claude Code put the checks and the restore into one command, joined with `&&`. Read the whole line: the only thing that changes a file should be `git restore hello.md`.
+
+![The permission prompt for git restore hello.md. Choice 2 is Yes, and don't ask again: pick plain Yes](shots/s15-restore.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+![Claude Code reports git status before the restore (modified: hello.md) and after it (nothing to commit, working tree clean)](shots/s15-clean.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **b. Revert a commit.**
 
-> **Being tested:** The push and the revert were run against real GitHub on a Mac on 23 December 2026; Claude Code's prompts for them are still being tested.
+> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026.
 
 First make a small commit to undo. In Claude Code, type:
 
@@ -926,6 +961,10 @@ It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEA
  1 file changed, 1 deletion(-)
 ```
 
+![The permission prompt for git revert, followed by a commit](shots/s15-revert.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **What to check:** ask "Show me the git history". The newest line starts with `Revert "`, and the commit it undid is still listed below it. In our test:
 
 ```text
@@ -933,6 +972,10 @@ It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEA
 2be7a5d Add intro line
 74659dd Add README
 ```
+
+![Claude Code shows the history as a table: the newest line starts with Revert, and the commit it undid is below it](shots/s15-history.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 The line is gone from `hello.md`, and the history shows both what you did and that you undid it.
 
