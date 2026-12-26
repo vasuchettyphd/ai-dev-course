@@ -182,7 +182,7 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
     <h3>C. Explore on your own</h3>
-    <p>Pick a sentence and click a word: the words before it are shaded by how much attention it gives them. The slider moves through the model's 28 layers.</p>
+    <p>Pick a sentence and click any word to see where it looks.</p>
     <fieldset id="sent-pick"><legend>Sentence</legend></fieldset>
     <div id="explore-widget"></div>
   </div>
@@ -521,7 +521,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
     l.style.display = "block";
     sp.appendChild(l);
   });
-  var explore = makeWidget($("explore-widget"), { id: "ex", idx: 0, slider: true });
+  var explore = makeWidget($("explore-widget"), { id: "ex", idx: 0, slider: false });
   explore.setSentence(0);
   sp.addEventListener("change", function (e) { explore.setSentence(+e.target.value); });
 

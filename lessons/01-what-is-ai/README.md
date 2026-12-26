@@ -139,7 +139,7 @@ Each sentence stops just before the model names the thing. A person knows the ne
 
 (The page rounds the summary to whole numbers.) The attention figures and the next-word figures measure different things, so they do not match: the first is where the last word looked among the earlier words, at this one layer, and the second is the model's pick from every possible next word, after all 28 layers. Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
 
-Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
+Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
 **Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion internal numbers, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
 
@@ -156,7 +156,7 @@ The small model looks at trophy in both sentences. Swapping "big" for "small" ch
 
 Here the first word is "Paris", and the page hides it just as it hid "I" in part A. Tick **Include the first word** and "in" puts 72.6% on "Paris" and 11.2% on "Berlin" (the page shows 73% and 11%). In all three of these sentences the resting place is the first word, so we set it aside.
 
-**C. Explore on your own.** Pick any of the three sentences, click any word, and move the layer slider through all 28 layers. Darker shading means more attention.
+**C. Explore on your own.** Pick any of the three sentences and click any word. Darker shading means more attention. The page shows the same layer as in A and B.
 
 Attention shows where the model looked, not proof that it understood.
 
