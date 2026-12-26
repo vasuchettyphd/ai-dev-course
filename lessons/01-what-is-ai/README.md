@@ -58,6 +58,8 @@ A language model does one job: given some text, it scores every possible next pi
 
 A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has had that extra training, but the page gives it plain text with no question, so it just carries on the text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
 
+Today's chat apps add steps around this loop. The model often writes private notes to itself before it answers, which is why you may see a pause or a "thinking" box. The app can stop to run a search or some code and hand the result back to the model. And the app may check the answer before showing it. So an answer can arrive all at once instead of word by word. Each of those steps is still next-word prediction, one piece at a time.
+
 The scores are probabilities. A probability is "how likely, out of 100 tries". If a weather forecast says 30% chance of rain, it means that on 100 days like today, about 30 would be rainy. When the model gives a word 11.4%, it means: in 100 tries at this sentence, about 11 would continue with that word.
 
 **Try it.** In the first tab of the explorer, "Guess the next word", do this for 3 sentence starts:
