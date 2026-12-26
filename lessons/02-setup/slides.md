@@ -332,23 +332,15 @@ Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
 ## `/sandbox`: a fence around commands
 
-<style scoped>section { font-size: 27px; } table { font-size: 22px; }</style>
+<style scoped>section { font-size: 27px; }</style>
 
 Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 
-| Choice | Means |
-|---|---|
-| Sandbox commands, with auto-allow | runs inside the fence **without asking**. Not today. |
-| **Sandbox commands, with regular permissions** | inside the fence, and still asks. **Pick this.** |
-| No sandbox | the fence is off |
+<div class="wide-fig"><svg viewBox="0 0 1100 310"><defs><marker id="g7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="30" y="40" width="250" height="230" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="155" y="80" font-size="20" text-anchor="middle">the rest of</text><text class="fade" style="--d:0.4" x="155" y="106" font-size="20" text-anchor="middle">your laptop</text><rect class="fade" style="--d:.9" x="380" y="30" width="340" height="250" fill="var(--butter)" stroke="#111" stroke-width="4" stroke-dasharray="14 8"/><text class="fade" style="--d:0.9" x="550" y="66" font-size="17" text-anchor="middle">THE FENCE</text><rect class="fade" style="--d:1.3" x="430" y="96" width="240" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="550" y="140" font-size="20" text-anchor="middle" font-family="monospace">my-first-project/</text><text class="fade" style="--d:1.5" x="550" y="176" font-size="18" text-anchor="middle">commands can</text><text class="fade" style="--d:1.5" x="550" y="200" font-size="18" text-anchor="middle">write here</text><path class="draw" style="--d:2.2" pathLength="1" d="M374 170H292" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g7)"/><path class="draw" style="--d:2.6" pathLength="1" d="M318 150L350 190" stroke="#111" stroke-width="5" fill="none"/><path class="draw" style="--d:2.7" pathLength="1" d="M350 150L318 190" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:2.8" x="155" y="196" font-size="18" text-anchor="middle">writing here</text><text class="fade" style="--d:2.8" x="155" y="220" font-size="18" text-anchor="middle">is blocked</text><rect class="fade" style="--d:0.6" x="820" y="40" width="250" height="230" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="945" y="80" font-size="20" text-anchor="middle">the internet</text><path class="draw" style="--d:3.3" pathLength="1" d="M726 170H814" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g7)"/><rect class="fade" style="--d:3.7" x="850" y="130" width="190" height="84" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.7" x="945" y="164" font-size="18" text-anchor="middle">a new website:</text><text class="fade" style="--d:3.7" x="945" y="190" font-size="18" text-anchor="middle">asks you first</text></svg></div>
 
-- Commands can **write** only in your project folder
-- A new **website** asks first: "Network request outside of sandbox"
-- Windows first: `sudo apt-get install bubblewrap socat`
+Type `/sandbox`, pick **Sandbox commands, with regular permissions** (it still asks). Windows first: `sudo apt-get install bubblewrap socat`
 
-Not a guarantee: keep reading prompts. Turn it **off** again before part 2.
-
-<p class="small">From Anthropic's documentation; being tested on real laptops.</p>
+<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. From Anthropic's documentation; being tested on real laptops.</p>
 
 ---
 
@@ -375,46 +367,39 @@ Now you learn to **save versions** of your work, so you can always undo a change
 
 ---
 
-<!-- _class: big viz -->
+<!-- _class: big -->
 
 ## Git: snapshots and history
 
-<div class="fig"><svg viewBox="0 0 400 330"><path class="draw" style="--d:.4" pathLength="1" d="M60 52V282" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.8" cx="60" cy="62" r="19" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.0" x="96" y="58" font-size="17" text-anchor="start" fill="#555">commit 1</text><text class="fade" style="--d:1.0" x="96" y="82" font-size="22" text-anchor="start" >First snapshot</text><circle class="pop" style="--d:1.6" cx="60" cy="167" r="19" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.8" x="96" y="163" font-size="17" text-anchor="start" fill="#555">commit 2</text><text class="fade" style="--d:1.8" x="96" y="187" font-size="22" text-anchor="start" >Add goals</text><circle class="pop" style="--d:2.4000000000000004" cx="60" cy="272" r="19" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.6000000000000005" x="96" y="268" font-size="17" text-anchor="start" fill="#555">commit 3</text><text class="fade" style="--d:2.6000000000000005" x="96" y="292" font-size="22" text-anchor="start" >Fix a typo</text><defs><marker id="a22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:3.4" pathLength="1" d="M300 262C372 230 372 110 304 74" stroke="#111" stroke-width="3.5" stroke-dasharray=".03 .03" fill="none" marker-end="url(#a22)"/><text class="fade" style="--d:3.8" x="330" y="318" font-size="18" text-anchor="middle" >you can go back</text></svg><div class="cap">The history: newest at the bottom.</div></div>
+<style scoped>section { font-size: 28px; }</style>
 
-- **Git** saves **snapshots** of the files in a folder
-- Each snapshot is a **commit**: what every file looked like, plus a message
-- The list of commits is your **history**
-- You can always go back to an earlier snapshot
+**Git** saves **snapshots** of your folder. Each one is a **commit**.
 
-A folder git looks after is a **repository** (**repo**).
+<div class="wide-fig"><svg viewBox="0 0 1100 340"><defs><marker id="g1" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:0.3" pathLength="1" d="M70 262H1030" stroke="#111" stroke-width="4" fill="none"/><rect class="fade" style="--d:0.7" x="110" y="66" width="220" height="118" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.7" x="122" y="92" font-size="16" text-anchor="start" font-family="monospace" fill="#555">my-first-project/</text><text class="fade" style="--d:0.85" x="134" y="122" font-size="19" text-anchor="start" font-family="monospace">hello.md</text><path class="draw" style="--d:1.0" pathLength="1" d="M220 188V240" stroke="#111" stroke-width="3" fill="none" stroke-dasharray=".02 .02"/><circle class="pop" style="--d:1.1" cx="220" cy="262" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.2" x="220" y="304" font-size="21" text-anchor="middle">First snapshot</text><text class="fade" style="--d:1.2" x="220" y="328" font-size="16" text-anchor="middle" fill="#555">commit 1</text><rect class="fade" style="--d:1.7" x="440" y="66" width="220" height="118" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.7" x="452" y="92" font-size="16" text-anchor="start" font-family="monospace" fill="#555">my-first-project/</text><text class="fade" style="--d:1.8499999999999999" x="464" y="122" font-size="19" text-anchor="start" font-family="monospace">hello.md</text><text class="fade" style="--d:1.8499999999999999" x="464" y="150" font-size="19" text-anchor="start" font-family="monospace">goals.md</text><path class="draw" style="--d:2.0" pathLength="1" d="M550 188V240" stroke="#111" stroke-width="3" fill="none" stroke-dasharray=".02 .02"/><circle class="pop" style="--d:2.1" cx="550" cy="262" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.2" x="550" y="304" font-size="21" text-anchor="middle">Add goals</text><text class="fade" style="--d:2.2" x="550" y="328" font-size="16" text-anchor="middle" fill="#555">commit 2</text><rect class="fade" style="--d:2.7" x="770" y="66" width="220" height="118" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.7" x="782" y="92" font-size="16" text-anchor="start" font-family="monospace" fill="#555">my-first-project/</text><text class="fade" style="--d:2.85" x="794" y="122" font-size="19" text-anchor="start" font-family="monospace">hello.md  (changed)</text><text class="fade" style="--d:2.85" x="794" y="150" font-size="19" text-anchor="start" font-family="monospace">goals.md</text><path class="draw" style="--d:3.0" pathLength="1" d="M880 188V240" stroke="#111" stroke-width="3" fill="none" stroke-dasharray=".02 .02"/><circle class="pop" style="--d:3.1" cx="880" cy="262" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:3.2" x="880" y="304" font-size="21" text-anchor="middle">Fix a typo</text><text class="fade" style="--d:3.2" x="880" y="328" font-size="16" text-anchor="middle" fill="#555">commit 3</text><path class="draw" style="--d:4.2" pathLength="1" d="M880 56C760 8 340 8 226 54" stroke="#111" stroke-width="3.5" fill="none" stroke-dasharray=".02 .02" marker-end="url(#g1)"/><text class="fade" style="--d:4.5" x="552" y="38" font-size="19" text-anchor="middle">you can always go back</text></svg></div>
+
+The list of commits is your **history**. A folder git looks after is a **repository** (**repo**).
 
 ---
 
-<!-- _class: bigger viz -->
+<!-- _class: big -->
 
 ## Branches and pull requests
 
-<div class="fig"><svg viewBox="0 0 400 290"><defs><marker id="a23" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:.4" pathLength="1" d="M24 230H376" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:0.5" x="24" y="266" font-size="20" text-anchor="start" font-family="monospace">main</text><path class="draw" style="--d:1.2" pathLength="1" d="M70 230C110 230 104 110 150 110H250C296 110 290 230 330 230" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:1.4" x="200" y="80" font-size="19" text-anchor="middle" font-family="monospace">add-goals (a branch)</text><circle class="pop" style="--d:0.8" cx="70" cy="230" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.9" cx="165" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:2.3" cx="240" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:3.2" cx="330" cy="230" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.7" x="200" y="168" font-size="19" text-anchor="middle" >pull request:</text><text class="fade" style="--d:2.7" x="200" y="192" font-size="19" text-anchor="middle" >read it, then merge</text><text class="fade" style="--d:3.3" x="330" y="272" font-size="19" text-anchor="middle" >merge</text></svg><div class="cap">The branch is the draft. <b>main</b> does not change until you merge.</div></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 330"><defs><marker id="g2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><path class="draw" style="--d:0.3" pathLength="1" d="M60 270H1040" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:0.4" x="60" y="312" font-size="20" text-anchor="start">main: the official version</text><circle class="pop" style="--d:0.7" cx="150" cy="270" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:1.2" pathLength="1" d="M150 270C230 270 220 110 300 110H760C840 110 830 270 910 270" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:1.5" x="300" y="76" font-size="20" text-anchor="start">add-goals: a safe draft (a branch)</text><circle class="pop" style="--d:1.9" cx="380" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:2.3" cx="540" cy="110" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.0" x="380" y="156" font-size="17" text-anchor="middle">create goals.md</text><text class="fade" style="--d:2.4" x="540" y="156" font-size="17" text-anchor="middle">commit</text><rect class="fade" style="--d:2.9" x="560" y="160" width="220" height="78" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.9" x="670" y="192" font-size="19" text-anchor="middle">pull request:</text><text class="fade" style="--d:2.9" x="670" y="218" font-size="19" text-anchor="middle">read what changed</text><circle class="pop" style="--d:3.6" cx="910" cy="270" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:3.7" x="910" y="312" font-size="20" text-anchor="middle">merge</text><text class="fade" style="--d:0.8" x="150" y="238" font-size="16" text-anchor="middle" fill="#555">start here</text></svg></div>
 
-- A **branch** is a **safe draft**. `main` is the official version.
-- Try a change on a branch; `main` stays exactly as it was
-- A **pull request** (PR): "review this before it becomes official"
-- Read what changed, then **merge** it into `main`
+Try a change on a **branch**. `main` stays exactly as it was until you **merge**.
+
+A **pull request** (PR) means: "review this before it becomes official".
 
 ---
 
-<!-- _class: big viz -->
+<!-- _class: big -->
 
 ## GitHub: the online copy
 
-<div class="fig"><svg viewBox="0 0 400 334"><defs><marker id="a24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="80" y="16" width="240" height="86" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="200" y="52" font-size="24" text-anchor="middle" >GitHub</text><text class="fade" style="--d:0.4" x="200" y="82" font-size="17" text-anchor="middle" >the online copy, private</text><rect class="fade" style="--d:0.8" x="80" y="232" width="240" height="86" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.8" x="200" y="268" font-size="24" text-anchor="middle" >Your laptop</text><text class="fade" style="--d:0.8" x="200" y="298" font-size="17" text-anchor="middle" >where you work</text><path class="draw" style="--d:1.4" pathLength="1" d="M150 226L150 110" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a24)"/><text class="fade" style="--d:1.6" x="136" y="176" font-size="22" text-anchor="end" >push</text><path class="draw" style="--d:2.2" pathLength="1" d="M250 108L250 224" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a24)"/><text class="fade" style="--d:2.4" x="264" y="176" font-size="22" text-anchor="start" >pull</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 320"><defs><marker id="g3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="60" y="60" width="360" height="220" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="240" y="100" font-size="26" text-anchor="middle">Your laptop</text><text class="fade" style="--d:0.4" x="240" y="128" font-size="17" text-anchor="middle">where you work</text><rect class="fade" style="--d:0.8" x="680" y="60" width="360" height="220" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.8" x="860" y="100" font-size="26" text-anchor="middle">GitHub</text><text class="fade" style="--d:0.8" x="860" y="128" font-size="17" text-anchor="middle">the online copy, private</text><circle class="pop" style="--d:1.1" cx="150" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.3" cx="240" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="330" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:1.0" pathLength="1" d="M150 210H330" stroke="#111" stroke-width="4" fill="none"/><circle class="pop" style="--d:1.3" cx="770" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="860" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:1.2" pathLength="1" d="M770 210H860" stroke="#111" stroke-width="4" fill="none"/><circle class="pop" style="--d:2.6" cx="950" cy="210" r="15" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:2.5" pathLength="1" d="M860 210H950" stroke="#111" stroke-width="4" fill="none"/><path class="draw" style="--d:2.0" pathLength="1" d="M430 130H670" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g3)"/><text class="fade" style="--d:2.2" x="550" y="112" font-size="20" text-anchor="middle">push: send commits up</text><path class="draw" style="--d:3.2" pathLength="1" d="M670 230H430" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g3)"/><text class="fade" style="--d:3.4" x="550" y="266" font-size="20" text-anchor="middle">pull: bring commits down</text></svg></div>
 
-- **github.com** keeps an online copy of your repo: your backup
-- **push**: send new commits up to GitHub
-- **pull**: bring new commits down from GitHub
-- Your repos this term are **private**: only you, and people you invite
-
-Your business ideas stay yours.
+Your backup. **Private**: only you, and people you invite. Your business ideas stay yours.
 
 ---
 
@@ -434,21 +419,13 @@ Git is your **undo button**:
 
 ---
 
+<!-- _class: big -->
+
 ## How you'll work in part 2
 
-You ask Claude Code in **plain English**. For each step the README shows:
+<div class="wide-fig"><svg viewBox="0 0 1100 330"><defs><marker id="g4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="30" y="120" width="190" height="90" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="125" y="156" font-size="20" text-anchor="middle">You:</text><text class="fade" style="--d:0.4" x="125" y="184" font-size="20" text-anchor="middle">plain English</text><path class="draw" style="--d:0.8" pathLength="1" d="M226 165H284" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g4)"/><rect class="fade" style="--d:1.1" x="290" y="120" width="190" height="90" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.1" x="385" y="172" font-size="22" text-anchor="middle">Claude Code</text><path class="draw" style="--d:1.6" pathLength="1" d="M486 150C540 150 520 70 574 70" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g4)"/><rect class="fade" style="--d:1.9" x="580" y="30" width="300" height="80" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.9" x="730" y="62" font-size="19" text-anchor="middle">looking</text><text class="fade" style="--d:1.9" x="730" y="90" font-size="18" text-anchor="middle" font-family="monospace">git status, log, diff</text><text class="fade" style="--d:2.2" x="990" y="76" font-size="19" text-anchor="middle">runs, no question</text><path class="draw" style="--d:2.6" pathLength="1" d="M486 180C540 180 520 260 574 260" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g4)"/><rect class="fade" style="--d:2.9" x="580" y="220" width="300" height="80" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.9" x="730" y="252" font-size="19" text-anchor="middle">changing</text><text class="fade" style="--d:2.9" x="730" y="280" font-size="18" text-anchor="middle" font-family="monospace">git add, commit, push</text><path class="draw" style="--d:3.3" pathLength="1" d="M886 260H924" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g4)"/><rect class="fade" style="--d:3.6" x="930" y="226" width="150" height="68" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.6" x="1005" y="254" font-size="19" text-anchor="middle">asks you</text><text class="fade" style="--d:3.6" x="1005" y="280" font-size="19" text-anchor="middle">first</text></svg></div>
 
-1. **The prompt** to type
-2. **What Claude Code will probably do:** the commands, the permission prompts
-3. **What to check** afterwards
-
-| Runs without asking (read-only) | Asks first |
-|---|---|
-| `git status`, `git log`, `git diff` | `git add`, `git commit`, `git push`, `git restore`, `git revert` |
-
-Use **manual mode**: `Shift + Tab` until `manual mode on`.
-
-For git, always pick plain **Yes**. Never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
+Use **manual mode**: `Shift + Tab` until `manual mode on`. For git, always pick plain **Yes**, never "Yes, and don't ask again", so you see every push.
 
 ---
 
@@ -605,37 +582,28 @@ Probably: `git switch -c add-goals`, `git add`, `git commit`, `git push -u origi
 
 ---
 
+<!-- _class: big -->
+
 ## Merge on GitHub, then pull
 
-1. Open the PR's address. Read **Files changed**.
-2. Back on the **Conversation** tab: **Merge pull request**, then **Confirm merge**
-3. Back in Claude Code: "Switch back to main and pull the latest changes from GitHub."
+<div class="wide-fig"><svg viewBox="0 0 1100 310"><defs><marker id="g5" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="30" y="86" font-size="19" text-anchor="start">GITHUB</text><text class="fade" style="--d:0.3" x="30" y="246" font-size="19" text-anchor="start">YOUR LAPTOP</text><path class="draw" style="--d:0.5" pathLength="1" d="M240 80H800" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.7" cx="260" cy="80" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:0.9" cx="440" cy="80" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.6" cx="780" cy="80" r="21" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.7" x="780" y="36" font-size="19" text-anchor="middle">merged pull request</text><path class="draw" style="--d:0.5" pathLength="1" d="M240 240H470" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.8" cx="260" cy="240" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.0" cx="440" cy="240" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="fade" style="--d:2.2" cx="780" cy="240" r="21" fill="none" stroke="#111" stroke-width="3" stroke-dasharray="6 6"/><text class="fade" style="--d:2.3" x="780" y="290" font-size="18" text-anchor="middle">not here yet</text><path class="draw" style="--d:2.8" pathLength="1" d="M780 108V212" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g5)"/><text class="fade" style="--d:3.0" x="800" y="166" font-size="24" text-anchor="start">pull</text><text class="fade" style="--d:3.4" x="960" y="236" font-size="17" text-anchor="middle">forget, and your</text><text class="fade" style="--d:3.4" x="960" y="260" font-size="17" text-anchor="middle">next push is refused</text></svg></div>
 
-**Pull after you merge.** Forget, and your next push is refused:
+<style scoped>section { font-size: 27px; }</style>
 
-```text
- ! [rejected]        main -> main (fetch first)
-```
+1. On GitHub: read **Files changed**, then **Merge pull request**
+2. In Claude Code: "Switch back to main and pull the latest changes."
 
-Fix: ask Claude Code to pull **as a merge** (`git pull --no-rebase --no-edit`), then push again. No reset, no force-push.
-
-A prompt with `--force` or `reset --hard`? Say **No**.
+<p class="small">Push refused with <code>(fetch first)</code>? Ask Claude Code to pull as a merge, then push again. Never <code>--force</code>.</p>
 
 ---
 
+<!-- _class: big -->
+
 ## Undo safely
 
-| You want to | Ask for | Result |
-|---|---|---|
-| throw away a change you haven't committed | `git restore` | file back to the last snapshot; **that change is gone for good** |
-| undo a commit, even a pushed one | `git revert` | a new commit that does the opposite; history keeps both |
+<div class="wide-fig"><svg viewBox="0 0 1100 320"><defs><marker id="g6" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="270" y="34" font-size="19" text-anchor="middle">NOT COMMITTED YET</text><text class="fade" style="--d:0.3" x="830" y="34" font-size="19" text-anchor="middle">ALREADY COMMITTED</text><path class="fade" style="--d:.3" d="M550 16V300" stroke="#111" stroke-width="2.5" stroke-dasharray="7 6"/><path class="draw" style="--d:0.5" pathLength="1" d="M70 150H250" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.6" cx="90" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:0.8" cx="230" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><rect class="fade" style="--d:1.3" x="320" y="118" width="150" height="64" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><text class="fade" style="--d:1.3" x="395" y="92" font-size="18" text-anchor="middle">a change you don't want</text><path class="draw" style="--d:2.0" pathLength="1" d="M330 124L460 176" stroke="#111" stroke-width="5" fill="none"/><path class="draw" style="--d:2.2" pathLength="1" d="M460 124L330 176" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:2.6" x="270" y="246" font-size="24" text-anchor="middle" font-family="monospace">git restore</text><text class="fade" style="--d:2.8" x="270" y="278" font-size="18" text-anchor="middle">file back to the last snapshot.</text><text class="fade" style="--d:2.8" x="270" y="302" font-size="18" text-anchor="middle">That change is gone for good.</text><path class="draw" style="--d:0.5" pathLength="1" d="M620 150H1040" stroke="#111" stroke-width="5" fill="none"/><circle class="pop" style="--d:0.6" cx="650" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="790" cy="150" r="17" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:1.6" x="790" y="112" font-size="17" text-anchor="middle">the mistake</text><circle class="pop" style="--d:2.4" cx="990" cy="150" r="17" fill="var(--sky)" stroke="#111" stroke-width="3.5"/><text class="fade" style="--d:2.5" x="990" y="112" font-size="17" text-anchor="middle">the undo</text><path class="draw" style="--d:3.0" pathLength="1" d="M966 176C920 214 850 214 812 178" stroke="#111" stroke-width="3.5" fill="none" stroke-dasharray=".02 .02" marker-end="url(#g6)"/><text class="fade" style="--d:3.3" x="830" y="246" font-size="24" text-anchor="middle" font-family="monospace">git revert</text><text class="fade" style="--d:3.5" x="830" y="278" font-size="18" text-anchor="middle">a new commit that does the opposite.</text><text class="fade" style="--d:3.5" x="830" y="302" font-size="18" text-anchor="middle">History keeps both.</text></svg></div>
 
-```text
-9fe6f0b Revert "Add intro line"
-2be7a5d Add intro line
-```
-
-**Never `git reset --hard` or `git push --force` on pushed work.** See it in a prompt? Say **No**.
+**Never `git reset --hard` or `git push --force` on pushed work.** See one in a prompt? Say **No**.
 
 ---
 
