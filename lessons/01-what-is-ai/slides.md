@@ -320,11 +320,15 @@ To write a paragraph, it does this over and over, one piece at a time.
 
 ## A language model is not yet a chatbot
 
+<style scoped>section { font-size: 25px; }</style>
+
 <div class="wide-fig"><svg viewBox="0 0 1110 318"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="345" y="18" font-size="17">YOU GIVE IT</text><text x="790" y="18" font-size="17">IT GIVES BACK</text><g class="fade" style="--d:0.8"><rect x="4" y="30" width="300" height="80" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="20" y="64" font-size="25">Language model</text><text x="20" y="91" font-size="17" style="font-weight:400">carries on any text</text><rect x="340" y="42" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="77" font-size="21" style="font-weight:400">The capital of France is ...</text><path d="M726 70 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="42" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="77" font-size="21">Paris, or a blank line ______</text></g><g class="fade" style="--d:1.7"><rect x="4" y="128" width="300" height="80" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="20" y="162" font-size="25">Chatbot</text><text x="20" y="189" font-size="17" style="font-weight:400">same model + training on Q and A</text><rect x="340" y="140" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="175" font-size="21" style="font-weight:400">What is the capital of France?</text><path d="M726 168 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="140" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="175" font-size="19">The capital of France is Paris.</text></g><g class="fade" style="--d:2.6"><rect x="4" y="226" width="300" height="80" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="20" y="260" font-size="25">Masked model</text><text x="20" y="287" font-size="17" style="font-weight:400">fills in a hidden word</text><rect x="340" y="238" width="380" height="56" fill="#fff" stroke="#111" stroke-width="3"/><text x="356" y="273" font-size="21" style="font-weight:400">The [ ? ] of France is Paris.</text><path d="M726 266 H778" stroke="#111" stroke-width="4" marker-end="url(#ah2)"/><rect x="786" y="238" width="318" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="800" y="273" font-size="21">capital</text></g></svg></div>
 
 The language model and the chatbot both **write one piece at a time**. The masked model doesn't write: it is built for searching and sorting text.
 
 The explorer's model has had this chat training. We feed it plain text to watch the next-word step.
+
+**Today's apps add steps:** private notes first, tools, a check of the result. Each step is still next-word prediction.
 
 ---
 
@@ -523,6 +527,22 @@ The large model **switches**. The small one never does.
 Same training. The difference is **size**: the "large" in large language model.
 
 The small model looked at both objects and still got it wrong: **looking is not understanding**.
+
+---
+
+<!-- _class: sky big -->
+
+## Which model, and how much effort?
+
+<style scoped>section { font-size: 26px; }</style>
+
+Think of it as **hiring**: who does the job, and how many hours you pay for.
+
+<div class="wide-fig"><svg viewBox="0 0 1110 318"><text x="18" y="52" font-size="24" font-weight="800">WHO YOU HIRE</text><text x="18" y="80" font-size="19">= model size</text><g class="fade" style="--d:0.3"><g transform="translate(400 112) scale(0.78) translate(-400 -112)"><path d="M374 112q0 -44 26 -44q26 0 26 44z" fill="#b3def0" stroke="#111" stroke-width="3"/><circle cx="400" cy="50" r="17" fill="#fff" stroke="#111" stroke-width="3"/></g><rect x="444" y="104" width="52" height="8" fill="#f6eaa4" stroke="#111" stroke-width="2"/><text x="410" y="138" font-size="20" font-weight="800" text-anchor="middle">SMALL</text><text x="410" y="160" font-size="18" text-anchor="middle">quick, cheap, routine work</text></g><g class="fade" style="--d:0.7"><g transform="translate(655 112) scale(0.92) translate(-655 -112)"><path d="M629 112q0 -44 26 -44q26 0 26 44z" fill="#f9c9a3" stroke="#111" stroke-width="3"/><circle cx="655" cy="50" r="17" fill="#fff" stroke="#111" stroke-width="3"/></g><rect x="699" y="104" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="702" y="95" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="699" y="86" width="52" height="8" fill="#f6eaa4" stroke="#111" stroke-width="2"/><text x="665" y="138" font-size="20" font-weight="800" text-anchor="middle">MEDIUM</text></g><g class="fade" style="--d:1.1"><g transform="translate(930 112) scale(1.08) translate(-930 -112)"><path d="M904 112q0 -44 26 -44q26 0 26 44z" fill="#f59ac0" stroke="#111" stroke-width="3"/><circle cx="930" cy="50" r="17" fill="#fff" stroke="#111" stroke-width="3"/></g><rect x="974" y="104" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="977" y="95" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="974" y="86" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="977" y="77" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="974" y="68" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="977" y="59" width="52" height="8" fill="#fff" stroke="#111" stroke-width="2"/><rect x="974" y="50" width="52" height="8" fill="#f6eaa4" stroke="#111" stroke-width="2"/><text x="940" y="138" font-size="20" font-weight="800" text-anchor="middle">LARGE</text><text x="940" y="160" font-size="18" text-anchor="middle">harder work, slower, costs more</text></g><line x1="10" y1="176" x2="1100" y2="176" stroke="#111" stroke-width="2.5" stroke-dasharray="3 7"/><text x="18" y="226" font-size="24" font-weight="800">HOURS YOU PAY FOR</text><text x="18" y="254" font-size="19">= effort</text><g class="fade" style="--d:1.7"><circle cx="410" cy="232" r="34" fill="#fff" stroke="#111" stroke-width="3"/><path d="M410 232L410 198A34 34 0 0 1 429.5 204.1z" fill="#f59ac0" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="410" y="290" font-size="20" font-weight="800" text-anchor="middle">LOW</text><text x="410" y="311" font-size="18" text-anchor="middle">a quick answer now</text></g><g class="fade" style="--d:2.1"><circle cx="665" cy="232" r="34" fill="#fff" stroke="#111" stroke-width="3"/><path d="M665 232L665 198A34 34 0 0 1 682.0 261.4z" fill="#f59ac0" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="665" y="290" font-size="20" font-weight="800" text-anchor="middle">MEDIUM</text></g><g class="fade" style="--d:2.5"><circle cx="940" cy="232" r="34" fill="#fff" stroke="#111" stroke-width="3"/><path d="M940 232L940 198A34 34 0 1 1 920.5 204.1z" fill="#f59ac0" stroke="#111" stroke-width="3" stroke-linejoin="round"/><text x="940" y="290" font-size="20" font-weight="800" text-anchor="middle">HIGH</text><text x="940" y="311" font-size="18" text-anchor="middle">go away, draft it, check it</text></g></svg></div>
+
+**Why bigger is better:** same lectures, bigger **notebook**. Small keeps the gist, large keeps the detail.
+
+**More of either:** fewer mistakes, more waiting, a bigger bill. Start small and move up when it gets things wrong.
 
 ---
 

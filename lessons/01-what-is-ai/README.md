@@ -58,6 +58,8 @@ A language model does one job: given some text, it scores every possible next pi
 
 A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has had that extra training, but the page gives it plain text with no question, so it just carries on the text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
 
+Today's chat apps add steps around this loop. The model often writes private notes to itself before it answers, which is why you may see a pause or a "thinking" box. The app can stop to run a search or some code and hand the result back to the model. And the app may check the answer before showing it. So an answer can arrive all at once instead of word by word. Each of those steps is still next-word prediction, one piece at a time.
+
 The scores are probabilities. A probability is "how likely, out of 100 tries". If a weather forecast says 30% chance of rain, it means that on 100 days like today, about 30 would be rainy. When the model gives a word 11.4%, it means: in 100 tries at this sentence, about 11 would continue with that word.
 
 **Try it.** In the first tab of the explorer, "Guess the next word", do this for 3 sentence starts:
@@ -149,6 +151,17 @@ Keep three limits in mind. This is one layer of 28, picked because the switch is
 | too small | 35.5% | 15.8% | size (19.0%) |
 
 The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
+
+**Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring: who does the job, and how many hours you pay for.
+
+- **Model size is who you hire.** A small model is a sharp junior: fast, cheap and fine for routine work. A large model is a senior specialist: it handles harder, subtler work, but it answers more slowly and costs more per word.
+- **Effort is how many hours you give them.** Low effort is asking for a quick answer on the spot. High effort is telling them to go away, draft it, check it and come back. For a model, those hours are notes it writes to itself before it answers: a first try, a check, a second try. The notes are words like any others, so you wait longer and you pay for them.
+
+Why does a bigger model do better? Models in one family read roughly the same text. The bigger one has more room to keep what it read. Picture two students in the same lectures, one with a 50-page notebook and one with a 5,000-page notebook. The first keeps the gist. The second keeps the detail and the exceptions. That is what the test above showed.
+
+A model is also one very large file of numbers, and all of it has to be open at once to answer anything. The big ones do not fit on a laptop, so they run in data centres and you rent time on them.
+
+A good rule: start with the smaller model and less effort. Move up when it gets things wrong.
 
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
