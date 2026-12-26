@@ -269,13 +269,20 @@ function makeTokenizer(mergesText) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
+if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, foldBlanks: foldBlanks, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
 
 // Show invisible characters so students can see them.
 function vis(tok) {
   return tok.replace(/ /g, "·").replace(/\n/g, "↵").replace(/\t/g, "→");
 }
 function isBlankLine(tok) { return /^_+$/.test(tok.trim()) && tok.indexOf("_") >= 0; }
+// Blank lines come in several lengths (__, ____, ______). Fold them into one row with their summed share.
+var BLANK = "a blank (____)";
+function foldBlanks(ranked) {
+  var sum = 0, out = ranked.filter(function (r) { if (isBlankLine(r.token)) { sum += r.p; return false; } return true; });
+  if (sum > 0) out.push({ token: BLANK, p: sum, blank: true });
+  return out.sort(function (a, b) { return b.p - a.p; });
+}
 
 // Next-word probabilities at a temperature, exact at every slider setting. item.rest holds,
 // for each setting, the log of the summed weight of every word outside the stored top 50,
@@ -361,9 +368,8 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
     return e;
   }
   function tokLabel(tok) {
-    var s = el("span", "tok", vis(tok));
-    if (isBlankLine(tok)) { s.title = "a fill-in-the-blank line, the model saw worksheets"; }
-    return s;
+    if (tok === BLANK) return el("span", "", tok);
+    return el("span", "tok", vis(tok));
   }
   $("model-name").textContent = DATA.model;
 
@@ -381,7 +387,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
     $("temp-out").textContent = (+temp.value).toFixed(1);
     out.textContent = "";
     if (!revealed) return;
-    var ranked = nextWordDist(item, +temp.value).ranked;
+    var ranked = foldBlanks(nextWordDist(item, +temp.value).ranked);
     var g = guess.value.trim().toLowerCase();
     var gi = g ? ranked.findIndex(function (r) { return r.token.trim().toLowerCase() === g; }) : -1;
     if (g) out.appendChild(el("p", "status", guessMessage(guess.value.trim(), ranked, gi)));
@@ -391,8 +397,6 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
     var rest = el("span", "", "everything else");
     ul.appendChild(barRow(rest, bars.rest, false, "rest"));
     out.appendChild(ul);
-    var blank = bars.rows.some(function (r) { return isBlankLine(r.token); });
-    if (blank) out.appendChild(el("p", "note", "_____ is a fill-in-the-blank line: the model learned from worksheets."));
   }
   function barRow(nameNode, p, hit, extra) {
     var li = el("li", (hit ? "hit " : "") + (extra || ""));

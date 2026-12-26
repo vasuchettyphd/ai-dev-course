@@ -93,4 +93,14 @@ for (let L = 0; L < 8; L++) {
   }
 }
 
+// Blank lines (__, ____, ______) fold into one row; the total share does not change.
+const { foldBlanks } = m.exports;
+for (const item of data.next_word) {
+  const ranked = nextWordDist(item, 1).ranked, folded = foldBlanks(ranked);
+  assert.ok(Math.abs(sum(ranked.map(r => r.p)) - sum(folded.map(r => r.p))) < 1e-9, item.prompt);
+  assert.ok(folded.filter(r => /^_+$/.test(r.token.trim())).length === 0, item.prompt);
+  assert.ok(folded.filter(r => r.blank).length <= 1, item.prompt);
+  for (let i = 1; i < folded.length; i++) assert.ok(folded[i - 1].p >= folded[i].p, item.prompt);
+}
+
 console.log("numbers OK");
