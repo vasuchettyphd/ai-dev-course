@@ -51,7 +51,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">The Claude Code steps were tested in a terminal on Ubuntu (WSL 2) with Claude Code 2.1.312, and partly on a Mac with 2.1.357. Running them inside VS Code, the VS Code setup steps and /sandbox are being tested on real laptops.</p>
+<p class="small">Screenshots are from a run on a Mac with Claude Code 2.1.358 inside VS Code, 25 December 2026. That Mac was already set up, so installing, signing in and the Windows steps are still being tested on real laptops.</p>
 
 ---
 
@@ -372,7 +372,7 @@ Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 
 Type `/sandbox`, pick **Sandbox commands, with regular permissions** (it still asks). Windows first: `sudo apt-get install bubblewrap socat`
 
-<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. From Anthropic's documentation; being tested on real laptops.</p>
+<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. Run on a Mac, 25 December 2026; the Windows step is being tested.</p>
 
 ---
 
