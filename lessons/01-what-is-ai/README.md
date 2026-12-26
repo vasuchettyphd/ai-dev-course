@@ -152,10 +152,10 @@ Keep three limits in mind. This is one layer of 28, picked because the switch is
 
 The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
 
-**Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring.
+**Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring: who does the job, and how many hours you pay for.
 
 - **Model size is who you hire.** A small model is a sharp junior: fast, cheap and fine for routine work. A large model is a senior specialist: it handles harder, subtler work, but it answers more slowly and costs more per word.
-- **Effort is how much scratch work they do first.** Before it answers, the model can write notes to itself: a first try, a check, a second try. Low effort means few or no notes, so it answers straight away. High effort means a lot of notes. The notes are words like any others, so you wait longer and you pay for them.
+- **Effort is how many hours you give them.** Low effort is asking for a quick answer on the spot. High effort is telling them to go away, draft it, check it and come back. For a model, those hours are notes it writes to itself before it answers: a first try, a check, a second try. The notes are words like any others, so you wait longer and you pay for them.
 
 Why does a bigger model do better? Models in one family read roughly the same text. The bigger one has more room to keep what it read. Picture two students in the same lectures, one with a 50-page notebook and one with a 5,000-page notebook. The first keeps the gist. The second keeps the detail and the exceptions. That is what the test above showed.
 

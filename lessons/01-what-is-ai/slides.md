@@ -534,12 +534,12 @@ The small model looked at both objects and still got it wrong: **looking is not 
 
 ## Which model, and how much effort?
 
-Think of it as **hiring**.
+Think of it as **hiring**: who does the job, and how many hours you pay for.
 
 | The setting | Think of it as | You get | You pay |
 |---|---|---|---|
 | **Model size** (small to large) | **Who** you hire: a sharp junior or a senior specialist | Harder, subtler work done right | Slower, more per word |
-| **Effort** (low to high) | **How much scratch work** first: answer straight away, or draft, check and redo | Fewer mistakes on hard problems | More waiting, and you pay for the notes |
+| **Effort** (low to high) | **How many hours** you give them: a quick answer now, or go away, draft it, check it | Fewer mistakes on hard problems | More waiting, and you pay for the hours |
 
 **Why bigger is better:** same lectures, bigger notebook. The small model keeps the gist. The large one keeps the detail.
 
