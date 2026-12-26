@@ -23,6 +23,7 @@ section { background: var(--card); border: 3px solid var(--line); box-shadow: 8p
 label { font-weight: 600; }
 select, input[type=text], button { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; border-radius: 0; padding: .45rem .7rem; min-height: 2.75rem; }
 input[type=text] { width: 100%; max-width: 20rem; }
+#guess { flex: 0 1 16rem; width: auto; }
 textarea { font: inherit; color: var(--ink); background: #fff; border: 2.5px solid #111; padding: .5rem .7rem; width: 100%; display: block; margin: .3rem 0 .6rem; resize: vertical; }
 #tok-try button { min-height: 2.2rem; padding: .2rem .6rem; font-size: .95rem; }
 #tok-chips { margin-bottom: 1rem; }
@@ -96,6 +97,7 @@ footer { margin-top: 2rem; }
   .row.keep-row { flex-direction: row; align-items: center; }
   .bars li { grid-template-columns: 5.5rem 1fr 3.8rem; gap: .4rem; }
   input[type=range], input[type=text] { width: 100%; max-width: none; }
+  #guess { flex: none; width: 100%; }
 }
 </style>
 </head>
@@ -119,8 +121,8 @@ footer { margin-top: 2rem; }
     <div class="row"><label for="prompt-pick">Sentence start</label>
       <select id="prompt-pick"></select></div>
     <div class="row"><label for="guess">Type the word you think comes next</label>
-      <input type="text" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
-    <div class="row"><button type="button" id="reveal" class="primary">Reveal</button></div>
+      <input type="text" id="guess" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <button type="button" id="reveal" class="primary">Reveal</button></div>
     <div class="row"><label for="temp">Temperature</label>
       <input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
       <output id="temp-out" for="temp">1.0</output></div>
