@@ -10,6 +10,7 @@ style: |
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
   section.viz { padding-right: 560px; }
+  section :not(pre) > code { white-space: nowrap; }
   section.shot img { display: block; margin: 4px auto 8px; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); }
   section.shot p { text-align: center; font-size: 21px; margin: 0; }
   .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
@@ -51,7 +52,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Screenshots are from a run on a Mac with Claude Code 2.1.358 inside VS Code, 25 December 2026. That Mac was already set up, so installing, signing in and the Windows steps are still being tested on real laptops.</p>
+<p class="small">Tested on a Mac with Claude Code 2.1.358 inside VS Code; the screenshots are from that run, 25 December 2026. The Windows steps inside VS Code are still being tested.</p>
 
 ---
 
@@ -144,7 +145,7 @@ A free editor from Microsoft. You do **everything** in it.
 
 ## Two setup paths
 
-<div class="wide-fig"><svg viewBox="0 0 1100 284"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="6" y="74" font-size="19" text-anchor="start" >MAC</text><text class="fade" style="--d:0.3" x="6" y="214" font-size="19" text-anchor="start" >WINDOWS</text><rect class="fade" style="--d:0.6" x="112" y="36" width="150" height="212" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="187" y="134" font-size="21" text-anchor="middle" >Install</text><text class="fade" style="--d:0.6" x="187" y="162" font-size="21" text-anchor="middle" >VS Code</text><rect class="fade" style="--d:1.2" x="300" y="166" width="210" height="82" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.2" x="405" y="200" font-size="18" text-anchor="middle" >PowerShell, as admin:</text><text class="fade" style="--d:1.2" x="405" y="228" font-size="20" text-anchor="middle" font-family="monospace">wsl --install</text><rect class="fade" style="--d:1.8" x="548" y="166" width="180" height="82" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.8" x="638" y="200" font-size="18" text-anchor="middle" >Restart, then make</text><text class="fade" style="--d:1.8" x="638" y="228" font-size="18" text-anchor="middle" >an Ubuntu user</text><rect class="fade" style="--d:2.4" x="766" y="166" width="160" height="82" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.4" x="846" y="200" font-size="18" text-anchor="middle" >Connect</text><text class="fade" style="--d:2.4" x="846" y="228" font-size="18" text-anchor="middle" >VS Code to WSL</text><rect class="fade" style="--d:3.0" x="964" y="36" width="126" height="212" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.0" x="1027" y="110" font-size="20" text-anchor="middle" >Install</text><text class="fade" style="--d:3.0" x="1027" y="138" font-size="20" text-anchor="middle" >Claude</text><text class="fade" style="--d:3.0" x="1027" y="166" font-size="20" text-anchor="middle" >Code in</text><text class="fade" style="--d:3.0" x="1027" y="194" font-size="20" text-anchor="middle" >VS Code</text><path class="draw" style="--d:3.1" pathLength="1" d="M266 67L958 67" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.0" pathLength="1" d="M266 207L294 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.6" pathLength="1" d="M514 207L542 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.2" pathLength="1" d="M732 207L760 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.8" pathLength="1" d="M930 207L958 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 284"><defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="6" y="74" font-size="19" text-anchor="start" >MAC</text><text class="fade" style="--d:0.3" x="6" y="214" font-size="19" text-anchor="start" >WINDOWS</text><rect class="fade" style="--d:0.6" x="112" y="36" width="150" height="212" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="187" y="134" font-size="21" text-anchor="middle" >Install</text><text class="fade" style="--d:0.6" x="187" y="162" font-size="21" text-anchor="middle" >VS Code</text><rect class="fade" style="--d:1.2" x="300" y="166" width="210" height="82" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.2" x="405" y="200" font-size="18" text-anchor="middle" >PowerShell, as admin:</text><text class="fade" style="--d:1.2" x="405" y="228" font-size="20" text-anchor="middle" font-family="monospace">wsl --install</text><rect class="fade" style="--d:1.8" x="548" y="166" width="180" height="82" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.8" x="638" y="200" font-size="18" text-anchor="middle" >Restart, then make</text><text class="fade" style="--d:1.8" x="638" y="228" font-size="18" text-anchor="middle" >an Ubuntu user</text><rect class="fade" style="--d:2.4" x="766" y="166" width="160" height="82" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.4" x="846" y="200" font-size="15" text-anchor="middle" >Add WSL extension,</text><text class="fade" style="--d:2.4" x="846" y="228" font-size="15" text-anchor="middle" >connect to WSL</text><rect class="fade" style="--d:3.0" x="964" y="36" width="126" height="212" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.0" x="1027" y="110" font-size="20" text-anchor="middle" >Install</text><text class="fade" style="--d:3.0" x="1027" y="138" font-size="20" text-anchor="middle" >Claude Code</text><text class="fade" style="--d:3.0" x="1027" y="166" font-size="20" text-anchor="middle" >in VS Code's</text><text class="fade" style="--d:3.0" x="1027" y="194" font-size="20" text-anchor="middle" >terminal</text><path class="draw" style="--d:3.1" pathLength="1" d="M266 67L958 67" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.0" pathLength="1" d="M266 207L294 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:1.6" pathLength="1" d="M514 207L542 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.2" pathLength="1" d="M732 207L760 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/><path class="draw" style="--d:2.8" pathLength="1" d="M930 207L958 207" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a7)"/></svg></div>
 
 After that, every step is the same.
 
@@ -164,7 +165,7 @@ Inside Claude Code you type **plain English**. At the terminal's own line you ty
 
 ## Live demo: install
 
-VS Code first (`code.visualstudio.com`). Windows: `wsl --install`, restart, then **WSL: Connect to WSL**.
+VS Code first (`code.visualstudio.com`). Windows: `wsl --install`, restart, add the **WSL** extension, then **WSL: Connect to WSL**.
 
 Then in VS Code, **Terminal > New Terminal**:
 
@@ -172,7 +173,7 @@ Then in VS Code, **Terminal > New Terminal**:
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Look for: `✔ Claude Code successfully installed!`
+Look for: `Claude Code successfully installed!`
 
 Open a **new** terminal (bin icon, then **Terminal > New Terminal**):
 
@@ -196,7 +197,7 @@ claude --version
 - Your terminal line ends in `$`. If it starts with `PS`, you're in plain Windows.
 - `Exec format error`? You're on WSL 1. In PowerShell:
 
-```powershell
+```text
 wsl -l -v
 wsl --set-version Ubuntu 2
 ```
@@ -209,7 +210,7 @@ wsl --set-version Ubuntu 2
 
 <style scoped>section { font-size: 27px; }</style>
 
-Make `my-first-project` and open it. **Mac:** **File > Open Folder...**, **New Folder**. **Windows:** `mkdir ~/my-first-project && code -r ~/my-first-project`
+Make `my-first-project` and open it (VS Code asks if you trust the authors: **Yes**). **Mac:** **File > Open Folder...**, **New Folder**. **Windows:** `mkdir ~/my-first-project && code -r ~/my-first-project`
 
 Then **Terminal > New Terminal**, and type `claude`.
 
@@ -247,7 +248,7 @@ Recent versions often start in **auto**: fewer questions.
 
 For today: press **`Shift + Tab`** until it says `manual mode on`.
 
-<div class="wide-fig"><svg viewBox="0 0 1100 162"><defs><marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="40" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="140" y="71" font-size="22" text-anchor="middle" font-family="monospace">auto</text><path class="draw" style="--d:0.7" pathLength="1" d="M246 63L304 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.0" x="310" y="34" width="200" height="58" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="410" y="71" font-size="22" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2999999999999998" pathLength="1" d="M516 63L574 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.6" x="580" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.6" x="680" y="71" font-size="22" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.9" pathLength="1" d="M786 63L844 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:2.1999999999999997" x="850" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.1999999999999997" x="950" y="71" font-size="22" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:2.8" pathLength="1" d="M950 96C950 138 140 138 140 100" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><text class="fade" style="--d:3.2" x="545" y="152" font-size="19" text-anchor="middle" >each press of Shift + Tab moves one step</text><text class="fade" style="--d:1.2" x="410" y="22" font-size="18" text-anchor="middle" >today</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 162"><defs><marker id="a13" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="40" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="140" y="71" font-size="22" text-anchor="middle" font-family="monospace">auto</text><path class="draw" style="--d:0.7" pathLength="1" d="M246 63L304 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.0" x="310" y="34" width="200" height="58" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="410" y="71" font-size="22" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.2999999999999998" pathLength="1" d="M516 63L574 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:1.6" x="580" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.6" x="680" y="71" font-size="22" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.9" pathLength="1" d="M786 63L844 63" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a13)"/><rect class="fade" style="--d:2.1999999999999997" x="850" y="34" width="200" height="58" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.1999999999999997" x="950" y="71" font-size="22" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:2.8" pathLength="1" d="M950 96C950 138 140 138 140 100" stroke="#111" stroke-width="4" fill="none"/><path class="fade" style="--d:3.3" d="M2 0L-14 -9L-14 9z" transform="translate(140 98) rotate(-90)" fill="#111"/><text class="fade" style="--d:3.2" x="545" y="152" font-size="19" text-anchor="middle" >each press of Shift + Tab moves one step</text><text class="fade" style="--d:1.2" x="410" y="22" font-size="18" text-anchor="middle" >today</text></svg></div>
 
 ---
 
@@ -255,7 +256,7 @@ For today: press **`Shift + Tab`** until it says `manual mode on`.
 
 ## On screen: the bottom line
 
-![h:505](shots/s05-manual-pane.png)
+![w:1100](shots/s05-manual-pane.png)
 
 After one `Shift + Tab`: **manual mode on**. Our run on a Mac, 25 Dec 2026.
 
@@ -309,7 +310,7 @@ You can always say No, then ask **"What would that do?"**
 
 <style scoped>section { font-size: 26px; } table { font-size: 21px; } .wide-fig { margin: 2px 0 30px; }</style>
 
-<div class="wide-fig"><svg viewBox="0 0 1100 90"><defs><marker id="a16" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="52" font-size="17" text-anchor="start" >ASKS MORE</text><text class="fade" style="--d:0.3" x="1090" y="52" font-size="17" text-anchor="end" >ASKS LESS</text><rect class="fade" style="--d:0.5" x="150" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="235" y="54" font-size="21" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:0.75" pathLength="1" d="M326 46L362 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.0" x="370" y="20" width="170" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="455" y="54" font-size="21" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.25" pathLength="1" d="M546 46L582 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:1.5" x="590" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="675" y="54" font-size="21" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.75" pathLength="1" d="M766 46L802 46" stroke="#111" stroke-width="4" fill="none" marker-end="url(#a16)"/><rect class="fade" style="--d:2.0" x="810" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.0" x="895" y="54" font-size="21" text-anchor="middle" font-family="monospace">auto</text></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1100 90"><defs><marker id="a16" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="10" y="52" font-size="17" text-anchor="start" >ASKS MORE</text><text class="fade" style="--d:0.3" x="1090" y="52" font-size="17" text-anchor="end" >ASKS LESS</text><rect class="fade" style="--d:0.5" x="150" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="235" y="54" font-size="21" text-anchor="middle" font-family="monospace">plan</text><path class="draw" style="--d:0.75" pathLength="1" d="M326 46L362 46" stroke="#111" stroke-width="4" fill="none"/><rect class="fade" style="--d:1.0" x="370" y="20" width="170" height="52" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.0" x="455" y="54" font-size="21" text-anchor="middle" font-family="monospace">manual</text><path class="draw" style="--d:1.25" pathLength="1" d="M546 46L582 46" stroke="#111" stroke-width="4" fill="none"/><rect class="fade" style="--d:1.5" x="590" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.5" x="675" y="54" font-size="21" text-anchor="middle" font-family="monospace">accept edits</text><path class="draw" style="--d:1.75" pathLength="1" d="M766 46L802 46" stroke="#111" stroke-width="4" fill="none"/><rect class="fade" style="--d:2.0" x="810" y="20" width="170" height="52" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:2.0" x="895" y="54" font-size="21" text-anchor="middle" font-family="monospace">auto</text></svg></div>
 
 | Bottom line | Without asking, it... |
 |---|---|
@@ -370,7 +371,7 @@ Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 
 <div class="wide-fig"><svg viewBox="0 0 1100 310"><defs><marker id="g7" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="30" y="40" width="250" height="230" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="155" y="80" font-size="20" text-anchor="middle">the rest of</text><text class="fade" style="--d:0.4" x="155" y="106" font-size="20" text-anchor="middle">your laptop</text><rect class="fade" style="--d:.9" x="380" y="30" width="340" height="250" fill="var(--butter)" stroke="#111" stroke-width="4" stroke-dasharray="14 8"/><text class="fade" style="--d:0.9" x="550" y="66" font-size="17" text-anchor="middle">THE FENCE</text><rect class="fade" style="--d:1.3" x="430" y="96" width="240" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="550" y="140" font-size="20" text-anchor="middle" font-family="monospace">my-first-project/</text><text class="fade" style="--d:1.5" x="550" y="176" font-size="18" text-anchor="middle">commands can</text><text class="fade" style="--d:1.5" x="550" y="200" font-size="18" text-anchor="middle">write here</text><path class="draw" style="--d:2.2" pathLength="1" d="M374 170H292" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g7)"/><path class="draw" style="--d:2.6" pathLength="1" d="M318 150L350 190" stroke="#111" stroke-width="5" fill="none"/><path class="draw" style="--d:2.7" pathLength="1" d="M350 150L318 190" stroke="#111" stroke-width="5" fill="none"/><text class="fade" style="--d:2.8" x="155" y="196" font-size="18" text-anchor="middle">writing here</text><text class="fade" style="--d:2.8" x="155" y="220" font-size="18" text-anchor="middle">is blocked</text><rect class="fade" style="--d:0.6" x="820" y="40" width="250" height="230" fill="#fff" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.6" x="945" y="80" font-size="20" text-anchor="middle">the internet</text><path class="draw" style="--d:3.3" pathLength="1" d="M726 170H814" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g7)"/><rect class="fade" style="--d:3.7" x="850" y="130" width="190" height="84" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:3.7" x="945" y="164" font-size="18" text-anchor="middle">a new website:</text><text class="fade" style="--d:3.7" x="945" y="190" font-size="18" text-anchor="middle">asks you first</text></svg></div>
 
-Type `/sandbox`, pick **Sandbox commands, with regular permissions** (it still asks). Windows first: `sudo apt-get install bubblewrap socat`
+**Windows first**, after `/exit`: `sudo apt-get install bubblewrap socat`. Then `/sandbox`, pick **Sandbox commands, with regular permissions**.
 
 <p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. Run on a Mac, 25 December 2026; the Windows step is being tested.</p>
 
@@ -393,6 +394,18 @@ Type `/sandbox`, move to the **middle** choice, press Enter.
 ![h:505](shots/s07-sandbox-blocked-pane.png)
 
 The fence blocked a write outside the folder. A prompt marked **unsandboxed** asks to go around it: choose **No**.
+
+---
+
+<!-- _class: sky big -->
+
+## Before next session: step 8
+
+1. Create a GitHub account at <https://github.com/signup> and verify your email
+2. Send your instructor your **GitHub username** (the course site says where)
+3. When the invitation comes, open `github.com/uvu-mgmt4940r-s27` and click **Join**
+
+The invitation takes a day or so, and you can't do part 2 without it.
 
 ---
 
@@ -488,7 +501,7 @@ Use **manual mode**: `Shift + Tab` until `manual mode on`. For git, always pick 
 - Pick a username you're happy for an employer to see
 - **Send your instructor your username**, then **Join** the class organization
 
-**Homework before part 2:** the invitation takes a day or so.
+You did this at home. Not a member yet? Tell your instructor **now**.
 
 ---
 
@@ -511,6 +524,8 @@ git config --global user.name "Your Name"
 git config --global user.email "you@example.com"
 ```
 
+Use the email on your GitHub account. In Claude Code? Type `/exit` first, or open a second terminal with **+**.
+
 <p class="small">Any Mac (being tested): a window may offer the "command line developer tools". Click Install, then run <code>git --version</code> again.</p>
 
 ---
@@ -526,7 +541,7 @@ Apple menu > **About This Mac**: **Chip: Apple M...** = Apple chip. **Processor:
 | Run the **Next steps** lines it prints | **System Settings > Privacy & Security > Open Anyway** |
 | Open a new terminal, then `brew install gh` | Only for this file. Never for other downloads. |
 
-<p class="small">macOS 15 (Sequoia) or later, and an administrator account. All Mac steps are being tested.</p>
+<p class="small">macOS 15 (Sequoia) or later, and an administrator account. The Intel Mac steps are being tested.</p>
 
 ---
 
@@ -561,7 +576,7 @@ gh auth login
 | authenticate Git with your GitHub credentials | **Y** |
 | how to authenticate | **Login with a web browser** |
 
-Type the one-time code in the browser. WSL: the browser won't open; the code is already on your clipboard. Open <https://github.com/login/device> yourself and paste it.
+Type the one-time code in the browser. WSL: the browser may not open; the code is already on your clipboard. Open <https://github.com/login/device> yourself and paste it.
 
 Then check: `gh auth status` shows **your** username. No tokens, ever.
 
@@ -571,12 +586,13 @@ Wrong username? `gh auth logout`, sign out of github.com in your browser (or use
 
 ## Live demo: make a repo
 
-VS Code has `my-first-project` open. In a new terminal, type `claude` (manual mode):
+VS Code has `my-first-project` open. In a new terminal, type `claude` (manual mode). Sandbox off first: `/sandbox`, **No sandbox**.
 
 ```text
 Make this folder a git repository with the branch name main.
 Then save a first snapshot (a commit) of all the files, with
-the message "First snapshot". Explain each command first.
+the message "First snapshot". Explain each command before
+you run it.
 ```
 
 Probably: `git init -b main` (or `git init` + `git branch -M main`), `git add`, `git commit`
@@ -584,11 +600,11 @@ Probably: `git init -b main` (or `git init` + `git branch -M main`), `git add`, 
 Check: "Show me the git history and the current branch"
 
 ```text
-74659dd Add README
+dacb0d2 First snapshot
 main
 ```
 
-<p class="small">(From our test; yours says First snapshot.)</p>
+<p class="small">Your code at the start of the line will be different.</p>
 
 ---
 
@@ -610,13 +626,13 @@ It explains `git init -b main`, then asks. Always plain **Yes** for git.
 Use gh to create a new PRIVATE GitHub repository called
 uvu-mgmt4940r-s27/my-first-project-yourusername from this
 folder, with the remote named origin, and push the main
-branch. It must be private, and in the uvu-mgmt4940r-s27
-organization.
+branch. It must be private, and it must be in the
+uvu-mgmt4940r-s27 organization.
 ```
 
 Probably:
 
-```bash
+```text
 gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername \
   --private --source=. --remote=origin --push
 ```
@@ -641,7 +657,7 @@ Before **Yes**: find `--private` and `uvu-mgmt4940r-s27/` in the command.
 
 ![h:505](shots/s13-repo.png)
 
-The organization in front of the name, a **Private** label, and your files.
+The organization in front of the name, and a **Private** label. Ours was taken at the end of the lesson: yours has two files.
 
 ---
 
@@ -717,6 +733,29 @@ At the bottom of the Conversation tab: **Merge pull request**, then **Confirm me
 
 ---
 
+<!-- _class: big -->
+
+## Live demo: undo, twice
+
+**Not committed yet:**
+
+```text
+Throw away my uncommitted change to hello.md with git restore.
+```
+
+The command should name `hello.md` only. That change is gone for good.
+
+**Already committed:**
+
+```text
+Undo my last commit with git revert, so the history keeps a
+record. Don't use reset. Then push main to GitHub.
+```
+
+See `reset --hard` or `--force` in a prompt? Choose **No**.
+
+---
+
 <!-- _class: big shot -->
 
 ## On screen: the history after a revert
@@ -770,6 +809,6 @@ One document, two parts, **10 points**.
 
 Plan, build, review: the loop you'll use all term.
 
-In lesson 4 you'll make a new private repo for your project the same way (steps 13 and 16).
+In lesson 4 you'll make a new private repo for your project the same way (step 13), in the same organization.
 
 `my-first-project` stays as your practice repo.
