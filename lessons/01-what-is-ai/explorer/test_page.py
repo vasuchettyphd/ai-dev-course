@@ -35,7 +35,7 @@ class Page(unittest.TestCase):
 
     def test_attention_wording(self):
         self.assertIn("Include the first word", HTML)
-        self.assertIn("it is not a readable explanation", HTML)
+        self.assertIn("It is not proof that the model understands the sentence.", HTML)
 
     def test_trophy_takeaway_wording(self):
         self.assertIn("two things change together: where the last word looks, and the word the model writes next.", HTML)

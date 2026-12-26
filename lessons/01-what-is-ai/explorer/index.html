@@ -103,7 +103,7 @@ footer { margin-top: 2rem; }
 <main>
 <header>
   <h1>What AI is: an explorer</h1>
-  <p class="lead">Everything on this page comes from a real AI model (Qwen2.5-7B-Instruct, an open model with about 7.6 billion learned numbers). It has had chat training, but here it is given plain text, so you can watch the next-word step by itself. Nothing here is made up. Try the three activities using the tabs below. You do not need to install anything, and you do not need to be online.</p>
+  <p class="lead">Three activities on a real AI model. Nothing here is made up. Pick a tab to start.</p>
 </header>
 
 <div class="tabs" role="tablist" aria-label="Activities">
@@ -114,7 +114,7 @@ footer { margin-top: 2rem; }
 
 <section id="next-word" role="tabpanel" aria-labelledby="h-next">
   <h2 id="h-next">1. Guessing the next word</h2>
-  <p>A language model does one thing: it scores every possible next piece of text. Pick a sentence start, type the word <em>you</em> think comes next, then press Reveal to see what the model thought.</p>
+  <p>Pick a sentence start, type the word <em>you</em> think comes next, then press Reveal.</p>
   <div class="controls">
     <div class="row"><label for="prompt-pick">Sentence start</label>
       <select id="prompt-pick"></select></div>
@@ -125,13 +125,13 @@ footer { margin-top: 2rem; }
       <input type="range" id="temp" min="0.2" max="2" step="0.1" value="1">
       <output id="temp-out" for="temp">1.0</output></div>
   </div>
-  <p class="note">Temperature is a dial for how adventurous the model is. Low means it sticks to its favourite word. High means it spreads its bets. At 1.0 the model's scores are left as they are. Every setting shows the model's real numbers.</p>
+  <p class="note">Temperature: low means the model sticks to its favourite word, high means it spreads its bets. Every setting shows the model's real numbers.</p>
   <div id="next-result" aria-live="polite"></div>
 </section>
 
 <section id="tokens" role="tabpanel" aria-labelledby="h-tokens">
   <h2 id="h-tokens">2. How the model sees text</h2>
-  <p>Before a model reads anything, it chops the text into pieces called tokens. Type anything in the box: your name, a price, a sentence in another language. Each coloured chip is one token. A dot (<span class="mono">&middot;</span>) marks a space at the start of a piece.</p>
+  <p>A model chops text into pieces called tokens. Type anything in the box: each coloured chip is one token. A dot (<span class="mono">&middot;</span>) marks a space.</p>
   <div id="tok-live" hidden>
     <label for="tok-input">Your text</label>
     <textarea id="tok-input" rows="3" spellcheck="false">Type your own text here.</textarea>
@@ -145,7 +145,7 @@ footer { margin-top: 2rem; }
 
 <section id="attention" role="tabpanel" aria-labelledby="h-att">
   <h2 id="h-att">3. Where the model looks</h2>
-  <p>While reading a sentence, the model decides how much each earlier word matters to the word it is on. That is called attention. Three small experiments, one at a time: A, B, then C.</p>
+  <p>Attention is how much each earlier word matters to the word the model is on. Do A, B, then C.</p>
   <div class="subtabs" role="tablist" aria-label="Attention experiments">
     <button type="button" role="tab" id="st-predict" aria-controls="att-predict" aria-selected="true">A. Predict first</button>
     <button type="button" role="tab" id="st-clear" aria-controls="att-clear" aria-selected="false">B. Guess where it looks</button>
@@ -154,7 +154,7 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-predict" role="tabpanel" aria-labelledby="st-predict">
     <h3>A. Make a prediction first</h3>
-    <p>Each sentence stops just before the model names the thing that was too big, or too small. To write that next word, which earlier word will it look back at most: trophy or suitcase?</p>
+    <p>Each sentence stops just before the model names the thing. Which earlier word will it look back at most: trophy or suitcase?</p>
     <div class="grid2">
       <fieldset><legend>I couldn't fit the trophy in the suitcase because it was too <b>big</b>. To be clear, what was too <b>big</b> was the ...</legend>
         <label><input type="radio" name="p-big" value="trophy"> trophy</label>
@@ -169,7 +169,7 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-clear" role="tabpanel" aria-labelledby="st-clear">
     <h3>B. Guess where it looks</h3>
-    <p>The model is about to write the next word of this sentence. To get it right, which earlier word should it look at most? <b>Click your guess.</b></p>
+    <p>To get the next word right, which earlier word should the model look at most? <b>Click your guess.</b></p>
     <div class="chips" id="clear-guess"></div>
     <div id="clear-result" hidden>
       <p class="status" id="clear-verdict" aria-live="polite"></p>
@@ -180,7 +180,7 @@ footer { margin-top: 2rem; }
 
   <div class="sub" id="att-explore" role="tabpanel" aria-labelledby="st-explore">
     <h3>C. Explore on your own</h3>
-    <p>Pick a sentence, click any word, and the words before it are shaded by how much attention it gives them. The layer slider moves through the model's 28 layers, from early to late.</p>
+    <p>Pick a sentence and click a word: the words before it are shaded by how much attention it gives them. The slider moves through the model's 28 layers.</p>
     <fieldset id="sent-pick"><legend>Sentence</legend></fieldset>
     <div id="explore-widget"></div>
   </div>
@@ -188,7 +188,7 @@ footer { margin-top: 2rem; }
     <input type="checkbox" id="incl-first" style="width:1.4rem;height:1.4rem">
     <label for="incl-first">Include the first word</label>
   </div>
-  <p class="note">Models park a lot of attention on the first word as a kind of resting place; we hide it by default so the rest is easier to see.</p>
+  <p class="note">Models park a lot of attention on the first word, so it is hidden unless you tick the box.</p>
   <p class="callout">Attention shows where the model looked when reading each word. It is not proof that the model understands the sentence.</p>
 </section>
 
@@ -508,7 +508,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       });
       if (opts.slider) layerOut.textContent = (w.layer + 1) + " of " + item.layers.length;
       info.textContent = w.sel >= 0
-        ? "Showing how \"" + item.tokens[w.sel].trim() + "\" spreads its attention over the words up to and including itself, at layer " + (w.layer + 1) + ". Darker means more." + (inclFirst.checked ? "" : " The first word is hidden and the rest are rescaled to add up to 100%.")
+        ? "Where \"" + item.tokens[w.sel].trim() + "\" looks, at layer " + (w.layer + 1) + ". Darker means more."
         : "Click a word.";
     };
     widgets.push(w);
@@ -574,7 +574,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
         ul.appendChild(barRow(tokLabel(r.token), r.p, w === "trophy" || w === "suitcase"));
       });
       box.appendChild(ul);
-      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase. The rest goes to the other words and to the last word itself."));
+      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase."));
       var looked = sm.trophy > sm.suitcase ? "trophy" : "suitcase";
       var chosen = document.querySelector("input[name=p-" + pair[0] + "]:checked");
       var text = "The model looked more at " + looked + " (trophy " + pct(sm.trophy, 0) + ", suitcase " + pct(sm.suitcase, 0)
@@ -584,11 +584,9 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       grid.appendChild(box);
     });
     res.appendChild(grid);
-    res.appendChild(el("p", "note", "The two percentages measure different things, so they do not match. The first is where the last word looked among the earlier words, at this one layer. The second is the model's pick from every possible next word, after all its layers."));
-    res.appendChild(el("p", "callout", "In the large model, swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
-      + "Attention is how the earlier words reach the step that scores the next word. "
-      + "This is layer " + (sums.big.layer + 1) + " of " + DATA.attention[0].layers.length + ", where the switch is clearest. Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late. "
-      + "Attention is spread across many words, and it is not a readable explanation of what the model 'thinks'."));
+    res.appendChild(el("p", "note", "The two percentages measure different things, so they do not match. The first is where the last word looked. The second is the model's pick for the next word."));
+    res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
+      + "Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late."));
     // The same test on a model about 15 times smaller (small_model.json, from compute_small.py).
     var SMALL = JSON.parse(document.getElementById("small").textContent);
     var times = Math.round(DATA.parameters / SMALL.parameters);
@@ -607,9 +605,9 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       sgrid.appendChild(box);
     });
     res.appendChild(sgrid);
-    res.appendChild(el("p", "note", "The small model has about " + (SMALL.parameters / 1e9).toFixed(1) + " billion internal numbers and the main one about " + (DATA.parameters / 1e9).toFixed(1) + " billion. Same family, same two sentences, same measurement. This is the layer where the small model looks hardest at the two objects. These two rows always set the first word aside."));
-    res.appendChild(el("p", "callout", "The small model looks at trophy in both sentences. Swapping 'big' for 'small' changes nothing: at none of its " + SMALL.layers + " layers does it look more at trophy in the first sentence and more at suitcase in the second, and it never puts suitcase first. "
-      + "It looked at the two objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. The bigger model was trained the same way, on next-word prediction, with far more internal numbers. That is the difference between a small language model and a large one."));
+    res.appendChild(el("p", "note", "Same family, same two sentences, same measurement: about " + (SMALL.parameters / 1e9).toFixed(1) + " billion internal numbers against " + (DATA.parameters / 1e9).toFixed(1) + " billion."));
+    res.appendChild(el("p", "callout", "The small model looks at trophy in both sentences and never puts suitcase first. "
+      + "Looking at a word is not the same as understanding the sentence. The large model was trained the same way, with far more internal numbers."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
 })();
