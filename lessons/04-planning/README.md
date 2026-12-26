@@ -100,9 +100,9 @@ Write your idea down in one sentence before you go on. You'll type it in step 4.
 
 > **Being tested:** The instructor's account ran this step's command on a Mac on 23 December 2026; a student's account is still being tested. If something looks different, tell your instructor.
 
-Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. `my-first-project` from lesson 2 stays as your practice repo, on your own account.
+Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. Your practice repo from lesson 2, `my-first-project-yourusername`, is in the same organization.
 
-**Join the organization first.** Your instructor invites the GitHub username you sent them. Open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (How the invitation looks is being tested.)
+**You joined the organization in lesson 2** (step 8d). If you didn't, do it now: open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (How the invitation looks is being tested.)
 
 **a. Make the folder and start Claude Code.** In your terminal, type:
 

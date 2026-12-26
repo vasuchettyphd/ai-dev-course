@@ -24,7 +24,7 @@ Never include a password, an API key or your sign-in code in a screenshot. If on
 
 Collect three things.
 
-**(a) Your private repo.** The address of your GitHub repo, for example `https://github.com/yourusername/my-first-project`, and a screenshot of the repo's main page on github.com showing the **Private** label next to its name. It must be **private**, and `vasuchettyphd` must be added as a collaborator (step 16 of the README). Your instructor accepts the invitation from the email GitHub sends, then checks the repo. Don't make the repo public.
+**(a) Your private repo.** The address of your GitHub repo, for example `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername`, and a screenshot of the repo's main page on github.com showing the **Private** label next to its name. It must be **private**, and it must be in the class organization, `uvu-mgmt4940r-s27` (step 13 of the README), which is how your instructor sees it. Don't add collaborators, and don't make the repo public.
 
 **(b) A merged pull request.** The address of a pull request in that repo that you merged into `main`, for example your `add-goals` PR from step 14. Its title should say what changed, and its description should say what changed and why, in a sentence or two. If Claude Code's first title or description was vague, edit them on GitHub before you hand in.
 
@@ -47,6 +47,6 @@ Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (We
 | Part 1: Claude Code is installed and running: the `claude --version` screenshot and the permission prompt screenshot | 2 |
 | Part 1: CLAUDE.md with three meaningful preferences (specific, about how Claude Code should work with you, not filler) | 1 |
 | Part 1: the permission paragraph shows you understood what you approved | 2 |
-| Part 2: the repo exists and the screenshot shows it is private (1 point), and `vasuchettyphd` is added as a collaborator (1 point) | 2 |
+| Part 2: the repo exists in the class organization (1 point), and the screenshot shows it is private (1 point) | 2 |
 | Part 2: a merged pull request with a sensible title and a description that says what changed and why | 2 |
 | Part 2: the reflection describes a real situation for a branch, what could go wrong without it, and a safe undo | 1 |

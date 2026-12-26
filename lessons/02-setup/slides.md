@@ -414,7 +414,6 @@ Now you learn to **save versions** of your work, so you can always undo a change
 - Setup: a GitHub account, git, the GitHub CLI (`gh`), signing in
 - Live demo: a repo, a private GitHub copy, a pull request
 - Undo safely
-- Inviting your instructor
 - The assignment, and next lesson
 
 ---
@@ -451,7 +450,7 @@ A **pull request** (PR) means: "review this before it becomes official".
 
 <div class="wide-fig"><svg viewBox="0 0 1100 320"><defs><marker id="g3" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><rect class="fade" style="--d:0.4" x="60" y="60" width="360" height="220" fill="var(--butter)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.4" x="240" y="100" font-size="26" text-anchor="middle">Your laptop</text><text class="fade" style="--d:0.4" x="240" y="128" font-size="17" text-anchor="middle">where you work</text><rect class="fade" style="--d:0.8" x="680" y="60" width="360" height="220" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.8" x="860" y="100" font-size="26" text-anchor="middle">GitHub</text><text class="fade" style="--d:0.8" x="860" y="128" font-size="17" text-anchor="middle">the online copy, private</text><circle class="pop" style="--d:1.1" cx="150" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.3" cx="240" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="330" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:1.0" pathLength="1" d="M150 210H330" stroke="#111" stroke-width="4" fill="none"/><circle class="pop" style="--d:1.3" cx="770" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><circle class="pop" style="--d:1.5" cx="860" cy="210" r="15" fill="#fff" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:1.2" pathLength="1" d="M770 210H860" stroke="#111" stroke-width="4" fill="none"/><circle class="pop" style="--d:2.6" cx="950" cy="210" r="15" fill="var(--hl)" stroke="#111" stroke-width="3.5"/><path class="draw" style="--d:2.5" pathLength="1" d="M860 210H950" stroke="#111" stroke-width="4" fill="none"/><path class="draw" style="--d:2.0" pathLength="1" d="M430 130H670" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g3)"/><text class="fade" style="--d:2.2" x="550" y="112" font-size="20" text-anchor="middle">push: send commits up</text><path class="draw" style="--d:3.2" pathLength="1" d="M670 230H430" stroke="#111" stroke-width="4" fill="none" marker-end="url(#g3)"/><text class="fade" style="--d:3.4" x="550" y="266" font-size="20" text-anchor="middle">pull: bring commits down</text></svg></div>
 
-Your backup. **Private**: only you, and people you invite. Your business ideas stay yours.
+Your backup. **Private**: only you and your instructor. Your business ideas stay yours.
 
 ---
 
@@ -489,11 +488,10 @@ Use **manual mode**: `Shift + Tab` until `manual mode on`. For git, always pick 
 - **Settings > Emails**:
   - tick **Keep my email addresses private**
   - tick **Block command line pushes that expose my email**
-- Copy your private address:
+- Copy your private address: `12345678+yourusername@users.noreply.github.com`
+- **Send your instructor your username**, then **Join** at `github.com/uvu-mgmt4940r-s27`
 
-```text
-12345678+yourusername@users.noreply.github.com
-```
+**Homework before part 2:** the invitation takes a day or so.
 
 ---
 
@@ -613,27 +611,20 @@ It explains `git init -b main`, then asks. Always plain **Yes** for git.
 
 ```text
 Use gh to create a new PRIVATE GitHub repository called
-my-first-project from this folder, with the remote named
-origin, and push the main branch. It must be private.
+uvu-mgmt4940r-s27/my-first-project-yourusername from this
+folder, with the remote named origin, and push the main
+branch. It must be private, and in the uvu-mgmt4940r-s27
+organization.
 ```
 
 Probably:
 
 ```bash
-gh repo create my-first-project --private --source=. --remote=origin --push
+gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername \
+  --private --source=. --remote=origin --push
 ```
 
-**Before you say Yes, look for `--private`.** No `--private`? Say No.
-
----
-
-<!-- _class: big shot -->
-
-## On screen: creating the private repo
-
-![h:505](shots/s13-create-pane.png)
-
-Before **Yes**: find `--private` in the command.
+**Before you say Yes, look for `--private` and `uvu-mgmt4940r-s27/`.** Either one missing? Say No.
 
 ---
 
@@ -643,7 +634,7 @@ Before **Yes**: find `--private` in the command.
 
 ![h:505](shots/s13-repo.png)
 
-Your files, and a **Private** label next to the name.
+Your files and a **Private** label. Ours was under a personal account: yours starts with `uvu-mgmt4940r-s27`.
 
 ---
 
@@ -731,16 +722,15 @@ The newest line starts with **Revert**. The commit it undid is still there, belo
 
 <!-- _class: big -->
 
-## Invite your instructor
+## Your instructor can already see it
 
-Your repo is private, so invite your instructor. On github.com:
+Your repo is in the class organization, `uvu-mgmt4940r-s27`.
 
-1. Your repo, then **Settings**
-2. **Collaborators**, then **Add people**
-3. Type `vasuchettyphd`, select it
-4. **Add vasuchettyphd to my-first-project**
+- Your instructor owns the organization, so they can open every repo in it
+- You can't see your classmates' repos
+- Nothing to invite, nothing to share
 
-Your instructor accepts from the invitation email. **Don't make the repo public.**
+**Don't add collaborators. Don't make the repo public.**
 
 ---
 
@@ -754,14 +744,14 @@ One document, two parts, **10 points**.
 
 **Part 1:** screenshots of `claude --version` and a permission prompt, your CLAUDE.md with three preferences, one paragraph on the prompt you saw.
 
-**Part 2:** your **private** repo's address with `vasuchettyphd` added, a screenshot showing **Private**, the address of a **merged** pull request, one paragraph on when you would use a branch.
+**Part 2:** your **private** repo's address in the class organization, a screenshot showing **Private**, the address of a **merged** pull request, one paragraph on when you would use a branch.
 
 | Criterion | Points |
 |---|---|
 | Part 1: installed and running, both screenshots | 2 |
 | Part 1: CLAUDE.md with three meaningful preferences | 1 |
 | Part 1: permission paragraph shows understanding | 2 |
-| Part 2: repo exists, screenshot shows Private (1), collaborator added (1) | 2 |
+| Part 2: repo exists in the class organization (1), screenshot shows Private (1) | 2 |
 | Part 2: merged PR with a sensible title and description | 2 |
 | Part 2: reflection: a real branch situation, the risk, a safe undo | 1 |
 

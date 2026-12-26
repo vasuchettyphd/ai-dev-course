@@ -13,7 +13,7 @@
 
 **Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and VS Code and a GitHub account are free.
 
-**Tested with:** On 25 December 2026 the lesson changed so that you type everything in the terminal panel inside VS Code instead of in a separate terminal window. The commands are the same ones we tested, but they were tested in separate terminal windows; running them inside VS Code, and steps 2, 3e to 3g and 5a, are being tested. Part 1 (Claude Code): Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Claude Code 2.1.357 already installed, we confirmed where it lives (`~/.local/bin/claude`), the `claude --version` output and where Terminal is; the Mac install itself and the sign-in screens are still being tested. On the same Mac and day we captured Claude Code 2.1.357's first screens in an empty folder: the trust question, `auto mode on` changing to `manual mode on` with one `Shift + Tab`, and the question before creating a file, with its three choices (step 4i). That Mac was already signed in, and not on a class Team seat. The `/sandbox` part of step 7 follows Anthropic's sandboxing page and is being tested. Part 2 (git and GitHub): git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and the Mac install steps, follow GitHub's, Homebrew's and Apple's docs and are being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 9 and 12; installing Homebrew and `gh` is still being tested on a Mac. The same day, on the same Mac, we ran the GitHub steps for real with `gh`: creating the private repo from the folder, pushing a branch, `gh pr create`, the merge, the pull and the revert in step 15. Still being tested on a Mac: signing in with `gh auth login`, step 16, doing these steps through Claude Code's prompts, and GitHub's pages in a browser (we merged with `gh`, not the Merge button). On 25 December 2026, on the same Mac with Claude Code 2.1.358 running in VS Code, we ran steps 5f to 7 and 12 to 15 through Claude Code's prompts against real GitHub, and took the screenshots on this page. That Mac was already set up and signed in, so the install and sign-in steps, everything on Windows, and clicking the Merge button in a browser are still being tested.
+**Tested with:** On 25 December 2026 the lesson changed so that you type everything in the terminal panel inside VS Code instead of in a separate terminal window. The commands are the same ones we tested, but they were tested in separate terminal windows; running them inside VS Code, and steps 2, 3e to 3g and 5a, are being tested. Part 1 (Claude Code): Install and first screens tested with Claude Code 2.1.296 on Ubuntu Linux (in a container), 10 October 2026. Steps 3e-6 tested in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, 29 October 2026, on a Max plan, except finishing sign-in (4d). The Mac steps, the Windows steps that turn on WSL (3a-3d), sign-in, and anything that may differ on a class Team seat (the starting mode, the `/usage` screen) are being tested on real laptops. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Claude Code 2.1.357 already installed, we confirmed where it lives (`~/.local/bin/claude`), the `claude --version` output and where Terminal is; the Mac install itself and the sign-in screens are still being tested. On the same Mac and day we captured Claude Code 2.1.357's first screens in an empty folder: the trust question, `auto mode on` changing to `manual mode on` with one `Shift + Tab`, and the question before creating a file, with its three choices (step 4i). That Mac was already signed in, and not on a class Team seat. The `/sandbox` part of step 7 follows Anthropic's sandboxing page and is being tested. Part 2 (git and GitHub): git 2.43.0 and GitHub CLI (`gh`) 2.102.0 on Ubuntu 24.04 Linux (in a container), 12 October 2026. We tested installing git and `gh`, and every git step that runs on your own computer, using a stand-in for GitHub: creating a repository, saving snapshots, a branch, comparing versions, discarding a change, reverting a commit and a rejected push. Everything that needs a real GitHub account, and the Mac install steps, follow GitHub's, Homebrew's and Apple's docs and are being tested on real Mac and Windows laptops. The git steps and the `gh auth login` questions were also tested in Ubuntu on WSL 2 (Windows) with git 2.53.0 and `gh` 2.102.0, 29 October 2026, again with a stand-in for GitHub. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with Apple's git 2.54.0, Homebrew 7.0.21 and `gh` 2.107.0, we ran every git step that stays on your own computer (first commit, branch, merge, revert, restore) and the outputs matched this page, apart from the two Mac differences now noted in steps 9 and 12; installing Homebrew and `gh` is still being tested on a Mac. The same day, on the same Mac, we ran the GitHub steps for real with `gh`: creating the private repo from the folder, pushing a branch, `gh pr create`, the merge, the pull and the revert in step 15. Still being tested on a Mac: signing in with `gh auth login`, joining the class organization and creating a repo in it from a student's account (steps 8d and 13), doing these steps through Claude Code's prompts, and GitHub's pages in a browser (we merged with `gh`, not the Merge button). On 25 December 2026, on the same Mac with Claude Code 2.1.358 running in VS Code, we ran steps 5f to 7 and 12 to 15 through Claude Code's prompts against real GitHub, and took the screenshots on this page. That Mac was already set up and signed in, so the install and sign-in steps, everything on Windows, and clicking the Merge button in a browser are still being tested.
 
 ## Before you start
 
@@ -462,7 +462,7 @@ A folder that git looks after is a **repository**, or **repo** for short.
 
 A **branch** is a safe draft. You make a branch, try a change on it, and your main version (the branch called `main`) stays exactly as it was. If you like the draft, you bring it into `main`. If you don't, you throw the draft away and nothing is lost.
 
-**GitHub** (github.com) is a website that keeps an online copy of your repo. It's your backup, and the place where others can see your work if you let them. Your repos this term are **private**: only you, and the people you invite, can see them. Your business ideas stay yours.
+**GitHub** (github.com) is a website that keeps an online copy of your repo. It's your backup, and the place where others can see your work if you let them. Your repos this term are **private**, in the class's organization on GitHub: only you and your instructor can see them. Your business ideas stay yours.
 
 A **pull request** (PR) is how a change on a branch asks to join `main` on GitHub. It means "review before it becomes official": you, or a teammate, read exactly what changed, then click a button to **merge** it.
 
@@ -493,6 +493,8 @@ Claude Code runs read-only git commands, such as `git status`, `git log` and `gi
 
 ### 8. Create a GitHub account and keep your email private
 
+**Do this step at home, before the session that covers part 2.** Your instructor has to invite you to the class's space on GitHub (part d), and that takes a day or so.
+
 > **Being tested:** These steps need a real GitHub account and are being tested. If something looks different, tell your instructor.
 
 **a. Sign up.** In your web browser, go to <https://github.com/signup> and follow the prompts. Pick a username you're happy for an employer to see. GitHub asks you to verify your email address; do it, because some basic GitHub tasks don't work without it.
@@ -505,6 +507,10 @@ Claude Code runs read-only git commands, such as `git status`, `git log` and `gi
 4. Also tick **Block command line pushes that expose my email**.
 
 Near the "Keep my email addresses private" setting, GitHub shows your private address. It looks like `12345678+yourusername@users.noreply.github.com` (a number, a plus sign, your username). Copy it; you need it in step 9. (Exactly where GitHub shows it is being tested.) If you can't find it, look on the same **Emails** page for text ending in `users.noreply.github.com` and copy all of it exactly, including the number. Still can't find it? Ask in office hours.
+
+**c. Send your instructor your GitHub username.** Your course site says where. Send the username exactly as GitHub shows it, not your email address.
+
+**d. Join the class organization.** An **organization** is a shared space on GitHub. Your instructor owns this semester's, called `uvu-mgmt4940r-s27`, so they can open every repo in it without an invitation, and you can't see your classmates' repos. Once your instructor has invited your username, open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). No invitation yet? Check your instructor has your username. (How the invitation looks is being tested.)
 
 **Optional:** students can apply for the free GitHub Student Developer Pack at <https://github.com/settings/education/benefits>. You don't need it for this course.
 
@@ -771,41 +777,39 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 **Good habit:** before you ask Claude Code for a big change, ask it to commit first. Then your undo button is ready.
 
-### 13. Put it on GitHub, as a private repo
+### 13. Put it on GitHub, as a private repo in the class organization
 
-> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The GitHub page in a browser is from the same run.
+> **Being tested:** on 25 December 2026 we ran this step through Claude Code's prompts on a Mac, against real GitHub, but with the repo under a personal account. Creating it in the class organization from a student's account is being tested. The two screenshots below are from that run, so they show a personal account where yours shows `uvu-mgmt4940r-s27`.
+
+Your repo goes in the class organization (step 8d), not under your own username. Its name ends with your GitHub username, so every student's repo has a different name. Below, put your own username where it says `yourusername`.
 
 **a. The prompt.** In Claude Code, type:
 
 ```text
-Use gh to create a new PRIVATE GitHub repository called my-first-project from this folder, with the remote named origin, and push the main branch. It must be private.
+Use gh to create a new PRIVATE GitHub repository called uvu-mgmt4940r-s27/my-first-project-yourusername from this folder, with the remote named origin, and push the main branch. It must be private, and it must be in the uvu-mgmt4940r-s27 organization.
 ```
 
 **What Claude Code will probably do:** run a command like this one, and show you a permission prompt for it:
 
 ```bash
-gh repo create my-first-project --private --source=. --remote=origin --push
+gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername --private --source=. --remote=origin --push
 ```
 
 In our run it first asked to run `gh auth status`, which only checks that you're signed in. That's fine to approve.
 
-![The permission prompt for gh repo create my-first-project --private --source=. --remote=origin --push](shots/s13-create.png)
+**Before you say Yes, look for two things** in the command: `--private`, and `uvu-mgmt4940r-s27/` in front of the repo's name. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." If `uvu-mgmt4940r-s27/` is missing, choose **No** and tell it: "Create it in the uvu-mgmt4940r-s27 organization." The first check keeps your work from going public by mistake. The second is how your instructor sees it.
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
-
-**Before you say Yes, look for `--private`** in the command. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." This one check is what keeps your work from going public by mistake.
-
-When it finishes, Claude Code should show the new repo's address, like `https://github.com/yourusername/my-first-project`.
+When it finishes, Claude Code should show the new repo's address, like `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername`.
 
 ![Claude Code reports the new repo's address and that GitHub confirms it is private](shots/s13-done.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*From our run on a Mac, 25 December 2026, under a personal account. Yours shows `uvu-mgmt4940r-s27/my-first-project-yourusername`.*
 
-**b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`) and a **Private** label next to the repo's name. If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
+**b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`), a **Private** label next to the repo's name, and `uvu-mgmt4940r-s27` in front of the name at the top of the page. If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
 
 ![The repo's page on GitHub: the files CLAUDE.md and hello.md, and a Private label next to the name my-first-project](shots/s13-repo.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*From our run on a Mac, 25 December 2026, under a personal account. Yours shows `uvu-mgmt4940r-s27` in front of the name.*
 
 ### 14. Change something through a pull request
 
@@ -979,22 +983,9 @@ It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEA
 
 The line is gone from `hello.md`, and the history shows both what you did and that you undid it.
 
-### 16. Add your instructor as a collaborator
+### 16. Your instructor can already see it
 
-> **Being tested:** This step needs a real GitHub account and is being tested. If something looks different, tell your instructor.
-
-Your repo is private, so your instructor can't see it until you invite them. Do this on github.com, in your browser:
-
-1. Open your repo's main page (`https://github.com/yourusername/my-first-project`).
-2. Click **Settings** (if you don't see it, it's in the **...** "More" menu).
-3. In the "Access" section of the sidebar, click **Collaborators**.
-4. Click **Add people**.
-5. Type `vasuchettyphd` and select it from the matches.
-6. Click **Add vasuchettyphd to my-first-project**.
-
-Check it worked: the **Collaborators** list should now show `vasuchettyphd` as a pending invitation (being tested). If you misspelled the name, remove that entry and add `vasuchettyphd` again.
-
-GitHub emails your instructor an invitation. Once they accept it, they can see your repo. You don't need to do anything else. Don't change the repo to public so your instructor can see it: the invitation is how they get in.
+There is nothing to do here. Your repo is in the class organization, so your instructor can open it without an invitation. Don't add collaborators, and don't change the repo to public.
 
 ## Check it worked
 
@@ -1005,13 +996,12 @@ You're done when:
 - Typing `claude` in your terminal, with `my-first-project` open, starts a session signed in with your class account.
 - `CLAUDE.md` has your three preferences.
 - `gh auth status` in your terminal shows you're signed in with your own GitHub username. Type `/exit` to leave Claude Code first (or open a second terminal).
-- Your repo `https://github.com/yourusername/my-first-project` exists and is marked **Private**.
+- Your repo `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername` exists, in the class organization, and is marked **Private**.
 - Your `add-goals` pull request's page on GitHub shows it was merged. (The exact label is being tested.)
 - `goals.md` is in `my-first-project` on your laptop, on the `main` branch.
 - The history (ask Claude Code "Show me the git history") includes a line starting with `Revert "`.
-- In your repo's **Settings > Collaborators**, `vasuchettyphd` is listed. (Exactly how a pending invitation looks is being tested.)
 
-The [assignment](assignment.md) has two parts, one for each part of this lesson. Next lesson, [The agentic AI workflow](../03-agentic-workflow/), you see the plan, build, review loop you'll use all term. In lesson 4 you'll make a new private repo for your project the same way (steps 13 and 16). `my-first-project` stays as your practice repo.
+The [assignment](assignment.md) has two parts, one for each part of this lesson. Next lesson, [The agentic AI workflow](../03-agentic-workflow/), you see the plan, build, review loop you'll use all term. In lesson 4 you'll make a new private repo for your project the same way (step 13), in the same organization. `my-first-project` stays as your practice repo.
 
 ## Troubleshooting
 
@@ -1044,7 +1034,9 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | `You are not logged into any GitHub hosts. To log in, run: gh auth login` | Do step 11. |
 | A push is refused with a message about exposing your private email | (being tested) Your commits use your personal email. Do step 8b and "Tell git who you are" in step 9 with your `noreply` address, then ask Claude Code: "Change the author email on my commits that are not on GitHub yet to my noreply address, without losing any files. Don't force-push and don't use reset --hard." Say **No** to any prompt that contains `--force` or `reset --hard`. If you're unsure, stop and ask in office hours. |
 | `! Failed opening a web browser at https://github.com/login/device` during `gh auth login` (WSL) | Expected in WSL. The code is already on your clipboard. Open <https://github.com/login/device> in your Windows browser and paste the code. |
-| `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/yourusername/my-first-project` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository my-first-project as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
+| `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/my-first-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
+| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8d), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
+| The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner, and name it `my-first-project-yourusername`. Then ask Claude Code: "Point origin at uvu-mgmt4940r-s27/my-first-project-yourusername." |
 | `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), open a new terminal, then `brew --version`; still not found? Quit VS Code, open it again and try once more, then come to office hours. Intel Mac: quit VS Code and open it again; still not found? Come to office hours. Windows: make sure the corner says **WSL: Ubuntu** and your terminal line doesn't start with `PS`, then redo step 10. |
 | (being tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
 | (being tested) `CONFLICT` or `Automatic merge failed` | Ask Claude Code to explain the conflict and show both versions before changing anything. Don't reset. If you're unsure, stop and ask in office hours. |
