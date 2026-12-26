@@ -568,52 +568,38 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   function renderPredict() {
     var res = $("p-result"); res.textContent = "";
     if (!pRevealed) return;
-    var grid = el("div", "grid2"), sums = {};
-    [["big", 0], ["small", 1]].forEach(function (pair) {
-      var item = DATA.attention[pair[1]], sm = predictSummary(item, inclFirst.checked);
-      sums[pair[0]] = sm;
+    function pairBox(word, trophy, suitcase, next, chosen) {
       var box = el("div");
-      box.appendChild(el("h3", "", "\"" + pair[0] + "\": the last word, at layer " + (sm.layer + 1)));
+      box.appendChild(el("h3", "", "\"...too " + word + "\""));
       var ul = el("ul", "bars");
-      predictBars(item, inclFirst.checked).forEach(function (r) {
-        var w = r.token.trim();
-        ul.appendChild(barRow(tokLabel(r.token), r.p, w === "trophy" || w === "suitcase"));
-      });
+      ul.appendChild(barRow(tokLabel(" trophy"), trophy, trophy > suitcase));
+      ul.appendChild(barRow(tokLabel(" suitcase"), suitcase, suitcase > trophy));
       box.appendChild(ul);
-      box.appendChild(el("p", "note", "The six earlier words it looks at most, plus trophy and suitcase."));
-      var looked = sm.trophy > sm.suitcase ? "trophy" : "suitcase";
-      var chosen = document.querySelector("input[name=p-" + pair[0] + "]:checked");
-      var text = "The model looked more at " + looked + " (trophy " + pct(sm.trophy, 0) + ", suitcase " + pct(sm.suitcase, 0)
-        + "). Its next word: \"" + sm.next.token.trim() + "\" (" + pct(sm.next.prob, 0) + ").";
+      var looked = trophy > suitcase ? "trophy" : "suitcase";
+      var text = "Writes next: \"" + next.trim() + "\"";
       if (chosen) text = (chosen.value === looked ? "Yes. " : "You expected " + chosen.value + ". ") + text;
       box.appendChild(el("p", "status", text));
-      grid.appendChild(box);
+      return box;
+    }
+    res.appendChild(el("h3", "", "The large model: where the last word looks"));
+    var grid = el("div", "grid2");
+    [["big", 0], ["small", 1]].forEach(function (pair) {
+      var sm = predictSummary(DATA.attention[pair[1]], inclFirst.checked);
+      grid.appendChild(pairBox(pair[0], sm.trophy, sm.suitcase, sm.next.token, document.querySelector("input[name=p-" + pair[0] + "]:checked")));
     });
     res.appendChild(grid);
-    res.appendChild(el("p", "note", "The two percentages measure different things, so they do not match. The first is where the last word looked. The second is the model's pick for the next word."));
-    res.appendChild(el("p", "callout", "Swap 'big' for 'small' and two things change together: where the last word looks, and the word the model writes next. "
-      + "Try the slider in part C: in the early layers the two sentences look the same, and the difference only appears late."));
+    res.appendChild(el("p", "callout", "Swap one word and two things change together: where the last word looks, and the word the model writes next."));
     // The same test on a model about 15 times smaller (small_model.json, from compute_small.py).
     var SMALL = JSON.parse(document.getElementById("small").textContent);
     var times = Math.round(DATA.parameters / SMALL.parameters);
-    res.appendChild(el("h3", "", "Now the same test on a model " + times + " times smaller"));
+    res.appendChild(el("h3", "", "The same test on a model " + times + " times smaller"));
     var sgrid = el("div", "grid2");
     [["big", 0], ["small", 1]].forEach(function (pair) {
-      var s = SMALL.sentences[pair[1]], look = s.looks[SMALL.layer], box = el("div");
-      box.appendChild(el("h3", "", "\"" + pair[0] + "\": the last word, at layer " + (SMALL.layer + 1) + " of " + SMALL.layers));
-      var ul = el("ul", "bars");
-      ul.appendChild(barRow(tokLabel(" trophy"), look.trophy, true));
-      ul.appendChild(barRow(tokLabel(" suitcase"), look.suitcase, true));
-      box.appendChild(ul);
-      var looked = look.trophy > look.suitcase ? "trophy" : "suitcase";
-      box.appendChild(el("p", "status", "The small model looked more at " + looked + " (trophy " + pct(look.trophy, 0) + ", suitcase " + pct(look.suitcase, 0)
-        + "). Its next word: \"" + s.next_word[0].token.trim() + "\" (" + pct(s.next_word[0].prob, 0) + "). It gave \"suitcase\" " + pct(s.object_prob.suitcase, 0) + "."));
-      sgrid.appendChild(box);
+      var sn = SMALL.sentences[pair[1]], look = sn.looks[SMALL.layer];
+      sgrid.appendChild(pairBox(pair[0], look.trophy, look.suitcase, sn.next_word[0].token, null));
     });
     res.appendChild(sgrid);
-    res.appendChild(el("p", "note", "Same family, same two sentences, same measurement: about " + (SMALL.parameters / 1e9).toFixed(1) + " billion internal numbers against " + (DATA.parameters / 1e9).toFixed(1) + " billion."));
-    res.appendChild(el("p", "callout", "The small model looks at trophy in both sentences and never puts suitcase first. "
-      + "Looking at a word is not the same as understanding the sentence. The large model was trained the same way, with far more internal numbers."));
+    res.appendChild(el("p", "callout", "It looks at trophy both times and never writes suitcase. Looking at a word is not the same as understanding the sentence."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
 })();
