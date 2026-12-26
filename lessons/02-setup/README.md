@@ -183,6 +183,10 @@ You should see a version number followed by `(Claude Code)`. In our test it was:
 
 Your number will probably be higher, because Claude Code updates itself. Any number is fine.
 
+![VS Code's terminal after typing claude --version: it prints 2.1.358 (Claude Code)](shots/s04-version.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 If instead you see `command not found`, run the line for your laptop, then try `claude --version` again:
 
 ```bash
@@ -240,6 +244,10 @@ When it works, the terminal shows `Login successful`. Press Enter. You only need
 
 **f. Look at the bottom of the screen.** You now see the Claude Code prompt, where you type. At the bottom, a short line shows the **permission mode**, for example `auto mode on`. Read what yours says; don't assume. Recent versions often start in **auto** mode, which asks you fewer questions.
 
+![Claude Code's first screen in VS Code's terminal. The bottom line says auto mode on](shots/s05-first-screen.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **g. Switch to manual mode.** For this exercise you want Claude Code to ask before every change. Press `Shift + Tab` and watch the bottom line change. Keep pressing until it says `manual mode on`. The order is:
 
 ```text
@@ -250,11 +258,19 @@ auto mode on  ->  manual mode on  ->  accept edits on  ->  plan mode on  ->  bac
 
 `Shift + Tab` changes the mode for this session only. Every new session starts in its default again (often auto), so check the bottom line each time you start `claude`.
 
+![After one Shift + Tab, the bottom line says manual mode on](shots/s05-manual.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **h. Ask for something.** Type this and press Enter:
 
 ```text
 Create a file called hello.md with three tips for staying organised, then explain what you did
 ```
+
+![The request typed at the Claude Code prompt, before pressing Enter](shots/s05-ask.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **i. Meet a permission prompt.** Before creating the file, Claude Code stops and asks you to approve. You'll see the file it wants to create, then a question such as `Do you want to create hello.md?` with choices like these:
 
@@ -274,7 +290,15 @@ Explain what hello.md says, in two sentences.
 
 **When to say No:** say No whenever you don't understand what it wants to do, when it wants to delete or change files you didn't ask about, when it wants to work outside your project folder, or when anything involves passwords, keys or money. You can always say No and ask "What would that do?" first.
 
+![The permission prompt: the contents of hello.md, then Do you want to create hello.md? with Yes selected](shots/s05-permission.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **j. See the file.** `hello.md` is now in the Explorer, the list on the left side of VS Code. Click it to read it.
+
+![After choosing Yes: hello.md appears in the Explorer on the left, and Claude Code explains what it did](shots/s05-created.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 #### The permission modes
 
@@ -314,6 +338,10 @@ Create a CLAUDE.md with these three rules: Explain things in plain English. Ask 
 
 If you used this, your three preferences are already in: skip step b.
 
+![After /init, Claude Code shows the CLAUDE.md it wants to create and asks Do you want to create CLAUDE.md?](shots/s06-init.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **b. Add three personal preferences.** Type this (change the three preferences to your own if you like) and press Enter:
 
 ```text
@@ -321,6 +349,10 @@ Add a section called "My preferences" to CLAUDE.md with these three rules: Expla
 ```
 
 Approve the edit when asked. Good preferences are specific and about how you want to work. Other ideas: "Use US spelling", "Give me one step at a time", "Tell me what a command does before you run it".
+
+![The edit to CLAUDE.md: the new My preferences lines are shown in green, then Do you want to make this edit to CLAUDE.md?](shots/s06-prefs.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **c. Leave and start again.** Type `/exit` to leave Claude Code. Then, in your terminal, start a new session in the same folder:
 
@@ -335,6 +367,10 @@ Explain what a CSV file is
 ```
 
 The answer should follow your preferences: plain English and short. If it doesn't seem to, ask "What preferences do you have for working with me?"; it should list your three. Leave with `/exit`.
+
+![A new session answers Explain what a CSV file is in short, plain English](shots/s06-restart.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 ### 7. Cost and safety
 
@@ -359,7 +395,7 @@ The top of the `/usage` screen may also show a "Total cost" in dollars for this 
 
 #### The sandbox: a fence around commands
 
-> **Being tested:** this part follows Anthropic's sandboxing pages (<https://code.claude.com/docs/en/sandboxing>), read on 25 December 2026, and has not yet been run on real laptops.
+> **Tested on a Mac:** we ran this part on a Mac with Claude Code 2.1.358 on 25 December 2026. The Windows step (a) follows Anthropic's sandboxing page (<https://code.claude.com/docs/en/sandboxing>) and is being tested.
 
 Permission prompts rely on **you** reading carefully. A **sandbox** is a second protection that doesn't: it's a set of limits your computer puts on the commands Claude Code runs. It's off until you turn it on.
 
@@ -385,6 +421,10 @@ A panel opens with three choices. Pick the middle one:
 | **Sandbox commands, with regular permissions** | Commands run inside the fence, and Claude Code still asks as before. **Pick this one.** |
 | No sandbox | The fence is off. |
 
+![The /sandbox panel with the arrow on Sandbox commands, with regular permissions](shots/s07-sandbox-menu.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 It should confirm with `✓ Sandbox enabled with regular bash permissions.`
 
 **c. What the fence does.** With it on, a command that Claude Code runs:
@@ -392,9 +432,21 @@ It should confirm with `✓ Sandbox enabled with regular bash permissions.`
 - can **write** only inside the folder you started in (and a temporary folder). Writing anywhere else on your laptop fails.
 - can't reach a **website** you haven't allowed. In manual mode you get a question titled **Network request outside of sandbox**; **Yes** allows that site for this session.
 
+**We tried it.** With the sandbox on, we asked Claude Code to run `touch ~/sandbox-test.txt`, which makes an empty file in the home folder, outside `my-first-project`. The fence stopped it, and no file was made. Then Claude Code asked to run the same command again **outside** the fence. That second prompt has the word `unsandboxed` in its title. **When you see `unsandboxed`, choose No** unless you're sure the command should reach outside your folder.
+
+![The sandbox blocked a command that wrote outside the folder. Claude Code then asks to run it again, and the prompt is labelled unsandboxed](shots/s07-sandbox-blocked.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **d. What it doesn't do.** Anthropic's own page says the sandbox "isn't a security boundary": it limits accidents, and it doesn't make Claude Code safe to leave alone. It also covers only commands. When Claude Code creates or edits a file itself, the permission prompt is still your check. Keep reading every prompt.
 
 **e. Turn it off again for part 2.** Type `/sandbox` and choose **No sandbox**. Git keeps some of its settings in files the fence protects, so the git steps in part 2 are written, and were tested, with the sandbox off. Your choice is remembered for this folder only. Later lessons say when to turn it on.
+
+In our run, the first press of the down arrow did nothing; we pressed it again. Check the arrow `❯` is on **No sandbox** before you press Enter. It should confirm with `○ Sandbox disabled`.
+
+![The /sandbox panel with the arrow moved down to No sandbox](shots/s07-sandbox-off.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 ## Part 2: Git and GitHub
 
@@ -595,6 +647,10 @@ gh version 2.102.0 (2026-09-30)
 https://github.com/cli/cli/releases/tag/v2.102.0
 ```
 
+![VS Code's terminal after git --version and gh --version](shots/s09-versions.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 ### 11. Sign in to GitHub with `gh`
 
 > **Being tested:** Signing in needs a real GitHub account, so the browser sign-in is being tested. The questions below were checked on Windows (WSL) with `gh` 2.102.0. If something looks different, tell your instructor.
@@ -665,6 +721,16 @@ Claude Code may also add a line like `Co-Authored-By: Claude ...` to each commit
 
 For git commands, always pick plain **Yes**. Never pick "Yes, and don't ask again" or "Yes, and switch to auto mode" for git, so you see every push. (Claude Code's permissions page, <https://code.claude.com/docs/en/permissions>, lists these options; "don't ask again" for a command is saved for this repo for good.)
 
+In our run it also asked to run `git config user.name; git config user.email`, to check that git knows who you are (you set that in step 9). That's fine to approve.
+
+![Claude Code explains git init -b main, then asks Do you want to proceed? with plain Yes selected](shots/s12-init.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+![The permission prompt for the first commit, with the Co-Authored-By line in the message](shots/s12-commit.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 Why `main`: on many computers plain `git init` names the first branch `master` and prints a long `hint:` about branch names (Apple's git on a Mac already uses `main`). GitHub calls its main branch `main`, so you want `main` from the start.
 
 **c. What to check.** Ask Claude Code:
@@ -687,6 +753,10 @@ and the branch:
 main
 ```
 
+![Claude Code describes the history: the branch is main and there is one snapshot, First snapshot](shots/s12-history.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **d. A second snapshot.** Ask:
 
 ```text
@@ -694,6 +764,10 @@ Add a fourth tip to hello.md, then commit it with a short message that says what
 ```
 
 Approve the edit and the commit. Then ask "Show me the git history" again. Now there are two lines, newest first. That list is your history: two snapshots you can always go back to.
+
+![The prompt for the second commit. Choice 2 is Yes, and don't ask again: pick plain Yes instead](shots/s12-second.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **Good habit:** before you ask Claude Code for a big change, ask it to commit first. Then your undo button is ready.
 
@@ -713,9 +787,19 @@ Use gh to create a new PRIVATE GitHub repository called my-first-project from th
 gh repo create my-first-project --private --source=. --remote=origin --push
 ```
 
+In our run it first asked to run `gh auth status`, which only checks that you're signed in. That's fine to approve.
+
+![The permission prompt for gh repo create my-first-project --private --source=. --remote=origin --push](shots/s13-create.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 **Before you say Yes, look for `--private`** in the command. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." This one check is what keeps your work from going public by mistake.
 
 When it finishes, Claude Code should show the new repo's address, like `https://github.com/yourusername/my-first-project`.
+
+![Claude Code reports the new repo's address and that GitHub confirms it is private](shots/s13-done.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`) and a **Private** label next to the repo's name. (The label's exact look is being tested.) If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
 
@@ -738,7 +822,19 @@ Make a new branch called add-goals. On it, create goals.md with three goals I ha
 - `git push -u origin add-goals` (sends the branch to GitHub)
 - `gh pr create --title "..." --body "..."` (opens the pull request)
 
+![The prompt for git switch -c add-goals](shots/s14-branch.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+![The prompt for gh pr create, with the title and description of the pull request](shots/s14-pr.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
 It may ask you what your three goals are; tell it. When `gh pr create` works, it prints the pull request's address. Copy it: you hand it in.
+
+![Claude Code reports that the pull request is open and prints its address](shots/s14-done.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **b. Review and merge on GitHub.** Open the PR's address in your browser.
 

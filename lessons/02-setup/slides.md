@@ -10,6 +10,8 @@ style: |
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
   section.viz { padding-right: 560px; }
+  section.shot img { display: block; margin: 4px auto 8px; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); }
+  section.shot p { text-align: center; font-size: 21px; margin: 0; }
   .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
   .fig .cap { font-size: 18px; color: #333; margin-top: 12px; }
   .fig svg { display: block; width: 100%; height: auto; }
@@ -249,6 +251,16 @@ For today: press **`Shift + Tab`** until it says `manual mode on`.
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: the bottom line
+
+![h:505](shots/s05-manual-pane.png)
+
+After one `Shift + Tab`: **manual mode on**. Our run on a Mac, 25 Dec 2026.
+
+---
+
 <!-- _class: big -->
 
 ## Live demo: a permission prompt
@@ -263,6 +275,16 @@ staying organised, then explain what you did
 | **Yes** | do this once, ask next time |
 | **Yes, and switch to accept edits ...** / **don't ask again ...** | stop asking about this kind of action |
 | **No** | don't; tell it what to do instead |
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: a permission prompt
+
+![h:505](shots/s05-permission-pane.png)
+
+Read what it will create, then choose. Plain **Yes** is choice 1.
 
 ---
 
@@ -317,6 +339,16 @@ Each session starts fresh. CLAUDE.md is a note it reads **every time**.
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: an edit to CLAUDE.md
+
+![h:505](shots/s06-prefs-pane.png)
+
+Green lines are what Claude Code wants to add. You approve the edit.
+
+---
+
 <!-- _class: bigger -->
 
 ## Safety
@@ -341,6 +373,26 @@ Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 Type `/sandbox`, pick **Sandbox commands, with regular permissions** (it still asks). Windows first: `sudo apt-get install bubblewrap socat`
 
 <p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. From Anthropic's documentation; being tested on real laptops.</p>
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: turning the sandbox on
+
+![h:505](shots/s07-sandbox-menu-pane.png)
+
+Type `/sandbox`, move to the **middle** choice, press Enter.
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: the fence at work
+
+![h:505](shots/s07-sandbox-blocked-pane.png)
+
+The fence blocked a write outside the folder. A prompt marked **unsandboxed** asks to go around it: choose **No**.
 
 ---
 
@@ -545,6 +597,16 @@ main
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: the first git prompt
+
+![h:505](shots/s12-init-pane.png)
+
+It explains `git init -b main`, then asks. Always plain **Yes** for git.
+
+---
+
 <!-- _class: big -->
 
 ## Live demo: a private GitHub copy
@@ -565,6 +627,16 @@ gh repo create my-first-project --private --source=. --remote=origin --push
 
 ---
 
+<!-- _class: big shot -->
+
+## On screen: creating the private repo
+
+![h:505](shots/s13-create-pane.png)
+
+Before **Yes**: find `--private` in the command.
+
+---
+
 <!-- _class: big -->
 
 ## The loop you'll use all term
@@ -579,6 +651,16 @@ and a short description of what changed and why.
 ```
 
 Probably: `git switch -c add-goals`, `git add`, `git commit`, `git push -u origin add-goals`, `gh pr create`
+
+---
+
+<!-- _class: big shot -->
+
+## On screen: opening the pull request
+
+![h:505](shots/s14-pr-pane.png)
+
+`gh pr create` with a title and a description of what changed and why.
 
 ---
 
