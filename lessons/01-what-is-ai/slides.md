@@ -448,9 +448,11 @@ So the model can treat "refund" and "money back" alike, with no letters in commo
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## The 2017 paper
+
+<div class="fig photo" style="top:56px; width:312px"><img src="transformer-figure.png" alt="The Transformer diagram from the paper: two stacks of boxes labelled attention and feed forward, with inputs at the bottom and output probabilities at the top"><div class="cap">The Transformer, Figure 1 of the paper. You don't need to read it: note how often "attention" appears.<br><small>Vaswani et al., 2017</small></div></div>
 
 ### *Attention Is All You Need*
 
