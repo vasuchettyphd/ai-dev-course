@@ -630,11 +630,21 @@ gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername \
 
 <!-- _class: big shot -->
 
+## On screen: creating the private repo
+
+![h:505](shots/s13-create-pane.png)
+
+Before **Yes**: find `--private` and `uvu-mgmt4940r-s27/` in the command.
+
+---
+
+<!-- _class: big shot -->
+
 ## On screen: the repo on GitHub
 
 ![h:505](shots/s13-repo.png)
 
-Your files and a **Private** label. Ours was under a personal account: yours starts with `uvu-mgmt4940r-s27`.
+The organization in front of the name, a **Private** label, and your files.
 
 ---
 

@@ -779,7 +779,7 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 ### 13. Put it on GitHub, as a private repo in the class organization
 
-> **Being tested:** on 25 December 2026 we ran this step through Claude Code's prompts on a Mac, against real GitHub, but with the repo under a personal account. Creating it in the class organization from a student's account is being tested. The two screenshots below are from that run, so they show a personal account where yours shows `uvu-mgmt4940r-s27`.
+> **Tested on a Mac, from the instructor's account:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The screenshots show the instructor's username, `vasuchettyphd`, where yours shows your own. Creating the repo from a student's account is being tested.
 
 Your repo goes in the class organization (step 8d), not under your own username. Its name ends with your GitHub username, so every student's repo has a different name. Below, put your own username where it says `yourusername`.
 
@@ -797,19 +797,25 @@ gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername --private --sourc
 
 In our run it first asked to run `gh auth status`, which only checks that you're signed in. That's fine to approve.
 
+![The permission prompt: gh repo create uvu-mgmt4940r-s27/my-first-project-vasuchettyphd --private --source=. --remote=origin --push](shots/s13-create.png)
+
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+
+In our run the command began with two read-only checks, `git remote -v` and `git status`, joined to `gh repo create` with `&&`. Read the whole line.
+
 **Before you say Yes, look for two things** in the command: `--private`, and `uvu-mgmt4940r-s27/` in front of the repo's name. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." If `uvu-mgmt4940r-s27/` is missing, choose **No** and tell it: "Create it in the uvu-mgmt4940r-s27 organization." The first check keeps your work from going public by mistake. The second is how your instructor sees it.
 
 When it finishes, Claude Code should show the new repo's address, like `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername`.
 
 ![Claude Code reports the new repo's address and that GitHub confirms it is private](shots/s13-done.png)
 
-*From our run on a Mac, 25 December 2026, under a personal account. Yours shows `uvu-mgmt4940r-s27/my-first-project-yourusername`.*
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 **b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`), a **Private** label next to the repo's name, and `uvu-mgmt4940r-s27` in front of the name at the top of the page. If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
 
-![The repo's page on GitHub: the files CLAUDE.md and hello.md, and a Private label next to the name my-first-project](shots/s13-repo.png)
+![The repo's page on GitHub: uvu-mgmt4940r-s27 in front of the name, a Private label next to it, and the files](shots/s13-repo.png)
 
-*From our run on a Mac, 25 December 2026, under a personal account. Yours shows `uvu-mgmt4940r-s27` in front of the name.*
+*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
 ### 14. Change something through a pull request
 
