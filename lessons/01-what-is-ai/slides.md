@@ -478,8 +478,6 @@ Tested on translation: English to German, English to French. Better quality, muc
 
 **The link to the next word:** after "Paris is in France and Berlin is in", looking back at "Berlin" fits with "Germany" coming next.
 
-The model repeats this step many times. Each round is called a **layer**: our model has 28.
-
 ---
 
 ## Live demo: where the model looks
@@ -516,7 +514,7 @@ Then scroll down: the same test on a model **15 times smaller**.
 | too **big** | **37%** | 16% | trophy (14%) |
 | too **small** | **36%** | 16% | size (19%) |
 
-The large model **switches**. The small one never does, at any layer.
+The large model **switches**. The small one never does.
 
 Same training. The difference is **size**: the "large" in large language model.
 
@@ -535,7 +533,7 @@ The small model looked at both objects and still got it wrong: **looking is not 
 1. Which earlier word should the model look at **most**? Click your guess
 2. Tick **Include the first word**. What changes?
 
-**C. Explore.** Pick a sentence, click a word, move the **layer** slider.
+**C. Explore.** Pick a sentence and click any word.
 
 <p class="small">Models park a lot of attention on the first word, so the numbers leave it out unless you tick the box.</p>
 
