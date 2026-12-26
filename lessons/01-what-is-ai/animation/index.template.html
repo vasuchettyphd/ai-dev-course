@@ -58,8 +58,11 @@ svg.over { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; po
 </div>
 <script id="data" type="application/json">__DATA__</script>
 <script>
-(function () {
+(function boot() {
 "use strict";
+// Inside a slide deck this page can load while its slide is hidden, when nothing has a size yet.
+// The layout below measures text, so wait until the page is really on screen.
+if (!(document.getElementById("stage").offsetWidth > 0)) { setTimeout(boot, 150); return; }
 var D = JSON.parse(document.getElementById("data").textContent);
 var stage = document.getElementById("stage");
 var $ = function (id) { return document.getElementById(id); };
