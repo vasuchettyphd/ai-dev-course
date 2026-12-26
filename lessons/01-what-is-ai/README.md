@@ -162,6 +162,8 @@ Attention shows where the model looked, not proof that it understood.
 
 **How attention and next-word prediction fit together.** They are not two models. Attention is one step inside the model that predicts the next word. The whole thing runs in five steps: (1) chop the text into tokens, (2) swap each token for its list of numbers, (3) let each word gather what matters from the earlier words, which is attention, done 28 times over in the explorer's model, (4) turn the result into a score for every possible next word, and (5) pick one. Then the new word is added to the text and the loop runs again. Steps 1 to 3 are how the model reads. Steps 4 and 5 are how it writes.
 
+**Recap film.** [animation/index.html](animation/index.html) plays those five steps on that sentence in about 80 seconds, then shows the dice roll and temperature. Download it and open it in a browser: space pauses, the arrow keys jump between parts, R replays. Every percentage in it comes from the explorer's model. The coloured grids and the grey bars are pictures, not data.
+
 ### 5. Training vs. inference (using a model)
 
 There are two very different moments in a model's life.

@@ -337,10 +337,10 @@ function render() {
   });
   captions(t);
   bar.style.width = (t / TOTAL * 100) + "%";
-  hint.style.opacity = playing ? .7 * (1 - seg(t, 4, 5.5)) : .7;
+  hint.style.opacity = EMBED ? (playing ? 0 : .85) : playing ? .7 * (1 - seg(t, 4, 5.5)) : .7;
 }
 function frame(now) {
-  if (last !== null && playing) time = Math.min(TOTAL, time + Math.min(.1, (now - last) / 1000));
+  if (last !== null && playing) { time = Math.min(TOTAL, time + Math.min(.1, (now - last) / 1000)); if (time >= TOTAL) playing = false; }
   last = now; render(); requestAnimationFrame(frame);
 }
 function jump(dir) {
@@ -354,7 +354,15 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "r" || e.key === "R") { time = 0; playing = true; }
   else if (e.key === "f" || e.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
 });
-stage.addEventListener("click", function () { if (time >= TOTAL) time = 0; playing = !playing; });
+// #embed: the film sits inside a slide. It waits on the title card for a click, and hands the
+// keyboard back to the slide deck so the arrow keys still change slides.
+var EMBED = /embed/.test(location.hash);
+stage.addEventListener("click", function () {
+  if (time >= TOTAL - .01) time = 0;
+  playing = !playing;
+  if (EMBED) { try { window.parent.focus(); } catch (e) {} }
+});
+if (EMBED) { time = 2.2; playing = false; hint.textContent = "click to play"; hint.style.fontSize = "24px"; hint.style.fontWeight = "800"; }
 function fit() {
   var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
   stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
