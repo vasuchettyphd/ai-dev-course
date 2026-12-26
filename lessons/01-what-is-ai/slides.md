@@ -539,7 +539,7 @@ Think of it as **hiring**.
 | The setting | Think of it as | You get | You pay |
 |---|---|---|---|
 | **Model size** (small to large) | **Who** you hire: a sharp junior or a senior specialist | Harder, subtler work done right | Slower, more per word |
-| **Effort** (low to high) | **How long** they think before answering | Fewer mistakes on hard problems | More waiting, and you pay for its notes |
+| **Effort** (low to high) | **How much scratch work** first: answer straight away, or draft, check and redo | Fewer mistakes on hard problems | More waiting, and you pay for the notes |
 
 **Why bigger is better:** same lectures, bigger notebook. The small model keeps the gist. The large one keeps the detail.
 

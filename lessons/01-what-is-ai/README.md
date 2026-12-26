@@ -155,7 +155,7 @@ The small model looks at trophy in both sentences. Swapping "big" for "small" ch
 **Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring.
 
 - **Model size is who you hire.** A small model is a sharp junior: fast, cheap and fine for routine work. A large model is a senior specialist: it handles harder, subtler work, but it answers more slowly and costs more per word.
-- **Effort is how long they think.** Low effort is answering off the top of their head. High effort is working it through on scratch paper and checking it before they answer. You wait longer, and you pay for the scratch notes too.
+- **Effort is how much scratch work they do first.** Before it answers, the model can write notes to itself: a first try, a check, a second try. Low effort means few or no notes, so it answers straight away. High effort means a lot of notes. The notes are words like any others, so you wait longer and you pay for them.
 
 Why does a bigger model do better? Models in one family read roughly the same text. The bigger one has more room to keep what it read. Picture two students in the same lectures, one with a 50-page notebook and one with a 5,000-page notebook. The first keeps the gist. The second keeps the detail and the exceptions. That is what the test above showed.
 
