@@ -50,7 +50,7 @@ class Page(unittest.TestCase):
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)
-        self.assertIn("The attention fits the right answer, but it is not proof of why.", HTML)
+        self.assertIn("It is not proof that the model understands the sentence.", HTML)
 
     def test_temperature_estimate_wording(self):
         self.assertIn("Every setting shows the model's real numbers.", HTML)

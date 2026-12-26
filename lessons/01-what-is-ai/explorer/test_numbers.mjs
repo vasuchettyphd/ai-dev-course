@@ -36,7 +36,7 @@ for (const item of data.next_word) {
 
 // G6: the visible bars (top 10, the guessed word if it ranks 11-50, and "everything else")
 // never add up to more than 100%.
-const { nextWordBars, clearCaption, firstWordNote, guessMessage } = m.exports;
+const { nextWordBars, clearCaption, guessMessage } = m.exports;
 assert.equal(typeof nextWordBars, "function", "page must export nextWordBars");
 for (const item of data.next_word) {
   for (const t of [0.2, 0.5, 1, 1.5, 2]) {
@@ -53,18 +53,10 @@ for (const item of data.next_word) {
   }
 }
 
-// G3/G4: Part B caption and first-word note are built from data.json.
+// Part B caption names the model's real next word.
 const paris = data.attention[2];
-const cap = clearCaption(paris);
-const germany = paris.next_word[0];
-assert.equal(germany.token, " Germany");
-const sharePct = Math.round(m.exports.focusShare(paris) * 100);
-assert.equal(cap, `About ${sharePct}% of the last word's attention (setting aside the first word) goes to 'Berlin', and the model's next word here is 'Germany' (${germany.prob > 0.995 ? (germany.prob * 100).toFixed(1) : Math.round(germany.prob * 100)}%). The attention fits the right answer, but it is not proof of why.`);
-const f = paris.focus;
-const full = m.exports.attnRow(paris, f.layer, f.from, true);
-const note = firstWordNote(paris);
-assert.equal(note, `Here the first word is 'Paris'. Tick 'Include the first word' and 'in' puts ${Math.round(full[0] * 100)}% on 'Paris' and ${Math.round(full[f.to] * 100)}% on 'Berlin'. In these sentences the resting place is the first word, so we set it aside.`);
-assert.ok(note.includes("73% on 'Paris'") && note.includes("11% on 'Berlin'"), note);
+assert.equal(paris.next_word[0].token, " Germany");
+assert.equal(clearCaption(paris), "The model's next word: \"Germany\".");
 
 // G8: a guess outside the top 50 is echoed back, with a full stop.
 assert.equal(guessMessage("zebra", [], -1), "Your word \"zebra\" is not in the model's top 50.");

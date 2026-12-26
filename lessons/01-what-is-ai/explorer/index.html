@@ -269,7 +269,7 @@ function makeTokenizer(mergesText) {
   };
 }
 
-if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, foldBlanks: foldBlanks, clearCaption: clearCaption, firstWordNote: firstWordNote, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
+if (typeof module !== "undefined") module.exports = { makeTokenizer: makeTokenizer, softmax: softmax, vis: vis, attnRow: attnRow, focusShare: focusShare, nextWordDist: nextWordDist, nextWordBars: nextWordBars, foldBlanks: foldBlanks, clearCaption: clearCaption, guessMessage: guessMessage, predictSummary: predictSummary, predictBars: predictBars };
 
 // Show invisible characters so students can see them.
 function vis(tok) {
@@ -327,16 +327,7 @@ function guessMessage(guessText, ranked, gi) {
 }
 // Part B wording, built from data.json: the attention share and the model's real next word.
 function clearCaption(item) {
-  var next = item.next_word[0];
-  return "About " + pct(focusShare(item), 0) + " of the last word's attention (setting aside the first word) goes to '"
-    + item.tokens[item.focus.to].trim() + "', and the model's next word here is '" + next.token.trim() + "' ("
-    + pct(next.prob, next.prob > 0.995 ? 1 : 0) + "). The attention fits the right answer, but it is not proof of why.";
-}
-function firstWordNote(item) {
-  var f = item.focus, row = attnRow(item, f.layer, f.from, true);
-  return "Here the first word is '" + item.tokens[0].trim() + "'. Tick 'Include the first word' and '"
-    + item.tokens[f.from].trim() + "' puts " + pct(row[0], 0) + " on '" + item.tokens[0].trim() + "' and "
-    + pct(row[f.to], 0) + " on '" + item.tokens[f.to].trim() + "'. In these sentences the resting place is the first word, so we set it aside.";
+  return "The model's next word: \"" + item.next_word[0].token.trim() + "\".";
 }
 
 // Part A numbers for one trophy sentence, from data.json: how much of the last word's
@@ -514,7 +505,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       });
       if (opts.slider) layerOut.textContent = (w.layer + 1) + " of " + item.layers.length;
       info.textContent = w.sel >= 0
-        ? "Where \"" + item.tokens[w.sel].trim() + "\" looks, at layer " + (w.layer + 1) + ". Darker means more."
+        ? "Where \"" + item.tokens[w.sel].trim() + "\" looks. Darker means more."
         : "Click a word.";
     };
     widgets.push(w);
@@ -541,9 +532,6 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
   clear.setSentence(clearIdx);
   $("clear-caption").textContent = clearCaption(clearItem);
   var share = focusShare(clearItem);
-  var shareNote = el("p", "note", "In this sentence, \"" + clearItem.tokens[clearItem.focus.from].trim() + "\" gives \"" + clearItem.tokens[clearItem.focus.to].trim() + "\" " + pct(share, 0) + " of its attention at layer " + (clearItem.focus.layer + 1) + ", with the first word set aside.");
-  $("clear-result").appendChild(shareNote);
-  $("clear-result").appendChild(el("p", "note", firstWordNote(clearItem)));
   var guessRow = $("clear-guess"), target = clearItem.tokens[clearItem.focus.to].trim();
   clearItem.tokens.forEach(function (t, i) {
     var last = i === clearItem.focus.from;
@@ -553,7 +541,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       b.addEventListener("click", function () {
         [].forEach.call(guessRow.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
         var g = t.trim();
-        $("clear-verdict").textContent = (g === target ? "Yes. " : "You picked \"" + g + "\". ") + "The model looked most at \"" + target + "\": " + pct(share, 0) + " of its attention, with the first word set aside.";
+        $("clear-verdict").textContent = (g === target ? "Yes. " : "You picked \"" + g + "\". ") + "The model looked most at \"" + target + "\" (" + pct(share, 0) + ").";
         $("clear-result").hidden = false;
       });
     }
