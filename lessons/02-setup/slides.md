@@ -485,10 +485,7 @@ Use **manual mode**: `Shift + Tab` until `manual mode on`. For git, always pick 
 ## Step 8: a GitHub account
 
 - Sign up at <https://github.com/signup>, verify your email
-- **Settings > Emails**:
-  - tick **Keep my email addresses private**
-  - tick **Block command line pushes that expose my email**
-- Copy your private address: `12345678+yourusername@users.noreply.github.com`
+- Pick a username you're happy for an employer to see
 - **Send your instructor your username**, then **Join** the class organization
 
 **Homework before part 2:** the invitation takes a day or so.
@@ -511,7 +508,7 @@ Windows says git is not found? `sudo apt update && sudo apt install -y git`
 
 ```bash
 git config --global user.name "Your Name"
-git config --global user.email "12345678+yourusername@users.noreply.github.com"
+git config --global user.email "you@example.com"
 ```
 
 <p class="small">Any Mac (being tested): a window may offer the "command line developer tools". Click Install, then run <code>git --version</code> again.</p>

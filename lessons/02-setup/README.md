@@ -491,26 +491,19 @@ You don't need to memorise git commands. You ask Claude Code in plain English, a
 
 Claude Code runs read-only git commands, such as `git status`, `git log` and `git diff`, without asking. Commands that change something, such as `git add`, `git commit`, `git push`, `git restore` and `git revert`, will show a permission prompt. Read each one before you say Yes. Use **manual mode** (`Shift + Tab` until the bottom line says `manual mode on`) so you see every step.
 
-### 8. Create a GitHub account and keep your email private
+### 8. Create a GitHub account and join the class organization
 
-**Do this step at home, before the session that covers part 2.** Your instructor has to invite you to the class's space on GitHub (part d), and that takes a day or so.
+**Do this step at home, before the session that covers part 2.** Your instructor has to invite you to the class's space on GitHub (part c), and that takes a day or so.
 
 > **Being tested:** These steps need a real GitHub account and are being tested. If something looks different, tell your instructor.
 
 **a. Sign up.** In your web browser, go to <https://github.com/signup> and follow the prompts. Pick a username you're happy for an employer to see. GitHub asks you to verify your email address; do it, because some basic GitHub tasks don't work without it.
 
-**b. Keep your email private.** Every commit records a name and an email. If you push commits with your personal email, that email becomes visible to anyone who can see the repo. GitHub gives you a private stand-in address instead. On github.com:
+**b. Send your instructor your GitHub username.** Your course site says where. Send the username exactly as GitHub shows it, not your email address.
 
-1. Click your profile picture (upper right), then **Settings**.
-2. In the "Access" section of the sidebar, click **Emails**.
-3. Tick **Keep my email addresses private**.
-4. Also tick **Block command line pushes that expose my email**.
+**c. Join the class organization.** An **organization** is a shared space on GitHub. Your instructor owns this semester's, called `uvu-mgmt4940r-s27`, so they can open every repo in it without an invitation, and you can't see your classmates' repos. Once your instructor has invited your username, open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). No invitation yet? Check your instructor has your username. (How the invitation looks is being tested.)
 
-Near the "Keep my email addresses private" setting, GitHub shows your private address. It looks like `12345678+yourusername@users.noreply.github.com` (a number, a plus sign, your username). Copy it; you need it in step 9. (Exactly where GitHub shows it is being tested.) If you can't find it, look on the same **Emails** page for text ending in `users.noreply.github.com` and copy all of it exactly, including the number. Still can't find it? Ask in office hours.
-
-**c. Send your instructor your GitHub username.** Your course site says where. Send the username exactly as GitHub shows it, not your email address.
-
-**d. Join the class organization.** An **organization** is a shared space on GitHub. Your instructor owns this semester's, called `uvu-mgmt4940r-s27`, so they can open every repo in it without an invitation, and you can't see your classmates' repos. Once your instructor has invited your username, open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). No invitation yet? Check your instructor has your username. (How the invitation looks is being tested.)
+**For later: hiding your email.** Every commit records a name and an email address, and anyone who can see a repo can read them. Your repos in this course are private, so only you and your instructor see yours. Before you ever make a repo **public**, turn on **Keep my email addresses private** in GitHub's **Settings > Emails** and use the `noreply` address GitHub shows there for new commits. You don't need to do this now.
 
 **Optional:** students can apply for the free GitHub Student Developer Pack at <https://github.com/settings/education/benefits>. You don't need it for this course.
 
@@ -538,11 +531,11 @@ sudo apt update && sudo apt install -y git
 
 It asks for your Ubuntu password from step 3. Typing it shows nothing; that's normal.
 
-**Tell git who you are.** Git puts a name and an email address in every snapshot. If you skip this, git on Windows (WSL) refuses to save one, and git on a Mac guesses both from your computer (on our Apple chip Mac it used the account's full name and an address made from the Mac username and the computer's name) and saves that in every commit. In your terminal, type these two lines. Use your own name, and the private `noreply` address you copied in step 8:
+**Tell git who you are.** Git puts a name and an email address in every snapshot. If you skip this, git on Windows (WSL) refuses to save one, and git on a Mac guesses both from your computer (on our Apple chip Mac it used the account's full name and an address made from the Mac username and the computer's name) and saves that in every commit. In your terminal, type these two lines. Use your own name, and the email address you signed up to GitHub with in step 8:
 
 ```bash
 git config --global user.name "Your Name"
-git config --global user.email "12345678+yourusername@users.noreply.github.com"
+git config --global user.email "you@example.com"
 ```
 
 They print nothing. To check, type:
@@ -551,7 +544,7 @@ They print nothing. To check, type:
 git config --global user.email
 ```
 
-It should print your `noreply` address.
+It should print your email address. Use the same address as your GitHub account, so GitHub shows your commits as yours.
 
 ### 10. Install the GitHub CLI (`gh`)
 
@@ -781,7 +774,7 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 > **Tested on a Mac, from the instructor's account:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The screenshots show the instructor's username, `vasuchettyphd`, where yours shows your own. Creating the repo from a student's account is being tested.
 
-Your repo goes in the class organization (step 8d), not under your own username. Its name ends with your GitHub username, so every student's repo has a different name. Below, put your own username where it says `yourusername`.
+Your repo goes in the class organization (step 8c), not under your own username. Its name ends with your GitHub username, so every student's repo has a different name. Below, put your own username where it says `yourusername`.
 
 **a. The prompt.** In Claude Code, type:
 
@@ -1038,10 +1031,10 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
 | `gh auth status` shows the wrong username | (being tested) Type `gh auth logout` and answer the questions it asks (which account, and to confirm). Before signing in again, sign out of github.com in your browser (or use a private window), then sign in there with your own account. Then type `gh auth login`. |
 | `You are not logged into any GitHub hosts. To log in, run: gh auth login` | Do step 11. |
-| A push is refused with a message about exposing your private email | (being tested) Your commits use your personal email. Do step 8b and "Tell git who you are" in step 9 with your `noreply` address, then ask Claude Code: "Change the author email on my commits that are not on GitHub yet to my noreply address, without losing any files. Don't force-push and don't use reset --hard." Say **No** to any prompt that contains `--force` or `reset --hard`. If you're unsure, stop and ask in office hours. |
+| A push is refused with a message about exposing your private email | (being tested) You turned on **Block command line pushes that expose my email** on GitHub. On github.com, open **Settings > Emails**, untick it, and push again. |
 | `! Failed opening a web browser at https://github.com/login/device` during `gh auth login` (WSL) | Expected in WSL. The code is already on your clipboard. Open <https://github.com/login/device> in your Windows browser and paste the code. |
 | `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/my-first-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
-| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8d), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
+| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8c), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
 | The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner, and name it `my-first-project-yourusername`. Then ask Claude Code: "Point origin at uvu-mgmt4940r-s27/my-first-project-yourusername." |
 | `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), open a new terminal, then `brew --version`; still not found? Quit VS Code, open it again and try once more, then come to office hours. Intel Mac: quit VS Code and open it again; still not found? Come to office hours. Windows: make sure the corner says **WSL: Ubuntu** and your terminal line doesn't start with `PS`, then redo step 10. |
 | (being tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
