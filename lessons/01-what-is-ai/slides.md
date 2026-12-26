@@ -557,13 +557,6 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 ---
 
-<!-- _class: film -->
-<!-- _paginate: false -->
-
-<iframe class="film-frame" src="animation/index.html#embed" title="Recap film: how an LLM writes, one word at a time"></iframe>
-
----
-
 <!-- _class: big -->
 
 ## Training vs. inference
@@ -591,6 +584,13 @@ The job is a **likely** next word, not a **true** one.
 - It has no built-in "I don't know"
 
 So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
+
+---
+
+<!-- _class: film -->
+<!-- _paginate: false -->
+
+<iframe class="film-frame" src="animation/index.html#embed" title="Recap film: how an LLM writes, one word at a time"></iframe>
 
 ---
 
