@@ -530,6 +530,23 @@ The small model looked at both objects and still got it wrong: **looking is not 
 
 ---
 
+<!-- _class: sky big -->
+
+## Which model, and how much effort?
+
+Think of it as **hiring**.
+
+| The setting | Think of it as | You get | You pay |
+|---|---|---|---|
+| **Model size** (small to large) | **Who** you hire: a sharp junior or a senior specialist | Harder, subtler work done right | Slower, more per word |
+| **Effort** (low to high) | **How long** they think before answering | Fewer mistakes on hard problems | More waiting, and you pay for its notes |
+
+**Why bigger is better:** same lectures, bigger notebook. The small model keeps the gist. The large one keeps the detail.
+
+**Rule of thumb:** start small. Move up when it gets things wrong.
+
+---
+
 ## Live demo: guess where it looks, then explore
 
 <style scoped>section { font-size: 27px; }</style>

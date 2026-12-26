@@ -152,6 +152,17 @@ Keep three limits in mind. This is one layer of 28, picked because the switch is
 
 The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
 
+**Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring.
+
+- **Model size is who you hire.** A small model is a sharp junior: fast, cheap and fine for routine work. A large model is a senior specialist: it handles harder, subtler work, but it answers more slowly and costs more per word.
+- **Effort is how long they think.** Low effort is answering off the top of their head. High effort is working it through on scratch paper and checking it before they answer. You wait longer, and you pay for the scratch notes too.
+
+Why does a bigger model do better? Models in one family read roughly the same text. The bigger one has more room to keep what it read. Picture two students in the same lectures, one with a 50-page notebook and one with a 5,000-page notebook. The first keeps the gist. The second keeps the detail and the exceptions. That is what the test above showed.
+
+A model is also one very large file of numbers, and all of it has to be open at once to answer anything. The big ones do not fit on a laptop, so they run in data centres and you rent time on them.
+
+A good rule: start with the smaller model and less effort. Move up when it gets things wrong.
+
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
 **B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
