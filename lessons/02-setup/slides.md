@@ -52,7 +52,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested on a Mac with Claude Code 2.1.358 inside VS Code; the screenshots are from that run, 25 December 2026. The Windows steps inside VS Code are still being tested.</p>
+<p class="small">Tested on a Mac with Claude Code 2.1.358 inside VS Code; the screenshots are from that run. The Windows steps inside VS Code are still being tested.</p>
 
 ---
 
@@ -257,7 +257,7 @@ For today: press **`Shift + Tab`** until it says `manual mode on`.
 
 ![w:1100](shots/s05-manual-pane.png)
 
-After one `Shift + Tab`: **manual mode on**. Our run on a Mac, 25 Dec 2026.
+After one `Shift + Tab`: **manual mode on**. Our run on a Mac.
 
 ---
 
@@ -372,7 +372,7 @@ Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 
 **Windows first**, after `/exit`: `sudo apt-get install bubblewrap socat`. Then `/sandbox`, pick **Sandbox commands, with regular permissions**.
 
-<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. Run on a Mac, 25 December 2026; the Windows step is being tested.</p>
+<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. Run on a Mac; the Windows step is being tested.</p>
 
 ---
 
