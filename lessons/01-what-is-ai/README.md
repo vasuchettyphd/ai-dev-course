@@ -31,7 +31,7 @@ Keep the explorer open in one tab and this README in another. Each step below is
 Class opens with a few slides before the explorer. If you missed them, here is what they say.
 
 - **AI won't take your job, but someone who understands AI might.** AI is a skill, like computers and then Microsoft Office were. The people who learned those first got ahead.
-- **Someone has to check it.** AI is fast and cheap, and it makes things up, so someone who knows the work has to check what it writes. That is why the jobs stay. Amazon hired 11,000 interns and new graduates in 2026, and in 2025 the head of its cloud business called replacing junior staff with AI "one of the dumbest things I've ever heard" ([Platformer, June 2026](https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/)).
+- **Someone has to check it.** AI is fast and cheap, and it makes things up, so someone who knows the work has to check what it writes. People will still be needed. Many companies wanted only senior staff, working faster with AI. Amazon went the other way and hired 11,000 interns and new graduates in 2026, so that it has people who know AI ten years from now. In 2025 the head of its cloud business called replacing junior staff with AI "one of the dumbest things I've ever heard" ([Platformer, June 2026](https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/)).
 - **But the bar is higher.** With AI, each person is expected to get more done, at every level. So you need to understand AI. That is one goal of this course.
 
 **A quick history of LLMs.** LLM stands for large language model. The recipe was the same each time: predict the next word. What changed was how much text and how big a model.

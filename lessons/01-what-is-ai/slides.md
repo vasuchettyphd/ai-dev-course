@@ -142,14 +142,17 @@ Not in the short term. Someone who **understands AI** will.
 
 ## Someone has to check it
 
+<style scoped>section { font-size: 28px; }</style>
+
 <div class="fig photo" style="top:160px"><img src="garman-reinvent.jpg" alt="Matt Garman on stage with his arms spread wide, in front of a screen showing his name and AWS"><div class="cap">Matt Garman, CEO of Amazon Web Services, at its 2024 conference.<br><small>Photo: Amazon Web Services / Noah Berge</small></div></div>
 
 Nobody checked Air Canada's chatbot. AI is fast and cheap, and it **makes things up**.
 
-So **someone who knows the work has to check it**. That is why the jobs stay:
+So **someone who knows the work has to check it**. People will still be needed:
 
-- Amazon hired **11,000** interns and new graduates in 2026
-- In 2025 its cloud chief called replacing junior staff with AI "one of the dumbest things I've ever heard"
+- Many companies wanted only senior staff, working faster with AI
+- Amazon hired **11,000** interns and new graduates in 2026, so it has people who know AI **ten years from now**
+- Its cloud chief on replacing juniors with AI (2025): "one of the dumbest things I've ever heard"
 
 <p class="small">Matt Garman, CEO of Amazon Web Services, interviewed by Casey Newton. <a href="https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/">Platformer, June 2026</a></p>
 
