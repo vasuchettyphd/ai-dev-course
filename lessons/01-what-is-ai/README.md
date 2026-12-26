@@ -177,6 +177,8 @@ Go back to step 1. The model's job is to produce a likely next word, not a true 
 
 So you can't take a model's word for it. You have to check. Lesson 12, Evaluation, shows how to measure how often a model is right on the kind of task you care about, instead of trusting a few good-looking answers.
 
+**Recap film.** [animation/index.html](animation/index.html) plays the whole lesson back in about 80 seconds: the five steps on one sentence, then the dice roll and temperature. Download it and open it in a browser: space pauses, the arrow keys jump between parts, R replays. Every percentage in it comes from the explorer's model. The coloured grids and the grey bars are pictures, not data.
+
 ## Check it worked
 
 You can now explain, without notes:

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How an LLM writes</title>
+<style>
+:root { --bg: #f6eaa4; --ink: #111; --pink: #f5b9cf; --hl: #f59ac0; --sky: #b3def0; --peach: #f9c9a3; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #111; overflow: hidden; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); }
+#stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 0 0; background: var(--bg); overflow: hidden; cursor: pointer; }
+#stage::after { content: ""; position: absolute; right: -40px; bottom: -40px; width: 300px; height: 300px; opacity: .16; pointer-events: none;
+  background: radial-gradient(var(--ink) 30%, transparent 32%) 0 0/16px 16px; -webkit-mask-image: radial-gradient(circle at 100% 100%, #000, transparent 70%); mask-image: radial-gradient(circle at 100% 100%, #000, transparent 70%); }
+.act { position: absolute; inset: 0; }
+.abs { position: absolute; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre; }
+.tag { position: absolute; background: var(--ink); color: var(--bg); font-weight: 900; text-transform: uppercase; letter-spacing: .02em; padding: 6px 22px; white-space: nowrap; transform-origin: 0 50%; }
+.sub { position: absolute; font-size: 30px; font-weight: 700; white-space: nowrap; }
+.sub b { background: linear-gradient(var(--hl), var(--hl)) 0 62%/100% 56% no-repeat; padding: 0 6px; }
+.chip { position: absolute; height: 66px; line-height: 60px; font-size: 36px; font-weight: 700; }
+.chip .box { position: absolute; inset: 0; background: #fff; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+.chip .txt { position: absolute; left: 0; top: 0; }
+.slot .box { border-style: dashed; box-shadow: none; }
+.slot .txt { width: 100%; text-align: center; }
+.cursor { position: absolute; width: 4px; height: 46px; background: var(--ink); }
+.cell { position: absolute; width: 12px; height: 12px; border: 1.5px solid var(--ink); }
+.pct { position: absolute; font-size: 24px; font-weight: 800; text-align: center; width: 90px; margin-left: -45px; }
+svg.over { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; overflow: visible; }
+.row { position: absolute; left: 0; width: 1280px; height: 46px; }
+.row .name { position: absolute; left: 150px; width: 300px; text-align: right; font-size: 26px; font-weight: 700; line-height: 46px; }
+.row .track { position: absolute; left: 470px; top: 8px; width: 500px; height: 30px; background: #f3edd0; border: 2.5px solid var(--ink); }
+.row .fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--hl); }
+.row .num { position: absolute; left: 986px; font-size: 26px; font-weight: 800; line-height: 46px; }
+.stamp { position: absolute; border: 5px solid var(--ink); background: var(--sky); font-size: 34px; font-weight: 900; padding: 6px 20px; text-transform: uppercase; box-shadow: 7px 7px 0 var(--ink); white-space: nowrap; }
+.seg { position: absolute; top: 0; height: 100%; border: 3px solid var(--ink); margin-left: -1.5px; overflow: hidden; }
+.seg span { position: absolute; left: 0; right: 0; top: 14px; text-align: center; font-size: 24px; font-weight: 800; white-space: nowrap; }
+.seg small { position: absolute; left: 0; right: 0; top: 46px; text-align: center; font-size: 20px; font-weight: 600; white-space: nowrap; }
+.pill { position: absolute; top: 176px; height: 62px; line-height: 56px; border: 3px solid var(--ink); background: #fff; font-size: 26px; font-weight: 900; text-transform: uppercase; text-align: center; box-shadow: 5px 5px 0 var(--ink); }
+.page { position: absolute; left: 170px; top: 330px; width: 940px; height: 330px; background: #fff; border: 3px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); overflow: hidden; }
+.blk { position: absolute; height: 18px; background: var(--ink); }
+#bar { position: absolute; left: 0; bottom: 0; height: 7px; background: var(--ink); }
+#hint { position: absolute; right: 18px; bottom: 16px; font-size: 16px; font-weight: 600; opacity: .7; }
+#foot { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 18px; color: #333; }
+</style>
+</head>
+<body>
+<div id="stage" role="img" aria-label="Animation: how a large language model writes, one word at a time">
+  <div class="act" id="a0"></div>
+  <div class="act" id="a1"><svg class="over" id="arcs"></svg></div>
+  <div class="act" id="a2"><svg class="over" id="dial"></svg></div>
+  <div class="act" id="a3"><svg class="over" id="loop"></svg></div>
+  <div class="act" id="a4"></div>
+  <div class="tag" id="cap" style="left:48px; top:34px; font-size:34px; rotate:-1.5deg"></div>
+  <div class="sub" id="capsub" style="left:52px; top:100px"></div>
+  <div id="hint">space: pause &nbsp; &larr; &rarr;: jump &nbsp; R: replay &nbsp; F: full screen</div>
+  <div id="bar"></div>
+</div>
+<script id="data" type="application/json">{"model":"Qwen/Qwen2.5-7B-Instruct","size":3584,"look":{"tokens":["Paris"," is"," in"," France"," and"," Berlin"," is"," in"],"shares":[null,0.04417670682730924,0.04563709382986492,0.22709017889740782,0.1339905074844834,0.4100036509675064,0.07995618838992333,0.05914567360350493],"next":[{"word":"Germany","p":0.99664},{"word":"which","p":0.00069},{"word":"France","p":0.0003},{"word":"everything else","p":0.0023700000000000943}]},"dice":{"prompt":"Our quarterly sales were up, so the board decided to","names":["give","a blank","increase","reward","raise","everything else"],"temps":[0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0],"table":[[0.99295,0.00357,0.00286,0.00059,2e-05,1e-05],[0.94936,0.02318,0.01921,0.00672,0.0008,0.00073],[0.86266,0.05846,0.04627,0.02105,0.00427,0.00728],[0.74963,0.09971,0.07218,0.03844,0.01074,0.0293],[0.62891,0.13747,0.08945,0.05291,0.01828,0.07299],[0.5143,0.16563,0.09665,0.06162,0.02478,0.13702],[0.41336,0.18198,0.09574,0.06457,0.0291,0.21526],[0.32844,0.18715,0.08949,0.06306,0.03105,0.30081],[0.2588,0.18315,0.08031,0.05861,0.03097,0.38816],[0.20247,0.17229,0.06988,0.05248,0.02939,0.4735],[0.15721,0.1568,0.05929,0.0456,0.0268,0.5543],[0.12109,0.13865,0.04923,0.03863,0.02365,0.62875],[0.09251,0.11957,0.0401,0.03202,0.02031,0.6955],[0.07016,0.10094,0.03216,0.02607,0.01704,0.75364],[0.05294,0.08378,0.02548,0.02092,0.01404,0.80285],[0.03985,0.06869,0.02002,0.01663,0.01143,0.84338],[0.03003,0.0559,0.01567,0.01316,0.00923,0.87601],[0.02272,0.04535,0.01227,0.0104,0.00743,0.90184],[0.0173,0.0368,0.00964,0.00823,0.00599,0.92204]]}}</script>
+<script>
+(function boot() {
+"use strict";
+// Inside a slide deck this page can load while its slide is hidden, when nothing has a size yet.
+// The layout below measures text, so wait until the page is really on screen.
+if (!(document.getElementById("stage").offsetWidth > 0)) { setTimeout(boot, 150); return; }
+var D = JSON.parse(document.getElementById("data").textContent);
+var stage = document.getElementById("stage");
+var $ = function (id) { return document.getElementById(id); };
+function el(parent, cls, text) { var e = document.createElement("div"); e.className = cls || ""; if (text !== undefined) e.textContent = text; parent.appendChild(e); return e; }
+function svg(parent, name, attrs) { var e = document.createElementNS("http://www.w3.org/2000/svg", name); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var seg = function (t, a, b) { return cl((t - a) / (b - a)); };
+var lerp = function (a, b, p) { return a + (b - a) * p; };
+var eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+var eio = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+var back = function (x) { var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+var pop = function (t, a, d) { var p = seg(t, a, a + (d || .45)); return p <= 0 ? 0 : back(p); };
+var rnd = function (n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+var pct = function (p, d) { return (p * 100).toFixed(d === undefined ? 0 : d) + "%"; };
+var COLORS = ["#f5b9cf", "#b3def0", "#f9c9a3", "#111111", "#ffffff", "#f59ac0"];
+
+// Act lengths in seconds: title, one sentence through the model, the dice, the loop, the end card.
+var LEN = [3.2, 41, 17, 11, 7];
+var START = [0]; LEN.forEach(function (d, i) { START.push(START[i] + d); });
+var TOTAL = START[LEN.length];
+var acts = [$("a0"), $("a1"), $("a2"), $("a3"), $("a4")];
+
+/* ---------- act 0: title ---------- */
+var t0a = el(acts[0], "tag", "How an LLM writes"); t0a.style.cssText = "left:150px; top:250px; font-size:92px; rotate:-2deg";
+var t0b = el(acts[0], "sub"); t0b.innerHTML = "one <b>word</b> at a time"; t0b.style.cssText = "left:160px; top:410px; font-size:48px";
+function act0(u) {
+  t0a.style.transform = "scale(" + pop(u, .15, .5) + ")";
+  t0b.style.opacity = seg(u, .9, 1.4); t0b.style.transform = "translateX(" + lerp(-30, 0, eo(seg(u, .9, 1.5))) + "px)";
+}
+
+/* ---------- act 1: one sentence through the model ---------- */
+var A1 = acts[1], arcsSvg = $("arcs");
+var probe = el(A1, "chip mono", "0000000000"); probe.style.visibility = "hidden";
+var CW = probe.getBoundingClientRect().width / 10 / (stage.getBoundingClientRect().width / 1280 || 1);
+if (!(CW > 5)) CW = 21.7;
+var TOK = D.look.tokens, N = TOK.length, PAD = 30, GAP = 14, CY = 300;
+var answer = D.look.next[0].word;
+var tightW = TOK.map(function (t) { return t.length * CW; });
+var spreadW = TOK.map(function (t) { return t.trim().length * CW + PAD; });
+var slotW = answer.length * CW + PAD;
+var tightTotal = tightW.reduce(function (a, b) { return a + b; }, 0);
+var spreadTotal = spreadW.reduce(function (a, b) { return a + b; }, 0) + GAP * N + slotW;
+var tightX = [], spreadX = [], x = (1280 - tightTotal) / 2;
+TOK.forEach(function (t, i) { tightX.push(x); x += tightW[i]; });
+x = (1280 - spreadTotal) / 2;
+TOK.forEach(function (t, i) { spreadX.push(x); x += spreadW[i] + GAP; });
+var slotX = x;
+var chars = TOK.join("").length;
+var chips = TOK.map(function (t, i) {
+  var c = el(A1, "chip mono"), box = el(c, "box"), txt = el(c, "txt", "");
+  box.style.background = ["#fff", "#f5b9cf", "#b3def0", "#f9c9a3"][i % 4];
+  return { c: c, box: box, txt: txt, lead: t.length - t.trim().length };
+});
+var slot = el(A1, "chip mono slot"), slotBox = el(slot, "box"), slotTxt = el(slot, "txt", "?");
+var cursor = el(A1, "cursor");
+var count = el(A1, "sub", N + " pieces"); count.style.cssText = "left:0; width:1280px; text-align:center; top:410px; font-size:34px; font-weight:900";
+// The grid of numbers under each piece is a picture of "a long list of numbers", not real values.
+var ROWS = 8, COLS = 3;
+var grids = TOK.map(function (t, i) {
+  var cells = [];
+  for (var r = 0; r < ROWS; r++) for (var k = 0; k < COLS; k++) cells.push(el(A1, "cell"));
+  return cells;
+});
+var order = [];
+D.look.shares.forEach(function (s, i) { if (s !== null && i < N - 1) order.push(i); });
+order.sort(function (a, b) { return D.look.shares[a] - D.look.shares[b]; });
+var best = order[order.length - 1];
+var arcs = order.map(function (i) {
+  var s = D.look.shares[i], sx = spreadX[N - 1] + spreadW[N - 1] / 2, tx = spreadX[i] + spreadW[i] / 2, h = 50 + (sx - tx) * .12;
+  var d = "M" + sx + " " + CY + " C" + sx + " " + (CY - h) + "," + tx + " " + (CY - h) + "," + tx + " " + (CY - 4);
+  var p = svg(arcsSvg, "path", { d: d, fill: "none", stroke: i === best ? "#f59ac0" : "#111", "stroke-width": 2 + s * 46, "stroke-linecap": "round" });
+  var len = p.getTotalLength(); p.setAttribute("stroke-dasharray", len + " " + len);
+  var dot = svg(arcsSvg, "circle", { r: 4 + s * 12, fill: "#fff", stroke: "#111", "stroke-width": 3 });
+  var lab = el(A1, "pct", pct(s)); lab.style.left = tx + "px"; lab.style.top = (CY + 76) + "px";
+  return { i: i, s: s, p: p, len: len, dot: dot, lab: lab };
+});
+var NEXT = D.look.next, ROW_Y = 446;
+var rows = NEXT.map(function (n, k) {
+  var r = el(A1, "row"); r.style.top = (ROW_Y + k * 52) + "px";
+  var name = el(r, "name", n.word), track = el(r, "track"), fill = el(track, "fill"), num = el(r, "num", "");
+  if (k === 0) fill.style.background = "#b3def0";
+  if (k === NEXT.length - 1) fill.style.background = "#6b7280";
+  return { r: r, name: name, fill: fill, num: num, p: n.p };
+});
+var flyer = el(A1, "chip mono"); el(flyer, "box").style.background = "#b3def0"; var flyTxt = el(flyer, "txt", answer);
+flyTxt.style.cssText = "width:100%; text-align:center";
+var stamp = el(A1, "stamp", pct(NEXT[0].p, 1) + " sure"); stamp.style.cssText += "left:900px; top:176px; rotate:7deg";
+
+function act1(u) {
+  var typed = Math.floor(seg(u, .5, 4.3) * chars + .001), chop = eio(seg(u, 5.2, 7.2)), boxK = seg(u, 5.6, 6.6), seen = 0;
+  chips.forEach(function (ch, i) {
+    var t = TOK[i], n = Math.max(0, Math.min(t.length, typed - seen)); seen += t.length;
+    var bob = boxK * Math.sin(u * 1.6 + i) * 2.5 * (u < 28 ? 1 : 0);
+    ch.c.style.left = lerp(tightX[i], spreadX[i], chop) + "px";
+    ch.c.style.width = lerp(tightW[i], spreadW[i], chop) + "px";
+    ch.c.style.top = (CY + bob + (1 - back(seg(u, 5.4 + i * .1, 6 + i * .1))) * -0 ) + "px";
+    ch.c.style.rotate = (boxK * (i % 2 ? 1 : -1) * 1.2) + "deg";
+    ch.box.style.opacity = boxK;
+    ch.txt.textContent = t.slice(0, n);
+    ch.txt.style.left = lerp(0, (spreadW[i] - t.trim().length * CW) / 2 - ch.lead * CW, chop) + "px";
+    var last = i === N - 1, lit = seg(u, 17.5, 18.3);
+    if (last) ch.box.style.background = lit > 0 ? "#f59ac0" : "#f9c9a3";
+    if (i === best) ch.box.style.background = seg(u, 22.2, 22.6) > 0 ? "#b3def0" : "#f5b9cf";
+  });
+  // the typing cursor
+  var cx = tightX[0] + typed * CW;
+  cursor.style.left = (cx + 3) + "px"; cursor.style.top = (CY + 10) + "px";
+  cursor.style.opacity = u < 5.2 ? (Math.floor(u * 2.4) % 2 ? .15 : 1) : 0;
+  // the empty slot for the next word
+  var so = seg(u, 6.6, 7.4), picked = seg(u, 38.3, 38.7);
+  slot.style.left = slotX + "px"; slot.style.width = slotW + "px"; slot.style.top = CY + "px"; slot.style.opacity = so;
+  slotTxt.textContent = picked > 0 ? answer : "?";
+  slotBox.style.borderStyle = picked > 0 ? "solid" : "dashed";
+  slotBox.style.background = picked > 0 ? "#b3def0" : "#fff";
+  slotBox.style.boxShadow = picked > 0 ? "6px 6px 0 #111" : "none";
+  slot.style.transform = "scale(" + (picked > 0 ? lerp(1.25, 1, eo(seg(u, 38.3, 38.9))) : 1) + ")";
+  count.style.opacity = seg(u, 7.4, 7.8) * (1 - seg(u, 9.4, 9.9)); count.style.transform = "scale(" + pop(u, 7.4) + ")";
+  // the numbers under each piece
+  var gridFade = 1 - .78 * seg(u, 17, 18), gridGone = 1 - seg(u, 28, 29);
+  grids.forEach(function (cells, i) {
+    var gx = spreadX[i] + spreadW[i] / 2 - (COLS * 14) / 2, flick = u < 15.4 ? Math.floor(u * 9) : 999;
+    cells.forEach(function (c, j) {
+      var r = Math.floor(j / COLS), k = j % COLS, on = seg(u, 10.6 + i * .22 + r * .07, 10.75 + i * .22 + r * .07);
+      c.style.left = (gx + k * 14) + "px"; c.style.top = (CY + 112 + r * 14) + "px";
+      c.style.opacity = on * gridFade * gridGone;
+      c.style.background = COLORS[Math.floor(rnd(i * 97 + j * 13 + flick * 7) * COLORS.length)];
+    });
+  });
+  // looking back
+  arcs.forEach(function (a, k) {
+    var p = eo(seg(u, 18.6 + k * .55, 19.5 + k * .55)), dim = 1 - .8 * seg(u, 28, 29);
+    a.p.setAttribute("stroke-dashoffset", a.len * (1 - p)); a.p.style.opacity = (p > 0 ? 1 : 0) * dim;
+    a.lab.style.opacity = seg(u, 19.3 + k * .55, 19.7 + k * .55) * dim; a.lab.style.transform = "scale(" + pop(u, 19.3 + k * .55) + ")";
+    var run = seg(u, 22.8, 23.2) * (1 - seg(u, 27.6, 28)), f = (u * .55 + k * .19) % 1, pt = a.p.getPointAtLength(a.len * (1 - f));
+    a.dot.setAttribute("cx", pt.x); a.dot.setAttribute("cy", pt.y); a.dot.style.opacity = run;
+  });
+  // scoring every possible next word
+  rows.forEach(function (r, k) {
+    var show = seg(u, 29.2 + k * .15, 29.7 + k * .15), settle = eio(seg(u, 31.2, 33.6));
+    var w = lerp(.2 + .12 * Math.sin(u * 7 + k * 2.1), r.p, settle);
+    r.r.style.opacity = show; r.fill.style.width = (cl(w) * 100) + "%";
+    r.num.textContent = settle > .98 ? (r.p >= .1 ? pct(r.p, 1) : pct(r.p, 2)) : "";
+    r.name.style.background = k === 0 && settle > .98 ? "linear-gradient(#f59ac0,#f59ac0) 100% 62%/" + (r.name.textContent.length * 17) + "px 56% no-repeat" : "none";
+  });
+  // the winning word flies up into the slot
+  var fl = eio(seg(u, 36.4, 38.3)), on = seg(u, 36.4, 36.6) * (1 - picked);
+  flyer.style.width = slotW + "px"; flyer.style.opacity = on;
+  flyer.style.left = lerp(450 - slotW, slotX, fl) + "px"; flyer.style.top = (lerp(ROW_Y - 10, CY, fl) - Math.sin(fl * Math.PI) * 60) + "px";
+  flyer.style.rotate = (Math.sin(fl * Math.PI) * -6) + "deg";
+  stamp.style.transform = "scale(" + pop(u, 38.9, .4) + ")";
+}
+
+/* ---------- act 2: the dice and the temperature ---------- */
+var A2 = acts[2], G = D.dice, SX = 110, SW = 1060, SY = 300, SH = 86;
+var prompt2 = el(A2, "abs mono"); prompt2.style.cssText = "left:0; width:1280px; top:186px; text-align:center; font-size:29px; font-weight:700";
+var p2text = document.createElement("span"); p2text.textContent = G.prompt + " "; prompt2.appendChild(p2text);
+var p2slot = document.createElement("span"); p2slot.style.cssText = "display:inline-block; min-width:190px; text-align:center; border:3px dashed #111; padding:2px 12px; background:#fff"; prompt2.appendChild(p2slot);
+var strip = el(A2, "abs"); strip.style.cssText = "left:" + SX + "px; top:" + SY + "px; width:" + SW + "px; height:" + SH + "px";
+var SEGC = ["#b3def0", "#ffffff", "#f5b9cf", "#f9c9a3", "#f59ac0", "#c9c4ad"];
+var segs = G.names.map(function (n, k) { var s = el(strip, "seg"); s.style.background = SEGC[k]; var a = document.createElement("span"); a.textContent = n; s.appendChild(a); var b = document.createElement("small"); s.appendChild(b); return { s: s, a: a, b: b }; });
+var marker = el(A2, "abs"); marker.style.cssText = "top:" + (SY - 46) + "px; width:0; height:0; border-left:22px solid transparent; border-right:22px solid transparent; border-top:38px solid #111; margin-left:-22px";
+var dialSvg = $("dial"), DX0 = 340, DX1 = 940, DYY = 520;
+svg(dialSvg, "line", { x1: DX0, y1: DYY, x2: DX1, y2: DYY, stroke: "#111", "stroke-width": 8, "stroke-linecap": "round" });
+var knob = svg(dialSvg, "circle", { cy: DYY, r: 22, fill: "#f59ac0", stroke: "#111", "stroke-width": 5 });
+var tLab = el(A2, "sub", ""); tLab.style.cssText = "left:0; width:1280px; text-align:center; top:556px; font-size:30px; font-weight:900";
+var cold = el(A2, "sub", "cold: plays it safe"); cold.style.cssText = "left:30px; width:270px; text-align:right; top:500px; font-size:24px";
+var hot = el(A2, "sub", "hot: takes chances"); hot.style.cssText = "left:982px; top:500px; font-size:24px";
+var T0 = G.temps[0], T1 = G.temps[G.temps.length - 1], BASE = G.temps.indexOf(1);
+function distAt(temp) {
+  var f = (temp - T0) / (T1 - T0) * (G.temps.length - 1), i = Math.max(0, Math.min(G.temps.length - 2, Math.floor(f))), p = f - i;
+  return G.table[i].map(function (v, k) { return lerp(v, G.table[i + 1][k], p); });
+}
+function edges(dist) { var acc = 0; return dist.map(function (v) { var a = acc; acc += v; return [a, acc]; }); }
+var base = G.table[BASE], baseEdges = edges(base);
+function land(k, where) { return lerp(baseEdges[k][0], baseEdges[k][1], where); }
+var SPINS = [{ a: 3.2, b: 6.0, to: land(0, .55) }, { a: 7.0, b: 9.6, to: land(2, .5) }];
+function act2(v) {
+  var temp = 1;
+  if (v > 10.2) temp = v < 12 ? lerp(1, T0, eio(seg(v, 10.2, 11.8))) : v < 14.8 ? lerp(T0, T1, eio(seg(v, 12.8, 14.6))) : lerp(T1, 1, eio(seg(v, 15.4, 16.4)));
+  var dist = distAt(temp), ed = edges(dist), grow = eo(seg(v, 1.2, 2.6));
+  prompt2.style.opacity = seg(v, .2, .9);
+  segs.forEach(function (s, k) {
+    var w = (ed[k][1] - ed[k][0]) * SW * grow;
+    s.s.style.left = (ed[k][0] * SW * grow) + "px"; s.s.style.width = Math.max(0, w) + "px"; s.s.style.opacity = grow > 0 ? 1 : 0;
+    s.a.style.opacity = w > s.a.textContent.length * 14 + 14 ? 1 : 0;
+    s.b.textContent = dist[k] >= .995 ? pct(dist[k], 1) : pct(dist[k]); s.b.style.opacity = w > 50 ? 1 : 0;
+  });
+  var pos = null, word = "?", done = false;
+  SPINS.forEach(function (s) {
+    if (v >= s.a && v < s.b + .9) { var e = eo(seg(v, s.a, s.b)), raw = s.to + (1 - e) * 3.4; pos = raw - Math.floor(raw); if (e >= 1) { pos = s.to; done = true; } }
+  });
+  if (pos !== null) baseEdges.forEach(function (e, k) { if (pos >= e[0] && pos < e[1]) word = G.names[k]; });
+  marker.style.opacity = pos === null ? 0 : 1; marker.style.left = (SX + (pos || 0) * SW) + "px";
+  p2slot.textContent = word; p2slot.style.borderStyle = done ? "solid" : "dashed"; p2slot.style.background = done ? "#b3def0" : "#fff";
+  var dOn = seg(v, 9.9, 10.4);
+  dialSvg.style.opacity = dOn; tLab.style.opacity = dOn; cold.style.opacity = dOn; hot.style.opacity = dOn;
+  knob.setAttribute("cx", lerp(DX0, DX1, (temp - T0) / (T1 - T0)));
+  tLab.textContent = "temperature " + temp.toFixed(1);
+}
+
+/* ---------- act 3: again and again ---------- */
+var A3 = acts[3], loopSvg = $("loop"), STEPS = ["chop", "numbers", "look back", "score", "pick"], PW = 190, PG = 34;
+var px0 = (1280 - (STEPS.length * PW + (STEPS.length - 1) * PG)) / 2;
+var pills = STEPS.map(function (s, k) { var p = el(A3, "pill", s); p.style.left = (px0 + k * (PW + PG)) + "px"; p.style.width = PW + "px"; return p; });
+for (var k = 0; k < STEPS.length - 1; k++) { var ax = px0 + k * (PW + PG) + PW + 8; svg(loopSvg, "path", { d: "M" + ax + " 207 h" + (PG - 16) + " m-9 -8 l9 8 l-9 8", fill: "none", stroke: "#111", "stroke-width": 4 }); }
+var lx0 = px0 + PW / 2, lx1 = px0 + 4 * (PW + PG) + PW / 2;
+svg(loopSvg, "path", { d: "M" + lx1 + " 246 v26 H" + lx0 + " v-18 m-9 9 l9 -9 l9 9", fill: "none", stroke: "#111", "stroke-width": 4 });
+var page = el(A3, "page"), first = el(page, "abs mono");
+first.style.cssText = "left:26px; top:22px; font-size:24px; font-weight:700";
+first.innerHTML = TOK.join("") + " <span style='background:#b3def0; padding:0 6px'>" + answer + "</span>";
+var counter = el(A3, "stamp", ""); counter.style.cssText += "left:880px; top:290px; rotate:4deg; font-size:28px";
+var blocks = [], bx = 26 + first.offsetWidth + 14, by = 28, MAXB = 0;
+for (var b = 0; b < 400; b++) {
+  var bw = 34 + Math.floor(rnd(b + 5) * 80);
+  if (bx + bw > 910) { bx = 26; by += 34; }
+  if (by > 290) break;
+  var e = el(page, "blk"); e.style.left = bx + "px"; e.style.top = by + "px"; e.style.width = bw + "px"; e.style.opacity = 0;
+  blocks.push(e); bx += bw + 12; MAXB++;
+}
+function act3(w) {
+  var s = Math.max(0, w - 1), cycles = .7 * s + Math.pow(s, 3.4) / 5, step = Math.floor(cycles * STEPS.length) % STEPS.length, fast = cycles > 14;
+  pills.forEach(function (p, k) {
+    var on = w > 1 && (fast || k === step);
+    p.style.background = on ? (fast ? "#f5b9cf" : "#f59ac0") : "#fff"; p.style.transform = on && !fast ? "scale(1.08)" : "scale(1)";
+    p.style.opacity = seg(w, .2 + k * .1, .6 + k * .1);
+  });
+  loopSvg.style.opacity = seg(w, .6, 1);
+  page.style.opacity = seg(w, .3, .8);
+  var n = Math.floor(cycles);
+  blocks.forEach(function (e, k) { e.style.opacity = k < n ? .82 : 0; });
+  counter.textContent = "words: " + (1 + n); counter.style.transform = "scale(" + pop(w, 1) + ")";
+}
+
+/* ---------- act 4: the end card ---------- */
+var e1 = el(acts[4], "tag", "Predict the next word."); e1.style.cssText = "left:120px; top:210px; font-size:76px; rotate:-2deg";
+var e2 = el(acts[4], "tag", "Again. And again."); e2.style.cssText = "left:300px; top:350px; font-size:76px; rotate:1.5deg; background:#f59ac0; color:#111";
+var foot = el(acts[4], "", ""); foot.id = "foot";
+foot.textContent = "Real numbers from " + D.model + ". This is the simple version: inside a real model there is far more going on.";
+function act4(z) { e1.style.transform = "scale(" + pop(z, .2, .5) + ")"; e2.style.transform = "scale(" + pop(z, 1.2, .5) + ")"; foot.style.opacity = seg(z, 2.4, 3.2); }
+
+/* ---------- captions ---------- */
+var CAPS = [
+  [START[1] + .2, "You type", "the model sees a sentence with no ending"],
+  [START[1] + 5.2, "1 &middot; Chop", "the sentence is cut into <b>pieces</b>"],
+  [START[1] + 10, "2 &middot; Numbers", "each piece becomes <b>" + D.size.toLocaleString("en-US") + " numbers</b>"],
+  [START[1] + 17, "3 &middot; Look back", "the last word looks at the earlier ones"],
+  [START[1] + 22.4, "3 &middot; Look back", "most of all at <b>Berlin</b>"],
+  [START[1] + 28.4, "4 &middot; Score", "every possible next word gets a <b>score</b>"],
+  [START[1] + 36.2, "5 &middot; Pick", "the winner joins the sentence"],
+  [START[2] + .2, "It isn't always sure", "this time there are several good answers"],
+  [START[2] + 3, "So it rolls", "a bigger slice is a better chance"],
+  [START[2] + 7, "Roll again", "same sentence, <b>different word</b>"],
+  [START[2] + 10, "Temperature", "how wild the roll is"],
+  [START[3] + .2, "Then it does it again", "one word, then the next, then the next"],
+  [START[4], "", ""]
+];
+var cap = $("cap"), capsub = $("capsub"), capIdx = -2;
+function captions(t) {
+  var idx = -1; CAPS.forEach(function (c, i) { if (t >= c[0]) idx = i; });
+  if (idx !== capIdx) { capIdx = idx; cap.innerHTML = idx < 0 ? "" : CAPS[idx][1]; capsub.innerHTML = idx < 0 ? "" : CAPS[idx][2]; }
+  var since = idx < 0 ? 0 : t - CAPS[idx][0], has = idx >= 0 && CAPS[idx][1] !== "";
+  cap.style.opacity = has ? 1 : 0; cap.style.transform = "scale(" + (has ? lerp(.86, 1, eo(seg(since, 0, .3))) : 1) + ")";
+  capsub.style.opacity = has ? seg(since, .25, .6) : 0;
+}
+
+/* ---------- clock ---------- */
+var RENDER = [act0, act1, act2, act3, act4], time = 0, playing = true, last = null, bar = $("bar"), hint = $("hint");
+function render() {
+  var t = Math.max(0, Math.min(TOTAL - .001, time));
+  acts.forEach(function (a, i) {
+    var u = t - START[i], on = u >= 0 && u < LEN[i];
+    var fade = on ? Math.min(seg(u, 0, .35), i === LEN.length - 1 ? 1 : 1 - seg(u, LEN[i] - .35, LEN[i])) : 0;
+    a.style.opacity = fade; a.style.visibility = on ? "visible" : "hidden";
+    if (on) RENDER[i](u);
+  });
+  captions(t);
+  bar.style.width = (t / TOTAL * 100) + "%";
+  hint.style.opacity = EMBED ? (playing ? 0 : .85) : playing ? .7 * (1 - seg(t, 4, 5.5)) : .7;
+}
+function frame(now) {
+  if (last !== null && playing) { time = Math.min(TOTAL, time + Math.min(.1, (now - last) / 1000)); if (time >= TOTAL) playing = false; }
+  last = now; render(); requestAnimationFrame(frame);
+}
+function jump(dir) {
+  var i = 0; START.forEach(function (s, k) { if (k < LEN.length && time >= s - .001) i = k; });
+  if (dir < 0 && time - START[i] > 1.5) time = START[i]; else time = START[Math.max(0, Math.min(LEN.length - 1, i + dir))];
+}
+document.addEventListener("keydown", function (e) {
+  if (e.key === " ") { e.preventDefault(); if (time >= TOTAL) time = 0; playing = !playing; }
+  else if (e.key === "ArrowRight") jump(1);
+  else if (e.key === "ArrowLeft") jump(-1);
+  else if (e.key === "r" || e.key === "R") { time = 0; playing = true; }
+  else if (e.key === "f" || e.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+});
+// #embed: the film sits inside a slide. It waits on the title card for a click, and hands the
+// keyboard back to the slide deck so the arrow keys still change slides.
+var EMBED = /embed/.test(location.hash);
+stage.addEventListener("click", function () {
+  if (time >= TOTAL - .01) time = 0;
+  playing = !playing;
+  if (EMBED) { try { window.parent.focus(); } catch (e) {} }
+});
+if (EMBED) { time = 2.2; playing = false; hint.textContent = "click to play"; hint.style.fontSize = "24px"; hint.style.fontWeight = "800"; }
+function fit() {
+  var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+  stage.style.transform = "scale(" + s + ") translate(-50%, -50%)";
+}
+window.addEventListener("resize", fit); fit();
+// #t=12.5 opens the film paused at that second (used to check frames).
+var m = /t=([0-9.]+)/.exec(location.hash); if (m) { time = +m[1]; playing = false; }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

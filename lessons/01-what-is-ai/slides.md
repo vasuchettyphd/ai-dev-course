@@ -10,6 +10,8 @@ style: |
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
   section.viz { padding-right: 560px; }
+  section.film { padding: 0; }
+  .film-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
   .fig { position: absolute; right: 56px; top: 150px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 18px 22px; rotate: 1deg; font-size: 24px; line-height: 1.25; }
   .fig .cap { font-size: 18px; color: #333; margin-top: 12px; }
   .fig svg { display: block; width: 100%; height: auto; }
@@ -582,6 +584,13 @@ The job is a **likely** next word, not a **true** one.
 - It has no built-in "I don't know"
 
 So check its work. **Lesson 12, Evaluation:** measure how often it is right on your task.
+
+---
+
+<!-- _class: film -->
+<!-- _paginate: false -->
+
+<iframe class="film-frame" src="animation/index.html#embed" title="Recap film: how an LLM writes, one word at a time"></iframe>
 
 ---
 
