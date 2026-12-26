@@ -35,14 +35,11 @@ class Page(unittest.TestCase):
 
     def test_attention_wording(self):
         self.assertIn("Include the first word", HTML)
-        self.assertIn("it is not a readable explanation", HTML)
+        self.assertIn("It is not proof that the model understands the sentence.", HTML)
 
     def test_trophy_takeaway_wording(self):
         self.assertIn("two things change together: where the last word looks, and the word the model writes next.", HTML)
-        self.assertIn("in the early layers the two sentences look the same, and the difference only appears late", HTML)
-        self.assertIn("Try the slider in part C", HTML)
         self.assertNotIn("whatever word comes first", HTML)
-        self.assertIn("The two percentages measure different things, so they do not match.", HTML)
 
     def test_small_model_comparison(self):
         m = re.search(r'<script id="small" type="application/json">(.*?)</script>', HTML, re.S)
@@ -53,7 +50,7 @@ class Page(unittest.TestCase):
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)
-        self.assertIn("The attention fits the right answer, but it is not proof of why.", HTML)
+        self.assertIn("It is not proof that the model understands the sentence.", HTML)
 
     def test_temperature_estimate_wording(self):
         self.assertIn("Every setting shows the model's real numbers.", HTML)
