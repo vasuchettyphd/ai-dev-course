@@ -134,7 +134,7 @@ cd ~ && mkdir semester-project && cd semester-project && claude
 
 Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits).
 
-**First join the course organization:** accept the invitation at github.com/uvu-mgmt4940r-s27.
+**You joined the course organization in lesson 2.** If not: accept the invitation at github.com/uvu-mgmt4940r-s27.
 
 `Shift + Tab` until `manual mode on`. Then ask Claude Code to create `README.md` with your idea, commit it, and:
 
