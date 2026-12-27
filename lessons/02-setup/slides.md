@@ -564,6 +564,8 @@ gh version 2.102.0 (2026-09-30)
 
 ## Step 11: sign in with `gh`
 
+<style scoped>pre { margin-bottom: 30px; } table { margin-bottom: 20px; }</style>
+
 ```bash
 gh auth login
 ```
@@ -577,9 +579,7 @@ gh auth login
 
 Type the one-time code in the browser. WSL: the browser may not open; the code is already on your clipboard. Open <https://github.com/login/device> yourself and paste it.
 
-Then check: `gh auth status` shows **your** username. No tokens, ever.
-
-Wrong username? `gh auth logout`, sign out of github.com in your browser (or use a private window), then `gh auth login` again.
+Then check: `gh auth status` shows **your** username. No tokens, ever. Wrong username? `gh auth logout`, then sign in again.
 
 ---
 
