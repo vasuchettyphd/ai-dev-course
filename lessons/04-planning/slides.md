@@ -61,7 +61,7 @@ Many ventures fail because they build something nobody needs, not because they b
 - `PLAN.md`, through a pull request
 - Tickets on a board, in Obsidian
 - Skills, plugins, and a skill of your own
-- Three ways to plan: plan mode, Superpowers and AWS AI-DLC
+- Three ways to plan, and a ten-minute try of Superpowers and AWS AI-DLC
 - The assignment, and next lesson
 
 ---
@@ -408,19 +408,19 @@ A skill is only instructions, and they're **yours to change**. Not handed in: yo
 | Covers | Planning only | Plan, build, review, finish | Idea through to running it |
 | Use it for | Deciding what to build | Building in small, tested steps | Team software projects |
 
-You used the first today. Your instructor demos the other two.
+You used the first today. Now you try the other two, ten minutes each.
 
 ---
 
 ## Superpowers: five stages, idea to pull request
 
-<div class="wide-fig"><svg viewBox="0 0 1110 176"><g class="fade" style="--d:0.2"><text x="218" y="20" font-size="18" text-anchor="middle">planning: a demo today</text><text x="780" y="20" font-size="18" text-anchor="middle">building: you, from lesson 5</text><path d="M10 30H426" stroke="#f59ac0" stroke-width="6"/><path d="M460 30H1100" stroke="#7fd3f7" stroke-width="6"/></g><g class="fade" style="--d:0.5"><rect x="10" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="105" y="96" font-size="23" text-anchor="middle">Brainstorm</text><text x="105" y="122" font-size="16" font-weight="600" text-anchor="middle">a design</text><text x="105" y="141" font-size="16" font-weight="600" text-anchor="middle">you approve</text></g><g class="fade" style="--d:0.75"><path d="M206 103.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.0"><rect x="235" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="330" y="96" font-size="23" text-anchor="middle">Plan</text><text x="330" y="122" font-size="16" font-weight="600" text-anchor="middle">small tasks, in</text><text x="330" y="141" font-size="16" font-weight="600" text-anchor="middle">a file</text></g><g class="fade" style="--d:1.25"><path d="M431 103.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.5"><rect x="460" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="555" y="96" font-size="23" text-anchor="middle">Build</text><text x="555" y="122" font-size="16" font-weight="600" text-anchor="middle">test first, one</text><text x="555" y="141" font-size="16" font-weight="600" text-anchor="middle">agent per task</text></g><g class="fade" style="--d:1.75"><path d="M655 103.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.0"><rect x="684" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="96" font-size="23" text-anchor="middle">Review</text><text x="780" y="122" font-size="16" font-weight="600" text-anchor="middle">a fresh agent</text><text x="780" y="141" font-size="16" font-weight="600" text-anchor="middle">checks each task</text></g><g class="fade" style="--d:2.25"><path d="M880 103.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.5"><rect x="909" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="96" font-size="23" text-anchor="middle">Finish</text><text x="1005" y="122" font-size="16" font-weight="600" text-anchor="middle">run the tests,</text><text x="1005" y="141" font-size="16" font-weight="600" text-anchor="middle">pull request</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 176"><g class="fade" style="--d:0.2"><text x="218" y="20" font-size="18" text-anchor="middle">planning: a quick try today</text><text x="780" y="20" font-size="18" text-anchor="middle">building: you, from lesson 5</text><path d="M10 30H426" stroke="#f59ac0" stroke-width="6"/><path d="M460 30H1100" stroke="#7fd3f7" stroke-width="6"/></g><g class="fade" style="--d:0.5"><rect x="10" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="105" y="96" font-size="23" text-anchor="middle">Brainstorm</text><text x="105" y="122" font-size="16" font-weight="600" text-anchor="middle">a design</text><text x="105" y="141" font-size="16" font-weight="600" text-anchor="middle">you approve</text></g><g class="fade" style="--d:0.75"><path d="M206 103.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.0"><rect x="235" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="330" y="96" font-size="23" text-anchor="middle">Plan</text><text x="330" y="122" font-size="16" font-weight="600" text-anchor="middle">small tasks, in</text><text x="330" y="141" font-size="16" font-weight="600" text-anchor="middle">a file</text></g><g class="fade" style="--d:1.25"><path d="M431 103.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.5"><rect x="460" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="555" y="96" font-size="23" text-anchor="middle">Build</text><text x="555" y="122" font-size="16" font-weight="600" text-anchor="middle">test first, one</text><text x="555" y="141" font-size="16" font-weight="600" text-anchor="middle">agent per task</text></g><g class="fade" style="--d:1.75"><path d="M655 103.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.0"><rect x="684" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="96" font-size="23" text-anchor="middle">Review</text><text x="780" y="122" font-size="16" font-weight="600" text-anchor="middle">a fresh agent</text><text x="780" y="141" font-size="16" font-weight="600" text-anchor="middle">checks each task</text></g><g class="fade" style="--d:2.25"><path d="M880 103.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.5"><rect x="909" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="96" font-size="23" text-anchor="middle">Finish</text><text x="1005" y="122" font-size="16" font-weight="600" text-anchor="middle">run the tests,</text><text x="1005" y="141" font-size="16" font-weight="600" text-anchor="middle">pull request</text></g></svg></div>
 
 A free plugin. It runs the **whole job**, not just the plan.
 
 It won't start building until **you** have approved a design.
 
-You **watch** the planning half today. You use it yourself from **next lesson**.
+You **try** the planning half today. You use all of it from **next lesson**.
 
 ---
 
@@ -436,16 +436,40 @@ Heavier than you need this term. Worth knowing it exists.
 
 ---
 
-<!-- _class: big -->
+<!-- _class: viz -->
 
-## Trying them yourself (optional)
+## Try it: Superpowers (10 min)
 
-- Only **after** your `PLAN.md` pull request is merged
-- Only in a **throwaway folder**, never `semester-project`
-- **Remove Superpowers afterwards:** it switches on in every folder
-- AI-DLC gives Claude Code a very broad edit permission: one more reason for the throwaway folder
+<div class="fig" style="top:190px"><div class="fade" style="--d:.4"><b>Its first reply to us</b></div><div class="q fade" style="--d:1.0">Who reads this summary each week, and what do they do after reading it?</div><div class="cap fade" style="--d:1.8">One open question at a time, with its reason.</div></div>
 
-Commands, one at a time: lesson page, step 9.
+After your `PLAN.md` pull request is merged:
+
+1. A throwaway folder: `~/planning-sandbox`
+2. Install `superpowers` (lesson page, step 9)
+3. `/superpowers:brainstorming` and an idea in one sentence
+4. Answer **three or four** questions
+5. `Stop here. Don't build anything.`
+6. Uninstall it. You install it again next lesson
+
+How is this different from `/grill-me`?
+
+---
+
+<!-- _class: viz -->
+
+## Try it: AWS AI-DLC (10 min)
+
+<div class="fig" style="top:190px"><div class="fade" style="--d:.4"><b>Its first reply to us</b></div><table style="font-size:19px; margin:8px 0 0"><tr><th>Plan</th><th>Size</th></tr><tr><td>poc</td><td>4 stages</td></tr><tr><td>express</td><td>6 stages</td></tr><tr><td>classic</td><td>14 stages</td></tr><tr><td>mvp</td><td>19 stages</td></tr><tr><td>enterprise</td><td>29 stages</td></tr></table><div class="cap">A process you size to the job.</div></div>
+
+1. Install it, in `~/aidlc-sandbox` (lesson page, step 9)
+2. `/aidlc` and an idea in one sentence
+3. Reply `poc`: the smallest plan
+4. Choose **Guide me**. Answer its four questions
+5. At "Does this all look correct?", **stop**: `/exit`
+
+That last question is a **gate**. Nothing is written until you say so.
+
+Who is this much process for?
 
 ---
 

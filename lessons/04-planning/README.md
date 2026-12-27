@@ -489,9 +489,9 @@ Merge the pull request on GitHub, then ask Claude Code: "Switch back to main and
 
 From now on, whenever Claude Code does something you don't follow, type `/plain-english the change you just made`.
 
-### 9. Two other ways to plan: Superpowers and AI-DLC
+### 9. Try two other ways to plan: Superpowers and AI-DLC
 
-Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, because you'll meet them again: **Superpowers**, which you build with from next lesson, and **AWS AI-DLC**, a fuller process made for teams. Your instructor demonstrates both in class on the deal screener. Trying them yourself is optional, and you don't need either for the assignment.
+Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, because you'll meet them again: **Superpowers**, which you build with from next lesson, and **AWS AI-DLC**, a fuller process made for teams. Your instructor demonstrates both in class on the deal screener. Then you try each one yourself for about ten minutes, in a throwaway folder, to see what its planning looks like. You stop early: you're not planning your project again, and nothing in this step is handed in.
 
 - **Superpowers** is a full process, like AI-DLC, not only a planner. It runs in five stages: brainstorm (a design you approve), plan (small tasks, saved in a file), build (test first, one agent per task), review (a fresh agent checks each task) and finish (run the tests, open a pull request). It won't start building until you've approved a design. Its brainstorming asks one question at a time, offers two or three approaches, and gets your approval section by section. You see the planning half in this lesson and use all of it from lesson 5.
 - **AI-DLC** runs a whole project through five phases: Initialization, Ideation, Inception, Construction and Operation. It stops at a gate after each stage for you to approve, revise or skip, and it writes a record of every stage. That is heavier than you need this term.
@@ -504,11 +504,11 @@ Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, bec
 | **What it covers** | Planning only | Plan, build, review and finish | An idea through to running it |
 | **When to use it** | Any idea, even with no software at all. Best for deciding what to build | When you're ready to build software and want it built in small, tested steps | Team software projects that want a full, documented process |
 
-Both Superpowers and AI-DLC are made for building software, and both write many files. **If you try either, use a throwaway folder, never your project repo in this lesson**, and only after your `PLAN.md` pull request is merged.
+Both Superpowers and AI-DLC are made for building software, and both write many files. **Use a throwaway folder for both, never your project repo**, and start only after your `PLAN.md` pull request is merged.
 
 **Next lesson you build with Superpowers**, so you'll install it then anyway.
 
-#### Try Superpowers
+#### Activity: plan with Superpowers (about 10 minutes)
 
 **Try it only after your `PLAN.md` pull request is merged.** A plugin installed "for you" (user scope) is switched on in **every** folder, including `semester-project`, and Superpowers' brainstorming can start by itself whenever you ask Claude to build or change something. So try it, then remove it until next lesson (see the end of this part).
 
@@ -532,7 +532,23 @@ It asks the trust question again: press the down arrow to choose **Yes, I trust 
 /superpowers:brainstorming I want to plan a tool that turns my weekly sales spreadsheet into a one-page summary.
 ```
 
-It asks one question at a time (it may offer to show mockups in a browser tab; you can say no). For a small idea it may just confirm the design in the chat and offer to build; for a bigger one, or if you ask it to write the design to a file first, it writes a design file under `docs/superpowers/specs/` and asks you to review it. Say no when it offers to build. Source: <https://github.com/obra/superpowers>. The [advanced tutorial](../../advanced/grill-me-superpowers/) shows a full run.
+It asks **one question at a time**, and says why it's asking. Ours began:
+
+```text
+Who reads this summary each week, and what do they do after reading it?
+```
+
+(It may offer to show mockups in a browser tab. You can say no.)
+
+Answer three or four questions, the way you would for a real tool. Then stop it. Type:
+
+```text
+Stop here. Don't build anything.
+```
+
+Left alone, it would go on to offer two or three approaches, get your approval section by section, and write a design file under `docs/superpowers/specs/`. You'll let it do that next lesson.
+
+**What to notice.** `/grill-me` asked rounds of numbered questions and gave a recommended answer for each. How was this different? Write one sentence.
 
 **d. Remove it when you're done.** In Claude Code, type `/plugin uninstall superpowers@claude-plugins-official`. It opens the plugin screen with `✔ Uninstalled superpowers. Applies when you close this menu.` Press `Esc`, then type `/reload-plugins`. Or in your terminal:
 
@@ -542,7 +558,7 @@ claude plugin uninstall superpowers@claude-plugins-official
 
 Ours printed `✔ Successfully uninstalled plugin: superpowers (scope: user)`. If Claude Code is open, type `/reload-plugins`. You install it again next lesson.
 
-#### Try AI-DLC
+#### Activity: plan with AI-DLC (about 10 minutes)
 
 > **Note:** AI-DLC comes from <https://github.com/awslabs/aidlc-workflows>.
 
@@ -591,7 +607,50 @@ Warnings are advisory - if everything works, ignore them.
 /aidlc Plan a tool that turns my weekly sales spreadsheet into a one-page summary
 ```
 
-It works through its stages and stops at each approval gate for you to approve, revise or skip.
+It asks the trust question for this new folder: choose **Yes, I trust this folder**. Say Yes to its prompts in this throwaway folder.
+
+**First it asks how big a process you want.** Ours offered a table of ready-made plans:
+
+```text
+| Plan       | Size      |
+| poc        | 4 stages  |
+| bugfix     | 5 stages  |
+| express    | 6 stages  |
+| classic    | 14 stages |
+| mvp        | 19 stages |
+| feature    | 29 stages |
+| enterprise | 29 stages |
+```
+
+(The real table has a few more rows.) That's the difference in one picture: AI-DLC is a process you size to the job, from a four-stage proof of concept to a 29-stage enterprise project. Reply:
+
+```text
+poc
+```
+
+**Then it writes its questions into a file** and asks how you want to answer them. Choose **1. Guide me**, so it asks them here one at a time. Ours had four, each with lettered choices. The first was:
+
+```text
+Q1. What is the main pain with the weekly sales spreadsheet today, and why tackle it now?
+A. Writing the weekly summary by hand takes too long
+B. The spreadsheet is too detailed for the people who need the headline numbers
+...
+```
+
+Answer them with a letter each.
+
+**Then you reach the first gate.** It lists what it took from your answers and asks:
+
+```text
+Does this all look correct before I generate the artifact?
+1. Looks correct
+2. Request changes
+3. Other
+```
+
+That's an approval gate: nothing is written until you say so. **Stop here.** Type `/exit`.
+
+**What to notice.** Ask Claude Code nothing more. In your terminal, type `ls aidlc` and `ls .claude`: AI-DLC has already filled this folder with its own records and settings, before any plan exists. Write one sentence: who is this much process for?
 
 When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your terminal). The `aidlc` command stays in `~/.local/bin`; to remove it, see AI-DLC's README. On an Intel Mac the AI-DLC installer may fail; if it does, skip this optional part.
 
@@ -634,4 +693,4 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |
 | `! [rejected]        main -> main (fetch first)` | You merged on GitHub and didn't pull. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |
 | `aidlc: command not found` | Close your terminal and open it again, then try again. On Windows, check you're in the **Ubuntu window**, not PowerShell. |
-| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 9, Try Superpowers, part d). |
+| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 9, the Superpowers activity, part d). |
