@@ -17,7 +17,7 @@ style: |
   .fig small { color: #555; }
   .two-up { display: flex; gap: 40px; align-items: flex-start; margin-top: 18px; }
   .two-up > div { flex: 1; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; font-size: 24px; line-height: 1.3; }
-  .two-up img { display: block; height: 300px; width: auto; margin: 0 auto 12px; }
+  .two-up img { display: block; height: 300px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 12px; }
   .split { display: flex; gap: 30px; align-items: flex-start; }
   .split > div { flex: 1; }
   .split figure { margin: 0; width: 370px; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 8px 10px; font-size: 17px; line-height: 1.25; }
@@ -51,6 +51,8 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ## Why it matters for your venture
 
+<style scoped>h2 { margin-bottom: 26px; }</style>
+
 <div class="fig" style="top:170px"><img src="img/juicero.jpg" alt="The Juicero press: a white and red kitchen machine with a green juice pack inside and a glass of green juice under it"><div class="cap"><b>Juicero, 2017.</b> A $400 Wi-Fi juicer. It raised about $120 million. Reporters squeezed the packs by hand, just as well. It shut down.<br><small>Photo: Juicero, via Fortune</small></div></div>
 
 Many ventures fail because they build something nobody needs, not because they build it badly.
@@ -61,7 +63,7 @@ A small, written, challenged plan is the cheapest place to be wrong.
 
 ## Before class: two readings
 
-<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-post.png" alt="The picture at the top of Harper Reed's blog post: an old computer screen with the word PRINTING in rainbow colours"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names</div></div>
+<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-post.png" alt="The top of Harper Reed's blog post: the title My LLM codegen workflow atm, and its one-line summary: brainstorm spec, then plan a plan, then execute"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names</div></div>
 
 ---
 
@@ -525,13 +527,9 @@ You **try** the planning half today, and use all of it from **next lesson**.
 
 <div class="wide-fig"><svg viewBox="0 0 1110 130"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="86" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="72" font-size="21" text-anchor="middle">Initialization</text></g><g class="fade" style="--d:0.55"><path d="M206 65.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 65.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="86" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="330" y="72" font-size="21" text-anchor="middle">Ideation</text></g><g class="fade" style="--d:1.05"><path d="M431 65.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 65.0l-12 -8v16z" fill="#111"/><circle cx="443" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="86" fill="#f9c9a3" stroke="#111" stroke-width="4"/><text x="555" y="72" font-size="21" text-anchor="middle">Inception</text></g><g class="fade" style="--d:1.55"><path d="M655 65.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 65.0l-12 -8v16z" fill="#111"/><circle cx="667" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="86" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="72" font-size="21" text-anchor="middle">Construction</text></g><g class="fade" style="--d:2.05"><path d="M880 65.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 65.0l-12 -8v16z" fill="#111"/><circle cx="892" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="86" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="1005" y="72" font-size="21" text-anchor="middle">Operation</text></g></svg></div>
 
-<div class="split"><div>
-
 Free and open source, from AWS. The pink dots are **gates**: it stops for you to approve, revise or skip.
 
 Made for **team** projects that want it all written down. Heavier than you need this term.
-
-</div><figure><img src="img/aidlc-aws-phases.png" alt="AWS's diagram of AI-DLC with three phases in a row: Inception, Construction and Operation, with dotted arrows looping back">AWS's own first picture of it, from 2025, with three phases. The tool now has five.<br><small>Image: AWS DevOps blog</small></figure></div>
 
 ---
 
