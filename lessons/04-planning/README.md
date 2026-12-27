@@ -395,9 +395,12 @@ Drag it back to **todo** for now. Take a **screenshot** of your board: the assig
 
 Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md` is the part your instructor can see on GitHub, so keep it up to date when a ticket changes what you're building.
 
-### 8. Two other ways to plan (optional)
+### 8. Two other ways to plan: Superpowers and AI-DLC
 
-You don't need either of these for the assignment. Your instructor demonstrates both in class on the deal screener. They're here so you can compare.
+Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, because you'll meet them again: **Superpowers**, which you build with from next lesson, and **AWS AI-DLC**, a fuller process made for teams. Your instructor demonstrates both in class on the deal screener. Trying them yourself is optional, and you don't need either for the assignment.
+
+- **Superpowers** won't start building until you've approved a design. Its brainstorming asks one question at a time, offers two or three approaches, and gets your approval section by section. Then it writes a design file and a step-by-step build plan.
+- **AI-DLC** runs a whole project through five phases: Initialization, Ideation, Inception, Construction and Operation. It stops at a gate after each stage for you to approve, revise or skip, and it writes a record of every stage. That is heavier than you need this term.
 
 | | Plan mode + `/grill-me` (this lesson) | Superpowers | AWS AI-DLC |
 |---|---|---|---|

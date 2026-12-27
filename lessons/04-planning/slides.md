@@ -9,6 +9,13 @@ style: |
   table { font-size: 22px; }
   pre { font-size: 20px; }
   .small { font-size: 20px; color: #555; }
+  .wide-fig { background: #fff; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 10px 14px; margin: 14px 0; }
+  .wide-fig svg { display: block; width: 100%; height: auto; }
+  svg text { font-weight: 700; fill: #111; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    @keyframes l4-in { from { opacity: 0; } to { opacity: 1; } }
+    section .fade { animation: l4-in .5s calc(var(--d) * 1s) ease-out both; }
+  }
 ---
 
 <!-- _class: lead -->
@@ -42,7 +49,7 @@ Many ventures fail because they build something nobody needs, not because they b
 - Plan mode, then `/grill-me`
 - `PLAN.md`, through a pull request
 - Tickets on a board, in Obsidian
-- Two other ways to plan (demo): Superpowers and AWS AI-DLC
+- Three ways to plan: plan mode, Superpowers and AWS AI-DLC
 - The assignment, and next lesson
 
 ---
@@ -313,7 +320,7 @@ Drag a ticket to move it.
 
 <!-- _class: big -->
 
-## Two other ways to plan (demo, optional)
+## Three ways to plan
 
 | | Plan mode + /grill-me | Superpowers | AWS AI-DLC |
 |---|---|---|---|
@@ -321,7 +328,31 @@ Drag a ticket to move it.
 | Produces | Nothing; you ask for `PLAN.md` | Design and plan files in `docs/superpowers/` | Records in `aidlc/`, ~40 skills in `.claude/` |
 | Use it for | Deciding what to build | Building in small, tested steps | Team software projects |
 
-**Next lesson you build with Superpowers.**
+You used the first today. Your instructor demos the other two.
+
+---
+
+## Superpowers: brainstorm, then plan
+
+<div class="wide-fig"><svg viewBox="0 0 1110 150"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="106" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="71" font-size="21" text-anchor="middle">One question</text><text x="105" y="97" font-size="17" font-weight="600" text-anchor="middle">at a time</text></g><g class="fade" style="--d:0.55"><path d="M206 75.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="106" fill="#fff" stroke="#111" stroke-width="4"/><text x="330" y="71" font-size="21" text-anchor="middle">2 or 3</text><text x="330" y="97" font-size="17" font-weight="600" text-anchor="middle">approaches</text></g><g class="fade" style="--d:1.05"><path d="M431 75.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="106" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="555" y="71" font-size="21" text-anchor="middle">You approve,</text><text x="555" y="97" font-size="17" font-weight="600" text-anchor="middle">section by section</text></g><g class="fade" style="--d:1.55"><path d="M655 75.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="106" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="71" font-size="21" text-anchor="middle">A design</text><text x="780" y="97" font-size="17" font-weight="600" text-anchor="middle">file</text></g><g class="fade" style="--d:2.05"><path d="M880 75.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="106" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="71" font-size="21" text-anchor="middle">A build plan,</text><text x="1005" y="97" font-size="17" font-weight="600" text-anchor="middle">step by step</text></g></svg></div>
+
+A free plugin that gives Claude Code a **careful build process**.
+
+It won't start building until **you** have approved a design.
+
+**You build with it next lesson.**
+
+---
+
+## AWS AI-DLC: a full process, with gates
+
+<div class="wide-fig"><svg viewBox="0 0 1110 130"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="86" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="72" font-size="21" text-anchor="middle">Initialization</text></g><g class="fade" style="--d:0.55"><path d="M206 65.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 65.0l-12 -8v16z" fill="#111"/><circle cx="218" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="86" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="330" y="72" font-size="21" text-anchor="middle">Ideation</text></g><g class="fade" style="--d:1.05"><path d="M431 65.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 65.0l-12 -8v16z" fill="#111"/><circle cx="443" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="86" fill="#f9c9a3" stroke="#111" stroke-width="4"/><text x="555" y="72" font-size="21" text-anchor="middle">Inception</text></g><g class="fade" style="--d:1.55"><path d="M655 65.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 65.0l-12 -8v16z" fill="#111"/><circle cx="667" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="86" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="72" font-size="21" text-anchor="middle">Construction</text></g><g class="fade" style="--d:2.05"><path d="M880 65.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 65.0l-12 -8v16z" fill="#111"/><circle cx="892" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="86" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="1005" y="72" font-size="21" text-anchor="middle">Operation</text></g></svg></div>
+
+Free and open source, from AWS. The pink dots are **gates**: it stops for you to approve, revise or skip.
+
+It writes a record of **every stage**. Made for **team** projects that want it all written down.
+
+Heavier than you need this term. Worth knowing it exists.
 
 ---
 
