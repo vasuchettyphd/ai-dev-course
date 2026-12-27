@@ -11,7 +11,7 @@
 
 **Time:** about 90 minutes. **Cost:** nothing beyond your browser.
 
-**Tested with:** the model Qwen/Qwen2.5-7B-Instruct (revision `a09a35458c702b33eeacc393d103063234e8bc28`), numbers computed 24 December 2026.
+**The numbers on this page** come from the model Qwen/Qwen2.5-7B-Instruct (revision `a09a35458c702b33eeacc393d103063234e8bc28`).
 
 ## Before you start
 
@@ -165,7 +165,7 @@ A good rule: start with the smaller model and less effort. Move up when it gets 
 
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
-**B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
+**B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tried a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
 
 Here the first word is "Paris", and the page hides it just as it hid "I" in part A. Tick **Include the first word** and "in" puts 72.6% on "Paris" and 11.2% on "Berlin" (the page shows 73% and 11%). In all three of these sentences the resting place is the first word, so we set it aside.
 

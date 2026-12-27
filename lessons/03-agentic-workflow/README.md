@@ -11,8 +11,6 @@
 
 **Time:** plan for about 45 minutes (an estimate). **Cost:** nothing beyond your Claude plan.
 
-**Tested with:** This lesson is new (written 25 December 2026) and its steps are being tested. They reuse things you did in lesson 2: the permission modes from step 4, and the branch, pull request and merge loop from step 14.
-
 ## Before you start
 
 You need lesson 2 done: Claude Code signed in, your practice repo `~/my-first-project` on GitHub, and `gh auth status` showing your own username.
@@ -81,8 +79,6 @@ The agent that wrote the code is the worst one to check it. It has the same blin
 You are no longer the typist. You are the person who **decides** (what to build, what to leave out, what to fix) and the person who **checks** (does the plan make sense, does the change do what it says). Those two jobs are what the rest of this course trains.
 
 ## Steps
-
-> **Being tested:** These steps are new and have not yet been run on real laptops. If something looks different, tell your instructor.
 
 You'll run the whole loop once, on a change small enough to read in a minute: a file listing the three business ideas you starred in lesson 1.
 

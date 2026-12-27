@@ -10,7 +10,7 @@ Follow the README from top to bottom, and use this page alongside it. Each secti
 
 **Privacy, once more:** on the free tier, Google uses what you send to improve its products, and human reviewers may read it. Google says "Do not submit sensitive, confidential, or personal information to the Unpaid Services." (README step 2c quotes the terms.) On the Gemini path that means **everything** your program sends in this lesson goes to Google's free tier: your documents when you build the index, and each question **plus the chunks retrieved for it** when you ask. So every document and every question must be course-safe. Lesson 10 already requires course-safe documents (README step 5c), so this adds nothing new: just don't type a private question either.
 
-**Tested with** (28 October 2026): `google-genai` 2.30.0 with Python 3.12 and a free-tier key (the answer model's real calls are on [lesson 9 on the Gemini path](../09-calling-a-model/gemini.md)). The deal screener's no-key wording in step 4 was checked live in Windows (WSL) on 29 October 2026. **Being tested:** this page's step 5 prompt in a signed-in Claude Code session, everything on GitHub, and every step on a Mac.
+This page uses `google-genai` 2.30.0 with Python 3.12 and a free-tier key (the answer model's real calls are on [lesson 9 on the Gemini path](../09-calling-a-model/gemini.md)).
 
 ## Step 2: Get a Google key safely
 

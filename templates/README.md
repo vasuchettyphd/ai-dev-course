@@ -4,8 +4,6 @@
 
 **Time:** about N minutes. **Cost:** what this lesson costs, or "nothing beyond your Claude plan".
 
-**Tested with:** tool name and version, date.
-
 ## Before you start
 
 What you need from earlier lessons.

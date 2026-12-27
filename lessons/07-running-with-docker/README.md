@@ -13,17 +13,6 @@
 
 > **Do step 2 before class.** Installing Docker Desktop is the step most likely to need help (especially on Windows). Do it early in the week, so there's time for office hours if it doesn't work.
 
-**Tested with** (12 October 2026; these are the versions tested, yours may be newer):
-
-- Docker Engine 29.8.0 (build 88096ef) on Linux (WSL 2, Intel/AMD chip), **not** Docker Desktop.
-- The official `python:3.12-slim` image, which was Python 3.12.15 that day.
-- The deal screener example in a container: its 39 tests passed; listing B gave the same answer as outside the container, character for character; without `-it` it stopped with `Stopped before all the numbers were typed.`; the image was about 180 MB (177 MB on Docker Engine, and 177 MB in the `DISK USAGE` column of `docker image ls` on Docker Desktop 4.97.0 for Windows).
-- `docker run hello-world`, `docker build`, `docker run --rm`, `docker image ls` and the `docker image prune` question.
-- The instructor ran the `safe-and-private` reviewer on the deal screener's `Dockerfile` and `.dockerignore`. The result is the "Lesson 7" section of [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
-- Also tested on Windows (WSL 2, Ubuntu 26.04) with Docker Desktop 4.97.0 already installed and Claude Code 2.1.312 signed in (29 October 2026, on a Claude Max plan): steps 3 to 6, except GitHub.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2, Docker Desktop 4.103.0, Docker Engine 29.10.2): `docker --version`, `hello-world`, building the deal screener's image, its 39 tests, listing B, the `ls -a` and `find` checks and the prune questions all matched this page. The image was `linux/arm64` with Python 3.12.16, with no warning about the chip, and 203 MB in the `DISK USAGE` column. Installing Docker Desktop on a Mac and typing into `docker run -it` still need a person and are being tested.
-- Being tested on real Mac and Windows laptops: installing Docker Desktop (Mac with an Apple chip, Intel Mac, Windows with WSL 2), its screens, prompts and settings, Windows Home, typing into `docker run -it` on a Mac, a class Team seat, and everything on GitHub. These follow Docker's official docs, linked in each step.
-
 ## Before you start
 
 You need:
@@ -103,7 +92,7 @@ The deal screener needs no packages, so it has no install line. Its `Dockerfile`
 
 ### 2. Install Docker Desktop (before class)
 
-> **Being tested:** Everything in this step comes from Docker's install pages, linked below, and is being tested on real laptops. Screens, buttons and prompts may look a little different.
+> **Note:** Everything in this step comes from Docker's install pages, linked below. Screens, buttons and prompts may look a little different.
 
 You install **Docker Desktop**, Docker's app for Mac and Windows. Follow the path for your laptop: **2b** (Mac with an Apple chip), **2c** (Intel Mac) or **2d** (Windows). Then everyone does **2e**.
 
@@ -111,7 +100,7 @@ You install **Docker Desktop**, Docker's app for Mac and Windows. Follow the pat
 
 - **Licence.** Docker Desktop is free for "Personal use", "Education", "Small businesses (fewer than 250 employees AND less than $10 million in annual revenue)" and "Non-commercial open source projects" (<https://docs.docker.com/subscription/desktop-license/>). Your course work is personal use and education. If your laptop belongs to an employer bigger than that, ask your employer before installing it.
 - **Admin rights.** On a Mac, Docker's page says "No further configuration is needed and you aren't asked for a password." On Windows, the installer's per-user mode "needs no administrator privileges". If your laptop is managed by a school or employer and blocks installs, ask your instructor before class.
-- **Disk space.** Docker's pages don't give a number. The deal screener's image was about 180 to 200 MB in our tests (203 MB on an Apple chip Mac), and yours will likely be about that size, or more if your project installs packages. If your laptop is nearly full, free some space first.
+- **Disk space.** Docker's pages don't give a number. The deal screener's image is about 180 to 200 MB (203 MB on an Apple chip Mac), and yours will likely be about that size, or more if your project installs packages. If your laptop is nearly full, free some space first.
 - **Keep it running.** `docker` commands only work while Docker Desktop is open and running. If you quit it, start it again before you type a `docker` command.
 
 **b. Mac with an Apple chip.** Check your chip first, as in [lesson 2](../02-setup/) step 10: Apple menu > **About This Mac**. **Chip** followed by a name such as `Apple M1` means an Apple chip. **Processor** followed by an **Intel** name means an Intel Mac: go to 2c.
@@ -122,8 +111,8 @@ Docker's Mac page is <https://docs.docker.com/desktop/setup/install/mac-install/
 2. In **Downloads**, double-click `Docker.dmg`, then drag the Docker icon to the **Applications** folder.
 3. In **Applications**, double-click `Docker.app` to start Docker.
 4. It shows the **Docker Subscription Service Agreement**. Read it and accept: "Docker Desktop won't run if you do not agree to the terms."
-5. Docker's page says Rosetta 2 (Apple's tool for running Intel programs) is recommended on Apple chip Macs, but "no longer strictly required". If Docker Desktop or macOS offers to install it, say yes (being tested).
-6. If macOS asks whether to open an app downloaded from the internet, or to allow something for Docker, allow it (being tested).
+5. Docker's page says Rosetta 2 (Apple's tool for running Intel programs) is recommended on Apple chip Macs, but "no longer strictly required". If Docker Desktop or macOS offers to install it, say yes.
+6. If macOS asks whether to open an app downloaded from the internet, or to allow something for Docker, allow it.
 
 Then do 2e.
 
@@ -136,24 +125,24 @@ Then do 2e.
    - "Windows 11 64-bit: Enterprise, Pro, or Education version 23H2 (build 22631) or higher".
    - "8GB system RAM", "WSL version 2.1.5 or later", and "Enable hardware virtualization in BIOS/UEFI" (you needed virtualization for WSL in lesson 2 too).
 
-   To see your **edition**, open **Settings > System > About** and look at **Edition** (being tested). Docker's list names Enterprise, Pro and Education, **not Home**; elsewhere the page says "Windows Home or Education editions only allow you to run Linux containers". Docker's page does not list Home as supported, so Home is being tested. **If yours says Home, ask your instructor before you install.**
-2. **Check WSL** (being tested). In **PowerShell** (Start, type `PowerShell`, open **Windows PowerShell**), type:
+   To see your **edition**, open **Settings > System > About** and look at **Edition**. Docker's list names Enterprise, Pro and Education, **not Home**; elsewhere the page says "Windows Home or Education editions only allow you to run Linux containers". Docker's page does not list Home as supported. **If yours says Home, ask your instructor before you install.**
+2. **Check WSL.** In **PowerShell** (Start, type `PowerShell`, open **Windows PowerShell**), type:
 
    ```powershell
    wsl --version
    ```
 
    The first line shows the WSL version; it must be 2.1.5 or later. If it's older, or `wsl --version` isn't recognised, type `wsl --update` and try again. Then type `wsl.exe -l -v`: your `Ubuntu` must show VERSION `2` (if it shows `1`, type `wsl --set-version Ubuntu 2` in PowerShell, as in lesson 2's Troubleshooting row for `Exec format error`).
-3. **Download and install.** On Docker's Windows page, download Docker Desktop for Windows with the download button on that page (the x86_64 one, for the Intel and AMD chips most Windows laptops have; if your laptop has an Arm chip such as Snapdragon, ask your instructor first; being tested). In **Downloads**, double-click `Docker Desktop Installer.exe`.
+3. **Download and install.** On Docker's Windows page, download Docker Desktop for Windows with the download button on that page (the x86_64 one, for the Intel and AMD chips most Windows laptops have; if your laptop has an Arm chip such as Snapdragon, ask your instructor first). In **Downloads**, double-click `Docker Desktop Installer.exe`.
    - If it asks how to install, choose **per-user**: Docker's page says "Per-user is recommended and needs no administrator privileges".
    - On the **Configuration** page, make sure **Use WSL 2 instead of Hyper-V** is selected.
    - Follow the steps, then click **Close**.
 4. **Start it.** Docker Desktop doesn't start by itself after installing. Click Start, search for **Docker** and choose **Docker Desktop**.
 5. It shows the **Docker Subscription Service Agreement**. Read it and select **Accept**: Docker Desktop won't run otherwise.
-6. **Check Ubuntu is connected.** In Docker Desktop, go to **Settings > Resources > WSL Integration**. Docker's page says integration is on by default for your default WSL distribution, which is Ubuntu. Check that **Ubuntu** is switched on there (the exact label is being tested); if you changed anything, click **Apply**, then close and reopen the Ubuntu window. While you're in Settings, **General** should have **Use WSL 2 based engine** ticked (being tested).
+6. **Check Ubuntu is connected.** In Docker Desktop, go to **Settings > Resources > WSL Integration**. Docker's page says integration is on by default for your default WSL distribution, which is Ubuntu. Check that **Ubuntu** is switched on there (the exact label may differ); if you changed anything, click **Apply**, then close and reopen the Ubuntu window. While you're in Settings, **General** should have **Use WSL 2 based engine** ticked.
 
-   - If **WSL Integration** isn't under **Resources**, Docker's page says Docker "may be in Windows container mode": right-click the Docker icon in the taskbar and choose **Switch to Linux containers** (being tested).
-   - If Ubuntu isn't your default, type `wsl.exe --set-default Ubuntu` in PowerShell (being tested), then restart Docker Desktop.
+   - If **WSL Integration** isn't under **Resources**, Docker's page says Docker "may be in Windows container mode": right-click the Docker icon in the taskbar and choose **Switch to Linux containers**.
+   - If Ubuntu isn't your default, type `wsl.exe --set-default Ubuntu` in PowerShell, then restart Docker Desktop.
 
 From here on, every `docker` command goes in the **Ubuntu window**, never in PowerShell. Then do 2e.
 
@@ -163,7 +152,7 @@ From here on, every `docker` command goes in the **Ubuntu window**, never in Pow
 docker --version
 ```
 
-It prints a version, such as `Docker version 29.8.0, build 88096ef` in our test (yours will probably differ). Then type:
+It prints a version, such as `Docker version 29.8.0, build 88096ef` (yours will probably differ). Then type:
 
 ```bash
 docker run hello-world
@@ -182,7 +171,7 @@ then a blank line, then **`Hello from Docker!`** and "This message shows that yo
 
 ### 3. Containerize your project
 
-> Tested in a signed-in session on Windows (WSL 2) on 29 October 2026. Claude's exact words will differ.
+> **Note:** Claude's exact words will differ.
 
 **a. Start Claude Code and make the branch, before Claude writes anything.** In your terminal:
 
@@ -238,8 +227,6 @@ Compare with the five lines in step 1. If a line is there that you don't follow,
 
 ### 4. Build and run
 
-> **Being tested:** The commands, and the deal screener's output below, were tested on Docker Engine 29.8.0. They were also tested on Docker Desktop 4.97.0 for Windows (WSL 2), with the same output. They were also run on Docker Desktop 4.103.0 on an Apple chip Mac (23 December 2026), with the same output, except typing into `docker run -it`, which is being tested.
-
 Type these **yourself**, in your **second terminal window** (`cd ~/semester-project` first), with Docker Desktop running. To open one: on a Mac, click Terminal and press `Cmd + N`; on Windows, open **Ubuntu** again from the Start menu (don't type `wsl` in PowerShell). You see the output directly, and you can type into your program.
 
 **a. Build the image.**
@@ -261,7 +248,7 @@ docker run -it --rm semester-project
 - `-it` lets you type into the program: `-i` keeps your typing connected to it, `-t` makes it act like a terminal. If you leave it out, a program that asks questions can't read what you type. The deal screener then prints `Stopped before all the numbers were typed.` and stops.
 - `--rm` deletes the container when the program ends, so stopped containers don't pile up. The image stays, so you can run it again.
 
-If your program isn't something you type into (for example a web page), ask Claude how to start it in the container before you run it. For a web page, ask Claude for the `docker run` line with `-p` (for example `-p 8000:8000`) and open the address it gives; the program must listen on `0.0.0.0` inside the container. For a program that writes a file, ask Claude where the file goes: without a mount it is deleted with the container (`--rm`). Claude will probably suggest mounting only this project folder (`-v "$PWD":/app`), and `--user "$(id -u):$(id -g)"` if the `Dockerfile` has `USER nobody`; ask it why first, then **Yes**. (Web page: being tested.)
+If your program isn't something you type into (for example a web page), ask Claude how to start it in the container before you run it. For a web page, ask Claude for the `docker run` line with `-p` (for example `-p 8000:8000`) and open the address it gives; the program must listen on `0.0.0.0` inside the container. For a program that writes a file, ask Claude where the file goes: without a mount it is deleted with the container (`--rm`). Claude will probably suggest mounting only this project folder (`-v "$PWD":/app`), and `--user "$(id -u):$(id -g)"` if the `Dockerfile` has `USER nobody`; ask it why first, then **Yes**.
 
 Type in your **hand-worked example from lesson 5** and compare the answer with yours. It should match, as it did outside the container (to the cent, for money). Take a **screenshot** of the answer with your hand-worked answer beside it: the assignment asks for it. (If your program isn't typed into, use the run command from the paragraph above, with your example as its input, or for a web page a screenshot of the page in your browser with your example entered.) For the deal screener, listing B (price 150000, rent 1700, tax 2400, insurance 1200, HOA 0, down payment 25, interest rate 7, loan term 30, closing costs 6000) gives in the container the same answer as outside it:
 
@@ -285,7 +272,7 @@ Different answer? See Troubleshooting.
 What single command runs my tests inside the semester-project image? It should start with docker run --rm semester-project. Don't run it; just show it to me.
 ```
 
-For a Python project using `unittest`, it's `docker run --rm semester-project python -m unittest`; for Node.js, it may be `docker run --rm semester-project npm test` (being tested). Type it in your second terminal window. For the deal screener (its image is called `dealscreener`), `docker run --rm dealscreener python -m unittest` printed:
+For a Python project using `unittest`, it's `docker run --rm semester-project python -m unittest`; for Node.js, it may be `docker run --rm semester-project npm test`. Type it in your second terminal window. For the deal screener (its image is called `dealscreener`), `docker run --rm dealscreener python -m unittest` printed:
 
 ```text
 .......................................
@@ -316,7 +303,7 @@ dealscreener
 tests
 ```
 
-Check there's **no** `.env`, `.git`, `.venv`, `venv`, `.claude` or `__pycache__`. (`node_modules` is fine **only** if your `Dockerfile` installs packages itself, inside the image.) Anything that shouldn't be there? See Troubleshooting. To also look inside every folder (optional; tested on the deal screener only, being tested for other projects), type:
+Check there's **no** `.env`, `.git`, `.venv`, `venv`, `.claude` or `__pycache__`. (`node_modules` is fine **only** if your `Dockerfile` installs packages itself, inside the image.) Anything that shouldn't be there? See Troubleshooting. To also look inside every folder (optional), type:
 
 ```bash
 docker run --rm semester-project find . -name ".env*" -o -name ".git" -o -name ".venv"
@@ -335,8 +322,6 @@ Commit Dockerfile and .dockerignore on this branch with the message "Run the pro
 Plain **Yes** to `git add` and `git commit`.
 
 ### 5. Review it with `safe-and-private`
-
-> **Being tested:** The deal screener's Dockerfile review was run with these reviewer instructions on 12 October 2026. It was also run in a signed-in session on Windows (WSL 2) on 29 October 2026: three Nice to have findings.
 
 A `Dockerfile` decides what goes into an image, so it's exactly what your lesson 6 `safe-and-private` reviewer is for. This time you run only that one reviewer, on the two new files.
 
@@ -377,8 +362,6 @@ No findings at all? Write that in your reflection; there's nothing to fix.
 
 ### 6. Finish
 
-> **Being tested:** This step needs a signed-in session and a real GitHub account, and is being tested.
-
 **a. Tell readers how to run it.** In Claude Code:
 
 ```text
@@ -397,7 +380,7 @@ It will probably run `git push -u origin containerize` and `gh pr create ...`. P
 
 **c. Read Files changed yourself, before you merge.** Open the address and click **Files changed** (lesson 6 step 2). You should see `Dockerfile`, `.dockerignore`, `README.md`, and `REVIEW.md`, plus any file a step 5 fix changed: nothing else. In particular, no `.env` file and no folder such as `.venv` or `node_modules`. Read the `Dockerfile` once more: an official image with a version on the `FROM` line. If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
+**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels may differ), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.
@@ -431,23 +414,23 @@ The [assignment](assignment.md) asks for the pull request's address, two screens
 
 | What you see | What to do |
 |---|---|
-| (being tested) `Cannot connect to the Docker daemon ...` or a similar "is the docker daemon running?" message | Most likely Docker Desktop isn't running. Start it (Mac: **Applications > Docker**; Windows: Start, search **Docker**, choose **Docker Desktop**), wait until Docker Desktop says it is running, then type the command again. |
-| (being tested) `docker` not found, or Ubuntu suggests `snap install docker` / `apt install docker.io` | Don't install Docker inside Ubuntu: it fights with Docker Desktop. Turn on WSL Integration (step 2d.6), then close and reopen the Ubuntu window. Check Docker Desktop is running, then **Settings > Resources > WSL Integration**: switch **Ubuntu** on, click **Apply**. No **WSL Integration** there? Right-click the Docker icon in the taskbar and choose **Switch to Linux containers**. |
+| `Cannot connect to the Docker daemon ...` or a similar "is the docker daemon running?" message | Most likely Docker Desktop isn't running. Start it (Mac: **Applications > Docker**; Windows: Start, search **Docker**, choose **Docker Desktop**), wait until Docker Desktop says it is running, then type the command again. |
+| `docker` not found, or Ubuntu suggests `snap install docker` / `apt install docker.io` | Don't install Docker inside Ubuntu: it fights with Docker Desktop. Turn on WSL Integration (step 2d.6), then close and reopen the Ubuntu window. Check Docker Desktop is running, then **Settings > Resources > WSL Integration**: switch **Ubuntu** on, click **Apply**. No **WSL Integration** there? Right-click the Docker icon in the taskbar and choose **Switch to Linux containers**. |
 | The line you typed on starts with `PS C:\` | You're in PowerShell. Open **Ubuntu** from the Start menu and type the `docker` command there. PowerShell is only for the WSL checks in step 2d. |
 | `Docker Desktop - Unexpected WSL error`, with a code such as `HCS_E_HYPERV_NOT_INSTALLED` or `ERROR_NOT_SUPPORTED` | Virtualization is most likely turned off. Docker's troubleshooting page, <https://docs.docker.com/desktop/troubleshoot-and-support/troubleshoot/topics/>, says to check the **Performance** tab in Task Manager, and to turn it on in your laptop's BIOS or UEFI settings. That's the same fix as lesson 2's `wsl --install` row; come to office hours and we'll do it together. |
 | `Docker Desktop - Access Denied` (Windows) | Docker's troubleshooting page says your user isn't in the `docker-users` group. That needs an administrator: come to office hours, or ask whoever manages your laptop. |
 | Docker Desktop won't start until you accept something | Accept the **Docker Subscription Service Agreement** (step 2): "Docker Desktop won't run if you do not agree to the terms." |
-| Your Windows edition is **Home** | Ask your instructor before installing (step 2d.1). Home is being tested. |
-| (being tested) `no space left on device`, or your disk is nearly full | In your terminal: `docker image ls` to see your images, then `docker image prune` (step 6e) to delete unused leftovers. Delete any test image you don't need with `docker image rm <name>` (as in our test). **No** to `docker system prune -a`. |
+| Your Windows edition is **Home** | Ask your instructor before installing (step 2d.1). |
+| `no space left on device`, or your disk is nearly full | In your terminal: `docker image ls` to see your images, then `docker image prune` (step 6e) to delete unused leftovers. Delete any test image you don't need with `docker image rm <name>`. **No** to `docker system prune -a`. |
 | The build stops at an install line (an error from `pip`, `npm` or `apt-get`) | Copy the last 20 lines into Claude Code: "My docker build failed with this error: <paste>. Explain it in plain English, then fix the Dockerfile. Keep an official image with a pinned version, never latest, and don't change my code." Then build again. |
 | `ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory` when you build | You're not in your project folder, or the `Dockerfile` isn't there. `cd ~/semester-project`, check `ls` shows `Dockerfile`, and build again. |
-| `Stopped before all the numbers were typed.`, or your own program stops with an "end of file" error such as Python's `EOFError` (being tested) | You left out `-it`, so the program couldn't read your typing. Use `docker run -it --rm semester-project`. |
-| (being tested) The program waits and nothing happens | It may be waiting for you to type. If you typed `docker run` without `-it`, press `Ctrl + C` and use `docker run -it --rm semester-project`. If it still seems stuck, press `Ctrl + C` and ask Claude: "My program waits forever in the container. Explain why in plain English." |
-| (being tested) `exec format error`, or `no matching manifest` with `arm64` or `amd64` in the message | Something in the image was made for another kind of chip. The official `python` image page lists both kinds (`amd64` for Intel and AMD, `arm64v8` for Apple chips; we checked both for `python:3.12-slim`), so it's usually a package or a non-official image. Ask Claude: "This error mentions my chip: <paste>. I'm on [a Mac with an Apple chip / an Intel Mac / Windows]. Use only official images and package versions made for my chip, and explain the change first." |
+| `Stopped before all the numbers were typed.`, or your own program stops with an "end of file" error such as Python's `EOFError` | You left out `-it`, so the program couldn't read your typing. Use `docker run -it --rm semester-project`. |
+| The program waits and nothing happens | It may be waiting for you to type. If you typed `docker run` without `-it`, press `Ctrl + C` and use `docker run -it --rm semester-project`. If it still seems stuck, press `Ctrl + C` and ask Claude: "My program waits forever in the container. Explain why in plain English." |
+| `exec format error`, or `no matching manifest` with `arm64` or `amd64` in the message | Something in the image was made for another kind of chip. The official `python` image page lists both kinds (`amd64` for Intel and AMD, `arm64v8` for Apple chips; both exist for `python:3.12-slim`), so it's usually a package or a non-official image. Ask Claude: "This error mentions my chip: <paste>. I'm on [a Mac with an Apple chip / an Intel Mac / Windows]. Use only official images and package versions made for my chip, and explain the change first." |
 | The program can't find a file in the container (for Python, `FileNotFoundError: [Errno 2] No such file or directory: 'data.csv'`) | `.dockerignore` probably left it out. Ask Claude: "My program can't find <file> in the container. Which files does it need? Change .dockerignore so only those go in, without copying anything private." Then build again. |
 | `Permission denied` when your program saves a file | The `USER nobody` line stops writing inside `/app`. Remove that line from the `Dockerfile`, or ask Claude: "My program gets Permission denied when it saves a file in the container. Fix the Dockerfile, and explain the change." Then build again. |
-| `Permission denied` or `EACCES` when your program or your test command runs (for example npm writing its cache) | Remove the `USER nobody` line, or ask Claude: "My program (or my test command) gets Permission denied in the container. Fix the Dockerfile, and explain the change." Then build again. (being tested) |
-| `No module named pytest` (or your test tool is missing) | Ask Claude to install your test tool in the image: "My tests need <tool>, which isn't in the image. Add it to the Dockerfile, and explain the change." Then build again. (being tested) |
+| `Permission denied` or `EACCES` when your program or your test command runs (for example npm writing its cache) | Remove the `USER nobody` line, or ask Claude: "My program (or my test command) gets Permission denied in the container. Fix the Dockerfile, and explain the change." Then build again. |
+| `No module named pytest` (or your test tool is missing) | Ask Claude to install your test tool in the image: "My tests need <tool>, which isn't in the image. Add it to the Dockerfile, and explain the change." Then build again. |
 | `ls -a` (step 4d) shows `.env`, `.git`, `.venv`, `venv`, `.claude` or `__pycache__` | Don't commit or push yet. In Claude Code: "The image contains <name>. Add it to .dockerignore with a **/ pattern, and change nothing else." Build again and check `ls -a` again. If it was a `.env` file, also ask "Is .env in git? Don't change anything." and tell your instructor if it is. |
 | The program in the container gives a different answer from your hand-worked example | Check your hand working first. Then tell Claude: "For this input [your input], I worked out [your answer] by hand, but the container says [its answer], and outside the container it says [answer]. Find out why before changing anything." |
 | `fatal: a branch named 'containerize' already exists` | Use `containerize-2` instead (step 3a), here and everywhere this README says `containerize`. |
