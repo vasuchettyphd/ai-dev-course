@@ -228,10 +228,9 @@ ChatGPT reached about **100 million** monthly users in two months.
 - **Writing:** the text was copied from the web, and much of it is copyrighted
   - The writers were not asked or paid
 - Authors and news publishers sued
-  - In 2025 Anthropic agreed to pay authors **$1.5 billion** over pirated books
   - The New York Times case against OpenAI is still in court
 
-<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuits: Bartz v. Anthropic; The New York Times v. Microsoft and OpenAI.</p>
+<p class="small">Cost estimates: Lambda (2020) and a later independent analysis; neither is an OpenAI figure. Lawsuit: The New York Times v. Microsoft and OpenAI.</p>
 
 ---
 
@@ -239,9 +238,9 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 ## Generational fumble by Google
 
-<style scoped>section { font-size: 23px; }</style>
+<style scoped>section { font-size: 23px; } @keyframes l1-fumble { 0% { transform: translate(-34px,-150px) rotate(40deg); } 55% { transform: translate(0,0) rotate(0); } 72% { transform: translate(6px,-26px) rotate(-8deg); } 100% { transform: translate(0,0) rotate(0); } } .ball { transform-box: fill-box; transform-origin: center; animation: l1-fumble 1.3s .5s ease-in both; }</style>
 
-<div class="fig photo" style="top:150px"><img src="bard-npr.jpg" alt="NPR headline, 9 February 2023: Google shares drop $100 billion after its new AI chatbot makes a mistake"><div class="cap">NPR, 9 February 2023</div></div>
+<div class="fig" style="top:150px"><svg viewBox="0 0 400 320" role="img" aria-label="A cartoon of the Google G logo as a football player, running with arms out while the football drops to the ground behind its hands"><line x1="14" y1="296" x2="386" y2="296" stroke="#111" stroke-width="4"/><g stroke="#111" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"><line x1="60" y1="296" x2="60" y2="286"/><line x1="130" y1="296" x2="130" y2="286"/><line x1="200" y1="296" x2="200" y2="286"/><line x1="270" y1="296" x2="270" y2="286"/><line x1="340" y1="296" x2="340" y2="286"/></g><g fill="none" stroke="#111" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><polyline points="150,172 118,222 78,236"/><polyline points="190,176 214,232 204,288"/><line x1="60" y1="228" x2="78" y2="240"/><line x1="204" y1="290" x2="232" y2="290"/><polyline points="226,96 272,84 306,96"/><polyline points="224,128 266,134 296,122"/></g><g transform="translate(96,32) scale(3)"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></g><g fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"><path d="M318 124 q22 40 14 96" stroke-dasharray="3 11"/><line x1="322" y1="62" x2="334" y2="44"/><line x1="340" y1="74" x2="360" y2="64"/><line x1="346" y1="94" x2="368" y2="94"/></g><g class="ball"><g transform="translate(336,262) rotate(-28)"><ellipse rx="36" ry="21" fill="#9a5a2c" stroke="#111" stroke-width="4"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><line x1="-15" y1="0" x2="15" y2="0"/><line x1="-10" y1="-6" x2="-10" y2="6"/><line x1="0" y1="-6" x2="0" y2="6"/><line x1="10" y1="-6" x2="10" y2="6"/></g></g></g><g fill="#a9d8ee" stroke="#111" stroke-width="2.5"><path d="M92 40 q-8 12 0 16 q8 -4 0 -16z"/><path d="M70 70 q-8 12 0 16 q8 -4 0 -16z"/></g></svg><div class="cap">2017: invented the Transformer. 2022: watched OpenAI ship ChatGPT.</div></div>
 
 - **Google** invented the Transformer in 2017, then was slow to ship
   - Bard, its answer to ChatGPT, got a fact wrong in its first demo. Google's value fell about **$100 billion** that day
