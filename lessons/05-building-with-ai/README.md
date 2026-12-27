@@ -16,6 +16,7 @@
 You need:
 
 - Lesson 4 done: your **private** `semester-project` repo on GitHub, in the course organization, and `PLAN.md` merged into `main` through a pull request. Its "First three build steps" section is what you build in this lesson.
+- Your ticket board in Obsidian, from lesson 4 (step 7). **Tickets 1, 2 and 3** are those same three build steps.
 - `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 2](../02-setup/) step 14.
 - Claude Code signed in with your Claude account (lesson 2).
 - Time early in the week. The build uses a lot of your Claude usage (step 6), so don't leave it for the night before.
@@ -257,6 +258,8 @@ Subagent-driven. Before you start building, commit the plan file on this branch 
 
 > **Note:** It can take several minutes and ask many questions.
 
+**First, move your tickets.** Open your board in Obsidian and drag **Tickets 1, 2 and 3** from **todo** to **doing**. That is the work you're about to hand to your AI dev team.
+
 Your answer starts the build. Keep the bottom line at `manual mode on`.
 
 **a. The worktree question: say No.** First, Superpowers may ask (ours didn't ask; it built in the project folder): "Would you like me to set up an isolated worktree? It protects your current branch from changes." A **worktree** is a second copy of your project in another folder, with its own branch. You don't need one: your `build-first-steps` branch already protects `main`. Reply:
@@ -418,6 +421,7 @@ You're done when:
 - Your pull request's page on GitHub shows it was merged, and **Files changed** shows the plan file under `docs/superpowers/plans/`, `.gitignore` (if step 4a changed it), your code and your tests, and no tool folders.
 - On `main`, in your terminal in `~/semester-project`, your tests pass.
 - Your program gives the same answer as your hand-worked example.
+- On your board in Obsidian, Tickets 1, 2 and 3 are in **done**. Drag them there once the pull request is merged, not before.
 - You've noted one review finding and what changed, and roughly how much of your usage the build took (from `/usage`).
 
 The [assignment](assignment.md) asks for the PR's address, two screenshots and a short reflection.
