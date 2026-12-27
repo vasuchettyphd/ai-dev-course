@@ -79,7 +79,7 @@ A small, written, challenged plan is the cheapest place to be wrong.
 **Part 2: tickets, skills, two more ways to plan** (next session)
 
 - Tickets on a board, in Obsidian
-- Skills, plugins, and a skill of your own
+- Skills, plugins, a skill of your own, and your own marketplace
 - A ten-minute try of Superpowers and AWS AI-DLC
 
 ---
@@ -444,7 +444,7 @@ Type `/` and its name, and Claude Code follows it. That's why `/grill-me` grills
 
 ## Plugins and the marketplace
 
-<div class="wide-fig"><svg viewBox="0 0 1110 214"><g class="fade" style="--d:.3"><rect x="10" y="14" width="330" height="190" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="175" y="44" font-size="21" text-anchor="middle">A marketplace: a catalog</text><rect x="34" y="60" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="84" font-size="17" text-anchor="middle">mattpocock-skills</text><rect x="34" y="106" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="130" font-size="17" text-anchor="middle">superpowers</text><rect x="34" y="152" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="176" font-size="17" text-anchor="middle">...and many more</text></g><g class="fade" style="--d:0.9"><path d="M350 108H458" stroke="#111" stroke-width="4" fill="none"/><path d="M470 108l-13 -8v16z" fill="#111"/><text x="410.0" y="96" font-size="16" text-anchor="middle">/plugin install</text></g><g class="fade" style="--d:1.2"><rect x="476" y="14" width="300" height="190" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="626" y="44" font-size="21" text-anchor="middle">A plugin: one bundle</text><text x="626" y="78" font-size="18" font-weight="600" text-anchor="middle">skills</text><text x="626" y="108" font-size="18" font-weight="600" text-anchor="middle">agents (lesson 6)</text><text x="626" y="138" font-size="18" font-weight="600" text-anchor="middle">hooks: automatic checks (lesson 13)</text><text x="626" y="168" font-size="18" font-weight="600" text-anchor="middle">links to other tools (lesson 11)</text></g><g class="fade" style="--d:1.8"><path d="M786 108H868" stroke="#111" stroke-width="4" fill="none"/><path d="M880 108l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="886" y="54" width="214" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="993" y="102" font-size="21" text-anchor="middle">Your</text><text x="993" y="130" font-size="21" text-anchor="middle">Claude Code</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 214"><g class="fade" style="--d:.3"><rect x="10" y="14" width="330" height="190" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="175" y="44" font-size="21" text-anchor="middle">A marketplace: a catalog</text><rect x="34" y="60" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="84" font-size="17" text-anchor="middle">mattpocock-skills</text><rect x="34" y="106" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="130" font-size="17" text-anchor="middle">superpowers</text><rect x="34" y="152" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="176" font-size="17" text-anchor="middle">...and many more</text></g><g class="fade" style="--d:0.9"><path d="M350 108H458" stroke="#111" stroke-width="4" fill="none"/><path d="M470 108l-13 -8v16z" fill="#111"/><text x="410.0" y="96" font-size="16" text-anchor="middle">/plugin install</text></g><g class="fade" style="--d:1.2"><rect x="476" y="14" width="300" height="190" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="626" y="44" font-size="21" text-anchor="middle">A plugin: one bundle</text><text x="626" y="78" font-size="18" font-weight="600" text-anchor="middle">skills</text><text x="626" y="108" font-size="18" font-weight="600" text-anchor="middle">agents (lesson 6)</text><text x="626" y="138" font-size="18" font-weight="600" text-anchor="middle">hooks (lesson 13)</text><text x="626" y="168" font-size="18" font-weight="600" text-anchor="middle">links to other tools (lesson 11)</text></g><g class="fade" style="--d:1.8"><path d="M786 108H868" stroke="#111" stroke-width="4" fill="none"/><path d="M880 108l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="886" y="54" width="214" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="993" y="102" font-size="21" text-anchor="middle">Your</text><text x="993" y="130" font-size="21" text-anchor="middle">Claude Code</text></g></svg></div>
 
 `/plugin` to look around: **Discover**, **Installed**, **Marketplaces**. Free, not a shop.
 
@@ -489,6 +489,38 @@ not a programmer.
 5. Branch `add-skill`, pull request, merge
 
 A skill is only instructions, and they're **yours to change**. Not handed in: you'll use it all term.
+
+---
+
+## Activity: your own marketplace (10 min)
+
+<div class="wide-fig"><svg viewBox="0 0 1110 250" role="img" aria-label="A marketplace folder holds a catalog file and one plugin. The plugin holds its own small file and your skill."><g class="fade" style="--d:0.3"><rect x="10" y="10" width="1090" height="230" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="555.0" y="44" font-size="22" text-anchor="middle"></text><text x="555.0" y="70" font-size="16" font-weight="600" text-anchor="middle"></text></g><g class="fade" style="--d:0.3"><text x="34" y="46" font-size="22">my-marketplace: a folder</text></g><g class="fade" style="--d:0.9"><rect x="34" y="70" width="300" height="150" fill="#fff" stroke="#111" stroke-width="4"/><text x="184.0" y="104" font-size="22" text-anchor="middle">marketplace.json</text><text x="184.0" y="130" font-size="16" font-weight="600" text-anchor="middle">the catalog: one plugin listed</text></g><g class="fade" style="--d:1.5"><rect x="364" y="70" width="712" height="150" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="720.0" y="104" font-size="22" text-anchor="middle"></text><text x="720.0" y="130" font-size="16" font-weight="600" text-anchor="middle"></text></g><g class="fade" style="--d:1.5"><text x="388" y="104" font-size="22">my-tools: a plugin</text></g><g class="fade" style="--d:2.1"><rect x="388" y="122" width="320" height="82" fill="#fff" stroke="#111" stroke-width="4"/><text x="548.0" y="156" font-size="20" text-anchor="middle">plugin.json</text><text x="548.0" y="182" font-size="16" font-weight="600" text-anchor="middle">its name and version</text></g><g class="fade" style="--d:2.7"><rect x="732" y="122" width="320" height="82" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="892.0" y="156" font-size="20" text-anchor="middle">SKILL.md</text><text x="892.0" y="182" font-size="16" font-weight="600" text-anchor="middle">your plain-english skill</text></g></svg></div>
+
+A marketplace is only a **folder with a list** in it. Put your skill in one, and it works in **every** project.
+
+Paste the prompt from the lesson page (step 8g) in a new folder, `~/my-marketplace`.
+
+---
+
+## Add it, install it, run it
+
+In a terminal:
+
+```bash
+cd ~
+claude plugin validate ./my-marketplace
+claude plugin marketplace add ./my-marketplace
+claude plugin install my-tools@my-marketplace
+```
+
+In your project's Claude Code, `/reload-plugins`, then:
+
+```text
+/my-tools:plain-english PLAN.md
+```
+
+- A plugin's skill: **plugin name, colon, skill name**
+- On GitHub, anyone can add it. That's how `superpowers` reached you
 
 ---
 
