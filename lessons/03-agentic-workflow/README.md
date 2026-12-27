@@ -50,6 +50,8 @@ With agents the process is the same. The team is what changed:
 
 So your seat is the product manager's. You write the tickets, the AI dev team builds them and hands them to the AI review team, and the result comes back to you. You don't need to be able to write the code. You do need to say clearly what you want, and to judge what comes back. Those are the two jobs no agent can take from you.
 
+**Watch it.** [animation/index.html](animation/index.html) is a one-minute film of one ticket going through both teams: the software company on top, you and your agents below. Download it and open it in a browser: space pauses, the arrow keys jump between parts, R replays. The times in it are for illustration.
+
 The time figures are a rough guide, not a measurement: a small feature that takes a team days can take an agent minutes, but checking it still takes you real time.
 
 ### The workflow: plan, build, review

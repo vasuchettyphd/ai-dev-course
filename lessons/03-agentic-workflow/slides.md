@@ -11,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
   .wide-fig { background: #fff; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 10px 14px; margin: 14px 0; }
   .wide-fig svg { display: block; width: 100%; height: auto; }
+  section.film { padding: 0; background: #0c0d12; }
+  .film-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
     @keyframes l3-in { from { opacity: 0; } to { opacity: 1; } }
     section .fade { animation: l3-in .5s calc(var(--d) * 1s) ease-out both; }
@@ -174,6 +176,13 @@ A tiny change: `ideas.md`, your three starred ideas from lesson 1.
 4. **Merge** on GitHub, then pull
 
 Write one line per stage: what the agent did, what **you** decided.
+
+---
+
+<!-- _class: film -->
+<!-- _paginate: false -->
+
+<iframe class="film-frame" src="animation/index.html#embed" title="Film: one ticket goes through a software company the old way, with people, and the new way, with AI agents"></iframe>
 
 ---
 
