@@ -13,6 +13,15 @@ style: |
   .wide-fig svg { display: block; width: 100%; height: auto; }
   .side-shot { position: absolute; right: 70px; top: 190px; width: 600px; border: 3px solid #111; box-shadow: 8px 8px 0 #111; }
   section.viz { padding-right: 560px; }
+  .fig img { display: block; width: 100%; height: auto; }
+  .fig small { color: #555; }
+  .two-up { display: flex; gap: 40px; align-items: flex-start; margin-top: 18px; }
+  .two-up > div { flex: 1; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; font-size: 24px; line-height: 1.3; }
+  .two-up img { display: block; height: 300px; width: auto; margin: 0 auto 12px; }
+  .split { display: flex; gap: 30px; align-items: flex-start; }
+  .split > div { flex: 1; }
+  .split figure { margin: 0; width: 370px; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 8px 10px; font-size: 17px; line-height: 1.25; }
+  .split figure img { display: block; width: 100%; height: auto; margin-bottom: 6px; }
   .wide-shot { display: block; margin: 10px 0 0; border: 3px solid #111; box-shadow: 8px 8px 0 #111; }
   .fig { position: absolute; right: 56px; top: 160px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 16px 20px; rotate: 1deg; font-size: 22px; line-height: 1.3; }
   .fig svg { display: block; width: 100%; height: auto; }
@@ -38,16 +47,21 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: why big -->
+<!-- _class: why big viz -->
 
 ## Why it matters for your venture
 
-Many ventures fail because they build something nobody needs, not because they build it badly. A small, written, challenged plan is the cheapest place to be wrong.
+<div class="fig" style="top:170px"><img src="img/juicero.jpg" alt="The Juicero press: a white and red kitchen machine with a green juice pack inside and a glass of green juice under it"><div class="cap"><b>Juicero, 2017.</b> A $400 Wi-Fi juicer. It raised about $120 million. Reporters squeezed the packs by hand, just as well. It shut down.<br><small>Photo: Juicero, via Fortune</small></div></div>
 
-**This lesson's readings:**
+Many ventures fail because they build something nobody needs, not because they build it badly.
 
-- Shape Up, chapter 3: Set Boundaries (Ryan Singer, 10 min)
-- My LLM codegen workflow atm (Harper Reed, 15 min)
+A small, written, challenged plan is the cheapest place to be wrong.
+
+---
+
+## Before class: two readings
+
+<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-post.png" alt="The picture at the top of Harper Reed's blog post: an old computer screen with the word PRINTING in rainbow colours"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names</div></div>
 
 ---
 
@@ -242,7 +256,9 @@ If it asks who it's for: **Install for you (user scope)**. Asked to? `/reload-pl
 
 Check: type `/grill` and look for `/mattpocock-skills:grill-me (grill-me)`.
 
-<p class="small">"Not found in marketplace"? Add the official marketplace first (lesson page, step 5a).</p>
+<img class="wide-shot" src="img/github-mattpocock-skills.png" alt="The skills repository on GitHub, by Matt Pocock: public, with 358 thousand stars" style="width:700px; margin-bottom:22px">
+
+<p class="small">Its page on GitHub: github.com/mattpocock/skills. "Not found in marketplace"? Lesson page, step 5a.</p>
 
 ---
 
@@ -497,11 +513,11 @@ You used the first today. Now you try the other two, ten minutes each.
 
 <div class="wide-fig"><svg viewBox="0 0 1110 176"><g class="fade" style="--d:0.2"><text x="218" y="20" font-size="18" text-anchor="middle">planning: a quick try today</text><text x="780" y="20" font-size="18" text-anchor="middle">building: you, from lesson 5</text><path d="M10 30H426" stroke="#f59ac0" stroke-width="6"/><path d="M460 30H1100" stroke="#7fd3f7" stroke-width="6"/></g><g class="fade" style="--d:0.5"><rect x="10" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="105" y="96" font-size="23" text-anchor="middle">Brainstorm</text><text x="105" y="122" font-size="16" font-weight="600" text-anchor="middle">a design</text><text x="105" y="141" font-size="16" font-weight="600" text-anchor="middle">you approve</text></g><g class="fade" style="--d:0.75"><path d="M206 103.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.0"><rect x="235" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="330" y="96" font-size="23" text-anchor="middle">Plan</text><text x="330" y="122" font-size="16" font-weight="600" text-anchor="middle">small tasks, in</text><text x="330" y="141" font-size="16" font-weight="600" text-anchor="middle">a file</text></g><g class="fade" style="--d:1.25"><path d="M431 103.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.5"><rect x="460" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="555" y="96" font-size="23" text-anchor="middle">Build</text><text x="555" y="122" font-size="16" font-weight="600" text-anchor="middle">test first, one</text><text x="555" y="141" font-size="16" font-weight="600" text-anchor="middle">agent per task</text></g><g class="fade" style="--d:1.75"><path d="M655 103.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.0"><rect x="684" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="96" font-size="23" text-anchor="middle">Review</text><text x="780" y="122" font-size="16" font-weight="600" text-anchor="middle">a fresh agent</text><text x="780" y="141" font-size="16" font-weight="600" text-anchor="middle">checks each task</text></g><g class="fade" style="--d:2.25"><path d="M880 103.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.5"><rect x="909" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="96" font-size="23" text-anchor="middle">Finish</text><text x="1005" y="122" font-size="16" font-weight="600" text-anchor="middle">run the tests,</text><text x="1005" y="141" font-size="16" font-weight="600" text-anchor="middle">pull request</text></g></svg></div>
 
-A free plugin. It runs the **whole job**, not just the plan.
+A free plugin. It runs the **whole job**, and won't build until **you** approve a design.
 
-It won't start building until **you** have approved a design.
+You **try** the planning half today, and use all of it from **next lesson**.
 
-You **try** the planning half today. You use all of it from **next lesson**.
+<img class="wide-shot" src="img/github-superpowers.png" alt="The superpowers repository on GitHub, by Jesse Vincent: public, with 344 thousand stars" style="width:860px">
 
 ---
 
@@ -509,11 +525,13 @@ You **try** the planning half today. You use all of it from **next lesson**.
 
 <div class="wide-fig"><svg viewBox="0 0 1110 130"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="86" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="72" font-size="21" text-anchor="middle">Initialization</text></g><g class="fade" style="--d:0.55"><path d="M206 65.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 65.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="86" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="330" y="72" font-size="21" text-anchor="middle">Ideation</text></g><g class="fade" style="--d:1.05"><path d="M431 65.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 65.0l-12 -8v16z" fill="#111"/><circle cx="443" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="86" fill="#f9c9a3" stroke="#111" stroke-width="4"/><text x="555" y="72" font-size="21" text-anchor="middle">Inception</text></g><g class="fade" style="--d:1.55"><path d="M655 65.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 65.0l-12 -8v16z" fill="#111"/><circle cx="667" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="86" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="72" font-size="21" text-anchor="middle">Construction</text></g><g class="fade" style="--d:2.05"><path d="M880 65.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 65.0l-12 -8v16z" fill="#111"/><circle cx="892" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="86" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="1005" y="72" font-size="21" text-anchor="middle">Operation</text></g></svg></div>
 
-Free and open source, from AWS. The pink dots are **gates**: it stops for you to approve, revise or skip. There are more inside each phase.
+<div class="split"><div>
 
-It writes a record as it goes. Made for **team** projects that want it all written down.
+Free and open source, from AWS. The pink dots are **gates**: it stops for you to approve, revise or skip.
 
-Heavier than you need this term. Worth knowing it exists.
+Made for **team** projects that want it all written down. Heavier than you need this term.
+
+</div><figure><img src="img/aidlc-aws-phases.png" alt="AWS's diagram of AI-DLC with three phases in a row: Inception, Construction and Operation, with dotted arrows looping back">AWS's own first picture of it, from 2025, with three phases. The tool now has five.<br><small>Image: AWS DevOps blog</small></figure></div>
 
 ---
 
