@@ -402,7 +402,7 @@ A vault is just a folder of notes.
 
 <style scoped>section { padding-right: 660px; }</style>
 
-<img class="side-shot" src="shots/obsidian-ticket-crop.png" alt="One ticket open in Obsidian: status todo, then the headings What to build and Done when" style="width:580px; top:170px">
+<img class="side-shot" src="shots/obsidian-ticket-crop.png" alt="One ticket open in Obsidian: status todo, then the headings What to build and Done when" style="width:560px; top:176px">
 
 Each ticket is one note:
 
