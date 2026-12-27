@@ -11,6 +11,28 @@ style: |
   .small { font-size: 20px; color: #555; }
   .wide-fig { background: #fff; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 10px 14px; margin: 14px 0; }
   .wide-fig svg { display: block; width: 100%; height: auto; }
+  section.viz { padding-right: 560px; }
+  .fig { position: absolute; right: 56px; top: 170px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; rotate: 1deg; font-size: 22px; line-height: 1.3; }
+  .fig img { display: block; width: 100%; height: auto; }
+  .fig .cap { font-size: 18px; color: #333; margin-top: 10px; }
+  .fig small { font-size: 14px; color: #555; }
+  .two-up { display: flex; gap: 40px; align-items: stretch; margin-top: 18px; }
+  .two-up > div { flex: 1; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; font-size: 24px; line-height: 1.3; }
+  .two-up img { display: block; width: 100%; height: auto; margin: 0 0 12px; border: 2px solid #111; box-sizing: border-box; }
+  .two-up small { font-size: 14px; color: #555; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin: 18px 0; }
+  .steps.four { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .steps.two { grid-template-columns: repeat(2, 1fr); gap: 36px; }
+  .steps > div { background: #fff; border: 4px solid #111; box-shadow: 7px 7px 0 #111; padding: 14px 16px 16px; font-size: 26px; line-height: 1.3; }
+  .steps.four > div { font-size: 23px; }
+  .steps.two > div { font-size: 32px; padding: 18px 22px 22px; }
+  .steps.two > div > b { font-size: 40px; }
+  .steps > div > b { display: block; font-size: 30px; margin-bottom: 8px; background: none; padding: 0; }
+  .steps > div > i { display: block; font-style: normal; font-weight: 700; margin-top: 12px; padding-top: 10px; border-top: 3px dashed #111; }
+  .steps > div:nth-child(1) { background: #b3def0; } .steps > div:nth-child(2) { background: #f6eaa4; } .steps > div:nth-child(3) { background: #f5b9cf; } .steps > div:nth-child(4) { background: #f9c9a3; }
+  section.sky .steps > div:nth-child(1) { background: #f6eaa4; }
+  .steps code { font-size: .9em; white-space: nowrap; }
+  svg text { fill: #111; }
   section.film { padding: 0; background: #0c0d12; }
   .film-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
@@ -27,18 +49,21 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ---
 
-<!-- _class: why big -->
+<!-- _class: why big viz -->
 
 ## Why it matters for your venture
+
+<div class="fig"><img src="img/techcrunch-yc-ai-code.png" alt="A TechCrunch headline: A quarter of startups in YC's current cohort have codebases that are almost entirely AI-generated"><div class="cap"><b>Y Combinator, 2025.</b> A quarter of its newest startups said AI wrote about 95% of their code.<br><small>Image: TechCrunch, 6 March 2025</small></div></div>
 
 An agent can write a feature in minutes. Typing speed is no longer what holds you back.
 
 What holds you back is **choosing the right thing** to build and **catching what is wrong** with it.
 
-**This lesson's readings:**
+---
 
-- Claude Code: best practices for agentic coding (Anthropic, 15 min)
-- Building effective agents (Anthropic, 10 min)
+## Before class: two readings
+
+<div class="two-up"><div><img src="img/claude-code-best-practices.png" alt="The top of Anthropic's page Best practices for Claude Code, in the Claude Code Docs"><b>Claude Code: best practices for agentic coding</b><br>Anthropic, 15 minutes<br><small>Image: Anthropic, Claude Code Docs</small></div><div><img src="img/building-effective-agents.jpg" alt="The top of Anthropic's article Building effective agents: the title above a collage of a drawing compass on green squared paper and a weather map"><b>Building effective agents</b><br>Anthropic, 10 minutes<br><small>Image: Anthropic</small></div></div>
 
 ---
 
@@ -64,9 +89,11 @@ Same model as lesson 1, now working in a loop with **tools**. The program that h
 
 ---
 
-<!-- _class: big -->
+<!-- _class: big viz -->
 
 ## "Agentic" means done by an agent
+
+<div class="fig" style="top:190px"><img src="img/anthropic-agent-loop.png" alt="Anthropic's diagram of an agent: a human talks to the model, the model takes an action on the environment, gets feedback, and repeats until it stops"><div class="cap">Anthropic's own picture of an agent. "LLM Call" is the model. "Environment" is your files and terminal.<br><small>Image: Anthropic, "Building effective agents"</small></div></div>
 
 - You describe the **result** you want
 - The agent works out the **steps**, and takes them
@@ -128,25 +155,17 @@ Then run it (lesson 7), fix what breaks (lesson 8), and go round again.
 
 ## Skip a stage and this happens
 
-- **No plan:** the agent fills the gaps with guesses
-  - You get a working version of the **wrong thing**
-- **No small steps:** one huge change nobody can read
-  - You approve it without understanding it
-- **No review:** bugs, made-up details and leaked passwords go into your product
-  - Lesson 1: the model writes what is **likely**, not what is **true**
+<div class="steps"><div class="fade" style="--d:0.3"><b>No plan</b>The agent fills the gaps with guesses.<i>You get a working version of the wrong thing</i></div><div class="fade" style="--d:0.9"><b>No small steps</b>One huge change nobody can read.<i>You approve it without understanding it</i></div><div class="fade" style="--d:1.5"><b>No review</b>Bugs, made-up details and leaked passwords.<i>They go into your product</i></div></div>
+
+Lesson 1: the model writes what is **likely**, not what is **true**.
 
 ---
-
-<!-- _class: big -->
 
 ## The reviewer must be fresh
 
 The agent that wrote the code is the worst one to check it.
 
-- It has the same blind spots it had while writing
-- Its conversation is full of its own reasoning
-
-A **fresh** session reads the change the way a stranger would.
+<div class="wide-fig"><svg viewBox="0 0 1110 300"><defs><marker id="a3d" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text class="fade" style="--d:0.3" x="20" y="28" font-size="21" font-weight="700">THE AGENT THAT WROTE IT: SAME BLIND SPOTS</text><g class="fade" style="--d:0.5"><rect x="20" y="42" width="210" height="88" fill="var(--sky)" stroke="#111" stroke-width="4"/><text x="125" y="95" font-size="26" font-weight="700" text-anchor="middle">Builder</text></g><path class="fade" style="--d:0.9" d="M234 86 H262" stroke="#111" stroke-width="4.5" marker-end="url(#a3d)"/><g class="fade" style="--d:0.9"><rect x="270" y="42" width="180" height="88" fill="var(--pink)" stroke="#111" stroke-width="4"/><text x="360" y="94" font-size="22" font-weight="700" text-anchor="middle">its plan</text></g><g class="fade" style="--d:1.2"><rect x="450" y="42" width="180" height="88" fill="var(--pink)" stroke="#111" stroke-width="4"/><text x="540" y="94" font-size="22" font-weight="700" text-anchor="middle">its guesses</text></g><g class="fade" style="--d:1.5"><rect x="630" y="42" width="180" height="88" fill="var(--pink)" stroke="#111" stroke-width="4"/><text x="720" y="94" font-size="22" font-weight="700" text-anchor="middle">its reasoning</text></g><path class="fade" style="--d:1.8" d="M814 86 H852" stroke="#111" stroke-width="4.5" marker-end="url(#a3d)"/><g class="fade" style="--d:1.8"><rect x="860" y="42" width="230" height="88" fill="var(--butter)" stroke="#111" stroke-width="4"/><text x="975" y="94" font-size="24" font-weight="700" text-anchor="middle">the change</text></g><text class="fade" style="--d:2.4" x="20" y="186" font-size="21" font-weight="700">A FRESH SESSION: NOTHING IN THE WAY</text><g class="fade" style="--d:2.6"><rect x="20" y="200" width="210" height="88" fill="var(--hl)" stroke="#111" stroke-width="4"/><text x="125" y="253" font-size="26" font-weight="700" text-anchor="middle">Reviewer</text></g><path class="fade" style="--d:3.0" d="M234 244 H852" stroke="#111" stroke-width="4.5" marker-end="url(#a3d)"/><text class="fade" style="--d:3.0" x="543" y="228" font-size="20" text-anchor="middle" font-family="sans-serif">reads the change the way a stranger would</text><g class="fade" style="--d:3.0"><rect x="860" y="200" width="230" height="88" fill="var(--butter)" stroke="#111" stroke-width="4"/><text x="975" y="252" font-size="24" font-weight="700" text-anchor="middle">the change</text></g></svg></div>
 
 In Claude Code, `/clear` wipes the conversation. In lesson 6 you use **three** fresh reviewers at once.
 
@@ -158,9 +177,7 @@ In Claude Code, `/clear` wipes the conversation. In lesson 6 you use **three** f
 
 You are no longer the typist.
 
-You **decide**: what to build, what to leave out, what to fix.
-
-You **check**: does the plan make sense, does the change do what it says.
+<div class="steps two"><div class="fade" style="--d:0.4"><b>You decide</b>What to build, what to leave out, what to fix.</div><div class="fade" style="--d:1.0"><b>You check</b>Does the plan make sense? Does the change do what it says?</div></div>
 
 ---
 
@@ -170,10 +187,7 @@ You **check**: does the plan make sense, does the change do what it says.
 
 A tiny change: `ideas.md`, your three starred ideas from lesson 1.
 
-1. **Plan:** `Shift + Tab` to `plan mode on`, ask for a plan, change one thing
-2. **Build:** a branch called `add-ideas`, a commit, a pull request
-3. **Review:** `/clear`, then "Review the pull request. Don't change anything."
-4. **Merge** on GitHub, then pull
+<div class="steps four"><div class="fade" style="--d:0.3"><b>1. Plan</b><code>Shift + Tab</code> to <code>plan mode on</code>. Ask for a plan. Change one thing.</div><div class="fade" style="--d:0.9"><b>2. Build</b>A branch called <code>add-ideas</code>, a commit, a pull request.</div><div class="fade" style="--d:1.5"><b>3. Review</b><code>/clear</code>, then "Review the pull request. Don't change anything."</div><div class="fade" style="--d:2.1"><b>4. Merge</b>On GitHub. Then pull.</div></div>
 
 Write one line per stage: what the agent did, what **you** decided.
 
