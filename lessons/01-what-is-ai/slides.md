@@ -179,7 +179,7 @@ So you need to **understand AI**. That is one goal of this course.
 
 ## A quick history of LLMs
 
-<style scoped>section { font-size: 25px; } table { font-size: 21px; } p.small { max-width: 760px; font-size: 16px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
+<style scoped>section { font-size: 24px; } h2 { margin-bottom: 30px; } table { font-size: 19px; } td, th { padding-top: 4px; padding-bottom: 4px; } p.small { max-width: 760px; font-size: 16px; } div.left { max-width: 740px; } img.corner-shot { position: absolute; right: 70px; bottom: 100px; width: 340px; border: 3px solid #111; box-shadow: 6px 6px 0 #111; transform: rotate(2deg); }</style>
 
 | Year | What came out | What it learned from | Cost to train (estimates) |
 |---|---|---|---|
@@ -209,7 +209,7 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 <style scoped>section { font-size: 25px; }</style>
 
-<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">MODEL SIZE (NUMBERS INSIDE)</text><rect class="fade" style="--d:0.4" x="20" y="283.9" width="6.1" height="6.1" fill="var(--hl)" stroke="#111" stroke-width="2"/><text class="fade" style="--d:0.4" x="6" y="312" font-size="14">GPT-1</text><text class="fade" style="--d:0.4" x="6" y="327" font-size="12" font-family="sans-serif" font-weight="400">117 million</text><rect class="fade" style="--d:1.0" x="78" y="268.2" width="21.8" height="21.8" fill="var(--hl)" stroke="#111" stroke-width="2.5"/><text class="fade" style="--d:1.0" x="70" y="312" font-size="14">GPT-2</text><text class="fade" style="--d:1.0" x="84" y="327" font-size="12" font-family="sans-serif" font-weight="400">1.5 billion</text><rect class="fade" style="--d:1.7" x="150" y="54.0" width="236" height="236" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.7" x="268" y="170" font-size="26" text-anchor="middle">GPT-3</text><text class="fade" style="--d:1.7" x="268" y="198" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">175 billion</text></svg><div class="cap">Each square's area is the model's size. Sizes from the three OpenAI papers.</div></div>
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">MODEL SIZE (PARAMETERS)</text><rect class="fade" style="--d:0.4" x="20" y="283.9" width="6.1" height="6.1" fill="var(--hl)" stroke="#111" stroke-width="2"/><text class="fade" style="--d:0.4" x="6" y="312" font-size="14">GPT-1</text><text class="fade" style="--d:0.4" x="6" y="327" font-size="12" font-family="sans-serif" font-weight="400">117 million</text><rect class="fade" style="--d:1.0" x="78" y="268.2" width="21.8" height="21.8" fill="var(--hl)" stroke="#111" stroke-width="2.5"/><text class="fade" style="--d:1.0" x="70" y="312" font-size="14">GPT-2</text><text class="fade" style="--d:1.0" x="84" y="327" font-size="12" font-family="sans-serif" font-weight="400">1.5 billion</text><rect class="fade" style="--d:1.7" x="150" y="54.0" width="236" height="236" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.7" x="268" y="170" font-size="26" text-anchor="middle">GPT-3</text><text class="fade" style="--d:1.7" x="268" y="198" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">175 billion</text></svg><div class="cap">Each square's area is the model's size. Sizes from the three OpenAI papers.</div></div>
 
 - **Money:** OpenAI never published what GPT-3 cost to train
   - Outside estimates for the final training run alone: **$4.6 million to $12 million**
@@ -223,11 +223,21 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 ---
 
+## What is a parameter?
+
+<div class="wide-fig"><svg viewBox="0 0 1110 230" role="img" aria-label="Text goes in on the left, passes through a box full of dials labelled parameters, and the next word comes out on the right."><g class="fade" style="--d:.3"><rect x="10" y="70" width="270" height="90" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="145" y="108" font-size="22" text-anchor="middle">Text in</text><text x="145" y="136" font-size="16" font-weight="600" text-anchor="middle">"The capital of France is"</text></g><g class="fade" style="--d:.9"><path d="M290 115H372" stroke="#111" stroke-width="4" fill="none"/><path d="M384 115l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.2"><rect x="390" y="10" width="330" height="210" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="555" y="42" font-size="21" text-anchor="middle">The model: parameters</text><circle cx="420" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M420 78L411.6 68.0" stroke="#111" stroke-width="3"/><circle cx="465" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M465 78L470.5 66.2" stroke="#111" stroke-width="3"/><circle cx="510" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M510 78L522.2 73.6" stroke="#111" stroke-width="3"/><circle cx="555" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M555 78L542.4 74.6" stroke="#111" stroke-width="3"/><circle cx="600" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M600 78L602.3 65.2" stroke="#111" stroke-width="3"/><circle cx="645" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M645 78L655.0 69.6" stroke="#111" stroke-width="3"/><circle cx="690" cy="78" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M690 78L685.6 65.8" stroke="#111" stroke-width="3"/><circle cx="420" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M420 122L407.4 118.6" stroke="#111" stroke-width="3"/><circle cx="465" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M465 122L467.3 109.2" stroke="#111" stroke-width="3"/><circle cx="510" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M510 122L520.0 113.6" stroke="#111" stroke-width="3"/><circle cx="555" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M555 122L550.6 109.8" stroke="#111" stroke-width="3"/><circle cx="600" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M600 122L591.6 112.0" stroke="#111" stroke-width="3"/><circle cx="645" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M645 122L650.5 110.2" stroke="#111" stroke-width="3"/><circle cx="690" cy="122" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M690 122L702.2 117.6" stroke="#111" stroke-width="3"/><circle cx="420" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M420 166L415.6 153.8" stroke="#111" stroke-width="3"/><circle cx="465" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M465 166L456.6 156.0" stroke="#111" stroke-width="3"/><circle cx="510" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M510 166L515.5 154.2" stroke="#111" stroke-width="3"/><circle cx="555" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M555 166L567.2 161.6" stroke="#111" stroke-width="3"/><circle cx="600" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M600 166L587.4 162.6" stroke="#111" stroke-width="3"/><circle cx="645" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M645 166L647.3 153.2" stroke="#111" stroke-width="3"/><circle cx="690" cy="166" r="15" fill="#fff" stroke="#111" stroke-width="3"/><path d="M690 166L700.0 157.6" stroke="#111" stroke-width="3"/><text x="555" y="208" font-size="16" font-weight="600" text-anchor="middle">GPT-3 has 175 billion of these</text></g><g class="fade" style="--d:1.8"><path d="M730 115H812" stroke="#111" stroke-width="4" fill="none"/><path d="M824 115l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="830" y="70" width="270" height="90" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="965" y="108" font-size="22" text-anchor="middle">Next word out</text><text x="965" y="136" font-size="16" font-weight="600" text-anchor="middle">"Paris"</text></g></svg></div>
+
+- A **parameter** is one number inside the model: a dial that sets how strongly one thing affects the next
+- It isn't an input or an output. **Training** sets every dial. Nobody sets them by hand
+- **Model size** = how many parameters. More dials, finer patterns
+
+---
+
 <!-- _class: big viz -->
 
-## Who has led, and when
+## Generational fumble by Google
 
-<style scoped>section { font-size: 24px; }</style>
+<style scoped>section { font-size: 23px; }</style>
 
 <div class="fig photo" style="top:150px"><img src="bard-npr.jpg" alt="NPR headline, 9 February 2023: Google shares drop $100 billion after its new AI chatbot makes a mistake"><div class="cap">NPR, 9 February 2023</div></div>
 
@@ -270,7 +280,7 @@ A high score does not mean it is good at **your** task. Try it on your task. **L
 
 <style scoped>section { font-size: 31px; }</style>
 
-<div class="fig photo" style="top:120px"><div class="turk"><img src="mechanical-turk-bg.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><img class="arm" src="mechanical-turk-arm.webp" alt=""><div class="flame" style="left:38%;top:77.2%"></div><div class="flame b" style="left:62.5%;top:76.2%"></div></div><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
+<div class="fig photo" style="top:120px"><div class="turk"><img src="mechanical-turk-bg.jpg" alt="A 1789 drawing of the Mechanical Turk chess machine, cut away to show a man hidden inside"><img class="arm" src="mechanical-turk-arm.webp" alt=""><div class="flame" style="left:38%;top:77.2%"></div><div class="flame b" style="left:62.5%;top:76.2%"></div></div><div class="cap"><b>1770:</b> a chess-playing "machine" that toured Europe. The secret was a person hidden inside. Today we open up a modern one. AI isn't magic. It's math.<br><small>Drawing: Joseph Racknitz, 1789, public domain</small></div></div>
 
 - What a language model actually does: predict the next word
 - Temperature: how adventurous it is
@@ -304,11 +314,9 @@ It can't tell you what happens *this* time. Only how often, over many tries.
 
 Given some text, it scores every possible next piece.
 
-| Sentence start | Model's top words |
-|---|---|
-| The best way to start a small business is to | have [11.4%], start [7.3%], first [5.7%] |
-| The capital of France is | Paris [49.9%], then a blank `__` [7.3%] |
-| Two plus two equals | four [81.0%], then a space [4.5%], what [2.3%] |
+<style scoped>.pred { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 14px 0 18px; } .pcard { background: #fff; border: 4px solid #111; box-shadow: 7px 7px 0 #111; padding: 16px 18px 14px; } .ps { font-size: 25px; font-weight: 600; line-height: 1.25; min-height: 66px; } .pr { display: grid; grid-template-columns: 104px 1fr 70px; align-items: center; gap: 8px; font-size: 22px; margin: 10px 0; } .pr .w { font-weight: 700; } .track { height: 24px; background: #eee; border: 2px solid #111; box-sizing: border-box; overflow: hidden; } .bar { height: 100%; background: #f08fb5; margin: 0; } .pr .n { text-align: right; font-variant-numeric: tabular-nums; } .pn { font-size: 20px; margin-top: 12px; color: #333; }</style>
+
+<div class="pred"><div class="pcard fade" style="--d:0.4"><div class="ps">The best way to start a small business is to <b>___</b></div><div class="pr"><span class="w">have</span><div class="track"><div class="bar" style="width:11.4%"></div></div><span class="n">11.4%</span></div><div class="pr"><span class="w">start</span><div class="track"><div class="bar" style="width:7.3%"></div></div><span class="n">7.3%</span></div><div class="pr"><span class="w">first</span><div class="track"><div class="bar" style="width:5.7%"></div></div><span class="n">5.7%</span></div><div class="pn">Many good answers: no clear winner</div></div><div class="pcard fade" style="--d:1.0"><div class="ps">The capital of France is <b>___</b></div><div class="pr"><span class="w">Paris</span><div class="track"><div class="bar" style="width:49.9%"></div></div><span class="n">49.9%</span></div><div class="pr"><span class="w">(a blank)</span><div class="track"><div class="bar" style="width:7.3%"></div></div><span class="n">7.3%</span></div><div class="pn">One answer stands out</div></div><div class="pcard fade" style="--d:1.6"><div class="ps">Two plus two equals <b>___</b></div><div class="pr"><span class="w">four</span><div class="track"><div class="bar" style="width:81.0%"></div></div><span class="n">81.0%</span></div><div class="pr"><span class="w">(a space)</span><div class="track"><div class="bar" style="width:4.5%"></div></div><span class="n">4.5%</span></div><div class="pr"><span class="w">what</span><div class="track"><div class="bar" style="width:2.3%"></div></div><span class="n">2.3%</span></div><div class="pn">Almost certain</div></div></div>
 
 To write a paragraph, it does this over and over, one piece at a time.
 
@@ -403,10 +411,21 @@ The model chops text into pieces called **tokens**.
 
 ## Why tokens matter to you
 
-1. **You pay by the token.** When your code calls a model (lessons 9-11), you are billed for every token you send and every token that comes back.
-   - The revenue sentence has fewer words than the small business one (7 vs. 10) but costs more than twice as much: **23 tokens vs. 10**
-2. **There is a limit.** A model can only read so many tokens at once. A long document may not fit.
+<style scoped>section { font-size: 31px; } table { margin: 8px 0 10px; } p, ol { margin: 10px 0; } p.small { font-size: 15px; }</style>
+
+1. **You pay by the token**, for what you send and for what comes back.
+
+| Per million tokens | In | Out |
+|---|---|---|
+| Claude Haiku 5.5, the cheapest | $0.10 | $0.50 |
+| Claude Fable 5.2, the most capable | $8 | $40 |
+
+   A 10-page report in, one page out: roughly **a tenth of a cent** on Haiku, **11 cents** on Fable.
+
+2. **There is a limit.** These models read up to **1 million tokens** at once: about 555,000 words.
 3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
+
+<p class="small">Anthropic's pricing and models pages; prices change often. The report: an estimate, 9,000 tokens in, 900 out.</p>
 
 ---
 
@@ -508,14 +527,14 @@ Then scroll down: the same test on a model **15 times smaller**.
 
 <style scoped>section { font-size: 25px; } table { font-size: 22px; margin: 4px 0 10px; } p { margin: 8px 0; }</style>
 
-**The large model** (7.6 billion numbers):
+**The large model** (7.6 billion parameters):
 
 | | looks at trophy | looks at suitcase | next word |
 |---|---|---|---|
 | too **big** | **24%** | 3% | trophy (43%) |
 | too **small** | 7% | **38%** | suitcase (49%) |
 
-**A model 15 times smaller** (0.5 billion numbers):
+**A model 15 times smaller** (0.5 billion parameters):
 
 | | looks at trophy | looks at suitcase | next word |
 |---|---|---|---|
@@ -583,9 +602,9 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 <style scoped>section { font-size: 28px; }</style>
 
-<div class="wide-fig"><svg viewBox="0 0 1110 270"><defs><marker id="ah22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="23">TRAINING: before you meet the model</text><g class="fade" style="--d:0.5"><rect x="14" y="44" width="232" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="26" y="74" font-size="17" font-weight="700">The capital of France is ...</text></g><g class="fade" style="--d:1.1"><rect x="290" y="44" width="110" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="302" y="74" font-size="22" font-weight="700">London</text></g><g class="fade" style="--d:1.7"><rect x="444" y="44" width="90" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="456" y="74" font-size="22" font-weight="700">Paris</text></g><text class="fade" style="--d:1.1" x="345" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">its guess</text><text class="fade" style="--d:1.7" x="489" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">real word</text><path class="fade" style="--d:1.1" d="M250 72 H286" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><text class="fade" style="--d:1.7" x="422" y="80" font-size="24" text-anchor="middle">vs</text><g class="fade" style="--d:2.4"><rect x="14" y="150" width="520" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="26" y="180" font-size="22" font-weight="700">Learn from the miss</text><text x="26" y="208" font-size="17" font-weight="400" font-family="sans-serif">Wrong? Nudge the model's numbers a tiny bit.</text><text x="26" y="231" font-size="17" font-weight="400" font-family="sans-serif">Repeat billions of times, on huge amounts of text.</text></g><line x1="555" y1="8" x2="555" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:3.2" x="578" y="28" font-size="23">INFERENCE: when you type a question</text><g class="fade" style="--d:3.2"><rect x="578" y="44" width="170" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="590" y="74" font-size="22" font-weight="700">Your text</text></g><g class="fade" style="--d:3.8"><rect x="800" y="44" width="130" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="812" y="74" font-size="22" font-weight="700">Model</text></g><g class="fade" style="--d:4.4"><rect x="982" y="44" width="114" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="994" y="74" font-size="22" font-weight="700">1 token</text></g><path class="fade" style="--d:3.8" d="M752 72 H796" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="fade" style="--d:4.4" d="M934 72 H978" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="draw" style="--d:5" pathLength="1" d="M1040 102 V128 H662 V104" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah22)"/><g class="fade" style="--d:5.6"><rect x="578" y="150" width="518" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="590" y="180" font-size="22" font-weight="700">The numbers are frozen</text><text x="590" y="208" font-size="17" font-weight="400" font-family="sans-serif">It adds the token and goes again.</text><text x="590" y="231" font-size="17" font-weight="400" font-family="sans-serif">It learns nothing new from your conversation.</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 270"><defs><marker id="ah22" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="14" y="28" font-size="23">TRAINING: before you meet the model</text><g class="fade" style="--d:0.5"><rect x="14" y="44" width="232" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="26" y="74" font-size="17" font-weight="700">The capital of France is ...</text></g><g class="fade" style="--d:1.1"><rect x="290" y="44" width="110" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="302" y="74" font-size="22" font-weight="700">London</text></g><g class="fade" style="--d:1.7"><rect x="444" y="44" width="90" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="456" y="74" font-size="22" font-weight="700">Paris</text></g><text class="fade" style="--d:1.1" x="345" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">its guess</text><text class="fade" style="--d:1.7" x="489" y="126" font-size="17" text-anchor="middle" font-family="sans-serif" font-weight="400">real word</text><path class="fade" style="--d:1.1" d="M250 72 H286" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><text class="fade" style="--d:1.7" x="422" y="80" font-size="24" text-anchor="middle">vs</text><g class="fade" style="--d:2.4"><rect x="14" y="150" width="520" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="26" y="180" font-size="22" font-weight="700">Learn from the miss</text><text x="26" y="208" font-size="17" font-weight="400" font-family="sans-serif">Wrong? Nudge the model's parameters a tiny bit.</text><text x="26" y="231" font-size="17" font-weight="400" font-family="sans-serif">Repeat billions of times, on huge amounts of text.</text></g><line x1="555" y1="8" x2="555" y2="262" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><text class="fade" style="--d:3.2" x="578" y="28" font-size="23">INFERENCE: when you type a question</text><g class="fade" style="--d:3.2"><rect x="578" y="44" width="170" height="56" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="590" y="74" font-size="22" font-weight="700">Your text</text></g><g class="fade" style="--d:3.8"><rect x="800" y="44" width="130" height="56" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="812" y="74" font-size="22" font-weight="700">Model</text></g><g class="fade" style="--d:4.4"><rect x="982" y="44" width="114" height="56" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="994" y="74" font-size="22" font-weight="700">1 token</text></g><path class="fade" style="--d:3.8" d="M752 72 H796" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="fade" style="--d:4.4" d="M934 72 H978" stroke="#111" stroke-width="4" marker-end="url(#ah22)"/><path class="draw" style="--d:5" pathLength="1" d="M1040 102 V128 H662 V104" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah22)"/><g class="fade" style="--d:5.6"><rect x="578" y="150" width="518" height="100" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="590" y="180" font-size="22" font-weight="700">The parameters are frozen</text><text x="590" y="208" font-size="17" font-weight="400" font-family="sans-serif">It adds the token and goes again.</text><text x="590" y="231" font-size="17" font-weight="400" font-family="sans-serif">It learns nothing new from your conversation.</text></g></svg></div>
 
-**Inference** is the industry's word for using a trained model. The "numbers" are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
+**Inference** is the industry's word for using a trained model. The **parameters** are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
 There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
 
