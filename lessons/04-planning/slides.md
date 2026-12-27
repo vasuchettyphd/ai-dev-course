@@ -17,7 +17,7 @@ style: |
   .fig small { color: #555; }
   .two-up { display: flex; gap: 40px; align-items: flex-start; margin-top: 18px; }
   .two-up > div { flex: 1; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; font-size: 24px; line-height: 1.3; }
-  .two-up img { display: block; height: 300px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 12px; }
+  .two-up img { display: block; height: 260px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 12px; }
   .split { display: flex; gap: 30px; align-items: flex-start; }
   .split > div { flex: 1; }
   .split figure { margin: 0; width: 370px; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 8px 10px; font-size: 17px; line-height: 1.25; }
@@ -51,8 +51,6 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 ## Why it matters for your venture
 
-<style scoped>h2 { margin-bottom: 26px; }</style>
-
 <div class="fig" style="top:170px"><img src="img/juicero.jpg" alt="The Juicero press: a white and red kitchen machine with a green juice pack inside and a glass of green juice under it"><div class="cap"><b>Juicero, 2017.</b> A $400 Wi-Fi juicer. It raised about $120 million. Reporters squeezed the packs by hand, just as well. It shut down.<br><small>Photo: Juicero, via Fortune</small></div></div>
 
 Many ventures fail because they build something nobody needs, not because they build it badly.
@@ -63,7 +61,7 @@ A small, written, challenged plan is the cheapest place to be wrong.
 
 ## Before class: two readings
 
-<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-post.png" alt="The top of Harper Reed's blog post: the title My LLM codegen workflow atm, and its one-line summary: brainstorm spec, then plan a plan, then execute"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names</div></div>
+<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-greenfield.jpg" alt="A photo from Harper Reed's post: a long straight dirt road between a green field and a dry one, under a grey sky"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names<br><small style="font-size:16px;color:#555">Photo: Harper Reed, from the post</small></div></div>
 
 ---
 
