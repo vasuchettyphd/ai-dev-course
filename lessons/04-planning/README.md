@@ -342,7 +342,7 @@ claude --add-dir /mnt/c/Users/yourname/project-tickets
 Read PLAN.md. Turn it into tickets in my Obsidian vault at ~/Documents/project-tickets. Don't change anything in this project folder.
 
 1. In the vault, make a folder called tickets.
-2. Write one note per piece of work, in the order I should build them, named "Ticket 1 - short title.md", "Ticket 2 - short title.md" and so on. At most eight tickets.
+2. Write one note per piece of work, in the order I should build them, named "Ticket 1 - short title.md", "Ticket 2 - short title.md" and so on. Tickets 1, 2 and 3 must be the three steps under "First three build steps" in PLAN.md, in that order. At most eight tickets.
 3. Start every note with these three lines, exactly:
 ---
 status: todo
@@ -369,11 +369,11 @@ views:
 When you finish, list the tickets you wrote.
 ```
 
-Claude Code asks before it writes each file. Read the first ticket before you say Yes: is it a piece of **your** plan? For the deal screener, Claude Code wrote seven tickets, from "Hand-worked example listing" to "Type in a listing and see the result".
+Claude Code asks before it writes each file. Read the first ticket before you say Yes: is it a piece of **your** plan? For the deal screener, Claude Code wrote six tickets. The first three are the plan's first three build steps: "Calculator for one listing", "Buy-box check" and "Simple way to run it".
 
 **e. Open the board.** Go back to Obsidian. In the list on the left you now see a `tickets` folder and a file called **Board**. Click **Board**. If it looks empty at first, wait a few seconds or click it again.
 
-![The board in Obsidian: three columns called todo, doing and done. All seven tickets are in todo](shots/obsidian-board.png)
+![The board in Obsidian: three columns called todo, doing and done. All six tickets are in todo](shots/obsidian-board.png)
 
 Every ticket starts in **todo**. Click a ticket to open it and read it.
 

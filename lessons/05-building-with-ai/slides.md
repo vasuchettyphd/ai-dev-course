@@ -238,6 +238,8 @@ this branch if it isn't committed yet.
 
 ## The build
 
+On your board first: **Tickets 1 to 3** into **doing**.
+
 Worktree question? "Would you like me to set up an isolated worktree?"
 
 ```text
@@ -343,6 +345,7 @@ Done when:
 - the PR is merged, with the plan file in `docs/superpowers/plans/`
 - on `main`, your tests pass
 - your program matches your hand-worked example
+- on your board, **Tickets 1 to 3** are in **done**
 
 <p class="small">Keep your local build-first-steps branch until graded. Say No to deleting a branch or worktree. Committed to main? README rescue steps, typed by you.</p>
 
