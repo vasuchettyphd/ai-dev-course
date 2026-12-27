@@ -21,6 +21,7 @@ style: |
   .fig small { font-size: 14px; color: #555; }
   .wide-fig { background: #fff; border: 3px solid var(--toner); box-shadow: 8px 8px 0 var(--toner); padding: 8px 14px; margin: 6px 0 14px; }
   .wide-fig svg { display: block; width: 100%; height: auto; }
+  pre + table { margin-top: 30px; }
   svg text { font-weight: 600; fill: #111; }
   .term { background: #111; color: #f4f0e6; font-family: monospace; font-size: 19px; line-height: 1.55; padding: 38px 16px 14px; position: relative; border-radius: 8px; text-align: left; }
   .term::before { content: ""; position: absolute; top: 13px; left: 14px; width: 12px; height: 12px; border-radius: 50%; background: #f59ac0; box-shadow: 20px 0 0 #f6eaa4, 40px 0 0 #b3def0; }
