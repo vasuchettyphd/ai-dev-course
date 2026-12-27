@@ -1,6 +1,6 @@
 # Lesson 4: Planning a project
 
-**Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, save the result as `PLAN.md` through a pull request, and turn it into tickets on a board in Obsidian.
+**Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, save the result as `PLAN.md` through a pull request, and turn it into tickets on a board in Obsidian. You also learn what skills and plugins are, and write a small skill of your own.
 
 **Why it matters for your venture:** Many ventures fail because they build something nobody needs, not because they build it badly. A small, written, challenged plan is the cheapest place to be wrong.
 
@@ -9,7 +9,7 @@
 - [Shape Up, chapter 3: Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03), Ryan Singer, about 10 minutes.
 - [My LLM codegen workflow atm](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/), Harper Reed, about 15 minutes (skim past the tool names).
 
-**Time:** plan for about 2 hours (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in and the app you install are free.
+**Time:** plan for about 2 and a half hours (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in and the app you install are free.
 
 ## Before you start
 
@@ -164,7 +164,7 @@ Claude Code keeps its own copy of plans in a hidden folder on your laptop (`~/.c
 
 ### 5. Install `/grill-me` and get grilled
 
-`/grill-me` comes in **`mattpocock-skills`**, a free add-in (a **plugin**) by Matt Pocock, from Anthropic's official marketplace (<https://github.com/mattpocock/skills>). You install it once, and it works in every folder. An add-in runs with Claude Code's permissions, so [tools and versions](../../TOOLS.md) says why this one, and the others in the course, are on our list. It's the same on Mac and Windows: you type it inside Claude Code.
+`/grill-me` comes in **`mattpocock-skills`**, a free add-in (a **plugin**) by Matt Pocock, from Anthropic's official marketplace (<https://github.com/mattpocock/skills>). You install it once, and it works in every folder. (Step 8 explains what skills and plugins are.) An add-in runs with Claude Code's permissions, so [tools and versions](../../TOOLS.md) says why this one, and the others in the course, are on our list. It's the same on Mac and Windows: you type it inside Claude Code.
 
 **a. Install it.** In Claude Code, type:
 
@@ -395,15 +395,113 @@ Drag it back to **todo** for now. Take a **screenshot** of your board: the assig
 
 Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md` is the part your instructor can see on GitHub, so keep it up to date when a ticket changes what you're building.
 
-### 8. Two other ways to plan (optional)
+### 8. Skills, plugins, and a skill of your own
 
-You don't need either of these for the assignment. Your instructor demonstrates both in class on the deal screener. They're here so you can compare.
+You've now used a skill (`/grill-me`) and installed a plugin (`mattpocock-skills`). This step explains what those are, then you write a skill yourself.
+
+**a. What a skill is.** A **skill** is a saved set of instructions, kept in a file called `SKILL.md`. When you type `/` and the skill's name, Claude Code loads those instructions and follows them. That's why `/grill-me` behaves so differently from an ordinary question: it comes with a page of instructions about how to question you.
+
+You've met three ways to give Claude Code instructions. They differ in **when** they apply:
+
+| | What it is | When it applies |
+|---|---|---|
+| **`CLAUDE.md`** (lesson 2) | Standing instructions for a project | Always, in every session in that folder |
+| **A skill** | Instructions for one kind of job | When you call it by name. Claude Code can also pick one up by itself, when its description fits what you asked |
+| **A plugin** | A bundle of skills, and sometimes other things, that you install in one go | Its skills work like any other skill, once it's installed |
+
+A skill lives in one of three places:
+
+- `.claude/skills/skill-name/SKILL.md` inside a project: it works in that project, and it travels with the repo.
+- `~/.claude/skills/skill-name/SKILL.md`: it works in all your projects on this laptop.
+- Inside a plugin. Then its full name has the plugin's name in front, like `/mattpocock-skills:grill-me`.
+
+**b. Plugins and the marketplace.** A **plugin** is a folder that can hold skills, agents (lesson 6), hooks (lesson 13) and connectors to other tools (lesson 11). Claude Code installs all of it as one unit.
+
+A **marketplace** is a catalog: a list of plugins and where to fetch each one. It isn't a shop, and nothing in it costs money. Anthropic's official one is called `claude-plugins-official`, and Claude Code adds it for you. That's where `mattpocock-skills` and Superpowers come from.
+
+In Claude Code, type `/plugin` to look around. It opens a panel with tabs:
+
+- **Discover:** the plugins in your marketplaces. Type to search.
+- **Installed:** what you have. Turn a plugin off, update it or uninstall it here.
+- **Marketplaces:** the catalogs you're connected to.
+
+When you install a plugin, Claude Code asks who it's for. In this course, choose **Install for you (user scope)**.
+
+**Plugins can run code.** Claude Code's own documentation says: "Plugins can run code on your computer, with access to your files and shell. Make sure you trust a plugin before installing, updating, or using it." Before you install one, read the details pane: its **Will install** section lists what the plugin brings with it. In this course, install only the plugins a lesson names; [tools and versions](../../TOOLS.md) says why each is on our list.
+
+**c. Write a skill.** You'll make a skill called `plain-english`. It explains a file, or a change, in words a non-programmer can follow. You'll use it all term.
+
+In Claude Code, in `~/semester-project`, in manual mode, paste this:
+
+```text
+Create the file .claude/skills/plain-english/SKILL.md with exactly this content, and nothing else:
+
+---
+name: plain-english
+description: Explain a file or a change in plain English for someone who is not a programmer. Use when I ask what something is, what it does, or what just changed.
+---
+
+Explain $ARGUMENTS for someone who is not a programmer.
+
+1. Start with one sentence: what it is for.
+2. Then at most three short bullet points: what it does.
+3. End with one line that starts "Check:" and names one thing I should look at myself.
+
+Use everyday words. If you must use a technical word, say what it means in a few words. Do not change any files.
+```
+
+Read the edit prompt, then say Yes. The file has two parts:
+
+- **The top block**, between the two `---` lines. `name` is what you type after the `/`. `description` tells Claude Code when this skill is the right one.
+- **Everything below it**: the instructions. `$ARGUMENTS` stands for whatever you type after the skill's name.
+
+**d. Run it.** In Claude Code, type:
+
+```text
+/plain-english PLAN.md
+```
+
+Not in the list when you type `/plain`? Type `/reload-skills`, then try again.
+
+Ours answered with one sentence, three bullet points and a line starting `Check:`, exactly as the skill asks. It began:
+
+```text
+PLAN.md is the plan for a small tool that tells a first-time property investor, in under a minute, whether a rental listing is worth a closer look.
+```
+
+**e. Change it, and run it again.** A skill is only instructions, and they're yours to change. In VS Code, open `.claude/skills/plain-english/SKILL.md` (in the file list on the left, open `.claude`, then `skills`, then `plain-english`). Under line 3 of the instructions, add:
+
+```text
+4. Finish with one question for me.
+```
+
+Save the file. Back in Claude Code, type `/plain-english PLAN.md` again. This time the answer ends with a question. You didn't restart anything: Claude Code reads the file again each time.
+
+Now make one change of your own. Shorter? A different order? A rule about tone? Run it once more to see what your change did.
+
+**f. Keep it with your project.** The skill is a file in your repo, so save it the usual way. In Claude Code:
+
+```text
+Make a new branch called add-skill. Commit .claude/skills/plain-english/SKILL.md on it, push the branch, and open a pull request titled "Add plain-english skill".
+```
+
+Merge the pull request on GitHub, then ask Claude Code: "Switch back to main and pull the latest changes from GitHub."
+
+From now on, whenever Claude Code does something you don't follow, type `/plain-english the change you just made`.
+
+### 9. Two other ways to plan: Superpowers and AI-DLC
+
+Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, because you'll meet them again: **Superpowers**, which you build with from next lesson, and **AWS AI-DLC**, a fuller process made for teams. Your instructor demonstrates both in class on the deal screener. Trying them yourself is optional, and you don't need either for the assignment.
+
+- **Superpowers** is a full process, like AI-DLC, not only a planner. It runs in five stages: brainstorm (a design you approve), plan (small tasks, saved in a file), build (test first, one agent per task), review (a fresh agent checks each task) and finish (run the tests, open a pull request). It won't start building until you've approved a design. Its brainstorming asks one question at a time, offers two or three approaches, and gets your approval section by section. You see the planning half in this lesson and use all of it from lesson 5.
+- **AI-DLC** runs a whole project through five phases: Initialization, Ideation, Inception, Construction and Operation. It stops at a gate after each stage for you to approve, revise or skip, and it writes a record of every stage. That is heavier than you need this term.
 
 | | Plan mode + `/grill-me` (this lesson) | Superpowers | AWS AI-DLC |
 |---|---|---|---|
 | **What it is** | A Claude Code mode plus a free plugin (`mattpocock-skills`) | A free plugin (`superpowers`, by Jesse Vincent, <https://github.com/obra/superpowers>) that gives Claude a careful build process | A free, open-source workflow from AWS (`awslabs/aidlc-workflows`) that runs inside Claude Code and other AI tools |
 | **How it plans** | Plan mode drafts a plan; `/grill-me` asks rounds of numbered questions with recommended answers | Brainstorming asks one question at a time, proposes 2 or 3 approaches, then gets your approval section by section | Runs through phases (Initialization, Ideation, Inception, Construction, Operation), one stage at a time, and stops for your approval at each gate |
 | **What it produces** | Nothing by itself; you ask for `PLAN.md` | A design (in the chat, or a file under `docs/superpowers/specs/`) and then a step-by-step build plan | A folder of records for each stage under `aidlc/`, plus a `.claude/` folder with about 40 AI-DLC skills |
+| **What it covers** | Planning only | Plan, build, review and finish | An idea through to running it |
 | **When to use it** | Any idea, even with no software at all. Best for deciding what to build | When you're ready to build software and want it built in small, tested steps | Team software projects that want a full, documented process |
 
 Both Superpowers and AI-DLC are made for building software, and both write many files. **If you try either, use a throwaway folder, never your project repo in this lesson**, and only after your `PLAN.md` pull request is merged.
@@ -497,7 +595,7 @@ It works through its stages and stops at each approval gate for you to approve, 
 
 When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your terminal). The `aidlc` command stays in `~/.local/bin`; to remove it, see AI-DLC's README. On an Intel Mac the AI-DLC installer may fail; if it does, skip this optional part.
 
-### 9. Check it worked
+### 10. Check it worked
 
 You're done when:
 
@@ -506,6 +604,7 @@ You're done when:
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
 - Obsidian shows your tickets on the board, all in **todo**, and you've read each one.
+- `/plain-english PLAN.md` works, with at least one change of your own in the skill, and its pull request is merged.
 
 The [assignment](assignment.md) asks for the repo's address, a screenshot, the merged PR's address, your three hardest questions and a screenshot of your ticket board.
 
@@ -516,6 +615,7 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | The board in Obsidian is empty | Wait a few seconds, then click **Board** again. Still empty? Open the `tickets` folder: each note must start with the three `status` lines from step 7d. |
 | The board has a fourth column, or a ticket is missing | That ticket's status isn't exactly `todo`, `doing` or `done`. Open the ticket and fix its status. |
 | Windows: Claude Code can't find the vault folder | Check your Windows user name with `ls /mnt/c/Users`, then check the vault is inside it: `ls /mnt/c/Users/yourname`. Start Claude Code again with that address (step 7c). |
+| `/plain-english` isn't in the list when you type `/plain` | Type `/reload-skills`. Still missing? Check the file is at `.claude/skills/plain-english/SKILL.md`, with that exact name, and that it starts with a `---` line. |
 | `/grill-me` isn't in the list when you type `/grill` | Type `/reload-plugins`, then try again. Still missing? Type `/mattpocock-skills:grill-me`. Still missing? In your terminal, type `claude plugin list` and check `mattpocock-skills` is there and enabled; if not, do step 5a again. |
 | `Plugin "mattpocock-skills" not found in marketplace "claude-plugins-official"` | Add the official marketplace first: in your terminal, `claude plugin marketplace add anthropics/claude-plugins-official`, then install again (step 5a). (It may also suggest `marketplace update`; use `marketplace add` as here.) |
 | The `/plugin` screen asks where to install | Choose **Install for you (user scope)**, not project scope. |
