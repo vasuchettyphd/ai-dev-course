@@ -11,6 +11,8 @@ style: |
   .small { font-size: 20px; color: #555; }
   .wide-fig { background: #fff; border: 4px solid #111; box-shadow: 8px 8px 0 #111; padding: 10px 14px; margin: 14px 0; }
   .wide-fig svg { display: block; width: 100%; height: auto; }
+  section.film { padding: 0; background: #0c0d12; }
+  .film-frame { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0; }
   @media screen and (prefers-reduced-motion: no-preference) {
     @keyframes l3-in { from { opacity: 0; } to { opacity: 1; } }
     section .fade { animation: l3-in .5s calc(var(--d) * 1s) ease-out both; }
@@ -51,6 +53,13 @@ What holds you back is **choosing the right thing** to build and **catching what
 - Why the reviewer must be fresh
 - Live demo: the whole loop, once, on a tiny change
 - The assignment, and next lesson
+
+---
+
+<!-- _class: film -->
+<!-- _paginate: false -->
+
+<iframe class="film-frame" src="animation/index.html#embed" title="Film: one ticket goes through a software company the old way, with people, and the new way, with AI agents"></iframe>
 
 ---
 
