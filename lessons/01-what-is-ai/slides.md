@@ -106,6 +106,8 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
+**Vibe coding:** you say what you want in plain English, AI writes the code, and you check it and steer.
+
 ---
 
 <!-- _class: why big viz -->
@@ -250,27 +252,6 @@ ChatGPT reached about **100 million** monthly users in two months.
 - **Today** nobody is far ahead: the top models from four companies are nearly tied, each with its own strengths
 
 <p class="small">Bard: NPR, Feb 2023. Claude Code: Anthropic, Feb 2025. Nearly tied: Stanford AI Index 2026 (within 25 points on the Arena rating).</p>
-
----
-
-<!-- _class: big viz -->
-
-## Don't be dazzled by benchmark scores
-
-<style scoped>section { font-size: 25px; }</style>
-
-<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">TOP SCORE ON ONE CODING TEST</text><line x1="40" y1="60" x2="380" y2="60" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><text x="380" y="52" font-size="14" text-anchor="end">100%, the most it can show</text><rect class="fade" style="--d:0.5" x="80" y="140" width="90" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="125" y="130" font-size="22" text-anchor="middle">60%</text><rect class="fade" style="--d:1.3" x="230" y="66" width="90" height="194" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="275" y="100" font-size="20" text-anchor="middle">near</text><text class="fade" style="--d:1.3" x="275" y="124" font-size="20" text-anchor="middle">100%</text><line x1="40" y1="260" x2="380" y2="260" stroke="#111" stroke-width="3"/><text x="125" y="284" font-size="15" text-anchor="middle">2024</text><text x="275" y="284" font-size="15" text-anchor="middle">2025</text></svg><div class="cap">SWE-bench Verified, a set of coding tasks. Once a test is nearly full marks, it stops telling models apart. Stanford AI Index 2026.</div></div>
-
-A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
-
-- The model may have **seen the test** in its training text
-- Companies **tune** for the tests they will be judged on
-- A review of 445 benchmarks found many do not measure what they claim to
-- New models now score near the top of many tests, so the scores barely tell them apart
-
-A high score does not mean it is good at **your** task. Try it on your task. **Lesson 12, Evaluation.**
-
-<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
 
 ---
 
@@ -447,6 +428,14 @@ Find the most surprising split. What takes the most tokens per word?
 
 ---
 
+<!-- _class: sky lead -->
+
+# Break
+
+5 minutes
+
+---
+
 <!-- _class: big -->
 
 ## Computers work with numbers, not words
@@ -475,31 +464,13 @@ So the model can treat "refund" and "money back" alike, with no letters in commo
 
 ---
 
-<!-- _class: big viz -->
-
-## The 2017 paper
-
-<style scoped>section { font-size: 27px; }</style>
-
-<div class="fig photo" style="top:52px; width:296px"><img src="transformer-figure.png" alt="The Transformer diagram from the paper: two stacks of boxes labelled attention and feed forward, with inputs at the bottom and output probabilities at the top"><div class="cap">The Transformer, Figure 1 of the paper. You don't need to read it: note how often "attention" appears.<br><small>Vaswani et al., 2017</small></div></div>
-
-### *Attention Is All You Need*
-
-- 8 researchers, work done at Google Brain and Google Research
-- Published at NIPS 2017
-- Introduced the **Transformer**
-
-**The idea in one sentence:** drop the word-by-word machinery and rely on attention alone.
-
-Tested on translation: English to German, English to French. Better quality, much less time to train.
-
----
-
 ## Before vs. after attention
 
 <style scoped>section { font-size: 26px; }</style>
 
 <div class="wide-fig"><svg viewBox="0 0 1110 272"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="40" y="24" font-size="23">BEFORE: one word at a time, passing a running summary along</text><g class="fade" style="--d:0.80"><rect x="40" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="105" y="68" font-size="25" text-anchor="middle">The</text></g><g class="fade" style="--d:1.25"><rect x="220" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="285" y="68" font-size="25" text-anchor="middle">laptop</text><path d="M172 59 H216" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:1.70"><rect x="400" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="465" y="68" font-size="25" text-anchor="middle">came</text><path d="M352 59 H396" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.15"><rect x="580" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="645" y="68" font-size="25" text-anchor="middle">back</text><path d="M532 59 H576" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:2.60"><rect x="760" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="825" y="68" font-size="25" text-anchor="middle">...</text><path d="M712 59 H756" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><g class="fade" style="--d:3.05"><rect x="940" y="36" width="130" height="46" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="1005" y="68" font-size="25" text-anchor="middle">it</text><path d="M892 59 H936" stroke="#111" stroke-width="4" marker-end="url(#ah)"/></g><text class="fade" style="--d:3.8" x="40" y="122" font-size="23">AFTER: each word looks back at all the earlier ones at once</text><g class="fade" style="--d:3.8"><rect x="40" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="105" y="252" font-size="25" text-anchor="middle">The</text></g><g class="fade" style="--d:3.8"><rect x="220" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="285" y="252" font-size="25" text-anchor="middle">laptop</text></g><g class="fade" style="--d:3.8"><rect x="400" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="465" y="252" font-size="25" text-anchor="middle">came</text></g><g class="fade" style="--d:3.8"><rect x="580" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="645" y="252" font-size="25" text-anchor="middle">back</text></g><g class="fade" style="--d:3.8"><rect x="760" y="220" width="130" height="46" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="825" y="252" font-size="25" text-anchor="middle">...</text></g><g class="fade" style="--d:3.8"><rect x="940" y="220" width="130" height="46" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="1005" y="252" font-size="25" text-anchor="middle">it</text></g><path class="draw" style="--d:5.80" pathLength="1" d="M969 218 Q537 70 105 216" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.45" pathLength="1" d="M978 218 Q632 96 285 216" stroke="#111" stroke-width="9" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:5.10" pathLength="1" d="M987 218 Q726 122 465 216" stroke="#111" stroke-width="4" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.75" pathLength="1" d="M996 218 Q820 148 645 216" stroke="#111" stroke-width="6" fill="none" marker-end="url(#ah)"/><path class="draw" style="--d:4.40" pathLength="1" d="M1005 218 Q915 174 825 216" stroke="#111" stroke-width="3" fill="none" marker-end="url(#ah)"/></svg></div>
+
+**2017:** eight Google researchers publish *Attention Is All You Need*. It drops the word-by-word chain and relies on attention alone.
 
 **Thicker line, more attention.** The model scores every earlier word for how useful it is here. A model that writes, like ours, only looks back, never ahead.
 
