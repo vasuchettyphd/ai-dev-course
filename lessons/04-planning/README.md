@@ -1,6 +1,6 @@
 # Lesson 4: Planning a project
 
-**Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, and save the result as `PLAN.md` through a pull request.
+**Goal:** choose the small tool you'll build this term, give it its own private GitHub repo, plan it with Claude Code's plan mode, have the plan questioned hard with `/grill-me`, save the result as `PLAN.md` through a pull request, and turn it into tickets on a board in Obsidian.
 
 **Why it matters for your venture:** Many ventures fail because they build something nobody needs, not because they build it badly. A small, written, challenged plan is the cheapest place to be wrong.
 
@@ -9,7 +9,7 @@
 - [Shape Up, chapter 3: Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03), Ryan Singer, about 10 minutes.
 - [My LLM codegen workflow atm](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/), Harper Reed, about 15 minutes (skim past the tool names).
 
-**Time:** plan for about 90 minutes (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in you install is free.
+**Time:** plan for about 2 hours (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in and the app you install are free.
 
 ## Before you start
 
@@ -290,7 +290,112 @@ Switch back to main and pull the latest changes from GitHub.
 
 Check: ask "Is PLAN.md in this folder, and what branch am I on?". `PLAN.md` should be there, on `main`.
 
-### 7. Two other ways to plan (optional)
+### 7. Turn the plan into tickets
+
+In lesson 3 you saw that a product manager hands work to the team as **tickets**: small, clear pieces of work. `PLAN.md` says what you're building. Tickets split it into pieces you can build and check one at a time, and a **board** shows which are still to do, which you're doing, and which are done.
+
+You'll keep your tickets in **Obsidian**, a free notes app. Each ticket is a short note, and Obsidian shows them as a board with three columns.
+
+**a. Install Obsidian.** Go to <https://obsidian.md/download> and download the installer for your laptop.
+
+- **Mac:** open the downloaded file and drag **Obsidian** into **Applications**. Then open it from Applications.
+- **Windows:** run the installer. This is a normal Windows app: install it in Windows, not in Ubuntu.
+
+![Obsidian's first screen, with three choices: Create new vault, Open folder as vault, and Open vault from Obsidian Sync](shots/obsidian-start.png)
+
+**b. Make a vault for your tickets.** Obsidian calls a folder of notes a **vault**. Next to **Create new vault**, click **Create**.
+
+- **Vault name:** `project-tickets`
+- **Location:** click **Browse** and choose where the folder goes.
+  - **Mac:** choose **Documents**.
+  - **Windows:** click the address bar at the top of the window, type `%USERPROFILE%` and press Enter, then click **Select Folder**. That is your own user folder, for example `C:\Users\yourname`.
+
+Then click **Create vault**. Obsidian opens the new, empty vault.
+
+![The Create local vault form: the vault name is project-tickets, with a Browse button for the location and a Create vault button](shots/obsidian-create-vault.png)
+
+**c. Let Claude Code reach the vault.** Claude Code only works inside the folder you start it in. The vault is a different folder, so you name it when you start. In Claude Code, type `/exit`. Then, in the same terminal, in `~/semester-project`, type the line for your laptop.
+
+Mac:
+
+```bash
+claude --add-dir ~/Documents/project-tickets
+```
+
+Windows (in the Ubuntu terminal). First find your Windows user name:
+
+```bash
+ls /mnt/c/Users
+```
+
+Then start Claude Code, with your own name in place of `yourname`:
+
+```bash
+claude --add-dir /mnt/c/Users/yourname/project-tickets
+```
+
+`/mnt/c` is how Ubuntu sees your Windows `C:` drive.
+
+**d. Ask Claude Code to write the tickets.** Check you're in manual mode, then paste this. On Windows, change the vault's address in the first line to the one you used in step c.
+
+```text
+Read PLAN.md. Turn it into tickets in my Obsidian vault at ~/Documents/project-tickets. Don't change anything in this project folder.
+
+1. In the vault, make a folder called tickets.
+2. Write one note per piece of work, in the order I should build them, named "Ticket 1 - short title.md", "Ticket 2 - short title.md" and so on. At most eight tickets.
+3. Start every note with these three lines, exactly:
+---
+status: todo
+---
+4. Then a heading "## What to build" with two or three plain sentences, and a heading "## Done when" with one check I can do myself.
+5. In the top folder of the vault, write a file called Board.base with exactly this content:
+
+filters:
+  and:
+    - file.inFolder("tickets")
+views:
+  - type: kanban
+    name: Board
+    groupBy:
+      property: note.status
+      direction: ASC
+    groupOrder:
+      - todo
+      - doing
+      - done
+    order:
+      - file.name
+
+When you finish, list the tickets you wrote.
+```
+
+Claude Code asks before it writes each file. Read the first ticket before you say Yes: is it a piece of **your** plan? For the deal screener, Claude Code wrote seven tickets, from "Hand-worked example listing" to "Type in a listing and see the result".
+
+**e. Open the board.** Go back to Obsidian. In the list on the left you now see a `tickets` folder and a file called **Board**. Click **Board**. If it looks empty at first, wait a few seconds or click it again.
+
+![The board in Obsidian: three columns called todo, doing and done. All seven tickets are in todo](shots/obsidian-board.png)
+
+Every ticket starts in **todo**. Click a ticket to open it and read it.
+
+![One ticket open in Obsidian: its status is todo, then the headings What to build and Done when](shots/obsidian-ticket.png)
+
+**f. Read every ticket, and fix what's wrong.** You are the product manager: these are your tickets, not Claude Code's. For each one, ask:
+
+- Is it small enough to build and check in one sitting?
+- Could you tell, yourself, whether it's done?
+- Is anything from "Not in this version" in there? Delete that ticket.
+
+You can type straight into a ticket in Obsidian, or ask Claude Code to change one.
+
+**g. Move a ticket.** Drag **Ticket 1** from **todo** to **doing**. That's all it takes: Obsidian changes the `status` line in that note for you. In lesson 5 you'll build ticket by ticket: into **doing** when you start one, into **done** when its pull request is merged.
+
+![The board after dragging Ticket 1 into the doing column](shots/obsidian-board-doing.png)
+
+Drag it back to **todo** for now. Take a **screenshot** of your board: the assignment asks for it.
+
+Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md` is the part your instructor can see on GitHub, so keep it up to date when a ticket changes what you're building.
+
+### 8. Two other ways to plan (optional)
 
 You don't need either of these for the assignment. Your instructor demonstrates both in class on the deal screener. They're here so you can compare.
 
@@ -392,7 +497,7 @@ It works through its stages and stops at each approval gate for you to approve, 
 
 When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your terminal). The `aidlc` command stays in `~/.local/bin`; to remove it, see AI-DLC's README. On an Intel Mac the AI-DLC installer may fail; if it does, skip this optional part.
 
-### 8. Check it worked
+### 9. Check it worked
 
 You're done when:
 
@@ -400,13 +505,17 @@ You're done when:
 - Your "Add project plan" pull request's page on GitHub shows it was merged. (The exact label may differ.)
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
+- Obsidian shows your tickets on the board, all in **todo**, and you've read each one.
 
-The [assignment](assignment.md) asks for the repo's address, a screenshot, the merged PR's address and your three hardest questions.
+The [assignment](assignment.md) asks for the repo's address, a screenshot, the merged PR's address, your three hardest questions and a screenshot of your ticket board.
 
 ## Troubleshooting
 
 | What you see | What to do |
 |---|---|
+| The board in Obsidian is empty | Wait a few seconds, then click **Board** again. Still empty? Open the `tickets` folder: each note must start with the three `status` lines from step 7d. |
+| The board has a fourth column, or a ticket is missing | That ticket's status isn't exactly `todo`, `doing` or `done`. Open the ticket and fix its status. |
+| Windows: Claude Code can't find the vault folder | Check your Windows user name with `ls /mnt/c/Users`, then check the vault is inside it: `ls /mnt/c/Users/yourname`. Start Claude Code again with that address (step 7c). |
 | `/grill-me` isn't in the list when you type `/grill` | Type `/reload-plugins`, then try again. Still missing? Type `/mattpocock-skills:grill-me`. Still missing? In your terminal, type `claude plugin list` and check `mattpocock-skills` is there and enabled; if not, do step 5a again. |
 | `Plugin "mattpocock-skills" not found in marketplace "claude-plugins-official"` | Add the official marketplace first: in your terminal, `claude plugin marketplace add anthropics/claude-plugins-official`, then install again (step 5a). (It may also suggest `marketplace update`; use `marketplace add` as here.) |
 | The `/plugin` screen asks where to install | Choose **Install for you (user scope)**, not project scope. |
