@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One ticket, two teams</title>
+<style>
+html, body { margin: 0; height: 100%; background: #0c0d12; overflow: hidden; }
+svg { display: block; width: 100vw; height: 100vh; cursor: pointer; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<svg id="s" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Animation: one ticket goes through a software company the old way, with people, and the new way, with AI agents"></svg>
+<script>
+(function () {
+"use strict";
+var NS = "http://www.w3.org/2000/svg", root = document.getElementById("s");
+function mk(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (parent || root).appendChild(e); return e; }
+function txt(str, attrs, parent) { var e = mk("text", attrs, parent); e.textContent = str; return e; }
+var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var seg = function (t, a, b) { return cl((t - a) / (b - a)); };
+var lerp = function (a, b, p) { return a + (b - a) * p; };
+var eo = function (x) { return 1 - Math.pow(1 - x, 3); };
+var eio = function (x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+var back = function (x) { var c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+var pop = function (t, a, d) { var p = seg(t, a, a + (d || .45)); return p <= 0 ? 0 : back(p); };
+var rnd = function (n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+var rad = Math.PI / 180;
+
+var INK = "#f3f1e7", DIM = "#8a8fa3", LANE = "#191b26", YEL = "#ffd84d", SKY = "#7fd3f7", PINK = "#f59ac0", RED = "#ff5a5a", GRN = "#6fe3a1", GREY = "#5b6072";
+mk("rect", { x: 0, y: 0, width: 1280, height: 720, fill: "#0c0d12" });
+
+/* ---------- parts ---------- */
+// A stick figure. Angles are in degrees from straight down; positive swings forward.
+function Stick(parent, color) {
+  var g = mk("g", {}, parent), a = { stroke: color || INK, "stroke-width": 5, "stroke-linecap": "round", fill: "none" };
+  var p = { legL: mk("line", a, g), legR: mk("line", a, g), body: mk("line", a, g), armL: mk("line", a, g), armR: mk("line", a, g) };
+  var head = mk("circle", { r: 13, fill: "#0c0d12", stroke: color || INK, "stroke-width": 5 }, g);
+  function limb(l, x, y, ang, len, face) { l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", x + len * Math.sin(ang * rad) * face); l.setAttribute("y2", y + len * Math.cos(ang * rad)); }
+  return { g: g, set: function (o) {
+    var b = o.bob || 0, f = o.face || 1, hip = -36 + b, sh = -70 + b;
+    g.setAttribute("transform", "translate(" + o.x + " " + o.y + ") scale(" + (o.s || 1) + ")");
+    g.setAttribute("opacity", o.alpha === undefined ? 1 : o.alpha);
+    limb(p.legL, 0, hip, o.legL === undefined ? 12 : o.legL, 36 - b, f); limb(p.legR, 0, hip, o.legR === undefined ? -12 : o.legR, 36 - b, f);
+    p.body.setAttribute("x1", 0); p.body.setAttribute("y1", hip); p.body.setAttribute("x2", (o.lean || 0)); p.body.setAttribute("y2", sh);
+    limb(p.armL, o.lean || 0, sh + 4, o.armL === undefined ? 18 : o.armL, 30, f); limb(p.armR, o.lean || 0, sh + 4, o.armR === undefined ? -18 : o.armR, 30, f);
+    head.setAttribute("cx", (o.lean || 0) * 1.3); head.setAttribute("cy", sh - 17);
+  } };
+}
+function Robot(parent, color) {
+  var g = mk("g", {}, parent), s = { stroke: color, "stroke-width": 5, "stroke-linecap": "round" };
+  var legL = mk("line", s, g), legR = mk("line", s, g), armL = mk("line", s, g), armR = mk("line", s, g);
+  var ant = mk("line", s, g), bulb = mk("circle", { r: 5, fill: color }, g);
+  var body = mk("rect", { x: -23, y: -50, width: 46, height: 34, rx: 7, fill: "#0c0d12", stroke: color, "stroke-width": 5 }, g);
+  var head = mk("rect", { x: -18, y: -80, width: 36, height: 26, rx: 6, fill: "#0c0d12", stroke: color, "stroke-width": 5 }, g);
+  var eyeL = mk("circle", { r: 4, fill: color }, g), eyeR = mk("circle", { r: 4, fill: color }, g);
+  return { g: g, set: function (o) {
+    var b = o.bob || 0;
+    g.setAttribute("transform", "translate(" + o.x + " " + o.y + ") scale(" + (o.s || 1) + ")"); g.setAttribute("opacity", o.alpha === undefined ? 1 : o.alpha);
+    [[legL, -10], [legR, 10]].forEach(function (q) { q[0].setAttribute("x1", q[1]); q[0].setAttribute("y1", -16 + b); q[0].setAttribute("x2", q[1]); q[0].setAttribute("y2", 0); });
+    body.setAttribute("y", -50 + b); head.setAttribute("y", -80 + b + (o.nod || 0));
+    [[armL, -23, o.armL === undefined ? 20 : o.armL, -1], [armR, 23, o.armR === undefined ? 20 : o.armR, 1]].forEach(function (q) {
+      q[0].setAttribute("x1", q[1]); q[0].setAttribute("y1", -40 + b); q[0].setAttribute("x2", q[1] + 26 * Math.sin(q[2] * rad) * (o.face || 1)); q[0].setAttribute("y2", -40 + b + 26 * Math.cos(q[2] * rad)); });
+    ant.setAttribute("x1", 0); ant.setAttribute("y1", -80 + b + (o.nod || 0)); ant.setAttribute("x2", 0); ant.setAttribute("y2", -94 + b + (o.nod || 0));
+    bulb.setAttribute("cx", 0); bulb.setAttribute("cy", -97 + b + (o.nod || 0)); bulb.setAttribute("opacity", o.blink === undefined ? 1 : o.blink);
+    var blink = o.eyes === undefined ? 1 : o.eyes;
+    [[eyeL, -8], [eyeR, 8]].forEach(function (q) { q[0].setAttribute("cx", q[1]); q[0].setAttribute("cy", -67 + b + (o.nod || 0)); q[0].setAttribute("r", 4 * blink); });
+  } };
+}
+function Card(parent, w, h, fill) {
+  var g = mk("g", {}, parent);
+  mk("rect", { x: -w / 2, y: -h / 2, width: w, height: h, rx: 4, fill: fill, stroke: "#0c0d12", "stroke-width": 2.5 }, g);
+  mk("line", { x1: -w / 2 + 7, y1: -h / 2 + 9, x2: w / 2 - 7, y2: -h / 2 + 9, stroke: "#0c0d12", "stroke-width": 3, opacity: .55 }, g);
+  mk("line", { x1: -w / 2 + 7, y1: -h / 2 + 17, x2: w / 2 - 14, y2: -h / 2 + 17, stroke: "#0c0d12", "stroke-width": 3, opacity: .55 }, g);
+  var dot = mk("circle", { cx: w / 2 - 4, cy: -h / 2 + 4, r: 9, fill: RED, stroke: "#0c0d12", "stroke-width": 2.5, opacity: 0 }, g);
+  return { g: g, set: function (o) {
+    g.setAttribute("transform", "translate(" + o.x + " " + o.y + ") rotate(" + (o.rot || 0) + ") scale(" + (o.s === undefined ? 1 : o.s) + ")");
+    g.setAttribute("opacity", o.alpha === undefined ? 1 : o.alpha);
+    dot.setAttribute("opacity", o.dot ? 1 : 0); dot.setAttribute("fill", o.dot === "ok" ? GRN : RED); dot.setAttribute("r", 9 * (o.dotS === undefined ? 1 : o.dotS));
+  } };
+}
+function arc(a, b, p, h) { return { x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p) - Math.sin(p * Math.PI) * (h === undefined ? 46 : h) }; }
+function desk(parent, x, y, w) { mk("path", { d: "M" + (x - w) + " " + (y - 44) + "H" + (x + w) + "M" + (x - w + 8) + " " + (y - 44) + "V" + y + "M" + (x + w - 8) + " " + (y - 44) + "V" + y, stroke: GREY, "stroke-width": 5, "stroke-linecap": "round", fill: "none" }, parent); }
+function flagAt(parent, x, y, color) {
+  mk("line", { x1: x, y1: y, x2: x, y2: y - 128, stroke: GREY, "stroke-width": 5, "stroke-linecap": "round" }, parent);
+  var g = mk("g", {}, parent); mk("path", { d: "M0 0H92L78 19L92 38H0z", fill: color }, g);
+  txt("SHIPPED", { x: 7, y: 26, "font-size": 15, "font-weight": 900, fill: "#0c0d12" }, g);
+  return { set: function (k) { g.setAttribute("transform", "translate(" + x + " " + (y - 128) + ") scale(" + k + " 1)"); g.setAttribute("opacity", k > 0 ? 1 : 0); } };
+}
+
+/* ---------- title ---------- */
+var A0 = mk("g", {});
+var t0 = txt("ONE TICKET.", { x: 640, y: 320, "text-anchor": "middle", "font-size": 96, "font-weight": 900, fill: INK }, A0);
+var t1 = txt("TWO TEAMS.", { x: 640, y: 430, "text-anchor": "middle", "font-size": 96, "font-weight": 900, fill: YEL }, A0);
+var c0 = Card(A0, 92, 64, YEL);
+
+/* ---------- the two lanes ---------- */
+var A1 = mk("g", {}), T = 300, B = 590, PMX = 150, DEVX = 520, REVX = 880, SHIPX = 1110;
+function lane(y, title, sub, labels) {
+  var g = mk("g", {}, A1);
+  mk("rect", { x: 28, y: y - 196, width: 1224, height: 250, rx: 18, fill: LANE }, g);
+  mk("line", { x1: 60, y1: y, x2: 1220, y2: y, stroke: "#2a2d3c", "stroke-width": 4, "stroke-dasharray": "2 12", "stroke-linecap": "round" }, g);
+  txt(title, { x: 54, y: y - 156, "font-size": 30, "font-weight": 900, fill: INK }, g);
+  txt(sub, { x: 54, y: y - 132, "font-size": 18, "font-weight": 600, fill: DIM }, g);
+  [PMX, DEVX, REVX, SHIPX].forEach(function (x, i) { txt(labels[i], { x: x, y: y + 30, "text-anchor": "middle", "font-size": 17, "font-weight": 700, fill: DIM }, g); });
+  return g;
+}
+var topG = lane(T, "BEFORE", "a software company", ["product manager", "developers", "reviewers", "sign-off"]);
+var botG = lane(B, "NOW", "you + AI agents", ["you", "AI dev team", "a fresh AI reviewer", "you"]);
+
+// top lane furniture, people and tickets
+desk(topG, PMX, T, 46); desk(topG, DEVX, T, 46); desk(topG, REVX, T, 46); desk(topG, SHIPX - 46, T, 34);
+mk("path", { d: "M" + (DEVX - 4) + " " + (T - 46) + "h36l6 -26h-36z", fill: "none", stroke: INK, "stroke-width": 4, "stroke-linejoin": "round" }, topG);
+var cal = mk("g", { transform: "translate(262 " + (T - 184) + ")" }, topG);
+mk("rect", { x: 0, y: 0, width: 104, height: 62, rx: 8, fill: "#0c0d12", stroke: INK, "stroke-width": 3 }, cal);
+mk("rect", { x: 0, y: 0, width: 104, height: 18, rx: 8, fill: RED }, cal);
+var calT = txt("DAY 1", { x: 52, y: 49, "text-anchor": "middle", "font-size": 26, "font-weight": 900, fill: INK }, cal);
+var ff = txt("\u25B6\u25B6", { x: 400, y: T - 144, "text-anchor": "middle", "font-size": 26, fill: YEL }, topG);
+var pm = Stick(topG), dev = Stick(topG), rev = Stick(topG);
+var tFlag = flagAt(topG, SHIPX + 52, T, INK);
+var greys = [0, 1, 2].map(function () { return Card(topG, 40, 28, GREY); });
+var rgreys = [0, 1].map(function () { return Card(topG, 40, 28, GREY); });
+var tTicket = Card(topG, 46, 32, YEL);
+var zz = txt("z z", { "font-size": 20, "font-weight": 800, fill: DIM, "text-anchor": "middle" }, topG);
+var stamp = txt("\u2713", { "font-size": 34, "font-weight": 900, fill: GRN, "text-anchor": "middle" }, topG);
+
+// bottom lane furniture, you, robots and tickets
+desk(botG, PMX, B, 46); desk(botG, REVX, B, 46);
+[450, 520, 590].forEach(function (x) { mk("line", { x1: x - 26, y1: B - 4, x2: x + 26, y2: B - 4, stroke: GREY, "stroke-width": 5, "stroke-linecap": "round" }, botG); });
+var clock = mk("g", { transform: "translate(294 " + (B - 152) + ")" }, botG);
+mk("circle", { cx: 0, cy: 0, r: 30, fill: "#0c0d12", stroke: INK, "stroke-width": 3 }, clock);
+var hand = mk("line", { x1: 0, y1: 0, x2: 0, y2: -21, stroke: YEL, "stroke-width": 4, "stroke-linecap": "round" }, clock);
+var clockT = txt("0 min", { x: 42, y: 9, "text-anchor": "start", "font-size": 26, "font-weight": 900, fill: INK }, clock);
+var bars = [450, 520, 590].map(function (x) { mk("rect", { x: x - 26, y: B - 132, width: 52, height: 8, rx: 4, fill: "#2a2d3c" }, botG); return mk("rect", { x: x - 26, y: B - 132, width: 0, height: 8, rx: 4, fill: SKY }, botG); });
+var bots = [450, 520, 590].map(function () { return Robot(botG, SKY); });
+var sparks = [450, 520, 590].map(function (x, i) { return [0, 1, 2].map(function (k) { return mk("line", { stroke: YEL, "stroke-width": 3, "stroke-linecap": "round" }, botG); }); });
+var rbot = Robot(botG, PINK);
+var beam = mk("path", { fill: PINK, opacity: 0 }, botG);
+mk("rect", { x: SHIPX - 78, y: B - 40, width: 60, height: 40, rx: 6, fill: "#0c0d12", stroke: GREY, "stroke-width": 5 }, botG);
+var button = mk("rect", { x: SHIPX - 70, width: 44, rx: 8, fill: GRN }, botG);
+txt("MERGE", { x: SHIPX - 48, y: B - 74, "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: GRN }, botG);
+var bFlag = flagAt(botG, SHIPX + 52, B, YEL);
+var tasks = [0, 1, 2].map(function () { return Card(botG, 28, 20, YEL); });
+var bTicket = Card(botG, 46, 32, YEL);
+var check = txt("\u2713", { "font-size": 34, "font-weight": 900, fill: GRN, "text-anchor": "middle" }, botG);
+var you = Stick(botG, YEL);
+var youTag = txt("YOU", { "text-anchor": "middle", "font-size": 15, "font-weight": 900, fill: YEL }, botG);
+var confetti = []; for (var i = 0; i < 28; i++) confetti.push(mk("rect", { width: 9, height: 9, fill: [YEL, SKY, PINK, GRN][i % 4] }, botG));
+var done = mk("g", {}, A1);
+mk("rect", { x: -92, y: -30, width: 184, height: 60, rx: 8, fill: "#0c0d12", stroke: GRN, "stroke-width": 5 }, done);
+txt("DONE", { x: 0, y: 14, "text-anchor": "middle", "font-size": 40, "font-weight": 900, fill: GRN }, done);
+var cap = txt("", { x: 640, y: 690, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: INK }, A1);
+
+// where a ticket waits: the developer's desk, then the queue to its left; same for the reviewer
+function slot(base, y, i) { return { x: base - 62 - Math.max(0, i) * 46, y: y - 62 }; }
+var DEV_DONE = [12, 21, 30], REV_DONE = [37.2, 38.6];
+function done_count(times, u) { return times.reduce(function (a, f) { return a + eio(seg(u, f, f + .7)); }, 0); }
+
+function act1(u) {
+  /* --- top lane --- */
+  var k = done_count(DEV_DONE, u), rk = done_count(REV_DONE, u), day = u < 30.7 ? 1 + Math.floor(Math.max(0, u - 3) / 4.6) : 7 + Math.floor(seg(u, 30.7, 47.6) * 7);
+  calT.textContent = "DAY " + day;
+  ff.setAttribute("opacity", u > 30.7 && u < 47.6 ? (Math.floor(u * 4) % 2 ? .35 : 1) : 0);
+  greys.forEach(function (c, j) {
+    var idx = j - k, p;
+    if (idx >= 0) { var a = slot(DEVX, T, Math.floor(idx)), b = slot(DEVX, T, Math.ceil(idx)), f = idx - Math.floor(idx); c.set({ x: lerp(a.x, b.x, f), y: a.y, rot: -4 }); }
+    else { p = arc(slot(DEVX, T, 0), slot(REVX, T, 2), cl(-idx), 70); c.set({ x: p.x, y: p.y, rot: -4, alpha: 1 - seg(-idx, .7, 1) }); }
+  });
+  rgreys.forEach(function (c, j) {
+    var idx = j - rk, a, p;
+    if (idx >= 0) { a = slot(REVX, T, idx); c.set({ x: a.x, y: a.y, rot: 3 }); }
+    else { p = arc(slot(REVX, T, 0), { x: REVX + 150, y: T - 62 }, cl(-idx), 50); c.set({ x: p.x, y: p.y, rot: 3, alpha: 1 - seg(-idx, .5, 1) }); }
+  });
+  // the ticket: written, queued for a developer, built, queued for review, bounced, fixed, approved, signed off
+  var tp, dot = null, alpha = pop(u, 1.8) > 0 ? 1 : 0, s = 1;
+  if (u < 3.4) { tp = { x: PMX + 4, y: T - 62 }; s = pop(u, 1.8); }
+  else if (u < 5) tp = arc({ x: PMX + 4, y: T - 62 }, slot(DEVX, T, 3), eio(seg(u, 3.4, 5)), 60);
+  else if (u < 35) { var idx = 3 - k, a = slot(DEVX, T, Math.floor(idx)), b = slot(DEVX, T, Math.ceil(idx)), f = idx - Math.floor(idx); tp = { x: lerp(a.x, b.x, f), y: a.y }; }
+  else if (u < 36) tp = arc(slot(DEVX, T, 0), slot(REVX, T, 2), eio(seg(u, 35, 36)), 70);
+  else if (u < 41) { var ri = 2 - rk, ra = slot(REVX, T, Math.floor(ri)), rb = slot(REVX, T, Math.ceil(ri)), rf = ri - Math.floor(ri); tp = { x: lerp(ra.x, rb.x, rf), y: ra.y }; if (u > 40.5) dot = "bad"; }
+  else if (u < 42) { tp = arc(slot(REVX, T, 0), slot(DEVX, T, 0), eio(seg(u, 41, 42)), 70); dot = "bad"; }
+  else if (u < 44) { tp = slot(DEVX, T, 0); dot = u > 43.6 ? "ok" : "bad"; }
+  else if (u < 45) { tp = arc(slot(DEVX, T, 0), slot(REVX, T, 0), eio(seg(u, 44, 45)), 70); dot = "ok"; }
+  else if (u < 46.2) { tp = slot(REVX, T, 0); dot = "ok"; }
+  else { tp = arc(slot(REVX, T, 0), { x: SHIPX - 46, y: T - 62 }, eio(seg(u, 46.2, 47.2)), 60); dot = "ok"; }
+  tTicket.set({ x: tp.x, y: tp.y, rot: -3, alpha: alpha, s: s, dot: dot });
+  var waiting = u > 7 && u < 30 ? 1 : 0;
+  zz.setAttribute("x", tp.x + 4); zz.setAttribute("y", tp.y - 26 - (u * 9 % 14)); zz.setAttribute("opacity", waiting * (.4 + .6 * Math.abs(Math.sin(u * 1.7))));
+  stamp.setAttribute("x", SHIPX - 46); stamp.setAttribute("y", T - 84); stamp.setAttribute("opacity", u > 47.6 ? 1 : 0);
+  // people
+  var writing = u < 3 ? Math.sin(u * 16) * 10 : 0, pmx = lerp(PMX, SHIPX + 2, eio(seg(u, 40, 46.4))), pmWalk = u > 40 && u < 46.4 ? 1 : 0;
+  pm.set({ s: 1.2, x: pmx, y: T, bob: pmWalk * Math.abs(Math.sin(u * 9)) * 3, legL: pmWalk ? Math.sin(u * 9) * 28 : 10, legR: pmWalk ? -Math.sin(u * 9) * 28 : -10,
+    armL: pmWalk ? -Math.sin(u * 9) * 22 : (u > 47.2 && u < 48 ? 60 - Math.sin(seg(u, 47.2, 47.7) * Math.PI) * 70 : 50 + writing), armR: pmWalk ? Math.sin(u * 9) * 22 : 30, face: 1 });
+  var devBusy = u < 30.7 || (u > 31 && u < 35) || (u > 42 && u < 44), fast = u > 42 ? 22 : 13;
+  dev.set({ s: 1.2, x: DEVX - 34, y: T, armL: 62 + (devBusy ? Math.sin(u * fast) * 9 : 0), armR: 52 + (devBusy ? Math.cos(u * fast) * 9 : 0), lean: 4, bob: devBusy ? Math.sin(u * 3) * 1.5 : 0, legL: 6, legR: -8 });
+  var revBusy = u < 39.3 || (u > 39.3 && u < 41) || (u > 45 && u < 46.2);
+  rev.set({ s: 1.2, x: REVX - 34, y: T, armL: 70, armR: revBusy ? 96 + Math.sin(u * 2.2) * 8 : 40, lean: revBusy ? 3 + Math.sin(u * 1.1) * 2 : 0, legL: 6, legR: -8 });
+  tFlag.set(pop(u, 47.6, .5));
+
+  /* --- bottom lane (starts at 5 seconds) --- */
+  var mins = Math.round(seg(u, 5, 27) * 25);
+  clockT.textContent = mins + " min"; hand.setAttribute("transform", "rotate(" + (seg(u, 5, 27) * 150) + ")");
+  botG.setAttribute("opacity", lerp(.35, 1, seg(u, 4.4, 5.2)) * lerp(1, .5, seg(u, 28.4, 29.6)));
+  var yw = seg(u, 10, 21.5), walking = yw > 0 && yw < 1, yx = lerp(PMX, SHIPX + 2, eio(yw));
+  var press = u > 26 && u < 27 ? Math.sin(seg(u, 26, 26.8) * Math.PI) : 0, cheer = u > 27 ? 1 : 0;
+  you.set({ s: 1.2, x: yx, y: B, bob: walking ? Math.abs(Math.sin(u * 9)) * 3 : cheer * Math.abs(Math.sin(u * 7)) * 6 * (1 - seg(u, 29, 30)),
+    legL: walking ? Math.sin(u * 9) * 28 : 10, legR: walking ? -Math.sin(u * 9) * 28 : -10,
+    armL: walking ? -Math.sin(u * 9) * 22 : u < 8 && u > 5 ? 50 + Math.sin(u * 16) * 10 : cheer ? lerp(120, 30, seg(u, 29, 30)) : -100 * press - 20 * (press > 0 ? 0 : 0) + (press > 0 ? -60 : 30),
+    armR: walking ? Math.sin(u * 9) * 22 : cheer ? lerp(-120, -20, seg(u, 29, 30)) : 30, face: press > 0 ? -1 : 1 });
+  youTag.setAttribute("x", yx); youTag.setAttribute("y", B - 134); youTag.setAttribute("opacity", seg(yx, 230, 300));
+  button.setAttribute("y", B - 58 + press * 10); button.setAttribute("height", 18 - press * 10);
+  // the ticket is split into three tasks, built, joined, reviewed, fixed and merged
+  var split = eio(seg(u, 8, 9.2)), join = eio(seg(u, 14, 15)), BUILD = { x: 520, y: B - 22 }, REV = { x: REVX - 62, y: B - 62 }, bp, bdot = null, ba = 0;
+  tasks.forEach(function (c, j) {
+    var home = { x: [450, 520, 590][j], y: B - 22 }, p = u < 14 ? arc({ x: PMX + 4, y: B - 62 }, home, split, 70) : { x: lerp(home.x, 520, join), y: home.y };
+    c.set({ x: p.x, y: p.y, alpha: u > 8 && u < 15 ? 1 : 0, rot: j * 5 - 5 });
+  });
+  if (u >= 5.8 && u < 8.2) { bp = { x: PMX + 4, y: B - 62 }; ba = 1; }
+  else if (u >= 15 && u < 16) { bp = arc(BUILD, REV, eio(seg(u, 15, 16)), 70); ba = 1; }
+  else if (u >= 16 && u < 18.2) { bp = REV; ba = 1; if (u > 17.7) bdot = "bad"; }
+  else if (u >= 18.2 && u < 19.2) { bp = arc(REV, BUILD, eio(seg(u, 18.2, 19.2)), 70); ba = 1; bdot = "bad"; }
+  else if (u >= 19.2 && u < 21) { bp = BUILD; ba = 1; bdot = u > 20.6 ? "ok" : "bad"; }
+  else if (u >= 21 && u < 22) { bp = arc(BUILD, REV, eio(seg(u, 21, 22)), 70); ba = 1; bdot = "ok"; }
+  else if (u >= 22 && u < 24.4) { bp = REV; ba = 1; bdot = "ok"; }
+  else if (u >= 24.4) { bp = arc(REV, { x: SHIPX - 48, y: B - 100 }, eio(seg(u, 24.4, 25.6)), 60); ba = 1 - seg(u, 26.6, 27); bdot = "ok"; }
+  else bp = { x: 0, y: 0 };
+  bTicket.set({ x: bp.x, y: bp.y, alpha: ba, s: u < 8.2 ? pop(u, 5.8) : 1, rot: -3, dot: bdot });
+  check.setAttribute("x", REVX - 62); check.setAttribute("y", B - 92); check.setAttribute("opacity", u > 23.4 && u < 24.6 ? 1 : 0);
+  var building = u > 9.2 && u < 14, fixing = u > 19.2 && u < 20.6;
+  bots.forEach(function (r, j) {
+    var busy = building || (fixing && j === 1), x = [450, 520, 590][j];
+    r.set({ x: x, y: B - 6, s: 1, bob: busy ? Math.abs(Math.sin(u * 11 + j)) * 3 : Math.sin(u * 2 + j) * 1, armL: busy ? 60 + Math.sin(u * 17 + j * 2) * 30 : 16, armR: busy ? -60 - Math.cos(u * 17 + j * 2) * 30 : 16, blink: busy ? (Math.floor(u * 6 + j) % 2 ? .25 : 1) : .5, eyes: Math.sin(u * 1.3 + j * 2) > .96 ? .15 : 1 });
+    bars[j].setAttribute("width", 52 * (u < 9.2 ? 0 : cl((u - 9.2) / (3.6 + j * .55))));
+    sparks[j].forEach(function (l, m) {
+      var on = busy && Math.floor(u * 14 + m * 3 + j) % 3 === 0, ang = (m * 70 - 70 + Math.sin(u * 9 + m) * 20) * rad;
+      l.setAttribute("x1", x + Math.sin(ang) * 12); l.setAttribute("y1", B - 32 - Math.cos(ang) * 12); l.setAttribute("x2", x + Math.sin(ang) * 24); l.setAttribute("y2", B - 32 - Math.cos(ang) * 24); l.setAttribute("opacity", on ? 1 : 0);
+    });
+  });
+  var scanning = (u > 16 && u < 17.9) || (u > 22 && u < 23.5), sweep = Math.sin(u * 5) * 20;
+  rbot.set({ s: 1.12, x: REVX + 10, y: B, nod: scanning ? Math.sin(u * 5) * 2 : 0, armL: scanning ? 70 : 16, armR: 16, blink: scanning ? (Math.floor(u * 8) % 2 ? .3 : 1) : .5, eyes: Math.sin(u * 1.1) > .97 ? .15 : 1, face: -1 });
+  beam.setAttribute("d", "M" + (REVX + 2) + " " + (B - 76) + "L" + (REVX - 62 + sweep - 5) + " " + (B - 78) + "L" + (REVX - 62 + sweep + 5) + " " + (B - 46) + "z"); beam.setAttribute("opacity", scanning ? .5 : 0);
+  bFlag.set(pop(u, 27, .5));
+  confetti.forEach(function (c, i) {
+    var t = u - 27, vx = (rnd(i) - .5) * 360, vy = -220 - rnd(i + 40) * 240;
+    c.setAttribute("x", SHIPX + vx * t); c.setAttribute("y", B - 110 + vy * t + 420 * t * t); c.setAttribute("transform", "rotate(" + (t * 300 * (rnd(i + 9) - .5)) + " " + (SHIPX + vx * t) + " " + (B - 110 + vy * t + 420 * t * t) + ")");
+    c.setAttribute("opacity", t > 0 && t < 1.8 ? 1 - seg(t, 1.2, 1.8) : 0);
+  });
+  done.setAttribute("transform", "translate(748 " + (B - 142) + ") rotate(-6) scale(" + pop(u, 28.6, .4) + ")"); done.setAttribute("opacity", u > 28.6 ? 1 : 0);
+  topG.setAttribute("opacity", 1);
+  // caption
+  var C = [[0, "The ticket joins a queue."], [5, "Now: you write the same ticket."], [8.4, "An AI dev team builds it, one agent per task."], [15, "A fresh AI reviewer checks the work."],
+    [18, "It finds a problem. Fixed on the spot."], [24.4, "You read the review. You merge."], [28.4, "Meanwhile, back in the queue\u2026"], [31, "Days later, a developer is free."],
+    [36, "Then it waits for a reviewer."], [41, "Sent back. Fixed. Reviewed again."], [46.2, "The manager signs off."], [48, "Same work. Minutes, not weeks."]], line = "";
+  C.forEach(function (c) { if (u >= c[0]) line = c[1]; });
+  cap.textContent = line;
+}
+
+/* ---------- end card ---------- */
+var A2 = mk("g", {});
+var e = ["THE PROCESS IS THE SAME.", "THE TEAM CHANGED.", "YOU STILL DECIDE."].map(function (s, i) { return txt(s, { x: 640, y: 210 + i * 96, "text-anchor": "middle", "font-size": 68, "font-weight": 900, fill: i === 2 ? YEL : INK }, A2); });
+var eYou = Stick(A2, YEL), eBots = [0, 1, 2].map(function () { return Robot(A2, SKY); }), eRev = Robot(A2, PINK);
+var foot = txt("The times are for illustration.", { x: 640, y: 700, "text-anchor": "middle", "font-size": 18, fill: DIM }, A2);
+function act2(z) {
+  e.forEach(function (t, i) { var k = pop(z, .3 + i * .9, .5); t.setAttribute("transform", "translate(640 " + (210 + i * 96) + ") scale(" + k + ") translate(-640 " + -(210 + i * 96) + ")"); t.setAttribute("opacity", k > 0 ? 1 : 0); });
+  var on = seg(z, 3, 3.6), w = Math.sin(z * 6) * 25;
+  eYou.set({ s: 1.35, x: 400, y: 640, alpha: on, armL: 118 + w * .5, armR: -118 - w * .5, bob: Math.abs(Math.sin(z * 3)) * 3 });
+  eBots.forEach(function (r, j) { r.set({ s: 1.2, x: 540 + j * 104, y: 640, alpha: on, armR: 118 + Math.sin(z * 6 + j) * 22, armL: -118 - Math.sin(z * 6 + j) * 22, bob: Math.abs(Math.sin(z * 3 + j)) * 3, eyes: 1, blink: 1 }); });
+  eRev.set({ s: 1.2, x: 540 + 3 * 104, y: 640, alpha: on, armR: 118 + Math.sin(z * 6 + 3) * 22, armL: -118 - Math.sin(z * 6 + 3) * 22, bob: Math.abs(Math.sin(z * 3 + 3)) * 3, eyes: 1, blink: 1 });
+  foot.setAttribute("opacity", seg(z, 3.6, 4.4));
+}
+function act0(v) {
+  [t0, t1].forEach(function (t, i) { var y = 320 + i * 110, k = pop(v, .2 + i * .7, .5); t.setAttribute("transform", "translate(640 " + y + ") scale(" + k + ") translate(-640 " + -y + ")"); t.setAttribute("opacity", k > 0 ? 1 : 0); });
+  c0.set({ x: 640, y: 170 + Math.sin(v * 3) * 6, rot: -6 + Math.sin(v * 2) * 3, s: pop(v, 0, .5) });
+}
+
+/* ---------- clock ---------- */
+var LEN = [3.6, 51, 8], START = [0, 3.6, 54.6], TOTAL = 62.6, ACTS = [A0, A1, A2], RENDER = [act0, act1, act2];
+var bar = mk("rect", { x: 0, y: 714, width: 0, height: 6, fill: YEL });
+var hint = txt("space: pause   \u2190 \u2192: jump   R: replay   F: full screen", { x: 1262, y: 24, "text-anchor": "end", "font-size": 15, fill: DIM });
+var time = 0, playing = true, last = null, EMBED = /embed/.test(location.hash);
+function render() {
+  var t = Math.max(0, Math.min(TOTAL - .001, time));
+  ACTS.forEach(function (a, i) {
+    var u = t - START[i], on = u >= 0 && u < LEN[i];
+    a.setAttribute("opacity", on ? Math.min(seg(u, 0, .35), i === 2 ? 1 : 1 - seg(u, LEN[i] - .35, LEN[i])) : 0); a.setAttribute("visibility", on ? "visible" : "hidden");
+    if (on) RENDER[i](u);
+  });
+  bar.setAttribute("width", t / TOTAL * 1280);
+  hint.setAttribute("opacity", EMBED ? (playing ? 0 : 1) : playing ? 1 - seg(t, 4, 5.5) : 1);
+}
+function frame(now) {
+  if (last !== null && playing) { time = Math.min(TOTAL, time + Math.min(.1, (now - last) / 1000)); if (time >= TOTAL) playing = false; }
+  last = now; render(); requestAnimationFrame(frame);
+}
+function jump(dir) {
+  var i = 0; START.forEach(function (s, k) { if (time >= s - .001) i = k; });
+  if (dir < 0 && time - START[i] > 1.5) time = START[i]; else time = START[Math.max(0, Math.min(START.length - 1, i + dir))];
+}
+document.addEventListener("keydown", function (ev) {
+  if (ev.key === " ") { ev.preventDefault(); if (time >= TOTAL - .01) time = 0; playing = !playing; }
+  else if (ev.key === "ArrowRight") jump(1);
+  else if (ev.key === "ArrowLeft") jump(-1);
+  else if (ev.key === "r" || ev.key === "R") { time = 0; playing = true; }
+  else if (ev.key === "f" || ev.key === "F") { if (document.fullscreenElement) document.exitFullscreen(); else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); }
+});
+// Inside a slide (#embed) the film waits on its title for a click and hands the keyboard back to the deck.
+root.addEventListener("click", function () { if (time >= TOTAL - .01) time = 0; playing = !playing; if (EMBED) { try { window.parent.focus(); } catch (x) {} } });
+if (EMBED) { time = 2.6; playing = false; hint.textContent = "click to play"; hint.setAttribute("font-size", 24); hint.setAttribute("fill", INK); hint.setAttribute("y", 700); }
+var m = /t=([0-9.]+)/.exec(location.hash); if (m) { time = +m[1]; playing = false; }
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
