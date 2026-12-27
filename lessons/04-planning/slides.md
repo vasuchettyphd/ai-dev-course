@@ -320,27 +320,30 @@ Drag a ticket to move it.
 
 <!-- _class: big -->
 
+<style scoped>table { font-size: 20px; }</style>
+
 ## Three ways to plan
 
 | | Plan mode + /grill-me | Superpowers | AWS AI-DLC |
 |---|---|---|---|
 | How it plans | Draft, then rounds of numbered questions | One question at a time, 2-3 approaches, approve section by section | Phases, one stage at a time, approval gates |
 | Produces | Nothing; you ask for `PLAN.md` | Design and plan files in `docs/superpowers/` | Records in `aidlc/`, ~40 skills in `.claude/` |
+| Covers | Planning only | Plan, build, review, finish | Idea through to running it |
 | Use it for | Deciding what to build | Building in small, tested steps | Team software projects |
 
 You used the first today. Your instructor demos the other two.
 
 ---
 
-## Superpowers: brainstorm, then plan
+## Superpowers: a full process too
 
-<div class="wide-fig"><svg viewBox="0 0 1110 150"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="106" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="71" font-size="21" text-anchor="middle">One question</text><text x="105" y="97" font-size="17" font-weight="600" text-anchor="middle">at a time</text></g><g class="fade" style="--d:0.55"><path d="M206 75.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="106" fill="#fff" stroke="#111" stroke-width="4"/><text x="330" y="71" font-size="21" text-anchor="middle">2 or 3</text><text x="330" y="97" font-size="17" font-weight="600" text-anchor="middle">approaches</text></g><g class="fade" style="--d:1.05"><path d="M431 75.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="106" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="555" y="71" font-size="21" text-anchor="middle">You approve,</text><text x="555" y="97" font-size="17" font-weight="600" text-anchor="middle">section by section</text></g><g class="fade" style="--d:1.55"><path d="M655 75.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="106" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="71" font-size="21" text-anchor="middle">A design</text><text x="780" y="97" font-size="17" font-weight="600" text-anchor="middle">file</text></g><g class="fade" style="--d:2.05"><path d="M880 75.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 75.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="106" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="71" font-size="21" text-anchor="middle">A build plan,</text><text x="1005" y="97" font-size="17" font-weight="600" text-anchor="middle">step by step</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 176"><g class="fade" style="--d:0.2"><text x="218" y="20" font-size="18" text-anchor="middle">planning: this lesson</text><text x="780" y="20" font-size="18" text-anchor="middle">building: lessons 5 and 6</text><path d="M10 30H426" stroke="#f59ac0" stroke-width="6"/><path d="M460 30H1100" stroke="#7fd3f7" stroke-width="6"/></g><g class="fade" style="--d:0.5"><rect x="10" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="105" y="96" font-size="23" text-anchor="middle">Brainstorm</text><text x="105" y="122" font-size="16" font-weight="600" text-anchor="middle">a design</text><text x="105" y="141" font-size="16" font-weight="600" text-anchor="middle">you approve</text></g><g class="fade" style="--d:0.75"><path d="M206 103.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.0"><rect x="235" y="48" width="191" height="110" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="330" y="96" font-size="23" text-anchor="middle">Plan</text><text x="330" y="122" font-size="16" font-weight="600" text-anchor="middle">small tasks, in</text><text x="330" y="141" font-size="16" font-weight="600" text-anchor="middle">a file</text></g><g class="fade" style="--d:1.25"><path d="M431 103.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:1.5"><rect x="460" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="555" y="96" font-size="23" text-anchor="middle">Build</text><text x="555" y="122" font-size="16" font-weight="600" text-anchor="middle">test first, one</text><text x="555" y="141" font-size="16" font-weight="600" text-anchor="middle">agent per task</text></g><g class="fade" style="--d:1.75"><path d="M655 103.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.0"><rect x="684" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="96" font-size="23" text-anchor="middle">Review</text><text x="780" y="122" font-size="16" font-weight="600" text-anchor="middle">a fresh agent</text><text x="780" y="141" font-size="16" font-weight="600" text-anchor="middle">checks each task</text></g><g class="fade" style="--d:2.25"><path d="M880 103.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 103.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.5"><rect x="909" y="48" width="191" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="1005" y="96" font-size="23" text-anchor="middle">Finish</text><text x="1005" y="122" font-size="16" font-weight="600" text-anchor="middle">run the tests,</text><text x="1005" y="141" font-size="16" font-weight="600" text-anchor="middle">pull request</text></g></svg></div>
 
-A free plugin that gives Claude Code a **careful build process**.
+A free plugin. Like AI-DLC, it runs the **whole job**, not just the plan.
 
 It won't start building until **you** have approved a design.
 
-**You build with it next lesson.**
+You use the planning half today (demo), and build with all of it **next lesson**.
 
 ---
 

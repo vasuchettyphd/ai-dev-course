@@ -399,7 +399,7 @@ Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md
 
 Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, because you'll meet them again: **Superpowers**, which you build with from next lesson, and **AWS AI-DLC**, a fuller process made for teams. Your instructor demonstrates both in class on the deal screener. Trying them yourself is optional, and you don't need either for the assignment.
 
-- **Superpowers** won't start building until you've approved a design. Its brainstorming asks one question at a time, offers two or three approaches, and gets your approval section by section. Then it writes a design file and a step-by-step build plan.
+- **Superpowers** is a full process, like AI-DLC, not only a planner. It runs in five stages: brainstorm (a design you approve), plan (small tasks, saved in a file), build (test first, one agent per task), review (a fresh agent checks each task) and finish (run the tests, open a pull request). It won't start building until you've approved a design. Its brainstorming asks one question at a time, offers two or three approaches, and gets your approval section by section. You see the planning half in this lesson and use all of it from lesson 5.
 - **AI-DLC** runs a whole project through five phases: Initialization, Ideation, Inception, Construction and Operation. It stops at a gate after each stage for you to approve, revise or skip, and it writes a record of every stage. That is heavier than you need this term.
 
 | | Plan mode + `/grill-me` (this lesson) | Superpowers | AWS AI-DLC |
@@ -407,6 +407,7 @@ Plan mode with `/grill-me` is one way to plan. Two others are worth knowing, bec
 | **What it is** | A Claude Code mode plus a free plugin (`mattpocock-skills`) | A free plugin (`superpowers`, by Jesse Vincent, <https://github.com/obra/superpowers>) that gives Claude a careful build process | A free, open-source workflow from AWS (`awslabs/aidlc-workflows`) that runs inside Claude Code and other AI tools |
 | **How it plans** | Plan mode drafts a plan; `/grill-me` asks rounds of numbered questions with recommended answers | Brainstorming asks one question at a time, proposes 2 or 3 approaches, then gets your approval section by section | Runs through phases (Initialization, Ideation, Inception, Construction, Operation), one stage at a time, and stops for your approval at each gate |
 | **What it produces** | Nothing by itself; you ask for `PLAN.md` | A design (in the chat, or a file under `docs/superpowers/specs/`) and then a step-by-step build plan | A folder of records for each stage under `aidlc/`, plus a `.claude/` folder with about 40 AI-DLC skills |
+| **What it covers** | Planning only | Plan, build, review and finish | An idea through to running it |
 | **When to use it** | Any idea, even with no software at all. Best for deciding what to build | When you're ready to build software and want it built in small, tested steps | Team software projects that want a full, documented process |
 
 Both Superpowers and AI-DLC are made for building software, and both write many files. **If you try either, use a throwaway folder, never your project repo in this lesson**, and only after your `PLAN.md` pull request is merged.
