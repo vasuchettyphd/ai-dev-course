@@ -11,7 +11,7 @@
 
 **Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and VS Code and a GitHub account are free.
 
-**Tested with:** **Mac:** your instructor installed and signed in to everything in this lesson on an Apple chip Mac (macOS 27.2): VS Code, Claude Code, git, Homebrew and `gh`. On 25 December 2026, on that Mac, we ran steps 5f to 7 and 12 to 15 through Claude Code 2.1.358 inside VS Code, against real GitHub, and took the screenshots on this page. **Windows:** the Claude Code steps were tested in Ubuntu on WSL 2 with Claude Code 2.1.312, and the git and `gh` steps with git 2.53.0 and `gh` 2.102.0, on 29 October 2026, in a separate terminal window and with a stand-in for GitHub. **Still being tested:** the Windows steps inside VS Code (steps 2 and 3e to 3g), the Intel Mac steps, anything that may differ on a class Team seat (the starting mode, the `/usage` screen), joining the class organization and creating a repo in it from a student's account (steps 8c and 13), and clicking the Merge button in a browser (we merged with `gh`).
+**Tested with:** **Mac:** your instructor installed and signed in to everything in this lesson on an Apple chip Mac (macOS 27.2): VS Code, Claude Code, git, Homebrew and `gh`. On 25 December 2026, on that Mac, we ran steps 5f to 7 and 12 to 15 through Claude Code 2.1.358 inside VS Code, against real GitHub, and took the screenshots on this page. **Windows:** the Claude Code steps were tested in Ubuntu on WSL 2 with Claude Code 2.1.312, and the git and `gh` steps with git 2.53.0 and `gh` 2.102.0, on 29 October 2026, in a separate terminal window and with a stand-in for GitHub. **Still being tested:** the Windows steps inside VS Code (steps 2 and 3e to 3g), anything that may differ on a class Team seat (the starting mode, the `/usage` screen), joining the class organization and creating a repo in it from a student's account (steps 8c and 13), and clicking the Merge button in a browser (we merged with `gh`). **Not tested:** the Intel Mac steps. We have no Intel Mac to try them on.
 
 ## Before you start
 
@@ -593,7 +593,7 @@ brew install gh
 
 #### On an Intel Mac: GitHub's installer
 
-> **Being tested:** These Intel Mac steps are being tested. If something looks different, tell your instructor.
+> **Not tested:** We have no Intel Mac to try these steps on. They follow GitHub's own instructions. If something looks different, tell your instructor.
 
 Homebrew's installer only works on Macs with Apple chips, so on an Intel Mac you install `gh` with GitHub's own installer instead.
 
@@ -1035,7 +1035,7 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8c), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
 | The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner, and name it `my-first-project-yourusername`. Then ask Claude Code: "Point origin at uvu-mgmt4940r-s27/my-first-project-yourusername." |
 | `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), open a new terminal, then `brew --version`; still not found? Quit VS Code, open it again and try once more, then come to office hours. Intel Mac: quit VS Code and open it again; still not found? Come to office hours. Windows: make sure the corner says **WSL: Ubuntu** and your terminal line doesn't start with `PS`, then redo step 10. |
-| (being tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
+| (not tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
 | (being tested) `CONFLICT` or `Automatic merge failed` | Ask Claude Code to explain the conflict and show both versions before changing anything. Don't reset. If you're unsure, stop and ask in office hours. |
 | Claude Code wants to run `git reset --hard` or `git push --force` | Choose **No**. Ask it to undo with `git revert` instead (step 15). |
 | You merged on GitHub but `goals.md` isn't on your laptop | You haven't pulled. Ask Claude Code: "Switch to main and pull the latest changes from GitHub." |

@@ -533,14 +533,14 @@ Use the email on your GitHub account. In Claude Code? Type `/exit` first, or ope
 
 Apple menu > **About This Mac**: **Chip: Apple M...** = Apple chip. **Processor: ... Intel** = Intel.
 
-| Apple chip, in your terminal | Intel (being tested) |
+| Apple chip, in your terminal | Intel (not tested) |
 |---|---|
 | Install Homebrew: the line from <https://brew.sh> | Download `gh_..._macOS_universal.pkg` from <https://github.com/cli/cli/releases/latest> |
 | Return; your Mac password (shows nothing) | Open it; macOS blocks it (GitHub doesn't sign it) |
 | Run the **Next steps** lines it prints | **System Settings > Privacy & Security > Open Anyway** |
 | Open a new terminal, then `brew install gh` | Only for this file. Never for other downloads. |
 
-<p class="small">macOS 15 (Sequoia) or later, and an administrator account. The Intel Mac steps are being tested.</p>
+<p class="small">macOS 15 (Sequoia) or later, and an administrator account. The Intel steps are not tested: we have no Intel Mac. Tell your instructor if something looks different.</p>
 
 ---
 
