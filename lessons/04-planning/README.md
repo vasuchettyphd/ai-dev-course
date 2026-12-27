@@ -604,7 +604,7 @@ You're done when:
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
 - Obsidian shows your tickets on the board, all in **todo**, and you've read each one.
-- `/plain-english PLAN.md` works, with at least one change of your own in the skill, and its pull request is merged.
+- `/plain-english PLAN.md` works, with at least one change of your own in the skill, and its pull request is merged. (You don't hand the skill in. You'll use it all term.)
 
 The [assignment](assignment.md) asks for the repo's address, a screenshot, the merged PR's address, your three hardest questions and a screenshot of your ticket board.
 
@@ -634,4 +634,4 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |
 | `! [rejected]        main -> main (fetch first)` | You merged on GitHub and didn't pull. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |
 | `aidlc: command not found` | Close your terminal and open it again, then try again. On Windows, check you're in the **Ubuntu window**, not PowerShell. |
-| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 7, Try Superpowers, part d). |
+| You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 9, Try Superpowers, part d). |

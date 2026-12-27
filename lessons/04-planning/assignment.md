@@ -10,7 +10,7 @@ Follow the [lesson 4 README](README.md) on your own laptop, then collect four th
 
 **(c) Your three hardest `/grill-me` questions.** Copy the three questions you found hardest to answer, and your answer to each. Then write two or three sentences: which answer changed your plan the most, and how?
 
-**(d) Your ticket board.** A screenshot of your board in Obsidian (README step 7), showing your tickets in the **todo**, **doing** and **done** columns.
+**(d) Your ticket board.** A screenshot of your board in Obsidian (README step 7), showing the three columns (**todo**, **doing** and **done**) with your tickets on it.
 
 Never put a password, a sign-in code or a token in your hand-in.
 
