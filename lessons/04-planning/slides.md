@@ -17,8 +17,6 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested on Ubuntu Linux (12 October 2026) and, signed in, on Windows (WSL) with Claude Code 2.1.312 (29 October 2026). GitHub steps, AI-DLC runs and the Mac are being tested.</p>
-
 ---
 
 <!-- _class: why big -->
@@ -124,7 +122,7 @@ Use **made-up**, **public**, or your own non-sensitive data. (Again in lesson 13
 
 <style scoped>section { font-size: 23px; } pre { font-size: 17px; }</style>
 
-## Your project repo (being tested)
+## Your project repo
 
 In your terminal:
 
@@ -134,7 +132,7 @@ cd ~ && mkdir semester-project && cd semester-project && claude
 
 Trust question: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits).
 
-**First join the course organization:** accept the invitation at github.com/uvu-mgmt4940r-s27.
+**You joined the course organization in lesson 2.** If not: accept the invitation at github.com/uvu-mgmt4940r-s27.
 
 `Shift + Tab` until `manual mode on`. Then ask Claude Code to create `README.md` with your idea, commit it, and:
 
@@ -185,7 +183,7 @@ out, what data it uses, and the first three build steps.
 
 ## Don't approve it for building
 
-Claude shows the plan and asks `Would you like to proceed?`. On our test (labels may differ, for example on a class Team seat):
+Claude shows the plan and asks `Would you like to proceed?`. Ours looked like this (labels may differ, for example on a class Team seat):
 
 | Choice | Means |
 |---|---|
@@ -209,7 +207,7 @@ In Claude Code:
 
 Choose **Install for you (user scope)**. Asked to? `/reload-plugins`.
 
-Or in your terminal (from our test):
+Or in your terminal (ours):
 
 ```text
 $ claude plugin install mattpocock-skills@claude-plugins-official
@@ -280,7 +278,7 @@ Worked example: `example-project/PLAN.md` (the deal screener).
 
 <!-- _class: big -->
 
-## Branch, pull request, merge (being tested)
+## Branch, pull request, merge
 
 ```text
 Make a new branch called add-plan. On it, write PLAN.md from our
@@ -322,7 +320,7 @@ mkdir -p ~/planning-sandbox && cd ~/planning-sandbox && git init && claude
 
 **Superpowers:** `/plugin install superpowers@claude-plugins-official`, then `/superpowers:brainstorming ...`. It's on in **every** folder, so remove it afterwards: `claude plugin uninstall superpowers@claude-plugins-official`, then `/reload-plugins`.
 
-**AI-DLC** (Windows: the Ubuntu window). It gives Claude a very broad edit permission (exact reach being tested). Use its own folder:
+**AI-DLC** (Windows: the Ubuntu window). It gives Claude a very broad edit permission. Use its own folder:
 
 ```bash
 mkdir -p ~/aidlc-sandbox && cd ~/aidlc-sandbox && git init
@@ -330,7 +328,7 @@ curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.11.0/
 aidlc config --harness claude && aidlc doctor
 ```
 
-<p class="small">Then /aidlc ... in Claude Code. Runs are being tested.</p>
+<p class="small">Then /aidlc ... in Claude Code.</p>
 
 ---
 

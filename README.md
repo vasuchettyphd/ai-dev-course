@@ -33,9 +33,10 @@ A laptop running macOS 15 (Sequoia) or later, or Windows 10 (version 2004 or lat
 The first class sets up almost everything you need for the semester, so do these things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
 
 1. **Join the class's Claude team**: accept the invitation sent to your UVU email address ([lesson 2, step 1](lessons/02-setup/#1-join-the-classs-claude-team)). The free plan has no Claude Code.
-2. **Windows only: install WSL** the day before class ([lesson 2, step 3, parts a to d](lessons/02-setup/#3-install-on-windows-with-wsl)). It needs a restart and can take a while. Stop once you have created your Ubuntu username and password; we install Claude Code together in class.
-3. **Create a GitHub account and verify your email address** ([lesson 2, step 8a](lessons/02-setup/#8-create-a-github-account-and-keep-your-email-private)). The verification email can take a few minutes. Then send your instructor your GitHub username, on the accounts form on the course site: they use it to invite you to the course's organization on GitHub, where your project will live.
-4. **Mac only: install Apple's developer tools.** Open Terminal, type `xcode-select --install` and press Enter, click **Install**, and wait until it says the software was installed. It's a large download you don't want to wait for on campus wifi. If it says the tools are already installed, you're done.
+2. **Install VS Code**, the free editor you'll do all your work in ([lesson 2, step 2](lessons/02-setup/#2-install-vs-code)).
+3. **Windows only: install WSL** the day before class ([lesson 2, step 3, parts a to d](lessons/02-setup/#3-windows-only-turn-on-ubuntu-and-connect-vs-code-to-it)). It needs a restart and can take a while. Stop once you have created your Ubuntu username and password; we connect VS Code to it and install Claude Code together in class.
+4. **Create a GitHub account and verify your email address** ([lesson 2, step 8a](lessons/02-setup/#8-create-a-github-account-and-join-the-class-organization)). The verification email can take a few minutes. Then send your instructor your GitHub username, on the accounts form on the course site: they use it to invite you to the course's organization on GitHub, where your project will live.
+5. **Mac only: install Apple's developer tools.** Open VS Code, choose **Terminal > New Terminal** in the menu, type `xcode-select --install` and press Enter, click **Install**, and wait until it says the software was installed. It's a large download you don't want to wait for on campus wifi. If it says the tools are already installed, you're done.
 
 ## Schedule
 
@@ -44,7 +45,7 @@ Spring 2027, Thursdays, 2.5 hours a session. This table is the plan. The class m
 | Session | Date | In class | Lessons | Planned due date (11:59 p.m.) |
 |---|---|---|---|---|
 | 1 | Jan 14 | What AI is, then setup: Claude Code | [1. What AI is](lessons/01-what-is-ai/), [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 1 (steps 1 to 7) | Lesson 1: Wed Jan 20 |
-| 2 | Jan 21 | Git and GitHub, your first repo and pull request, then the plan, build, review workflow | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16), [3. The agentic AI workflow](lessons/03-agentic-workflow/) | Lessons 2 and 3: Tue Jan 26 |
+| 2 | Jan 21 | Git and GitHub, your first repo and pull request, then the plan, build, review workflow | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16; do step 8 at home first), [3. The agentic AI workflow](lessons/03-agentic-workflow/) | Lessons 2 and 3: Tue Jan 26 |
 | 3 | Jan 28 | Choose and plan your project | [4. Planning a project](lessons/04-planning/) | Lesson 4: Tue Feb 2 |
 | 4 | Feb 4 | Build the first version, with time in class to run the build | [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Tue Feb 9 |
 | 5 | Feb 11 | Review your build with three reviewers and fix what they find | [6. Reviewing code](lessons/06-reviewing-code/) | Lesson 6: Wed Feb 17 |

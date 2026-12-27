@@ -19,7 +19,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Evidence, not impressions
 
-<p class="small">Tested with anthropic 1.13.0 and claude-haiku-5-5 (real evaluation runs), 13 October 2026. Jev numbers from the course's advanced/jev tutorial. A signed-in session was tested in Windows (WSL); GitHub and Mac are being tested.</p>
+<p class="small">Jev numbers from the course's advanced/jev tutorial.</p>
 
 ---
 

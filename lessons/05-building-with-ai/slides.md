@@ -17,8 +17,6 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested with Claude Code 2.1.296, superpowers 6.4.1 and Python 3.12.3 on Ubuntu Linux (in a container), 12 October 2026, without signing in; and signed in on Windows (WSL) with Claude Code 2.1.312 and superpowers 7.0.0, 29 October 2026. GitHub and the Mac are being tested.</p>
-
 ---
 
 <!-- _class: why big -->
@@ -141,8 +139,8 @@ Check first, in a second terminal window: `python3 --version`, `node --version`
 
 | | Python | Node.js (LTS) |
 |---|---|---|
-| **Mac, Apple chip or Intel** | 3.9 or higher already? Use it. Else python.org/downloads/macos, **macOS installer** (3.15.0 when we checked) | nodejs.org/en/download, **macOS Installer** (being tested) |
-| **Windows (WSL)** | Missing? `sudo apt update && sudo apt install -y python3 python3-venv` (3.12.3 in our test) | nvm, from nodejs.org: type it yourself, one line at a time |
+| **Mac, Apple chip or Intel** | 3.9 or higher already? Use it. Else python.org/downloads/macos, **macOS installer** (3.15.0 when we checked) | nodejs.org/en/download, **macOS Installer** |
+| **Windows (WSL)** | Missing? `sudo apt update && sudo apt install -y python3 python3-venv` (3.12.3 for us) | nvm, from nodejs.org: type it yourself, one line at a time |
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.8/install.sh | bash
@@ -286,7 +284,7 @@ It only stops by itself for: can't-be-undone, security-sensitive, outside your p
 
 **Stop safely:** just after a task finishes, `Esc`, then `/exit`.
 
-**Carry on** (being tested): `claude` in `~/semester-project`, on `build-first-steps`:
+**Carry on**: `claude` in `~/semester-project`, on `build-first-steps`:
 
 ```text
 /superpowers:subagent-driven-development Continue the plan from the
@@ -297,7 +295,7 @@ ledger. The plan is docs/superpowers/plans/<your-plan-file>.md.
 
 ---
 
-## Usage limits (being tested)
+## Usage limits
 
 - Your seat: a **five-hour session** limit and a **weekly** limit, shared by Claude and Claude Code. No published numbers.
 - **Subagents use more:** their requests "count toward the same usage limits as your main conversation".

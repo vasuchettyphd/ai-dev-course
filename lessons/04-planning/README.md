@@ -15,7 +15,7 @@
 
 You need:
 
-- Lesson 2 done: git set up with your private `noreply` email, `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 2](../02-setup/) step 14.
+- Lesson 2 done: git set up with your name and email, `gh` signed in to **your** GitHub account (in your terminal, `gh auth status` shows your username), and the branch, pull request and merge loop from [lesson 2](../02-setup/) step 14.
 - Claude Code signed in with your Claude account (lesson 2).
 - Two or three rough ideas for a tool you'd find useful. Step 2 helps you pick one.
 
@@ -96,9 +96,9 @@ Write your idea down in one sentence before you go on. You'll type it in step 4.
 
 ### 3. Make your project repo (private)
 
-Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. `my-first-project` from lesson 2 stays as your practice repo, on your own account.
+Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. Your practice repo from lesson 2, `my-first-project-yourusername`, is in the same organization.
 
-**Join the organization first.** Your instructor invites the GitHub username you sent them. Open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (The invitation may look a little different.)
+**You joined the organization in lesson 2** (step 8c). If you didn't, do it now: open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (The invitation may look a little different.)
 
 **a. Make the folder and start Claude Code.** In your terminal, type:
 

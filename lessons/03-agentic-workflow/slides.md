@@ -23,8 +23,6 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">New lesson, written 25 December 2026. Its steps are being tested.</p>
-
 ---
 
 <!-- _class: why big -->
@@ -166,7 +164,7 @@ You **check**: does the plan make sense, does the change do what it says.
 
 <!-- _class: big -->
 
-## Live demo: the loop, once (being tested)
+## Live demo: the loop, once
 
 A tiny change: `ideas.md`, your three starred ideas from lesson 1.
 

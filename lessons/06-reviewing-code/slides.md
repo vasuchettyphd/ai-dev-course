@@ -17,7 +17,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested with Claude Code 2.1.296 on Ubuntu Linux (in a container) and the deal screener with Python 3.14.4 and 3.9.25, 12 October 2026, without signing in. Signed in on Windows (WSL) with Claude Code 2.1.312, 29 October 2026: steps 3 to 6. GitHub and the Mac are being tested. Nothing new to install: the same steps on every laptop.</p>
+<p class="small">Nothing new to install: the same steps on every laptop.</p>
 
 ---
 
@@ -80,7 +80,7 @@ Anthropic's `pr-review-toolkit` plugin: six reviewers (comments, test gaps, sile
 
 In this lesson: **your own three reviewers, which can't change anything.**
 
-<p class="small">Toolkit tested at commit f359d43b4060. Its pull request check may print a harmless error (being tested).</p>
+<p class="small">Toolkit at commit f359d43b4060. Its pull request check may print a harmless error.</p>
 
 ---
 
@@ -89,9 +89,9 @@ In this lesson: **your own three reviewers, which can't change anything.**
 On your lesson 5 pull request, click **Files changed**.
 
 - One box per file
-- `+` lines (green): added. `-` lines (red): removed (being tested)
+- `+` lines (green): added. `-` lines (red): removed
 - Settings gear: **unified** (one column) or **split** (old beside new)
-- `...` menu on a file: **View file** for the whole file (being tested)
+- `...` menu on a file: **View file** for the whole file
 
 Don't follow a part? Copy it, then in Claude Code:
 
@@ -275,7 +275,7 @@ Then read `REVIEW.md`, and commit it: "Review of the lesson 5 build".
 
 ---
 
-## Usage (being tested)
+## Usage
 
 - Every subagent sends its own requests, which "count toward the same usage limits as your main conversation"
 - So three reviewers use **more** than one conversation. We have no published number for how much more
@@ -349,7 +349,7 @@ Deal screener #8: new tests failed first (`ImportError: cannot import name 'perc
    main titled "Review fixes".
    ```
 3. **Files changed:** `REVIEW.md`, the three agent files, and the files your fixes changed (code, tests, and any README or PLAN.md you reworded): nothing else. Read each fix's green and red lines **yourself**
-4. **Merge pull request**, **Confirm merge** (or **Squash and merge**; being tested), then "Switch back to main and pull the latest changes from GitHub."
+4. **Merge pull request**, **Confirm merge** (or **Squash and merge**), then "Switch back to main and pull the latest changes from GitHub."
 
 <p class="small">Deal screener after its fixes: Ran 39 tests, OK. Committed to main? Lesson 5's rescue steps.</p>
 

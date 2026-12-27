@@ -8,11 +8,11 @@ Follow the [lesson 2 README](README.md) on your own laptop. The assignment has t
 
 Collect four things.
 
-**(a) Installed.** A screenshot of your terminal after you run `claude --version`, showing the version number followed by `(Claude Code)`.
+**(a) Installed.** A screenshot of your whole VS Code window after you run `claude --version` in its terminal panel, showing the version number followed by `(Claude Code)`. On Windows, the bottom left corner must show **WSL: Ubuntu**.
 
 **(b) First session.** A screenshot of your first session showing a permission prompt: the moment Claude Code asks you to approve creating `hello.md` (or another action). The choices (Yes, No and so on) should be visible.
 
-**(c) Your CLAUDE.md.** Copy and paste the text of `~/my-first-project/CLAUDE.md`, including your three preferences. To get the text, open the folder as in step 4j of the README (`open .` on a Mac, `explorer.exe .` on Windows) and open `CLAUDE.md` in a text editor (if it asks which app to use, pick TextEdit on a Mac or Notepad on Windows), or ask Claude Code "Show me the contents of CLAUDE.md" and copy it from the terminal.
+**(c) Your CLAUDE.md.** Copy and paste the text of the `CLAUDE.md` in `my-first-project`, including your three preferences. To get the text, click `CLAUDE.md` in the Explorer in VS Code (step 5j of the README shows where), select all of it and copy.
 
 Make the preferences **meaningful**: specific, and about how you want Claude Code to work with you (how you like explanations, what it must check with you first, how long answers should be). Filler like "Be helpful" or "Do a good job" doesn't count. The README's examples are fine; your own are better.
 
@@ -24,7 +24,7 @@ Never include a password, an API key or your sign-in code in a screenshot. If on
 
 Collect three things.
 
-**(a) Your private repo.** The address of your GitHub repo, for example `https://github.com/yourusername/my-first-project`, and a screenshot of the repo's main page on github.com showing the **Private** label next to its name. It must be **private**, and `vasuchettyphd` must be added as a collaborator (step 16 of the README). Your instructor accepts the invitation from the email GitHub sends, then checks the repo. Don't make the repo public.
+**(a) Your private repo.** The address of your GitHub repo, for example `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername`, and a screenshot of the repo's main page on github.com showing the **Private** label next to its name. It must be **private**, and it must be in the class organization, `uvu-mgmt4940r-s27` (step 13 of the README), which is how your instructor sees it. Don't add collaborators, and don't make the repo public.
 
 **(b) A merged pull request.** The address of a pull request in that repo that you merged into `main`, for example your `add-goals` PR from step 14. Its title should say what changed, and its description should say what changed and why, in a sentence or two. If Claude Code's first title or description was vague, edit them on GitHub before you hand in.
 
@@ -47,6 +47,6 @@ Due at 11:59 p.m. on the Tuesday after the session that finishes this lesson (We
 | Part 1: Claude Code is installed and running: the `claude --version` screenshot and the permission prompt screenshot | 2 |
 | Part 1: CLAUDE.md with three meaningful preferences (specific, about how Claude Code should work with you, not filler) | 1 |
 | Part 1: the permission paragraph shows you understood what you approved | 2 |
-| Part 2: the repo exists and the screenshot shows it is private (1 point), and `vasuchettyphd` is added as a collaborator (1 point) | 2 |
+| Part 2: the repo exists in the class organization (1 point), and the screenshot shows it is private (1 point) | 2 |
 | Part 2: a merged pull request with a sensible title and a description that says what changed and why | 2 |
 | Part 2: the reflection describes a real situation for a branch, what could go wrong without it, and a safe undo | 1 |
