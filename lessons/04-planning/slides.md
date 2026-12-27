@@ -116,23 +116,6 @@ Bonus: a part AI could help with later.
 
 ---
 
-<!-- _class: big -->
-
-## Start with one piece
-
-A venture is many pieces. This term you build **the first one**, and it has to work.
-
-| Your venture | The piece you build this term |
-|---|---|
-| An app that runs my whole small business | Weekly sales spreadsheet in, one-page summary out |
-| A tutor and student marketplace | A study planner for my exam dates |
-| An AI financial adviser | A budget checker with my own limits |
-| A real estate investing platform | A rental deal screener for one listing (class example) |
-
-Logins, payments and several kinds of users come **later**.
-
----
-
 <!-- _class: big viz -->
 
 ## Keep sensitive personal data out
