@@ -17,8 +17,6 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested with Docker Engine 29.8.0 on Linux (WSL 2, Intel/AMD chip), not Docker Desktop, and the official python:3.12-slim image (Python 3.12.15). Also tested signed in on Windows (WSL 2) with Docker Desktop 4.97.0. Installing Docker Desktop, the Mac, Windows Home and GitHub are being tested.</p>
-
 ---
 
 <!-- _class: why big -->
@@ -139,11 +137,11 @@ REVIEW.md
 - **Disk:** Docker gives no number. The deal screener's image: about 180 to 200 MB
 - `docker` only works while **Docker Desktop is running**
 
-<p class="small">docs.docker.com/subscription/desktop-license/ and the install pages. Screens and prompts are being tested.</p>
+<p class="small">docs.docker.com/subscription/desktop-license/ and the install pages.</p>
 
 ---
 
-## Install on a Mac (being tested)
+## Install on a Mac
 
 Apple menu > **About This Mac**: **Chip** `Apple M1` (Apple chip) or **Processor** Intel (Intel Mac).
 
@@ -153,15 +151,15 @@ Requirements: "the current and two previous major macOS releases", "At least 4 G
 2. Double-click `Docker.dmg`, drag Docker to **Applications**
 3. Double-click `Docker.app`; accept the **Subscription Service Agreement**
 4. Apple chip: Rosetta 2 recommended, "no longer strictly required"
-5. macOS asks to allow something for Docker? Allow it (being tested)
+5. macOS asks to allow something for Docker? Allow it
 
 ---
 
 <style scoped>section { font-size: 23px; }</style>
 
-## Install on Windows (WSL 2, being tested)
+## Install on Windows (WSL 2)
 
-1. `winver`: Windows 10 22H2 (build 19045), or Windows 11 23H2 (build 22631) or higher. Edition (Settings > System > About): Docker lists Pro, Enterprise, Education. **Home: ask your instructor first** (being tested)
+1. `winver`: Windows 10 22H2 (build 19045), or Windows 11 23H2 (build 22631) or higher. Edition (Settings > System > About): Docker lists Pro, Enterprise, Education. **Home: ask your instructor first**
 2. In PowerShell: `wsl --version` (2.1.5 or later; `wsl --update` if older), `wsl.exe -l -v` (Ubuntu VERSION 2)
 3. Run `Docker Desktop Installer.exe`: **per-user**; tick **Use WSL 2 instead of Hyper-V**; **Close**
 4. Start: search **Docker**, choose **Docker Desktop**; **Accept** the agreement
@@ -192,7 +190,7 @@ This message shows that your installation appears to be working
 correctly.
 ```
 
-<p class="small">Our test: Docker version 29.8.0, build 88096ef. hello-world uses latest, fine for a one-off test; your own Dockerfile never does.</p>
+<p class="small">Ours: Docker version 29.8.0, build 88096ef. hello-world uses latest, fine for a one-off test; your own Dockerfile never does.</p>
 
 ---
 
@@ -310,7 +308,7 @@ docker run --rm semester-project ls -a
 
 No `.env`, `.git`, `.venv`, `.claude`, `__pycache__`. Then commit: "Run the project in Docker".
 
-<p class="small">Deal screener output (its image is called dealscreener; ls -a prints one name per line). Node.js: maybe npm test (being tested).</p>
+<p class="small">Deal screener output (its image is called dealscreener; ls -a prints one name per line). Node.js: maybe npm test.</p>
 
 ---
 
@@ -359,7 +357,7 @@ The deal screener's reviewer: 4 findings, all Nice to have. 2 `Fix`, 2 `Won't fi
 1. "Add a short section called 'How to run with Docker' to README.md ..." (build, test, run commands)
 2. "Push the containerize branch to GitHub and open a pull request into main titled 'Run in Docker'."
 3. **Files changed:** `Dockerfile`, `.dockerignore`, `README.md`, `REVIEW.md` (and any fix): nothing else. **No `.env`**
-4. **Merge pull request**, **Confirm merge** (or **Squash and merge**; being tested), then "Switch back to main and pull the latest changes from GitHub."
+4. **Merge pull request**, **Confirm merge** (or **Squash and merge**), then "Switch back to main and pull the latest changes from GitHub."
 
 Tidy up, optional, typed yourself: `docker image prune` deletes only unused leftovers (`[y/N]`). Never `docker system prune -a`.
 
@@ -373,13 +371,13 @@ Tidy up, optional, typed yourself: `docker image prune` deletes only unused left
 
 | What you see | Most likely |
 |---|---|
-| `Cannot connect to the Docker daemon` (being tested) | Docker Desktop isn't running: start it, wait until it says it is running, try again |
-| `docker` not found, or Ubuntu suggests `snap install docker` (being tested) | Don't install Docker in Ubuntu: **WSL Integration**: Ubuntu on, **Apply**, new Ubuntu window |
+| `Cannot connect to the Docker daemon` | Docker Desktop isn't running: start it, wait until it says it is running, try again |
+| `docker` not found, or Ubuntu suggests `snap install docker` | Don't install Docker in Ubuntu: **WSL Integration**: Ubuntu on, **Apply**, new Ubuntu window |
 | Line starts `PS C:\` | You're in PowerShell: use the Ubuntu window |
 | `Unexpected WSL error` | Virtualization off in BIOS/UEFI: office hours |
 | `Stopped before all the numbers were typed.` | You left out `-it` |
 | `Permission denied` or `EACCES` (program or tests) | Remove `USER nobody`, or ask Claude |
-| `exec format error`, `no matching manifest` (being tested) | Made for another chip: ask Claude for official images for your chip |
+| `exec format error`, `no matching manifest` | Made for another chip: ask Claude for official images for your chip |
 | `ls -a` shows `.env` or `.git` | Add it to `.dockerignore` with `**/`, build, check again |
 
 ---

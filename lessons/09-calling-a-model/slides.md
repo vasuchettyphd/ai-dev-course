@@ -19,7 +19,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Your program asks a model, and you keep the key safe
 
-<p class="small">Tested with the anthropic package 1.13.0 (Python 3.12.3 on Ubuntu 24.04, in a container), real calls to claude-haiku-5-5, and the deal screener's 92 offline tests. Prices: $0.10 / $0.50 per million tokens (Anthropic's pricing page when tested). Steps 3 to 5 were also run in Windows (WSL), in a signed-in session. The Console, GitHub and Macs are being tested.</p>
+<p class="small">Prices: $0.10 / $0.50 per million tokens for claude-haiku-5-5, from Anthropic's pricing page when we wrote this.</p>
 
 ---
 

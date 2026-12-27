@@ -19,8 +19,6 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Show what you built
 
-<p class="small">The deal screener's DEMO.md was run for real, and its fallback with the network off. A signed-in session was tested in Windows (WSL); GitHub, the timed rehearsals and Mac are being tested.</p>
-
 ---
 
 <!-- _class: why big -->

@@ -19,7 +19,7 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Safe and fair to put in front of people
 
-<p class="small">Tested with anthropic 1.13.0 and claude-haiku-5-5 (real runs). A signed-in session was tested in Windows (WSL); GitHub and Mac are being tested. Nothing here is legal advice.</p>
+<p class="small">Nothing here is legal advice.</p>
 
 ---
 
@@ -73,7 +73,7 @@ git log --all -S'AIza' --oneline
 
 Found a real key? **Delete it first** (lesson 9 step 2f), then tell your instructor.
 
-GitHub's secret scanning on a free private repo: as far as its docs show, no (being tested). Your checks count.
+GitHub's secret scanning on a free private repo: as far as its docs show, no. Your checks count.
 
 ---
 

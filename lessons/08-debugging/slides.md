@@ -19,8 +19,6 @@ From Prompt to Product: Vibe Coding Your Next Venture
 
 Midterm check-in: the peer demo
 
-<p class="small">Tested with Superpowers 6.4.1 (its systematic-debugging skill), Claude Code 2.1.296 and the deal screener's real bug, fixed test first: Python 3.14.4, and Docker Engine 29.8.0 with python:3.12-slim (Python 3.12.15). The peer demo, everything inside a signed-in session, everything on GitHub, and Mac and Windows laptops are being tested.</p>
-
 ---
 
 <!-- _class: why big -->
@@ -82,7 +80,7 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 | Test | 4. Implementation, step 1: "Create Failing Test Case", "MUST have before fixing" |
 | Fix | 4, steps 2 and 3: "ONE change at a time", then verify |
 
-<p class="small">Quotes from skills/systematic-debugging/SKILL.md, Superpowers 6.4.1. It started on its own in our test when we described a bug; in this lesson you start it by name, to be sure.</p>
+<p class="small">Quotes from skills/systematic-debugging/SKILL.md, Superpowers 6.4.1. It started on its own for us when we described a bug; in this lesson you start it by name, to be sure.</p>
 
 ---
 
@@ -96,7 +94,7 @@ Pairs, about **5 minutes each**, then swap.
 
 **Their demo:** you try it and fill in [`feedback-form.md`](feedback-form.md): exact inputs, what worked, what broke, one suggestion.
 
-<p class="small">Printed, or copied into your repo as feedback-for-&lt;partner&gt;.md. You hand in the one you fill in for your partner (the file or a photo). Give the owner a copy. Being tested.</p>
+<p class="small">Printed, or copied into your repo as feedback-for-&lt;partner&gt;.md. You hand in the one you fill in for your partner (the file or a photo). Give the owner a copy.</p>
 
 ---
 
@@ -209,7 +207,7 @@ Then stop. Don't change the code or fix anything yet. Don't change anything
 unrelated to this bug, and never delete or weaken a test. Here is the bug:
 ```
 
-- The command goes at the **very start** of the message (being tested)
+- The command goes at the **very start** of the message
 - Not in the list? `/reload-plugins`, then try again
 
 ---
