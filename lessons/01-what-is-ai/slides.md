@@ -165,14 +165,19 @@ The headlines say AI will take every job, and many companies are cutting junior 
 
 ## But the bar is higher
 
+<style scoped>section { font-size: 27px; }</style>
+
 <div class="fig"><svg viewBox="0 0 400 330"><defs><marker id="ah24" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><text x="4" y="20" font-size="17">WORK EXPECTED OF EACH PERSON</text><rect class="fade" style="--d:1.90" x="30" y="148" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="30" y="200" width="64" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="62" y="284" font-size="15" text-anchor="middle">New hire</text><path class="draw" style="--d:1.90" pathLength="1" d="M62 222 V162" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.15" x="122" y="110" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="122" y="162" width="64" height="100" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="154" y="284" font-size="15" text-anchor="middle">Mid-level</text><path class="draw" style="--d:2.15" pathLength="1" d="M154 184 V124" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.40" x="214" y="72" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="214" y="124" width="64" height="138" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="246" y="284" font-size="15" text-anchor="middle">Senior</text><path class="draw" style="--d:2.40" pathLength="1" d="M246 146 V86" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><rect class="fade" style="--d:2.65" x="306" y="34" width="64" height="52" fill="var(--hl)" stroke="#111" stroke-width="3" stroke-dasharray="7 5"/><rect x="306" y="86" width="64" height="176" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="338" y="284" font-size="15" text-anchor="middle">Lead</text><path class="draw" style="--d:2.65" pathLength="1" d="M338 108 V48" stroke="#111" stroke-width="3.5" stroke-dasharray="1" fill="none" marker-end="url(#ah24)"/><line x1="14" y1="262" x2="388" y2="262" stroke="#111" stroke-width="3"/><rect x="30" y="300" width="18" height="18" fill="var(--sky)" stroke="#111" stroke-width="2.5"/><text x="54" y="315" font-size="15">before AI</text><rect x="168" y="300" width="18" height="18" fill="var(--hl)" stroke="#111" stroke-width="2.5" stroke-dasharray="5 4"/><text x="192" y="315" font-size="15">added with AI</text></svg><div class="cap">A sketch of the idea, not measured data.</div></div>
 
-The jobs stay. What each job asks for goes up.
+The jobs stay. What each job asks for goes up. New hires have to **"seniorize"**:
 
-- With AI, each person is expected to **get more done**
-- That holds at **every level**, new hires included
+- Starter tasks go to AI: first drafts, slides, gathering information
+- New hires **direct AI and check its work**: judgment from day one
+- Nearly **30%** of hiring managers: the same number of entry-level hires, doing higher-level work with AI
 
-So you need to **understand AI**. That is one goal of this course.
+So you need to **understand AI** and be able to check it. That is one goal of this course.
+
+<p class="small">"Seniorize": <a href="https://www.theguardian.com/technology/2026/dec/22/new-entry-level-jobs-ai">The Guardian, 22 Dec 2026</a>. Survey: Northeastern University, Nov 2026.</p>
 
 ---
 
