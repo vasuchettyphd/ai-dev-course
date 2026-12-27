@@ -403,7 +403,7 @@ Drag it back to **todo** for now.
 
 Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md` is the part your instructor can see on GitHub, so keep it up to date when a ticket changes what you're building.
 
-### 8. Skills, plugins, and a skill of your own
+### 8. Skills, plugins, a skill of your own, and your own marketplace
 
 You've now used a skill (`/grill-me`) and installed a plugin (`mattpocock-skills`). This step explains what those are, then you write a skill yourself.
 
@@ -496,6 +496,86 @@ Make a new branch called add-skill. Commit .claude/skills/plain-english/SKILL.md
 Merge the pull request on GitHub, then ask Claude Code: "Switch back to main and pull the latest changes from GitHub."
 
 From now on, whenever Claude Code does something you don't follow, type `/plain-english the change you just made`.
+
+**g. Put your skill in your own marketplace (about 10 minutes).** Your skill lives in one project. Packed into a plugin, it works in every project, and you can share it. A marketplace is only a folder with a list in it, so you can make one.
+
+Open a **second terminal window** (on Windows, a second Ubuntu window) and type:
+
+```bash
+mkdir ~/my-marketplace
+cd ~/my-marketplace
+claude
+```
+
+In that Claude Code, in manual mode, paste this, with your own name in both places:
+
+```text
+Make this folder a Claude Code plugin marketplace. Create exactly these three files and nothing else.
+
+1. .claude-plugin/marketplace.json with this content:
+
+{
+  "name": "my-marketplace",
+  "description": "Skills I wrote",
+  "owner": { "name": "Your Name" },
+  "plugins": [
+    {
+      "name": "my-tools",
+      "source": "./plugins/my-tools",
+      "description": "Skills I wrote in class"
+    }
+  ]
+}
+
+2. plugins/my-tools/.claude-plugin/plugin.json with this content:
+
+{
+  "name": "my-tools",
+  "description": "Skills I wrote in class",
+  "version": "1.0.0",
+  "author": { "name": "Your Name" }
+}
+
+3. plugins/my-tools/skills/plain-english/SKILL.md: an exact copy of ~/semester-project/.claude/skills/plain-english/SKILL.md
+```
+
+It asks to read your skill file from the project folder, then to create each file. Read each prompt, then say Yes. Then type `/exit`.
+
+The folder now looks like this:
+
+```text
+my-marketplace/
+  .claude-plugin/marketplace.json      the catalog: one plugin listed
+  plugins/my-tools/
+    .claude-plugin/plugin.json         the plugin's name and version
+    skills/plain-english/SKILL.md      your skill
+```
+
+In the same terminal window, type these one at a time:
+
+```bash
+cd ~
+claude plugin validate ./my-marketplace
+claude plugin marketplace add ./my-marketplace
+claude plugin install my-tools@my-marketplace
+```
+
+The first ends with `Validation passed`. The second says `Successfully added marketplace: my-marketplace`. The third says `Successfully installed plugin: my-tools@my-marketplace`.
+
+Back in the Claude Code in your project, type `/reload-plugins`, then:
+
+```text
+/my-tools:plain-english PLAN.md
+```
+
+A plugin's skill is called by the plugin's name, a colon, then the skill's name. You now have the skill twice: `/plain-english` belongs to this project, and `/my-tools:plain-english` works in every project on your laptop.
+
+Two things to know:
+
+- **Sharing it.** Put the `my-marketplace` folder on GitHub as its own repo, and anyone who can see that repo adds it with `/plugin marketplace add` and the repo's owner and name. This is how `superpowers` reached you.
+- **Removing it.** `claude plugin marketplace remove my-marketplace` takes the marketplace and its plugin off your laptop. The folder stays.
+
+Short on time? Skip step g. Nothing later depends on it.
 
 ### 9. Try two other ways to plan: Superpowers and AI-DLC
 

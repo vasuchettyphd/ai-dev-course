@@ -92,7 +92,7 @@ section.why { --paper: var(--peach); --hl: var(--butter); }
 section.why > p, section.why li {
   background: #fff; padding: 9px 20px; box-shadow: 4px 5px 0 rgba(0,0,0,.26);
 }
-section.why > p { width: fit-content; margin: 8px 0; }
+section.why > p { width: fit-content; margin: 20px 0; }
 /* a paragraph that is only a bold label ("This lesson's readings:") is a toner label, not a strip */
 section.why > p:has(> strong:only-child) { background: var(--toner); box-shadow: none; padding: 4px 14px; margin-top: 18px; rotate: 0deg; }
 section.why > p:has(> strong:only-child) strong { background: none; color: var(--paper); font-family: "Bowlby One", sans-serif; font-weight: 400; font-size: .8em; text-transform: uppercase; animation: none; }

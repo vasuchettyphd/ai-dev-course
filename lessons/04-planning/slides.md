@@ -17,7 +17,7 @@ style: |
   .fig small { color: #555; }
   .two-up { display: flex; gap: 40px; align-items: flex-start; margin-top: 18px; }
   .two-up > div { flex: 1; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 14px 16px; font-size: 24px; line-height: 1.3; }
-  .two-up img { display: block; height: 300px; width: auto; margin: 0 auto 12px; }
+  .two-up img { display: block; height: 260px; width: auto; max-width: 100%; object-fit: contain; margin: 0 auto 12px; }
   .split { display: flex; gap: 30px; align-items: flex-start; }
   .split > div { flex: 1; }
   .split figure { margin: 0; width: 370px; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 8px 10px; font-size: 17px; line-height: 1.25; }
@@ -61,7 +61,7 @@ A small, written, challenged plan is the cheapest place to be wrong.
 
 ## Before class: two readings
 
-<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-post.png" alt="The picture at the top of Harper Reed's blog post: an old computer screen with the word PRINTING in rainbow colours"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names</div></div>
+<div class="two-up"><div><img src="img/shape-up-cover.png" alt="The cover of the book Shape Up, by Ryan Singer, published by Basecamp"><b>Shape Up</b>, chapter 3: Set Boundaries<br>Ryan Singer, 10 minutes</div><div><img src="img/harper-reed-greenfield.jpg" alt="A photo from Harper Reed's post: a long straight dirt road between a green field and a dry one, under a grey sky"><b>My LLM codegen workflow atm</b><br>Harper Reed, 15 minutes. Skim past the tool names<br><small style="font-size:16px;color:#555">Photo: Harper Reed, from the post</small></div></div>
 
 ---
 
@@ -79,7 +79,7 @@ A small, written, challenged plan is the cheapest place to be wrong.
 **Part 2: tickets, skills, two more ways to plan** (next session)
 
 - Tickets on a board, in Obsidian
-- Skills, plugins, and a skill of your own
+- Skills, plugins, a skill of your own, and your own marketplace
 - A ten-minute try of Superpowers and AWS AI-DLC
 
 ---
@@ -444,7 +444,7 @@ Type `/` and its name, and Claude Code follows it. That's why `/grill-me` grills
 
 ## Plugins and the marketplace
 
-<div class="wide-fig"><svg viewBox="0 0 1110 214"><g class="fade" style="--d:.3"><rect x="10" y="14" width="330" height="190" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="175" y="44" font-size="21" text-anchor="middle">A marketplace: a catalog</text><rect x="34" y="60" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="84" font-size="17" text-anchor="middle">mattpocock-skills</text><rect x="34" y="106" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="130" font-size="17" text-anchor="middle">superpowers</text><rect x="34" y="152" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="176" font-size="17" text-anchor="middle">...and many more</text></g><g class="fade" style="--d:0.9"><path d="M350 108H458" stroke="#111" stroke-width="4" fill="none"/><path d="M470 108l-13 -8v16z" fill="#111"/><text x="410.0" y="96" font-size="16" text-anchor="middle">/plugin install</text></g><g class="fade" style="--d:1.2"><rect x="476" y="14" width="300" height="190" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="626" y="44" font-size="21" text-anchor="middle">A plugin: one bundle</text><text x="626" y="78" font-size="18" font-weight="600" text-anchor="middle">skills</text><text x="626" y="108" font-size="18" font-weight="600" text-anchor="middle">agents (lesson 6)</text><text x="626" y="138" font-size="18" font-weight="600" text-anchor="middle">hooks: automatic checks (lesson 13)</text><text x="626" y="168" font-size="18" font-weight="600" text-anchor="middle">links to other tools (lesson 11)</text></g><g class="fade" style="--d:1.8"><path d="M786 108H868" stroke="#111" stroke-width="4" fill="none"/><path d="M880 108l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="886" y="54" width="214" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="993" y="102" font-size="21" text-anchor="middle">Your</text><text x="993" y="130" font-size="21" text-anchor="middle">Claude Code</text></g></svg></div>
+<div class="wide-fig"><svg viewBox="0 0 1110 214"><g class="fade" style="--d:.3"><rect x="10" y="14" width="330" height="190" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="175" y="44" font-size="21" text-anchor="middle">A marketplace: a catalog</text><rect x="34" y="60" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="84" font-size="17" text-anchor="middle">mattpocock-skills</text><rect x="34" y="106" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="130" font-size="17" text-anchor="middle">superpowers</text><rect x="34" y="152" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="176" font-size="17" text-anchor="middle">...and many more</text></g><g class="fade" style="--d:0.9"><path d="M350 108H458" stroke="#111" stroke-width="4" fill="none"/><path d="M470 108l-13 -8v16z" fill="#111"/><text x="410.0" y="96" font-size="16" text-anchor="middle">/plugin install</text></g><g class="fade" style="--d:1.2"><rect x="476" y="14" width="300" height="190" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="626" y="44" font-size="21" text-anchor="middle">A plugin: one bundle</text><text x="626" y="78" font-size="18" font-weight="600" text-anchor="middle">skills</text><text x="626" y="108" font-size="18" font-weight="600" text-anchor="middle">agents (lesson 6)</text><text x="626" y="138" font-size="18" font-weight="600" text-anchor="middle">hooks (lesson 13)</text><text x="626" y="168" font-size="18" font-weight="600" text-anchor="middle">links to other tools (lesson 11)</text></g><g class="fade" style="--d:1.8"><path d="M786 108H868" stroke="#111" stroke-width="4" fill="none"/><path d="M880 108l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="886" y="54" width="214" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="993" y="102" font-size="21" text-anchor="middle">Your</text><text x="993" y="130" font-size="21" text-anchor="middle">Claude Code</text></g></svg></div>
 
 `/plugin` to look around: **Discover**, **Installed**, **Marketplaces**. Free, not a shop.
 
@@ -492,6 +492,38 @@ A skill is only instructions, and they're **yours to change**. Not handed in: yo
 
 ---
 
+## Activity: your own marketplace (10 min)
+
+<div class="wide-fig"><svg viewBox="0 0 1110 250" role="img" aria-label="A marketplace folder holds a catalog file and one plugin. The plugin holds its own small file and your skill."><g class="fade" style="--d:0.3"><rect x="10" y="10" width="1090" height="230" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="555.0" y="44" font-size="22" text-anchor="middle"></text><text x="555.0" y="70" font-size="16" font-weight="600" text-anchor="middle"></text></g><g class="fade" style="--d:0.3"><text x="34" y="46" font-size="22">my-marketplace: a folder</text></g><g class="fade" style="--d:0.9"><rect x="34" y="70" width="300" height="150" fill="#fff" stroke="#111" stroke-width="4"/><text x="184.0" y="104" font-size="22" text-anchor="middle">marketplace.json</text><text x="184.0" y="130" font-size="16" font-weight="600" text-anchor="middle">the catalog: one plugin listed</text></g><g class="fade" style="--d:1.5"><rect x="364" y="70" width="712" height="150" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="720.0" y="104" font-size="22" text-anchor="middle"></text><text x="720.0" y="130" font-size="16" font-weight="600" text-anchor="middle"></text></g><g class="fade" style="--d:1.5"><text x="388" y="104" font-size="22">my-tools: a plugin</text></g><g class="fade" style="--d:2.1"><rect x="388" y="122" width="320" height="82" fill="#fff" stroke="#111" stroke-width="4"/><text x="548.0" y="156" font-size="20" text-anchor="middle">plugin.json</text><text x="548.0" y="182" font-size="16" font-weight="600" text-anchor="middle">its name and version</text></g><g class="fade" style="--d:2.7"><rect x="732" y="122" width="320" height="82" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="892.0" y="156" font-size="20" text-anchor="middle">SKILL.md</text><text x="892.0" y="182" font-size="16" font-weight="600" text-anchor="middle">your plain-english skill</text></g></svg></div>
+
+A marketplace is only a **folder with a list** in it. Put your skill in one, and it works in **every** project.
+
+Paste the prompt from the lesson page (step 8g) in a new folder, `~/my-marketplace`.
+
+---
+
+## Add it, install it, run it
+
+In a terminal:
+
+```bash
+cd ~
+claude plugin validate ./my-marketplace
+claude plugin marketplace add ./my-marketplace
+claude plugin install my-tools@my-marketplace
+```
+
+In your project's Claude Code, `/reload-plugins`, then:
+
+```text
+/my-tools:plain-english PLAN.md
+```
+
+- A plugin's skill: **plugin name, colon, skill name**
+- On GitHub, anyone can add it. That's how `superpowers` reached you
+
+---
+
 <!-- _class: big -->
 
 <style scoped>table { font-size: 20px; }</style>
@@ -525,13 +557,9 @@ You **try** the planning half today, and use all of it from **next lesson**.
 
 <div class="wide-fig"><svg viewBox="0 0 1110 130"><g class="fade" style="--d:0.3"><rect x="10" y="22" width="191" height="86" fill="#fff" stroke="#111" stroke-width="4"/><text x="105" y="72" font-size="21" text-anchor="middle">Initialization</text></g><g class="fade" style="--d:0.55"><path d="M206 65.0H222" stroke="#111" stroke-width="4" fill="none"/><path d="M232 65.0l-12 -8v16z" fill="#111"/></g><g class="fade" style="--d:0.8"><rect x="235" y="22" width="191" height="86" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="330" y="72" font-size="21" text-anchor="middle">Ideation</text></g><g class="fade" style="--d:1.05"><path d="M431 65.0H447" stroke="#111" stroke-width="4" fill="none"/><path d="M457 65.0l-12 -8v16z" fill="#111"/><circle cx="443" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.3"><rect x="460" y="22" width="191" height="86" fill="#f9c9a3" stroke="#111" stroke-width="4"/><text x="555" y="72" font-size="21" text-anchor="middle">Inception</text></g><g class="fade" style="--d:1.55"><path d="M655 65.0H671" stroke="#111" stroke-width="4" fill="none"/><path d="M681 65.0l-12 -8v16z" fill="#111"/><circle cx="667" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:1.8"><rect x="684" y="22" width="191" height="86" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="780" y="72" font-size="21" text-anchor="middle">Construction</text></g><g class="fade" style="--d:2.05"><path d="M880 65.0H896" stroke="#111" stroke-width="4" fill="none"/><path d="M906 65.0l-12 -8v16z" fill="#111"/><circle cx="892" cy="41" r="9" fill="#f59ac0" stroke="#111" stroke-width="3"/></g><g class="fade" style="--d:2.3"><rect x="909" y="22" width="191" height="86" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="1005" y="72" font-size="21" text-anchor="middle">Operation</text></g></svg></div>
 
-<div class="split"><div>
-
 Free and open source, from AWS. The pink dots are **gates**: it stops for you to approve, revise or skip.
 
 Made for **team** projects that want it all written down. Heavier than you need this term.
-
-</div><figure><img src="img/aidlc-aws-phases.png" alt="AWS's diagram of AI-DLC with three phases in a row: Inception, Construction and Operation, with dotted arrows looping back">AWS's own first picture of it, from 2025, with three phases. The tool now has five.<br><small>Image: AWS DevOps blog</small></figure></div>
 
 ---
 
