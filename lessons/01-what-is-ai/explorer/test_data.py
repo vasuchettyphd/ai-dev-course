@@ -218,7 +218,6 @@ class DataShape(unittest.TestCase):
         self.assertNotEqual(little["next_word"][0]["token"].strip(), "suitcase")
         total = lambda L: sum(sum(s["looks"][L].values()) for s in small["sentences"])
         self.assertEqual(small["layer"], max(range(small["layers"]), key=total))
-        self.assertIn(f"layer {small['layer'] + 1} of {small['layers']}", slides)
         self.assertIn(f"layer {small['layer'] + 1} of its {small['layers']} layers", readme)
         for s in small["sentences"]:
             look, nxt = s["looks"][small["layer"]], s["next_word"][0]

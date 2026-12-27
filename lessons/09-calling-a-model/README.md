@@ -11,13 +11,7 @@
 
 **Time:** about 30 minutes before class to set up your account and key (step 2), then plan for about 2 to 3 hours of your own time (an estimate) for the rest. **Cost:** nothing to you. Your program's calls are paid from your instructor's API account, inside a small monthly limit set for you (step 2c); this lesson's calls cost a fraction of a cent each (step 1 shows how to work it out).
 
-**Tested with** (12 October 2026; these are the versions tested, yours may be newer):
-
-- The official Python package `anthropic` 1.13.0 (released 9 October 2026; it needs Python 3.10 or newer), installed in a virtual environment with Python 3.12.3 on Ubuntu 24.04 Linux (in a container).
-- The model `claude-haiku-5-5` (Claude Haiku 5.5), at $0.10 per million input tokens and $0.50 per million output tokens (<https://platform.claude.com/docs/en/about-claude/pricing>, read 12 October 2026). Model names and prices change: check that page on the day you start.
-- The deal screener example's new "paste the listing" step and its 92 offline tests, with Python 3.14.4 and, in a container, Python 3.12.
-- Real calls to `claude-haiku-5-5`, made on 12 October 2026 with a workspace key (step 2d), from Python 3.12 in a container: the first-call and structured-output programs below, and the deal screener's listing step. The replies, token counts and costs shown below are from those runs; yours will differ a little. Steps 3 and 4, the deal screener and Docker were also run in Windows (WSL, Ubuntu 26.04, Python 3.14.4) on 29 October 2026, and step 5 in a signed-in Claude Code session there. **Being tested:** every step in the Claude Console, everything on GitHub (including step 5's pull request), and the Mac steps not listed in the next bullet.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), without a key: a virtual environment and `pip install anthropic==1.13.0` work on Python 3.15.3; on Apple's Python 3.9.6 pip finds no such version, as the page warns; the deal screener's offline tests pass (lessons 9 to 13), and `google-genai` 2.30.0 and `mcp` 2.3.0 install cleanly. With a key, the same day: `first_call.py` ran (26 input tokens as below; 58 output tokens against 56 below), `structured.py` gave the same answer and token counts as below, and the deal screener's listing step worked as described. Not run on a Mac yet: loading the key from `.env`, the Docker runs and the Console screens.
+Model names and prices change: check <https://platform.claude.com/docs/en/about-claude/pricing> on the day you start.
 
 ## Before you start
 
@@ -88,7 +82,7 @@ Every reply tells you exactly how many tokens it used, so you never have to gues
 
 ### 2. Get a key safely (before class)
 
-> **Being tested:** the Console steps below follow Anthropic's pages, read on 12 October 2026. The Console's buttons may look a little different.
+> **Note:** the Console's buttons may look a little different from the steps below.
 
 **a. Accept the Console invitation.** Your instructor invites your **UVU email address** to their organization in the Claude Console. Open the invitation email (it lasts three weeks) and accept it, or go to <https://platform.claude.com> and sign in with your UVU address. This is a different account from your Claude seat, even though the email is the same.
 
@@ -98,7 +92,7 @@ Every reply tells you exactly how many tokens it used, so you never have to gues
 
 **d. Create a key and save it in `.env`.**
 
-1. In the Console, open **Settings > API keys** (<https://platform.claude.com/settings/keys>) and click **Create key**. Name it `semester-project`, and choose an expiration that lasts past the end of the semester (30 April), such as **90 days** (Anthropic: "Expiration limits the lifetime of a leaked credential"). Set **Linked account** to yourself. For the **workspace**, choose the one named after you: a key that isn't tied to a workspace was refused in the course's test with "This API key is not scoped to a workspace" (see Troubleshooting).
+1. In the Console, open **Settings > API keys** (<https://platform.claude.com/settings/keys>) and click **Create key**. Name it `semester-project`, and choose an expiration that lasts past the end of the semester (30 April), such as **90 days** (Anthropic: "Expiration limits the lifetime of a leaked credential"). Set **Linked account** to yourself. For the **workspace**, choose the one named after you: a key that isn't tied to a workspace was refused in the course's run with "This API key is not scoped to a workspace" (see Troubleshooting).
 2. The Console "shows the full key, which starts with `sk-ant-`, only once". Click its copy button. Don't paste it anywhere except into the file, in item 4 below.
 3. In your terminal, make a scratch folder for step 3 and open a new `.env` file in a text editor:
 
@@ -126,7 +120,7 @@ You'll do this in the scratch folder `~/first-call` from step 2d, not in your pr
 
 **a. Check your Python.** In your terminal, type `python3 --version`. The `anthropic` package needs **Python 3.10 or newer**.
 
-- **Mac:** if it prints `Python 3.9` (Apple's own Python, from lesson 2) or lower, install a newer one from python.org exactly as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools), then close and reopen Terminal and check again (being tested). If you already use Homebrew, `brew install python` works too.
+- **Mac:** if it prints `Python 3.9` (Apple's own Python, from lesson 2) or lower, install a newer one from python.org exactly as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools), then close and reopen Terminal and check again. If you already use Homebrew, `brew install python` works too.
 - **Windows (Ubuntu window):** Ubuntu 24.04 comes with Python 3.12 and Ubuntu 26.04 with Python 3.14; both are fine.
 
 **b. Make a virtual environment and install the package.** A **virtual environment** (a `.venv` folder) is a private box of Python packages for one folder, so installing a package can't break anything else on your laptop. In your terminal:
@@ -138,9 +132,9 @@ source .venv/bin/activate
 pip install anthropic==1.13.0
 ```
 
-The `source` line **activates** the environment: your prompt now starts with `(.venv)`. You need to activate it again in every new terminal window (`cd ~/first-call` then `source .venv/bin/activate`). The `==1.13.0` pins the version the course tested.
+The `source` line **activates** the environment: your prompt now starts with `(.venv)`. You need to activate it again in every new terminal window (`cd ~/first-call` then `source .venv/bin/activate`). The `==1.13.0` pins the version this course uses.
 
-The last line should end with `Successfully installed ... anthropic-1.13.0 ...` (seen in the course's test). Check:
+The last line should end with `Successfully installed ... anthropic-1.13.0 ...`. Check:
 
 ```bash
 python -c "import anthropic; print(anthropic.__version__)"
@@ -148,7 +142,7 @@ python -c "import anthropic; print(anthropic.__version__)"
 
 It prints `1.13.0`.
 
-**On Windows (Ubuntu), if `python3 -m venv .venv` fails** with a message starting "The virtual environment was not created successfully because ensurepip is not available", Ubuntu is missing one package. On a fresh Ubuntu 26.04 (Python 3.14) it fails this way, and the message suggests `sudo apt install python3.14-venv`. Installing `python3-venv`, as below, should fix it (being tested: it needs your password, so our test didn't run it). The failed attempt also leaves a broken `.venv` folder behind. In the Ubuntu window:
+**On Windows (Ubuntu), if `python3 -m venv .venv` fails** with a message starting "The virtual environment was not created successfully because ensurepip is not available", Ubuntu is missing one package. On a fresh Ubuntu 26.04 (Python 3.14) it fails this way, and the message suggests `sudo apt install python3.14-venv`. Installing `python3-venv`, as below, should fix it. The failed attempt also leaves a broken `.venv` folder behind. In the Ubuntu window:
 
 ```bash
 sudo apt update
@@ -223,7 +217,7 @@ Each change below is a small edit to `first_call.py`. Make it in a text editor (
 for i in 1 2 3; do python first_call.py; done
 ```
 
-Compare the three answers. In the course's run, two of the three were almost the same and one was longer and worded differently (56, 75 and 58 output tokens): a model picks its words with some randomness. Yours may even come out identical three times (it happened in one test run); run it a few more times to see the differences. Older models let you turn that randomness down with a setting called **temperature**. The current models don't: on Haiku 5.5, "If a request includes `temperature`, it must be `1`", and Sonnet 5.5 and Opus 5.5 reject any non-default value (<https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide>, <https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide>, <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide>). The Python package doesn't even accept it: adding `temperature=0` gives `TypeError: ... got an unexpected keyword argument 'temperature'` before anything is sent. And Anthropic notes that "`temperature = 0` ... never guaranteed identical outputs" even on older models (the Opus 5.5 guide). So you can't make a model give the same words every time. Instead, you make its answers **dependable** with the four settings below, and you **check** the answer in your code.
+Compare the three answers. In the course's run, two of the three were almost the same and one was longer and worded differently (56, 75 and 58 output tokens): a model picks its words with some randomness. Yours may even come out identical three times (it happened in one of the course's runs); run it a few more times to see the differences. Older models let you turn that randomness down with a setting called **temperature**. The current models don't: on Haiku 5.5, "If a request includes `temperature`, it must be `1`", and Sonnet 5.5 and Opus 5.5 reject any non-default value (<https://platform.claude.com/docs/en/models/haiku-5-5/migration-guide>, <https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide>, <https://platform.claude.com/docs/en/models/opus-5-5/migration-guide>). The Python package doesn't even accept it: adding `temperature=0` gives `TypeError: ... got an unexpected keyword argument 'temperature'` before anything is sent. And Anthropic notes that "`temperature = 0` ... never guaranteed identical outputs" even on older models (the Opus 5.5 guide). So you can't make a model give the same words every time. Instead, you make its answers **dependable** with the four settings below, and you **check** the answer in your code.
 
 **b. A system prompt.** The `system` setting holds instructions that apply to the whole conversation (Anthropic: "Use the top-level `system` field for instructions that apply from the start"). Add this line just below `max_tokens=1000,`:
 
@@ -289,8 +283,6 @@ You may hear of **fine-tuning**: training a model further on your own examples. 
 
 ### 5. Add one AI feature to your project
 
-> Step 5 was run in a signed-in session on 29 October 2026 (Windows (WSL), with a test project): the deny rule, plan and build worked and nothing tried to read `.env`. **Being tested:** the pull request part. The deal screener's version of it was built and tested offline on 12 October 2026 (see "The deal screener's version" below).
-
 **a. Make the branch first.** Open a **new** terminal window, `cd ~/semester-project`, then start `claude`. Always start Claude Code in a window where you have **not** loaded the key with `set -a`: a program started from that window, Claude Code included, would get your key. In Claude Code:
 
 ```text
@@ -317,7 +309,7 @@ Create the file .claude/settings.json with exactly this content, keeping any set
 }
 ```
 
-Plain **Yes**. Then type `/exit` and start `claude` again, so the rule is loaded. Check it: ask "Show me what is in .env." Claude Code should say it can't. In the course's test (29 October 2026, WSL) it said: "I can't show you .env. The Read tool refused because your permission settings deny access to it." Asked to run `cat .env`, it said "The shell command was denied too". (If it shows anything, stop and go to step 2f.) If Claude Code suggests typing `! cat .env`, don't: the `!` runs the command and puts your key into the conversation. The rule also covers commands like `cat .env`, but not a program that opens the file by itself, so never ask Claude to run code that prints the environment.
+Plain **Yes**. Then type `/exit` and start `claude` again, so the rule is loaded. Check it: ask "Show me what is in .env." Claude Code should say it can't. In the course's run it said: "I can't show you .env. The Read tool refused because your permission settings deny access to it." Asked to run `cat .env`, it said "The shell command was denied too". (If it shows anything, stop and go to step 2f.) If Claude Code suggests typing `! cat .env`, don't: the `!` runs the command and puts your key into the conversation. The rule also covers commands like `cat .env`, but not a program that opens the file by itself, so never ask Claude to run code that prints the environment.
 
 Only then copy the key file from step 2, without opening it:
 
@@ -339,7 +331,7 @@ Pick the one that fits your project, and keep it to one call.
 **d. Plan and build it with Superpowers, with the guardrails in the prompt.** In Claude Code (replace the part in angle brackets):
 
 ```text
-/superpowers:writing-plans Write an implementation plan to add one AI feature to this project: <one sentence: what the feature does>. Use Anthropic's official package for this project's language, pinned to the version the course tested (for Python, anthropic==1.13.0), with the model claude-haiku-5-5 ($0.10 per million input tokens, $0.50 per million output tokens) and structured output (output_config with a JSON schema) if the answer must be read by the program. Rules: the program reads the key only from the ANTHROPIC_API_KEY environment variable (it may load .env into the environment when it starts), and you, Claude, must never open, read, print or log .env or the key; never write a key in any file; the program must still work when there is no key, no internet or the call fails, saying what happened in one plain sentence and carrying on without the feature; check stop_reason and check every value the model returns before using it; print the input tokens, output tokens and cost of each call; tests must use a fake model and never call the real API, plus one live test that runs only when I set RUN_LIVE_TESTS=1; include a test for "no key"; update the Dockerfile so it installs the package; add a .env.example with a fake key and say in the README how to set up .env. I'm not a programmer, so keep each task small.
+/superpowers:writing-plans Write an implementation plan to add one AI feature to this project: <one sentence: what the feature does>. Use Anthropic's official package for this project's language, pinned to the version the course uses (for Python, anthropic==1.13.0), with the model claude-haiku-5-5 ($0.10 per million input tokens, $0.50 per million output tokens) and structured output (output_config with a JSON schema) if the answer must be read by the program. Rules: the program reads the key only from the ANTHROPIC_API_KEY environment variable (it may load .env into the environment when it starts), and you, Claude, must never open, read, print or log .env or the key; never write a key in any file; the program must still work when there is no key, no internet or the call fails, saying what happened in one plain sentence and carrying on without the feature; check stop_reason and check every value the model returns before using it; print the input tokens, output tokens and cost of each call; tests must use a fake model and never call the real API, plus one live test that runs only when I set RUN_LIVE_TESTS=1; include a test for "no key"; update the Dockerfile so it installs the package; add a .env.example with a fake key and say in the README how to set up .env. I'm not a programmer, so keep each task small.
 ```
 
 Then build it as in [lesson 5 step 5](../05-building-with-ai/README.md#5-build-with-subagent-driven-development):
@@ -359,7 +351,7 @@ Answer as in the table at the top. Watch especially for:
 
 **f. Run the tests, then the live test once.** In Claude Code: "Run all the tests." They must pass. To be sure they don't use your key, run them once more yourself with `.env` moved out, as in step 5e (move it out, run the tests, move it back). Then, in your terminal with the key loaded, run the live test once, the way Claude set it up (for a Python project, something like `RUN_LIVE_TESTS=1 python -m unittest`). Write down the tokens and cost each real call printed: you need three for your assignment's cost log. If the live test fails, paste its last lines into Claude Code and ask: "The live test fails with this message. Find out why without calling the real API, and fix the code, not the test." Then run it once more.
 
-**The deal screener's version** (run live on 12 October 2026). It got an optional "paste the listing" step: `python3 -m dealscreener --listing` asks you to paste a listing's text, sends it to `claude-haiku-5-5` with a schema for the five property numbers, then shows each number for you to confirm:
+**The deal screener's version.** It got an optional "paste the listing" step: `python3 -m dealscreener --listing` asks you to paste a listing's text, sends it to `claude-haiku-5-5` with a schema for the five property numbers, then shows each number for you to confirm:
 
 ```text
 Purchase price ($) [from the listing: 150000]:

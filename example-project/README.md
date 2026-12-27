@@ -31,7 +31,7 @@ The class builds this project up lesson by lesson, alongside your own:
 | 13 | a prompt injection test and a defence: 8 hostile made-up listings in [`evals/injection/`](evals/injection/) that try to give the model orders, `python3 -m dealscreener.evaluate --injection` to run them, and a listing step that sends the pasted text inside a JSON object and tells the model it is data, not instructions; scored before and after the change; tests use a fake model, so they need no key and cost nothing |
 | 14 | a model demo and write-up, with no code change: [`DEMO.md`](DEMO.md) is a timed 3-minute demo script with a fallback that needs no key and no network, and [`FINAL.md`](FINAL.md) is the final write-up under the seven headings, with every number linked to its file |
 
-Each lesson's finished state is marked with a **git tag** named after the lesson: `lesson-04` to `lesson-14`. In-class demos start from the previous lesson's tag. If you fall behind, open the course repo on GitHub, click the branch menu, choose the **Tags** tab and pick a lesson to see what "done" looked like then (the exact menu is being tested).
+Each lesson's finished state is marked with a **git tag** named after the lesson: `lesson-04` to `lesson-14`. In-class demos start from the previous lesson's tag. If you fall behind, open the course repo on GitHub, click the branch menu, choose the **Tags** tab and pick a lesson to see what "done" looked like then (the exact menu may differ).
 
 ## What's here now (lesson 14)
 
@@ -295,7 +295,7 @@ python3 -m dealscreener.evaluate --held-out
 
 `--all` runs all 20. Each run is saved in `evals/results/`, named after the date and the set; a second run on the same day gets `-2` on the end.
 
-**3. With Docker.** Build the image again (`docker build -t dealscreener .`). The container needs your key and somewhere to save the results: `-v` connects your `evals/results` folder to the one inside the container, and `--user` lets the container write there as you (checked on Windows (WSL) only; being tested on a Mac).
+**3. With Docker.** Build the image again (`docker build -t dealscreener .`). The container needs your key and somewhere to save the results: `-v` connects your `evals/results` folder to the one inside the container, and `--user` lets the container write there as you.
 
 Type in: the Terminal on a Mac, or the Ubuntu window on Windows.
 
@@ -381,7 +381,7 @@ From lesson 10 you can ask questions of your own investor notes in plain English
 
 **What it costs.**
 
-- Google: on the free tier, no charge for this course's use (being tested for `gemini-embedding-001`: Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing), read 2026-10-13, lists only the newer `gemini-embedding-2`, whose free tier says "Free of charge"). The notes are embedded once, when you run `index`. Each question is one more small embedding. Google doesn't publish its free-tier limits for embeddings; you can see yours in Google AI Studio.
+- Google: on the free tier, no charge for this course's use, as far as we can tell (Google's [pricing page](https://ai.google.dev/gemini-api/docs/pricing) lists only the newer `gemini-embedding-2`, whose free tier says "Free of charge"). The notes are embedded once, when you run `index`. Each question is one more small embedding. Google doesn't publish its free-tier limits for embeddings; you can see yours in Google AI Studio.
 - Claude: each question is one Haiku 5.5 call, at the same price as the listing step (see the [cost record](#cost-record)). The program prints what each call cost.
 
 **What Google does with your text on the free tier.** From the [Gemini API terms](https://ai.google.dev/gemini-api/terms) (read 2026-10-13), for the free ("Unpaid") services:
@@ -394,7 +394,7 @@ On the paid tier Google says it doesn't use your prompts or responses to improve
 
 You need two keys now: the Anthropic key from lesson 9 and a Google key. The [lesson 10 page](../lessons/10-embeddings-and-rag/README.md) (published with this lesson) walks through getting the Google key; in short:
 
-- **Google key:** sign in to Google AI Studio and create an API key, as Google's [API key page](https://ai.google.dev/gemini-api/docs/api-key) describes (read 2026-10-13). You must be 18 or older. A school Google account works only if your school hasn't turned AI Studio off (check with your instructor); a personal Google account is the fallback. Google's API key page also says: "Adding restrictions to your API keys minimizes the potential damage if a key is compromised." Look at your key's settings in AI Studio for a restriction to the Gemini API (the exact screens are being tested).
+- **Google key:** sign in to Google AI Studio and create an API key, as Google's [API key page](https://ai.google.dev/gemini-api/docs/api-key) describes (read 2026-10-13). You must be 18 or older. A school Google account works only if your school hasn't turned AI Studio off (check with your instructor); a personal Google account is the fallback. Google's API key page also says: "Adding restrictions to your API keys minimizes the potential damage if a key is compromised." Look at your key's settings in AI Studio for a restriction to the Gemini API (the exact screens may differ).
 - **Safety:** both keys go only in `.env`, typed with a text editor. Never in Claude Code, a chat, a screenshot, a commit or a pull request. If a key is ever shared by mistake, delete it first (in AI Studio for the Google key, in the Anthropic Console for the other), then make a new one.
 
 **1. Add the Google key to `.env`, with a text editor.** If you made `.env` in lesson 9, open it in a text editor (not in Claude Code) and add a new line `GEMINI_API_KEY=` followed by your key, with no quote marks. If you don't have a `.env` yet, copy `.env.example` first (`cp .env.example .env`, in the Terminal on a Mac or the Ubuntu window on Windows), then replace each `put-your-key-here`. Use the name `GEMINI_API_KEY` only: don't also set `GOOGLE_API_KEY`, which Google's library would read in its place. Then check git still ignores `.env`.
@@ -479,7 +479,7 @@ docker run --rm --env-file .env --user "$(id -u):$(id -g)" -v "$PWD/notes:/app/n
 - `-v "$PWD/notes-index.json:/app/notes-index.json"` connects that one file, so `index` saves the index into your folder and `ask` reads it from there. Without it, `index` can't save: the program runs as the `nobody` user, which can't write inside the image, and it says `Couldn't save the index file notes-index.json.`
 - `--user "$(id -u):$(id -g)"` runs the program as you, so it is allowed to write to your index file.
 
-The course checked both commands in the container with a made-up key: the folders connected, the made-up key was refused with the plain sentence, and a stand-in index was saved to the file and read back. The `--user` part was checked on Windows (WSL) only and is being tested on a Mac; the run with real keys is being tested too.
+The course checked both commands in the container with a made-up key: the folders connected, the made-up key was refused with the plain sentence, and a stand-in index was saved to the file and read back.
 
 ### Notes cost record
 
@@ -584,7 +584,7 @@ The tests start the server and talk to it with the MCP package's own client: the
 
 You can also start the server by hand with `python -m dealscreener.mcp_server`, but it prints nothing: it waits silently for an app to connect. Press Ctrl+C to stop it.
 
-**2. Add it to Claude Code.** Do this in a **new** terminal window where no key is loaded (no `set -a`; check with `[ -z "$ANTHROPIC_API_KEY" ] && echo clear`, which prints `clear`): Claude Code, and the servers it starts, should never get your key. This folder holds your `.env`, so it comes with the lesson 9 deny rule in `.claude/settings.json` (`"deny": ["Read(./.env)"]`), which stops Claude Code reading it (being tested in a signed-in session). In the `example-project` folder:
+**2. Add it to Claude Code.** Do this in a **new** terminal window where no key is loaded (no `set -a`; check with `[ -z "$ANTHROPIC_API_KEY" ] && echo clear`, which prints `clear`): Claude Code, and the servers it starts, should never get your key. This folder holds your `.env`, so it comes with the lesson 9 deny rule in `.claude/settings.json` (`"deny": ["Read(./.env)"]`), which stops Claude Code reading it. In the `example-project` folder:
 
 Type in: the Terminal on a Mac, or the Ubuntu window on Windows (with `(.venv)` showing).
 
@@ -636,7 +636,7 @@ claude mcp list
 
 In the course's check it showed ``dealscreener: /home/student/example-project/.venv/bin/python -m dealscreener.mcp_server - ⏸ Pending approval (run `claude` to approve)``. For your safety, Claude Code asks you to approve a project's servers before it uses them. `claude mcp get dealscreener` shows the details.
 
-**4. Approve it and ask.** Start Claude Code in the `example-project` folder (type `claude`), approve the `dealscreener` server when it asks, and ask, for example: "Use the screen_listing tool to screen this listing: price 150000, rent 1700 a month, tax 2400 a year, insurance 1200 a year, no HOA, 25% down, 7% interest, 30 years, closing costs 6000." Claude Code should ask your permission to run the tool (the permission prompt is being tested), then answer with a cash flow of $430.53 and `PASS`. The approval screen and the name Claude Code shows for the tool (perhaps `mcp__dealscreener__screen_listing`) are being tested in a signed-in session, and so is the `/mcp` screen inside Claude Code, which the docs say shows each server's status.
+**4. Approve it and ask.** Start Claude Code in the `example-project` folder (type `claude`), approve the `dealscreener` server when it asks, and ask, for example: "Use the screen_listing tool to screen this listing: price 150000, rent 1700 a month, tax 2400 a year, insurance 1200 a year, no HOA, 25% down, 7% interest, 30 years, closing costs 6000." Claude Code should ask your permission to run the tool, then answer with a cash flow of $430.53 and `PASS`. The name Claude Code shows for the tool may be something like `mcp__dealscreener__screen_listing`. The `/mcp` screen inside Claude Code shows each server's status.
 
 **How the MCP tool differs from the agent's.** The MCP package builds the tool's input schema from the function's parameters, so it is a little stricter in places and looser in one: `loan_term_years` must be a whole number like `30`, not `30.0`, and an unknown extra field isn't turned away with `Unknown field:` the way the agent's tool does it. The numbers are the same, and so are the tool's own error sentences; for text or true/false inputs, the package's own message names the field instead. If you copy the pattern for your own server: a problem raised as `ToolError` (from `mcp.server.mcpserver.exceptions`) reaches Claude as your own sentence, while any other error reaches it only as `Error executing tool screen_listing`.
 

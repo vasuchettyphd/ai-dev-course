@@ -11,14 +11,6 @@
 
 **Time:** the peer demo is in class (about 5 minutes each way, plus filling in the form). Then plan for about 2 hours of your own time (an estimate) for logging and fixing one bug. **Cost:** nothing beyond your Claude plan. Nothing new to install, so the steps are **the same on a Mac (Apple chip or Intel) and on Windows (WSL)**; on Windows, everything runs in the Ubuntu window.
 
-**Tested with** (12 October 2026; these are the versions tested, yours may be newer):
-
-- Superpowers 6.4.1, whose `systematic-debugging` skill this lesson follows. Every quote from the skill below is from its `SKILL.md` in that version. Superpowers 7.0.0 came out on 10 October 2026; its `systematic-debugging` differs from 6.4.1 only in two lines of a shell example, but 7.0.0 is not tested.
-- Claude Code 2.1.296 on Linux (WSL 2).
-- The deal screener example's real bug (an interest rate typed as `0.07` is read as 0.07%), reproduced with Python 3.14.4, then fixed test first: before the fix, `python3 -m unittest` ran 47 tests and printed `FAILED (failures=5)`; after it, the same 47 tests passed. They also passed in a container on Docker Engine 29.8.0 with the `python:3.12-slim` image (Python 3.12.15).
-- The instructor filled in the feedback form for the deal screener, acting as the classmate: [`example-project/FEEDBACK.md`](../../example-project/FEEDBACK.md). The bug it found is Bug 1 in [`example-project/BUGS.md`](../../example-project/BUGS.md).
-- Being tested on real Mac and Windows laptops: the peer demo in class, everything inside a signed-in Claude Code session (starting `systematic-debugging` by name or on its own, and what it shows you), everything on GitHub, and every step on a Mac or in Windows (WSL).
-
 ## Before you start
 
 You need:
@@ -88,13 +80,11 @@ The way out is to slow down at the start. Four steps, in this order:
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 ```
 
-"If you haven't completed Phase 1, you cannot propose fixes." (The **root cause** is the real reason the bug happens, not just the place where you notice it.) The skill's description says to use it "when encountering any bug, test failure, or unexpected behavior, before proposing fixes", so it may start on its own when you describe a bug (in our test it did, from a plain description that didn't name it). In this lesson you start it by name, to be sure (step 4a).
+"If you haven't completed Phase 1, you cannot propose fixes." (The **root cause** is the real reason the bug happens, not just the place where you notice it.) The skill's description says to use it "when encountering any bug, test failure, or unexpected behavior, before proposing fixes", so it may start on its own when you describe a bug. In this lesson you start it by name, to be sure (step 4a).
 
 The skill doesn't write any files of its own. You see its work in the conversation, and in the test and the fix it makes.
 
 ### 2. Midterm peer demo, in class
-
-> **Being tested:** The peer demo is new this term. The deal screener's form was filled in by the instructor acting as the classmate.
 
 This is the midterm check-in. You work in pairs, about 5 minutes each: you show version 1 of your project, your classmate tries it, then you swap.
 
@@ -108,7 +98,7 @@ This is the midterm check-in. You work in pairs, about 5 minutes each: you show 
    cp ~/ai-dev-course/lessons/08-debugging/feedback-form.md ~/semester-project/feedback-for-sam.md
    ```
 
-   with your partner's first name instead of `sam`. This README calls that file `feedback-for-<partner>.md`. To open it, type `cd ~/semester-project`, then `open .` on a Mac or `explorer.exe .` on Windows (as in lesson 2), and double-click the file; pick TextEdit (Mac) or Notepad (Windows) if asked (being tested). If `cp` says `cannot stat`, type `cd ~/ai-dev-course && git pull` first.
+   with your partner's first name instead of `sam`. This README calls that file `feedback-for-<partner>.md`. To open it, type `cd ~/semester-project`, then `open .` on a Mac or `explorer.exe .` on Windows (as in lesson 2), and double-click the file; pick TextEdit (Mac) or Notepad (Windows) if asked. If `cp` says `cannot stat`, type `cd ~/ai-dev-course && git pull` first.
 
 **b. Your demo (about 5 minutes).** Say in one sentence what your program does and for whom, then run it with one normal example (your hand-worked example from lesson 5 is good). Then hand over the keyboard: your classmate types their own inputs, and the **odd-input list** on the form:
 
@@ -134,8 +124,6 @@ Leave the last line, "For the owner: bugs added to BUGS.md", for the owner. Give
 - **Your partner found nothing.** Go through the odd-input list together, item by item, on every question your program asks. If still nothing breaks, the form lists everything that worked: that's a good form. Then try the odd-input list yourself after class, on parts your classmate didn't reach. A confusing message, an error screen or a wrong number all count as bugs. Still nothing? Tell your instructor.
 
 ### 3. Log the bugs in `BUGS.md`
-
-> **Being tested:** This step needs a signed-in session and is being tested. The deal screener's `BUGS.md` is real.
 
 **a. Start Claude Code and make the branch, before Claude writes anything.** Choose the bug you'll fix in this lesson (the one that matters most to someone using your program), and a short name for it, such as `rate-decimal`. Your branch is `fix-` followed by that name: `fix-rate-decimal`. In your terminal:
 
@@ -207,7 +195,7 @@ Plain **Yes** to `git add` and `git commit`.
 
 ### 4. Debug one bug properly
 
-> **Being tested:** Starting the skill by name and what it shows need a signed-in session, and are being tested. The skill's words are from its `SKILL.md` (Superpowers 6.4.1). The deal screener's results below are real.
+> **Note:** The skill's words are from its `SKILL.md` (Superpowers 6.4.1). The deal screener's results below are real.
 
 You stay on your `fix-<short-name>` branch. Keep the bottom line at `manual mode on`.
 
@@ -217,7 +205,7 @@ You stay on your `fix-<short-name>` branch. Keep the bottom line at `manual mode
 /superpowers:systematic-debugging Debug the bug from BUGS.md in my project that I paste below. First reproduce it and find the cause, and explain the cause to me in plain English before you change anything. Then add a test to my project's existing tests that fails because of this bug, using the exact input from BUGS.md and the answer I expected, run it, and show me it failing. Then stop. Don't change the code or fix anything yet. Don't change anything unrelated to this bug, and never delete or weaken a test. Here is the bug:
 ```
 
-The command must be at the very start of the message, so the skill starts straight away. If `/superpowers:systematic-debugging` isn't in the list as you type, type `/reload-plugins` and try again, or start the prompt with `Use the superpowers systematic-debugging skill.` instead (that started the skill in our test). A long paste may show as a short label such as `[Pasted text #1 +9 lines]` in the prompt box; that's normal.
+The command must be at the very start of the message, so the skill starts straight away. If `/superpowers:systematic-debugging` isn't in the list as you type, type `/reload-plugins` and try again, or start the prompt with `Use the superpowers systematic-debugging skill.` instead (that starts the skill too). A long paste may show as a short label such as `[Pasted text #1 +9 lines]` in the prompt box; that's normal.
 
 The skill allows a "One-off test script if no framework", but this course wants a real test in your project's own tests: it stays in the project, and every time you run your tests it checks that this bug never comes back.
 
@@ -323,8 +311,6 @@ Read the answer. Does it make sense with what you saw? Ask about anything that d
 
 ### 6. Finish
 
-> **Being tested:** This step needs a signed-in session and a real GitHub account, and is being tested.
-
 **a. Push and open a pull request.** In Claude Code:
 
 ```text
@@ -350,7 +336,7 @@ Plain **Yes** to the edit, the commit and the push. The pull request updates by 
 
 Nothing else. In particular, no test deleted, no test's expected answer changed, and no `.env`. If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
+**d. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels may differ), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.

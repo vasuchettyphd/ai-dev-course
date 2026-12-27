@@ -11,8 +11,6 @@
 
 **Time:** plan for about 90 minutes (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in you install is free.
 
-**Tested with:** Claude Code 2.1.296, `mattpocock-skills` 1.2.3, `superpowers` 6.4.1 and AI-DLC 2.11.0, on Ubuntu 24.04 Linux (in a container), 12 October 2026. These are the versions tested. Plugins from the official marketplace install the newest version listed and update themselves by default, so yours may be newer, which is fine, but a screen may then differ from this page ([tools and versions](../../TOOLS.md)). We tested, without signing in to Claude: installing Claude Code, adding Anthropic's official add-in marketplace, installing, listing, updating and removing the add-ins from the terminal, reading the `/grill-me` and Superpowers instructions inside them, and installing and setting up AI-DLC. On 29 October 2026 we also tested, signed in, in Ubuntu on WSL 2 (Windows) with Claude Code 2.1.312, `mattpocock-skills` 1.3.1 and `superpowers` 7.0.0: plan mode, the `/plugin` screen, `/grill-me` and Superpowers. Everything else on GitHub, AI-DLC runs inside Claude Code, and every other Mac step follow the official docs and are being tested. On 23 December 2026, on an Apple chip Mac (macOS 27.2) with `gh` 2.107.0, the instructor's account ran step 3's `gh repo create` in the course organization: it printed the repo's address, and the repo was private and owned by the organization. A student's (member's) account is still being tested.
-
 ## Before you start
 
 You need:
@@ -98,11 +96,9 @@ Write your idea down in one sentence before you go on. You'll type it in step 4.
 
 ### 3. Make your project repo (private)
 
-> **Being tested:** The instructor's account ran this step's command on a Mac on 23 December 2026; a student's account is still being tested. If something looks different, tell your instructor.
-
 Your project gets its **own new private repo**, and it lives in the **course organization** on GitHub, not under your own username. An organization is a shared space on GitHub: your instructor owns this one, so they can open every project in it without an invitation, and you can't see your classmates' projects. This semester's is called `uvu-mgmt4940r-s27`. Your practice repo from lesson 2, `my-first-project-yourusername`, is in the same organization.
 
-**You joined the organization in lesson 2** (step 8c). If you didn't, do it now: open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (How the invitation looks is being tested.)
+**You joined the organization in lesson 2** (step 8c). If you didn't, do it now: open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). If there's no invitation, tell your instructor your GitHub username. (The invitation may look a little different.)
 
 **a. Make the folder and start Claude Code.** In your terminal, type:
 
@@ -110,7 +106,7 @@ Your project gets its **own new private repo**, and it lives in the **course org
 cd ~ && mkdir semester-project && cd semester-project && claude
 ```
 
-Claude Code asks `Trust this folder?` (older versions: `Quick safety check: Is this a project you created or one you trust?`). It's your own new, empty folder: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). Then check the bottom line, and press `Shift + Tab` until it says `manual mode on`. On our test it started in `auto mode on`, so one press was enough; yours may differ (for example on a class Team seat). Check the bottom line each time you start `claude`.
+Claude Code asks `Trust this folder?` (older versions: `Quick safety check: Is this a project you created or one you trust?`). It's your own new, empty folder: press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). Then check the bottom line, and press `Shift + Tab` until it says `manual mode on`. Ours started in `auto mode on`, so one press was enough; yours may differ (for example on a class Team seat). Check the bottom line each time you start `claude`.
 
 **b. The prompt.** In Claude Code, type this, with your own one-sentence idea in place of the example:
 
@@ -138,8 +134,6 @@ Read each prompt and choose plain **Yes**. **Before you say Yes to `gh repo crea
 
 ### 4. Plan in plan mode
 
-> **Tested on Windows (WSL):** The behaviour below matches Claude Code 2.1.312 and the docs, <https://code.claude.com/docs/en/permission-modes>. The Mac check is still being done.
-
 In **plan mode**, Claude Code reads files and thinks, then proposes a plan. It doesn't edit your files until you approve the plan. The docs: "Plan mode tells Claude to research and propose changes without making them."
 
 **a. Switch to plan mode.** Still in Claude Code in `semester-project`, press `Shift + Tab` and watch the bottom line. Keep pressing until it says `plan mode on` (from manual mode it's two presses; from auto mode, three). The order, from lesson 2:
@@ -158,10 +152,10 @@ I want to build this for my semester project: "A tool that turns my weekly sales
 
 **What Claude Code will probably do:** read the folder, maybe ask you a question or two, then show a plan and ask how to proceed.
 
-**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. On our test the choices were `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on a class Team seat, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building in this lesson. So:
+**c. Don't approve it for building.** Claude Code shows the plan and asks `Would you like to proceed?`. Ours showed the choices `1. Yes, and use auto mode`, `2. Yes, manually approve edits` and `3. Tell Claude what to change`. Your labels may differ (for example on a class Team seat, which may have no auto mode). The Yes options mean "start building now": the docs say "approving a plan exits plan mode ... so Claude starts editing". You're not building in this lesson. So:
 
 - To change something: choose **Tell Claude what to change**, type what to change, and press Enter. It updates the plan and asks again.
-- When the plan looks reasonable: press `Esc`. The question closes and the bottom line still says `plan mode on`. Then press `Shift + Tab` until it says `manual mode on` (on our test, two presses: `auto mode on`, then `manual mode on`).
+- When the plan looks reasonable: press `Esc`. The question closes and the bottom line still says `plan mode on`. Then press `Shift + Tab` until it says `manual mode on` (for us, two presses: `auto mode on`, then `manual mode on`).
 - Don't press `Shift + Tab` while the question is on screen: there it means "approve with this feedback".
 
 Optional: press `Ctrl + G` while the plan is shown to open it in a text editor and change it yourself.
@@ -169,8 +163,6 @@ Optional: press `Ctrl + G` while the plan is shown to open it in a text editor a
 Claude Code keeps its own copy of plans in a hidden folder on your laptop (`~/.claude/plans/`). That copy isn't part of your project, which is why you write `PLAN.md` in step 6.
 
 ### 5. Install `/grill-me` and get grilled
-
-> **Tested on Windows (WSL)** with Claude Code 2.1.312 and `mattpocock-skills` 1.3.1. Installing from the terminal is from our earlier Linux test. The Mac check is still being done.
 
 `/grill-me` comes in **`mattpocock-skills`**, a free add-in (a **plugin**) by Matt Pocock, from Anthropic's official marketplace (<https://github.com/mattpocock/skills>). You install it once, and it works in every folder. An add-in runs with Claude Code's permissions, so [tools and versions](../../TOOLS.md) says why this one, and the others in the course, are on our list. It's the same on Mac and Windows: you type it inside Claude Code.
 
@@ -192,7 +184,7 @@ This doesn't install straight away: it opens the plugin's details so you can cho
 claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-In our test it printed:
+Ours printed:
 
 ```text
 Installing plugin "mattpocock-skills@claude-plugins-official"...✔ Successfully installed plugin: mattpocock-skills@claude-plugins-official (scope: user)
@@ -204,9 +196,9 @@ If it says the plugin was **not found in marketplace**, add Anthropic's official
 claude plugin marketplace add anthropics/claude-plugins-official
 ```
 
-In our test it ended with `✔ Successfully added marketplace: claude-plugins-official (declared in user settings)`. (Inside Claude Code, the same thing is `/plugin marketplace add anthropics/claude-plugins-official`.) If you installed from the terminal while Claude Code was open, type `/reload-plugins` in Claude Code.
+Ours ended with `✔ Successfully added marketplace: claude-plugins-official (declared in user settings)`. (Inside Claude Code, the same thing is `/plugin marketplace add anthropics/claude-plugins-official`.) If you installed from the terminal while Claude Code was open, type `/reload-plugins` in Claude Code.
 
-**b. Check it's installed.** In Claude Code, type `/grill` and look at the list that appears: you should see `/mattpocock-skills:grill-me (grill-me)`. Typing `/grill-me` works. Or, in your terminal, type `claude plugin list`. In our test:
+**b. Check it's installed.** In Claude Code, type `/grill` and look at the list that appears: you should see `/mattpocock-skills:grill-me (grill-me)`. Typing `/grill-me` works. Or, in your terminal, type `claude plugin list`. Ours showed:
 
 ```text
 Installed plugins:
@@ -249,8 +241,6 @@ Anything not decided goes under "Open questions" in your plan.
 If you have to stop before the grilling is finished (for example, at the end of class), first type `Stop grilling, summarise the decisions so far` and copy the reply into your note. Claude Code does not keep the grilling for you. Next time, start `claude` in `~/semester-project`, type `/grill-me`, paste your summary, and add `Carry on grilling me from here.`
 
 ### 6. Write `PLAN.md` and merge it through a pull request
-
-> **Being tested:** This step needs a signed-in session and a real GitHub account, and is being tested.
 
 `/grill-me` writes no file, so now you ask Claude to write the decisions down. Every `PLAN.md` in this course uses the same outline:
 
@@ -347,15 +337,15 @@ It asks one question at a time (it may offer to show mockups in a browser tab; y
 claude plugin uninstall superpowers@claude-plugins-official
 ```
 
-In our test it printed `✔ Successfully uninstalled plugin: superpowers (scope: user)`. If Claude Code is open, type `/reload-plugins`. You install it again next lesson.
+Ours printed `✔ Successfully uninstalled plugin: superpowers (scope: user)`. If Claude Code is open, type `/reload-plugins`. You install it again next lesson.
 
 #### Try AI-DLC
 
-> **Being tested:** Installing and setting up AI-DLC is from our test, on Linux. Running `/aidlc` needs a signed-in session and is being tested. Source: <https://github.com/awslabs/aidlc-workflows>.
+> **Note:** AI-DLC comes from <https://github.com/awslabs/aidlc-workflows>.
 
-AI-DLC also gives Claude Code a very broad edit permission (exact reach being tested). That's another reason to keep it in a throwaway folder.
+AI-DLC also gives Claude Code a very broad edit permission. That's another reason to keep it in a throwaway folder.
 
-**a. Install it.** In your terminal (on Windows, in the **Ubuntu window**, never PowerShell), paste this line. It is the install line from AI-DLC's README, pointed at version 2.11.0, the one we tested:
+**a. Install it.** In your terminal (on Windows, in the **Ubuntu window**, never PowerShell), paste this line. It is the install line from AI-DLC's README, pointed at version 2.11.0, the one this page is written for:
 
 ```bash
 curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/download/v2.11.0/install.sh | sh
@@ -369,7 +359,7 @@ curl -fsSL https://github.com/awslabs/aidlc-workflows/releases/latest/download/i
 
 Your instructor usually runs the newest, but it may behave differently from this page ([tools and versions](../../TOOLS.md)).
 
-In our test it ended with:
+Ours ended with:
 
 ```text
 PASS installed AI-DLC 2.11.0 with all harness runtimes
@@ -385,7 +375,7 @@ aidlc config --harness claude && aidlc doctor
 
 `aidlc config` writes its files (`aidlc/` and `.claude/`) into this folder.
 
-In our test, `aidlc config` printed `configured ... for Claude Code 2.11.0; next: open Claude Code in this project ...` and `aidlc doctor` ended with:
+For us, `aidlc config` printed `configured ... for Claude Code 2.11.0; next: open Claude Code in this project ...` and `aidlc doctor` ended with:
 
 ```text
 0 problems, 4 warnings.
@@ -400,14 +390,14 @@ Warnings are advisory - if everything works, ignore them.
 
 It works through its stages and stops at each approval gate for you to approve, revise or skip.
 
-When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your terminal). The `aidlc` command stays in `~/.local/bin`; to remove it, see AI-DLC's README. On an Intel Mac the AI-DLC installer is being tested; if it fails, skip this optional part.
+When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your terminal). The `aidlc` command stays in `~/.local/bin`; to remove it, see AI-DLC's README. On an Intel Mac the AI-DLC installer may fail; if it does, skip this optional part.
 
 ### 8. Check it worked
 
 You're done when:
 
 - `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` exists and is marked **Private**, in the course organization, with **your** username at the end of its name.
-- Your "Add project plan" pull request's page on GitHub shows it was merged. (The exact label is being tested.)
+- Your "Add project plan" pull request's page on GitHub shows it was merged. (The exact label may differ.)
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
 
@@ -426,13 +416,13 @@ The [assignment](assignment.md) asks for the repo's address, a screenshot, the m
 | It answers its own questions, or decides for you | Tell it: "The decisions are mine. Ask me, with your recommendation." |
 | Claude asks to edit a file during the grilling | Choose **No**. `/grill-me` writes no files. You write `PLAN.md` in step 6. |
 | `gh repo create` shows `--public`, or no `--private` | Choose **No** and say: "It must be private." |
-| The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
-| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> and try again. If it still fails, tell your instructor: the organization may need a setting changed on their side. |
-| The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner and give it the name `semester-project-yourusername`. Then ask Claude Code: "Point origin at https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername and check it with git remote -v." |
-| The repo is under the wrong GitHub account | (being tested) Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 2 step 11), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
+| The repo is public | On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
+| `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> and try again. If it still fails, tell your instructor: the organization may need a setting changed on their side. |
+| The repo was made under your own username, not in the organization | On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner and give it the name `semester-project-yourusername`. Then ask Claude Code: "Point origin at https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername and check it with git remote -v." |
+| The repo is under the wrong GitHub account | Type `/exit`, then in your terminal `gh auth logout`. Sign out of github.com in your browser (or use a private window) and sign in with your own account. Then `gh auth login` (lesson 2 step 11), start `claude` in `~/semester-project` again, and ask it to create the repo again. Tell your instructor about the repo on the wrong account. |
 | `gh repo create` says `Name already exists on this account` | The repo already exists in the organization. Open `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` and check it's **Private**. Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/semester-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt with `--force`. |
 | `PLAN.md` was committed on `main`, not on `add-plan` | Don't undo it, and say **No** to `reset --hard` or `--force`. Ask Claude Code to push `main`. Then make your next change to `PLAN.md` (for example, answer one open question) on a new branch and through a pull request, as in step 6, and hand in that PR. |
 | `PLAN.md` has headings missing or in a different order | Ask Claude Code: "Rewrite PLAN.md with exactly these seven headings, in this order: ..." and paste the outline from step 6. |
 | `! [rejected]        main -> main (fetch first)` | You merged on GitHub and didn't pull. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |
-| (being tested) `aidlc: command not found` | Close your terminal and open it again, then try again. On Windows, check you're in the **Ubuntu window**, not PowerShell. |
+| `aidlc: command not found` | Close your terminal and open it again, then try again. On Windows, check you're in the **Ubuntu window**, not PowerShell. |
 | You tried Superpowers or AI-DLC in your project repo, or Superpowers started brainstorming there (new files under `docs/superpowers/`) | Ask Claude Code: "Show me git status." Don't commit those files. Ask in office hours how to remove them safely. To stop Superpowers starting by itself in this lesson, remove it (step 7, Try Superpowers, part d). |

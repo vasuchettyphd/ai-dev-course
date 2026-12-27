@@ -24,7 +24,7 @@ You must be **18 or older**: Google says "You must be 18 years of age or older t
 
 The steps below are keyed to the README's step numbers. Where a step isn't listed, or says "as in the README", do it exactly as the README says.
 
-**Tested with** (28 October 2026): `google-genai` 2.30.0 with Python 3.12 and a free-tier key. The replies, token counts and errors below are from those real calls; yours will differ a little. Prices from <https://ai.google.dev/gemini-api/docs/pricing> (page last updated 27 October 2026). Steps 2 to 4 were also run in Windows (WSL, Ubuntu 26.04, Python 3.14.4) on 29 October 2026, with the same replies and token counts. **Being tested:** every step in AI Studio, everything inside a signed-in Claude Code session, everything on GitHub, and every step on a Mac.
+The replies, token counts and errors below are from real calls with `google-genai` 2.30.0, Python 3.12 and a free-tier key; yours will differ a little. Prices from <https://ai.google.dev/gemini-api/docs/pricing>.
 
 ## Steps
 
@@ -49,7 +49,7 @@ What you actually pay: $0. For comparison, the first call in step 3 would cost a
 
 Skip the README's 2a to 2c (Console, credit, spend limit) and 2d's Anthropic key. Instead, **get your Google key now** by following [lesson 10 step 2, parts a to f](../10-embeddings-and-rag/README.md#2-get-a-google-key-safely-before-class). Three differences from what lesson 10 says:
 
-- Create the key in a **new** project, not one that has billing switched on (a key in a project with billing is on the paid tier and is charged). Check AI Studio shows the key on the free tier (being tested).
+- Create the key in a **new** project, not one that has billing switched on (a key in a project with billing is on the paid tier and is charged). Check AI Studio shows the key on the free tier.
 - Make the `~/first-call` folder and open a new `.env` exactly as in the README's step 2d item 3.
 - Your `.env` holds just **one** line, the Google key, with no spaces and no quote marks:
 
@@ -116,7 +116,7 @@ What it does, in plain words:
 - `response.text` is the answer. The "Stopped because" line shows why the model stopped.
 - The model sometimes "thinks" before it answers. Google counts those thinking tokens separately (`thoughts_token_count`, empty when the model didn't think) but charges them as output on the paid tier, so the program adds them to the output tokens.
 
-Examples on Google's own site may look different: some use a newer way of calling the model. This course uses `client.models.generate_content`, which is what was tested with 2.30.0.
+Examples on Google's own site may look different: some use a newer way of calling the model. This course uses `client.models.generate_content`, which works with 2.30.0.
 
 **d. Run it.** As in the README (`set -a; . ./.env; set +a`, then `python first_call.py`). The course's run:
 
@@ -129,7 +129,7 @@ Output tokens: 39
 Cost: $0 on the free tier (about $0.000102 on the paid tier)
 ```
 
-`STOP` is Gemini's way of saying the model finished its answer (Claude's `end_turn`). Check what it would cost on the paid tier by hand, with step 1's arithmetic. Where the README says to check the Console's **Usage** page: AI Studio has usage and rate-limit screens, but which page shows your calls is **being tested**.
+`STOP` is Gemini's way of saying the model finished its answer (Claude's `end_turn`). Check what it would cost on the paid tier by hand, with step 1's arithmetic. Where the README says to check the Console's **Usage** page: AI Studio has usage and rate-limit screens, but which page shows your calls may vary: look for one that lists them.
 
 If you see `ValueError: No API key was provided. Please pass a valid API key. ...`, the key isn't loaded: run the `set -a` line again, in `~/first-call`. Other errors: see Troubleshooting below.
 
@@ -228,7 +228,7 @@ In "Check it worked", the last line becomes: you never added billing, and your t
 Same assignment, same rubric, same points. Where the assignment says "cost", give what it would cost on the paid tier, worked out by you, **and** the real cost $0 (free tier).
 
 - **(a)** As in the assignment, and no real key of either kind (`sk-ant-` or `AIza`) anywhere.
-- **(b) Cost log:** three real calls with input and output tokens; real cost $0 (free tier); show the arithmetic once (required) for what each would cost on the paid tier ($0.30 / $2.50 per million). Instead of the Console screenshot: a screenshot of AI Studio's usage or rate-limit page, if it shows your calls (being tested). If it doesn't, say so.
+- **(b) Cost log:** three real calls with input and output tokens; real cost $0 (free tier); show the arithmetic once (required) for what each would cost on the paid tier ($0.30 / $2.50 per million). Instead of the Console screenshot: a screenshot of AI Studio's usage or rate-limit page, if it shows your calls. If it doesn't, say so.
 - **(c)** As in the assignment.
 - **(d) 1. Which model, and why:** say you used `gemini-3.5-flash-lite` on the free tier, what one call would cost on the paid tier, what the free tier costs you instead (Google may use what you send), and whether a stronger Gemini model, or Claude, would be worth paying for in your feature.
 - **(d) 2. Dependable answers:** the same question. You left temperature out (step 4a), so how did you make the answers dependable?

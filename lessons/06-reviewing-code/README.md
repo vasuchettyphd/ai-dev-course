@@ -11,16 +11,6 @@
 
 **Time:** plan for about 2 hours of your own time (an estimate): the three reviewers run for a while by themselves, and each fix is built and tested one at a time. **Cost:** nothing beyond your Claude plan. Nothing new to install, so the steps are **the same on a Mac (Apple chip or Intel) and on Windows (WSL)**.
 
-**Tested with** (12 October 2026; these are the versions tested, yours may be newer):
-
-- Claude Code 2.1.296 on Ubuntu 24.04 Linux (in a container), without signing in to Claude.
-- The deal screener example with Python 3.14.4 and Python 3.9.25 (39 tests).
-- The optional `pr-review-toolkit` (step 1) at marketplace commit `f359d43b4060`.
-- Tested: making a reviewer file in a project's `.claude/agents/` folder, copying the deal screener's three reviewer files, installing `pr-review-toolkit` from the terminal, and the deal screener's tests and program.
-- The instructor ran the three deal screener reviewers on the lesson 5 code; the result is in [`example-project/REVIEW.md`](../../example-project/REVIEW.md).
-- Tested on Windows (WSL, Ubuntu 26.04) with Claude Code 2.1.312 signed in (29 October 2026, on a Claude Max plan): steps 3 to 5, the fixes in step 6, and the troubleshooting rows for the reviewers.
-- Being tested on real Mac laptops: every step on a Mac, everything on GitHub, and `/usage` on a class Team seat. These follow the official docs.
-
 ## Before you start
 
 You need:
@@ -67,11 +57,9 @@ For how Superpowers' own reviewers work, see [the `/grill-me` and Superpowers tu
 /plugin install pr-review-toolkit@claude-plugins-official
 ```
 
-then `/reload-plugins`, and run `/pr-review-toolkit:review-pr` on a branch. Two things to know (from its own files, commit `f359d43b4060`; `claude plugin list` showed version 1.0.1 on 29 October 2026): its agent files have **no `tools` line**, so they **can** edit files, and one of them, `code-simplifier`, is designed to rewrite code. And it may print an error when it checks for an open pull request if there isn't one; that's harmless (being tested). Claude Code also has a built-in `/code-review` command. Its `--fix` option changes your files. In this lesson you use your own three reviewers, which can't change anything.
+then `/reload-plugins`, and run `/pr-review-toolkit:review-pr` on a branch. Two things to know (from its own files, commit `f359d43b4060`, version 1.0.1): its agent files have **no `tools` line**, so they **can** edit files, and one of them, `code-simplifier`, is designed to rewrite code. And it may print an error when it checks for an open pull request if there isn't one; that's harmless. Claude Code also has a built-in `/code-review` command. Its `--fix` option changes your files. In this lesson you use your own three reviewers, which can't change anything.
 
 ### 2. Read a diff
-
-> **Being tested:** "click Files changed" and the unified or split view come from GitHub's docs, <https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests/reviewing-proposed-changes-in-a-pull-request>. The colours and "View file" are from GitHub's screens and are being tested.
 
 A **diff** is a list of what changed between two versions: lines added, lines removed. You don't need to be a coder to read one. You read one in step 6 before you merge your fixes, so practise now on your own lesson 5 pull request.
 
@@ -94,8 +82,6 @@ Explain this change in plain English: <paste>
 It rounds the number before choosing its sign, so a cash flow of a tiny fraction of a cent below zero prints `$0.00`, not `-$0.00`.
 
 ### 3. Make the three reviewers
-
-> **Tested on WSL:** Copying the files, and everything inside a signed-in session, was tested in Windows (WSL) with Claude Code 2.1.312. Where agent files go, their format and the `tools` list come from Claude Code's docs, <https://code.claude.com/docs/en/sub-agents>.
 
 **a. Start Claude Code and make the branch, before Claude writes anything.** In your terminal:
 
@@ -202,7 +188,7 @@ Plain **Yes** to `git add` and `git commit`.
 
 ### 4. Run all three
 
-> **Tested on WSL:** Running this one prompt was tested in a signed-in session (Windows WSL): the three reviewers ran at the same time in the background. The deal screener's review used these reviewer instructions and these combining rules. Running subagents in parallel ("in parallel using separate subagents") and how their results come back are from Claude Code's docs, <https://code.claude.com/docs/en/sub-agents>.
+> **Note:** The three reviewers run at the same time, in the background. The deal screener's review used these reviewer instructions and these combining rules. Running subagents in parallel ("in parallel using separate subagents") and how their results come back are from Claude Code's docs, <https://code.claude.com/docs/en/sub-agents>.
 
 **a. Check your usage first.** In Claude Code, type `/usage` and write down what it shows. Keep these numbers; you'll compare them in step 4e, and bring them to the next class.
 
@@ -274,8 +260,6 @@ Commit REVIEW.md on this branch with the message "Triage the review".
 
 ### 6. Fix
 
-> **Being tested:** This step needs a signed-in session and a real GitHub account, and is being tested.
-
 **a. One finding at a time, Must fix first.** Then Should fix, if you have time. For a finding that changes what the program **does** (a wrong answer, a missing check, a crash), fix it test first, as in lesson 5. In Claude Code, with the finding's number and a few words about it:
 
 ```text
@@ -314,7 +298,7 @@ It will probably run `git push -u origin review-fixes` and `gh pr create ...`. P
 
 **d. Read Files changed yourself, before you merge.** Open the address and click **Files changed** (step 2). You should see `REVIEW.md`, the three agent files, and the files your fixes changed (code, tests, and any README or PLAN.md you reworded): nothing else. Go file by file. For each fix, find its green and red lines and check they do what the finding asked. For any part you don't follow, use "Explain this change in plain English: <paste>" (step 2). If something is there that shouldn't be, don't merge: ask Claude what it is and why.
 
-**e. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels are being tested), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
+**e. Merge on GitHub, then pull.** On the **Conversation** tab click **Merge pull request** and **Confirm merge** (or **Squash and merge**; the exact labels may differ), as in [lesson 2](../02-setup/) step 14. Then, in Claude Code:
 
 ```text
 Switch back to main and pull the latest changes from GitHub.

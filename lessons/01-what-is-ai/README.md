@@ -4,14 +4,14 @@
 
 **Why it matters for your venture:** Before you put AI into a product, you need to know what it does reliably and where it makes things up. That decides which ideas are worth building.
 
-**Before class, optional** (about 30 minutes in all):
+**Before class** (about 30 minutes in all):
 
 - [How LLMs Work](https://www.thehowpage.com/technology/how-llms-work), TheHowPage, an interactive explainer you click through, about 20 minutes. Steps 3 to 5 get mathematical: skim them.
 - [AI, tools and transformation](https://ben-evans.com/benedictevans/2026/9/3/ai-tools-and-transformation), Benedict Evans, September 2026, about 10 minutes.
 
-**Time:** about 75 minutes. **Cost:** nothing beyond your browser.
+**Time:** about 90 minutes. **Cost:** nothing beyond your browser.
 
-**Tested with:** the model Qwen/Qwen2.5-7B-Instruct (revision `a09a35458c702b33eeacc393d103063234e8bc28`), numbers computed 24 December 2026.
+**The numbers on this page** come from the model Qwen/Qwen2.5-7B-Instruct (revision `a09a35458c702b33eeacc393d103063234e8bc28`).
 
 ## Before you start
 
@@ -26,6 +26,30 @@ Every number on the page comes from a real AI model, Qwen2.5-7B-Instruct, an ope
 
 Keep the explorer open in one tab and this README in another. Each step below is a short explanation followed by something to try.
 
+## First, the bigger picture
+
+Class opens with a few slides before the explorer. If you missed them, here is what they say.
+
+- **AI won't take your job, but someone who understands AI might.** AI is a skill, like computers and then Microsoft Office were. The people who learned those first got ahead.
+- **Someone has to check it.** AI is fast and cheap, and it makes things up, so someone who knows the work has to check what it writes. People will still be needed. Many companies wanted only senior staff, working faster with AI. Amazon went the other way and hired 11,000 interns and new graduates in 2026, so that it has people who know AI ten years from now. In 2025 the head of its cloud business called replacing junior staff with AI "one of the dumbest things I've ever heard" ([Platformer, June 2026](https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/)).
+- **But the bar is higher.** With AI, each person is expected to get more done, at every level. So you need to understand AI. That is one goal of this course.
+
+**A quick history of LLMs.** LLM stands for large language model. The recipe was the same each time: predict the next word. What changed was how much text and how big a model.
+
+| Year | What came out | What it learned from | Cost to train (estimates) |
+|---|---|---|---|
+| 2017 | Google's attention paper | Translated sentences | About $1,000 |
+| 2018 | GPT-1, from OpenAI | About 7,000 self-published novels, scraped from the web | Under $10,000 |
+| 2019 | GPT-2 | 8 million web pages linked from Reddit | About $43,000 |
+| 2020 | GPT-3, over 100 times bigger | Much of the public web, plus books and Wikipedia | $4.6 to $12 million |
+| Nov 2022 | ChatGPT, on GPT-3.5 | The same text, plus example chats | A few million, at a guess |
+
+No company published a cost: these are outside estimates. ChatGPT reached about 100 million monthly users in two months.
+
+- **The jump took money and writers' work.** The text was copied from the web, and much of it is copyrighted. The writers were not asked or paid. Authors and news publishers sued: in 2025 Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times case against OpenAI was still in court when this was written.
+- **Who has led, and when.** Google invented the Transformer in 2017, then was slow to ship. OpenAI shipped ChatGPT in November 2022. Anthropic shipped Claude Code in February 2025, a tool that lets the model read your files, write code and run it, and OpenAI and Google released their own within months. Today the top models from four companies are nearly tied (Stanford AI Index 2026).
+- **Don't be dazzled by benchmark scores.** A benchmark is a fixed set of test questions. The model may have seen the test in its training text, companies tune for the tests they are judged on, and top models now score so close together that the scores barely tell them apart. A high score does not mean a model is good at your task. Try it on your task (lesson 12).
+
 ## Steps
 
 ### 1. AI as next-word prediction
@@ -33,6 +57,8 @@ Keep the explorer open in one tab and this README in another. Each step below is
 A language model does one job: given some text, it scores every possible next piece of text. That's it. To write a paragraph, it does this job over and over, adding one piece at a time.
 
 A chatbot such as ChatGPT or Claude is the same kind of model with extra training on questions paired with good answers, so it answers you instead of just carrying on your sentence. The model in the explorer has had that extra training, but the page gives it plain text with no question, so it just carries on the text. (Not every model predicts the next word. Some learn by masking: a word in the middle of a sentence is hidden and the model guesses it. Those are built for searching and sorting text, not for writing.)
+
+Today's chat apps add steps around this loop. The model often writes private notes to itself before it answers, which is why you may see a pause or a "thinking" box. The app can stop to run a search or some code and hand the result back to the model. And the app may check the answer before showing it. So an answer can arrive all at once instead of word by word. Each of those steps is still next-word prediction, one piece at a time.
 
 The scores are probabilities. A probability is "how likely, out of 100 tries". If a weather forecast says 30% chance of rain, it means that on 100 days like today, about 30 would be rainy. When the model gives a word 11.4%, it means: in 100 tries at this sentence, about 11 would continue with that word.
 
@@ -115,7 +141,7 @@ Each sentence stops just before the model names the thing. A person knows the ne
 
 (The page rounds the summary to whole numbers.) The attention figures and the next-word figures measure different things, so they do not match: the first is where the last word looked among the earlier words, at this one layer, and the second is the model's pick from every possible next word, after all 28 layers. Swap "big" for "small" and two things change together: where the last word looks, and the word the model writes next. Attention is how the earlier words reach the step that scores the next word.
 
-Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. Try the slider in part C. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
+Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
 **Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion internal numbers, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
 
@@ -126,13 +152,24 @@ Keep three limits in mind. This is one layer of 28, picked because the switch is
 
 The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
 
+**Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring: who does the job, and how many hours you pay for.
+
+- **Model size is who you hire.** A small model is a sharp junior: fast, cheap and fine for routine work. A large model is a senior specialist: it handles harder, subtler work, but it answers more slowly and costs more per word.
+- **Effort is how many hours you give them.** Low effort is asking for a quick answer on the spot. High effort is telling them to go away, draft it, check it and come back. For a model, those hours are notes it writes to itself before it answers: a first try, a check, a second try. The notes are words like any others, so you wait longer and you pay for them.
+
+Why does a bigger model do better? Models in one family read roughly the same text. The bigger one has more room to keep what it read. Picture two students in the same lectures, one with a 50-page notebook and one with a 5,000-page notebook. The first keeps the gist. The second keeps the detail and the exceptions. That is what the test above showed.
+
+A model is also one very large file of numbers, and all of it has to be open at once to answer anything. The big ones do not fit on a laptop, so they run in data centres and you rent time on them.
+
+A good rule: start with the smaller model and less effort. Move up when it gets things wrong.
+
 **About the first word.** These numbers set the first word, "I", aside. Models park a lot of attention on the first word as a kind of resting place: at layer 23, the last word of the "big" sentence puts 52.9% of its attention there. The page hides the first word by default so you can see the rest. Tick **Include the first word** to see it.
 
-**B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tested a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
+**B. Guess where it looks.** The page shows "Paris is in France and Berlin is in" with the next word missing. Click the earlier word you think the model should look at most, and the page shows where it really looked. We tried a few sentences and picked the clearest one. At layer 23, the last "in" gives 41.0% of its attention to "Berlin" (with the first word set aside; the page shows 41%), and the model's next word here is "Germany" (99.7%). The attention fits the right answer, but it is not proof of why.
 
 Here the first word is "Paris", and the page hides it just as it hid "I" in part A. Tick **Include the first word** and "in" puts 72.6% on "Paris" and 11.2% on "Berlin" (the page shows 73% and 11%). In all three of these sentences the resting place is the first word, so we set it aside.
 
-**C. Explore on your own.** Pick any of the three sentences, click any word, and move the layer slider through all 28 layers. Darker shading means more attention.
+**C. Explore on your own.** Pick any of the three sentences and click any word. Darker shading means more attention. The page shows the same layer as in A and B.
 
 Attention shows where the model looked, not proof that it understood.
 
@@ -152,6 +189,8 @@ This is why a model doesn't "look things up". When it answers you, there is no s
 Go back to step 1. The model's job is to produce a likely next word, not a true one. Most of the time likely and true agree, because most of what it read was sensible. But the strawberry sentence still gave "once" 44.4%. And for "The 2030 World Cup final was won by", a match that had not been played when the model was made, it still offers countries among its top words: "Argentina" 12.6%, "France" 6.3% and "Brazil" 5.3% (only "the" and "a" rank higher). When the model doesn't have a strong answer, it still produces something fluent that sounds like the kind of thing that comes next. That is how a model can confidently invent a book that doesn't exist, a quote nobody said or a number that's off.
 
 So you can't take a model's word for it. You have to check. Lesson 12, Evaluation, shows how to measure how often a model is right on the kind of task you care about, instead of trusting a few good-looking answers.
+
+**Recap film.** [animation/index.html](animation/index.html) plays the whole lesson back in about 80 seconds: the five steps on one sentence, then the dice roll and temperature. Download it and open it in a browser: space pauses, the arrow keys jump between parts, R replays. Every percentage in it comes from the explorer's model. The coloured grids and the grey bars are pictures, not data.
 
 ## Check it worked
 
