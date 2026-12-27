@@ -144,13 +144,13 @@ Not in the short term. Someone who **understands AI** will.
 
 <!-- _class: sky big viz -->
 
-## Amazon is still betting on people
+## Some big companies are still betting on humans for the long term
 
-<style scoped>section { font-size: 28px; }</style>
+<style scoped>section { font-size: 26px; } h2 { font-size: 36px; margin-bottom: 14px; }</style>
 
 <div class="fig photo" style="top:160px"><img src="garman-reinvent.jpg" alt="Matt Garman on stage with his arms spread wide, in front of a screen showing his name and AWS"><div class="cap">Matt Garman, CEO of Amazon Web Services, at its 2024 conference.<br><small>Photo: Amazon Web Services / Noah Berge</small></div></div>
 
-The headlines say AI will take every job, and many companies are cutting junior hiring. Some big ones are betting the other way:
+The headlines say AI will take every job, and many companies are cutting junior hiring. Amazon is betting the other way:
 
 - Amazon hired **11,000** interns and new graduates in 2026, so it has people who know AI **ten years from now**
 - Its cloud chief on replacing juniors with AI (2025): "one of the dumbest things I've ever heard"
