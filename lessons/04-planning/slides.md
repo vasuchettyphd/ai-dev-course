@@ -116,27 +116,6 @@ Bonus: a part AI could help with later.
 
 ---
 
-<!-- _class: big -->
-
-## The too-big test
-
-Too big: "a platform", several kinds of users, logins, payments, or other people's private data.
-
-| Too big | Just right |
-|---|---|
-| An app that runs my whole small business | Weekly sales spreadsheet in, one-page summary out |
-| A tutor and student marketplace | A study planner for my exam dates |
-| An AI financial adviser | A budget checker with my own limits (no bank connection) |
-| A real estate investing platform | A rental deal screener for one listing (class example) |
-
----
-
-## Example ideas, about the right size
-
-<div class="cards"><div class="fade" style="--d:0.20">Rental deal screener<small>a listing's numbers in, pass or fail out. The class example</small></div><div class="fade" style="--d:0.35">Freelance quote calculator<small>hours and rates in, a quote out</small></div><div class="fade" style="--d:0.50">Club event budget planner<small>costs and attendance in, break-even ticket price out</small></div><div class="fade" style="--d:0.65">Sales summary<small>a spreadsheet export in, one page out</small></div><div class="fade" style="--d:0.80">Job application tracker<small>your applications in, follow-ups out</small></div><div class="fade" style="--d:0.95">Product description writer<small>product facts in, a description out</small></div><div class="fade" style="--d:1.10">Café reorder checker<small>stock counts in, what to order out</small></div><div class="fade" style="--d:1.25">Customer feedback sorter<small>public or made-up reviews in, themes out</small></div></div>
-
----
-
 <!-- _class: big viz -->
 
 ## Keep sensitive personal data out

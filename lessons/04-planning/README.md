@@ -57,15 +57,15 @@ Your project is a **small tool**: something useful for your work, studies or a b
 - has **3 to 5 must-haves**, not 20,
 - could be shown working in **3 minutes** at the lesson 14 demo.
 
-**The too-big test.** If your idea has any of these, it's too big for this term. Cut it down to the smallest useful piece.
+**Start with one piece.** A venture is many pieces. This term you build the first one, and it has to work. Keep the big idea; pick the piece of it that one person could use next week.
 
-- It's "a platform", "an app like Uber for ..." or "an all-in-one ..."
-- It needs several kinds of users (buyers and sellers, students and tutors), sign-ups or logins
-- It takes payments, or needs a phone app store
-- It needs live data from websites you'd have to copy automatically, or other people's private data
-- You can't say who would use it first
+These parts come later, after the first piece works:
 
-| Too big | Just right |
+- several kinds of users (buyers and sellers, students and tutors), sign-ups or logins
+- payments, or a phone app store
+- live data copied automatically from websites, or other people's private data
+
+| Your venture | The piece you build this term |
 |---|---|
 | An app that runs my whole small business | A tool that turns my weekly sales spreadsheet into a one-page summary |
 | A marketplace that matches tutors and students | A study planner that spreads my revision over the days before each exam |
@@ -73,7 +73,7 @@ Your project is a **small tool**: something useful for your work, studies or a b
 | A social network for student clubs | An event budget planner for one club's events |
 | A real estate investing platform | A rental deal screener that says whether one listing meets my rules (the class example) |
 
-**Example ideas** that are about the right size:
+**Stuck for an idea?** Here are some first pieces:
 
 1. **Rental deal screener:** type in a listing's numbers, get cash flow and returns, and a pass or fail against your rules. This is the class example: see [`example-project/`](../../example-project/).
 2. **Freelance quote calculator:** hours, materials and your margin in; a price and a short quote out.
@@ -771,7 +771,7 @@ The [assignment](assignment.md) covers part 1: the repo's address, a screenshot,
 | The `/plugin` screen asks where to install | Choose **Install for you (user scope)**, not project scope. |
 | In plan mode, Claude asks to edit or create a file in your project folder | Choose **No**. Check the bottom line says `plan mode on`. Plan mode shouldn't edit files until you approve a plan. |
 | You approved the plan by mistake, and Claude is building | Press `Esc` to stop it. Choose **No** to any edit prompt. Approving switches the mode, so press `Shift + Tab` until the bottom line says `manual mode on`. Then ask: "What files did you create or change? Don't change anything else." If it made changes you don't want, ask in office hours before you delete anything. |
-| The grilling goes on and on | Type `Stop grilling, summarise the decisions so far`. If it keeps opening new topics round after round, your idea is probably too big: go back to the too-big test in step 2. |
+| The grilling goes on and on | Type `Stop grilling, summarise the decisions so far`. If it keeps opening new topics round after round, the piece you picked is probably still several pieces: go back to "Start with one piece" in step 2. |
 | It answers its own questions, or decides for you | Tell it: "The decisions are mine. Ask me, with your recommendation." |
 | Claude asks to edit a file during the grilling | Choose **No**. `/grill-me` writes no files. You write `PLAN.md` in step 6. |
 | `gh repo create` shows `--public`, or no `--private` | Choose **No** and say: "It must be private." |
