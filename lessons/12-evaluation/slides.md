@@ -84,6 +84,27 @@ A score on test cases you wrote in advance tells you whether a change made the p
 
 ---
 
+<!-- _class: big viz -->
+
+## Don't be dazzled by benchmark scores
+
+<style scoped>section { font-size: 25px; }</style>
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="4" y="20" font-size="17">TOP SCORE ON ONE CODING TEST</text><line x1="40" y1="60" x2="380" y2="60" stroke="#111" stroke-width="2" stroke-dasharray="6 5"/><text x="380" y="52" font-size="14" text-anchor="end">100%, the most it can show</text><rect class="fade" style="--d:0.5" x="80" y="140" width="90" height="120" fill="var(--sky)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:0.5" x="125" y="130" font-size="22" text-anchor="middle">60%</text><rect class="fade" style="--d:1.3" x="230" y="66" width="90" height="194" fill="var(--hl)" stroke="#111" stroke-width="3"/><text class="fade" style="--d:1.3" x="275" y="100" font-size="20" text-anchor="middle">near</text><text class="fade" style="--d:1.3" x="275" y="124" font-size="20" text-anchor="middle">100%</text><line x1="40" y1="260" x2="380" y2="260" stroke="#111" stroke-width="3"/><text x="125" y="284" font-size="15" text-anchor="middle">2024</text><text x="275" y="284" font-size="15" text-anchor="middle">2025</text></svg><div class="cap">SWE-bench Verified, a set of coding tasks. Once a test is nearly full marks, it stops telling models apart. Stanford AI Index 2026.</div></div>
+
+A **benchmark** is a fixed set of test questions. Every new model is announced with its scores.
+
+- The model may have **seen the test** in its training text
+- Companies **tune** for the tests they will be judged on
+- A review of 445 benchmarks found many do not measure what they claim to
+- New models now score near the top of many tests, so the scores barely tell them apart
+
+A high score does not mean it is good at **your** task. So you test it on your task.
+
+<p class="small">Review: "Measuring what Matters", Oxford Internet Institute and others, 2025. Scores near the top: Stanford AI Index 2026.</p>
+
+---
+
 <!-- _class: bigger viz -->
 
 ## "It looked right"
