@@ -240,13 +240,13 @@ When it works, the terminal shows `Login successful`. Press Enter. You only need
 
 **e. Trust the folder.** Claude Code asks "Trust this folder?" and warns that files in it can run code without asking (older versions ask "Quick safety check: Is this a project you created or one you trust?"). Press the down arrow to choose **Yes, I trust this folder**, then press Enter (Enter alone picks **No, exit**, which quits). It's your own new, empty practice folder, so that's safe. (For a folder someone else gave you, think first.)
 
-**f. Look at the bottom of the screen.** You now see the Claude Code prompt, where you type. At the bottom, a short line shows the **permission mode**, for example `auto mode on`. Read what yours says; don't assume. Recent versions often start in **auto** mode, which asks you fewer questions.
+**f. Look at the bottom of the screen.** You now see the Claude Code prompt, where you type. At the bottom, a short line shows the **permission mode**, for example `auto mode on`. Read what yours says; don't assume. Since August 2026, Claude Code starts in **auto** mode on the Pro, Max and Team plans. Auto mode asks you far fewer questions and runs its own safety checks in the background. Anthropic made it the default because, in its own data, people were approving 97% of the questions anyway ([Anthropic's announcement](https://claude.com/blog/auto-mode-default-in-claude-code)).
 
 ![Claude Code's first screen in VS Code's terminal. The bottom line says auto mode on](shots/s05-first-screen.png)
 
 *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
 
-**g. Switch to manual mode.** For this exercise you want Claude Code to ask before every change. Press `Shift + Tab` and watch the bottom line change. Keep pressing until it says `manual mode on`. The order is:
+**g. Switch to manual mode while you learn.** Clicking Yes without reading teaches you nothing, and for now reading each question is how you learn what an agent does. So for this lesson you want Claude Code to ask before every change. Stay in manual mode until you can tell at a glance what each question is asking. Then switch back to auto: that is how most people work day to day. Press `Shift + Tab` and watch the bottom line change. Keep pressing until it says `manual mode on`. The order is:
 
 ```text
 auto mode on  ->  manual mode on  ->  accept edits on  ->  plan mode on  ->  back to auto
@@ -487,7 +487,7 @@ You don't need to memorise git commands. You ask Claude Code in plain English, a
 2. **What Claude Code will probably do:** the commands it's likely to run, and the permission prompts it may show. Its exact words and order may differ; the commands should be similar.
 3. **What to check** afterwards.
 
-Claude Code runs read-only git commands, such as `git status`, `git log` and `git diff`, without asking. Commands that change something, such as `git add`, `git commit`, `git push`, `git restore` and `git revert`, will show a permission prompt. Read each one before you say Yes. Use **manual mode** (`Shift + Tab` until the bottom line says `manual mode on`) so you see every step.
+Claude Code runs read-only git commands, such as `git status`, `git log` and `git diff`, without asking. Commands that change something, such as `git add`, `git commit`, `git push`, `git restore` and `git revert`, will show a permission prompt. Read each one before you say Yes. Use **manual mode** (`Shift + Tab` until the bottom line says `manual mode on`) so you see every step. Once the git steps feel routine, you can move to auto mode.
 
 ### 8. Create a GitHub account and join the class organization
 
