@@ -11,8 +11,6 @@
 
 **Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 in the second. Add a restart on Windows, and installing Homebrew on a Mac can make it longer. **Cost:** nothing: your instructor provides your Claude seat (see step 1), and VS Code and a GitHub account are free.
 
-**Tested with:** **Mac:** your instructor installed and signed in to everything in this lesson on an Apple chip Mac (macOS 27.2): VS Code, Claude Code, git, Homebrew and `gh`. On 25 December 2026, on that Mac, we ran steps 5f to 7 and 12 to 15 through Claude Code 2.1.358 inside VS Code, against real GitHub, and took the screenshots on this page. **Windows:** the Claude Code steps were tested in Ubuntu on WSL 2 with Claude Code 2.1.312, and the git and `gh` steps with git 2.53.0 and `gh` 2.102.0, on 29 October 2026, in a separate terminal window and with a stand-in for GitHub. **Still being tested:** the Windows steps inside VS Code (steps 2 and 3e to 3g), anything that may differ on a class Team seat (the starting mode, the `/usage` screen), joining the class organization and creating a repo in it from a student's account (steps 8c and 13), and clicking the Merge button in a browser (we merged with `gh`). **Not tested:** the Intel Mac steps. We have no Intel Mac to try them on.
-
 ## Before you start
 
 You need:
@@ -62,7 +60,7 @@ Three things you'll type in this lesson:
 
 ### 1. Join the class's Claude team
 
-> **Being tested:** the invitation steps below follow Anthropic's help pages, read on 23 December 2026. The screens may look a little different.
+> **Note:** the screens in the invitation steps below may look a little different.
 
 Your instructor pays for a Claude **Team** plan for the class and invites your **UVU email address** to it. Every seat on it includes Claude Code, so there is nothing for you to buy.
 
@@ -80,8 +78,6 @@ Remember which email you used. You'll sign in with it in step 5.
 
 ### 2. Install VS Code
 
-> **Being tested:** this step has not yet been run on real laptops. If something looks different, tell your instructor.
-
 Go to <https://code.visualstudio.com> and click the download button.
 
 - **Mac:** open the file that downloads, then drag **Visual Studio Code** into your **Applications** folder. Open it from there. If macOS asks whether you're sure you want to open an app downloaded from the internet, click **Open**.
@@ -90,8 +86,6 @@ Go to <https://code.visualstudio.com> and click the download button.
 Mac students: skip to step 4.
 
 ### 3. Windows only: turn on Ubuntu and connect VS Code to it
-
-> **Being tested:** this step is being tested on a real Windows laptop. If something looks different, tell your instructor.
 
 On Windows, your project files and tools live inside **WSL**, the Windows Subsystem for Linux. It's a small Linux computer built into Windows, called **Ubuntu**. With it, every command in this course is the same for you as for a Mac student. You set it up once, here, and then VS Code talks to it for you.
 
@@ -105,7 +99,7 @@ wsl --install
 
 This turns on WSL and installs Ubuntu. It can take several minutes.
 
-If Windows says WSL is already installed (or prints a long help text instead of installing; this wording is being tested), click Start and type `Ubuntu`. If Ubuntu is there, open it and go to step d (if it already shows a line ending in `$`, go to step e). If there is no Ubuntu, run this in PowerShell as administrator, then continue with step c:
+If Windows says WSL is already installed (or prints a long help text instead of installing), click Start and type `Ubuntu`. If Ubuntu is there, open it and go to step d (if it already shows a line ending in `$`, go to step e). If there is no Ubuntu, run this in PowerShell as administrator, then continue with step c:
 
 ```powershell
 wsl --install -d Ubuntu
@@ -142,8 +136,6 @@ It should answer `Linux`.
 
 ### 4. Install Claude Code
 
-> **Tested:** your instructor installed Claude Code this way on a Mac, and the install line was tested on Ubuntu (WSL 2) in a separate terminal window. Running it in VS Code's terminal panel on Windows is being tested. If something looks different, tell your instructor.
-
 **a. Open your terminal.** In VS Code's menu, choose **Terminal > New Terminal**. A panel opens along the bottom with a blinking cursor. (Windows: the bottom left corner of the window must say **WSL: Ubuntu**, and the line must end in `$`.)
 
 **b. Install.** Paste this line into your terminal and press Enter:
@@ -158,7 +150,7 @@ Wait; it can take a minute or two. When it finishes, look for this line:
 ✔ Claude Code successfully installed!
 ```
 
-You may also see a "Setup notes" warning that `~/.local/bin` is not in your PATH. That's fine for now; step c deals with it. (In our Linux test the installer printed its messages twice. If yours does too, that's harmless.)
+You may also see a "Setup notes" warning that `~/.local/bin` is not in your PATH. That's fine for now; step c deals with it. (The installer may print its messages twice. That's harmless.)
 
 - **Mac:** if a window pops up asking to install Apple's "command line developer tools", click Install, wait for it to finish, then run the install line again.
 - **Windows:** if you see something like `curl: command not found`, run this, then run the install line again. `sudo` means "do this as the administrator", so it asks for the Ubuntu password you created in step 3d.
@@ -173,7 +165,7 @@ You may also see a "Setup notes" warning that `~/.local/bin` is not in your PATH
 claude --version
 ```
 
-You should see a version number followed by `(Claude Code)`. In our test it was:
+You should see a version number followed by `(Claude Code)`. Ours was:
 
 ```text
 2.1.296 (Claude Code)
@@ -183,7 +175,7 @@ Your number will probably be higher, because Claude Code updates itself. Any num
 
 ![VS Code's terminal after typing claude --version: it prints 2.1.358 (Claude Code)](shots/s04-version.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 If instead you see `command not found`, run the line for your laptop, then try `claude --version` again:
 
@@ -197,8 +189,6 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc && source ~/.bashrc
 Windows: if you see `cannot execute binary file: Exec format error`, your Ubuntu is running on the older WSL 1. See the troubleshooting table at the bottom.
 
 ### 5. Your first session
-
-> **Tested in a separate terminal window:** these screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312, except finishing sign-in (5d). On a Mac, the trust question (5e), the mode line and the file question (5i) were checked with 2.1.357. Opening the folder (5a) and how all of it looks inside VS Code are being tested.
 
 From here on, Mac and Windows are the same.
 
@@ -231,7 +221,7 @@ claude
 
 It's already highlighted, so press Enter.
 
-**d. Sign in in the browser.** The terminal shows "Opening browser to sign in…" and a browser tab should open. Sign in with the account your instructor invited: your **UVU email address**. If the page asks which account or plan to use, choose the class's **Team** one, not a personal one, then click **Authorize**. (The exact screens are being tested.)
+**d. Sign in in the browser.** The terminal shows "Opening browser to sign in…" and a browser tab should open. Sign in with the account your instructor invited: your **UVU email address**. If the page asks which account or plan to use, choose the class's **Team** one, not a personal one, then click **Authorize**. (The exact screens may differ.)
 
 - **The browser didn't open?** (Common on Windows.) The terminal shows "Browser didn't open? Use the url below to sign in (c to copy)". Press `c` to copy the link, paste it into your browser's address bar and sign in there. If pressing `c` doesn't copy, select the link with the mouse and copy it.
 - **The browser shows a code instead of finishing?** After signing in from a copied link, the browser normally shows a code to paste back. Copy the code, go back to your terminal, paste it at `Paste code here if prompted >` and press Enter.
@@ -244,7 +234,7 @@ When it works, the terminal shows `Login successful`. Press Enter. You only need
 
 ![Claude Code's first screen in VS Code's terminal. The bottom line says auto mode on](shots/s05-first-screen.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **g. Switch to manual mode while you learn.** Clicking Yes without reading teaches you nothing, and for now reading each question is how you learn what an agent does. So for this lesson you want Claude Code to ask before every change. Stay in manual mode until you can tell at a glance what each question is asking. Then switch back to auto: that is how most people work day to day. Press `Shift + Tab` and watch the bottom line change. Keep pressing until it says `manual mode on`. The order is:
 
@@ -258,7 +248,7 @@ auto mode on  ->  manual mode on  ->  accept edits on  ->  plan mode on  ->  bac
 
 ![After one Shift + Tab, the bottom line says manual mode on](shots/s05-manual.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **h. Ask for something.** Type this and press Enter:
 
@@ -268,7 +258,7 @@ Create a file called hello.md with three tips for staying organised, then explai
 
 ![The request typed at the Claude Code prompt, before pressing Enter](shots/s05-ask.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **i. Meet a permission prompt.** Before creating the file, Claude Code stops and asks you to approve. You'll see the file it wants to create, then a question such as `Do you want to create hello.md?` with choices like these:
 
@@ -290,13 +280,13 @@ Explain what hello.md says, in two sentences.
 
 ![The permission prompt: the contents of hello.md, then Do you want to create hello.md? with Yes selected](shots/s05-permission.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **j. See the file.** `hello.md` is now in the Explorer, the list on the left side of VS Code. Click it to read it.
 
 ![After choosing Yes: hello.md appears in the Explorer on the left, and Claude Code explains what it did](shots/s05-created.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 #### The permission modes
 
@@ -310,8 +300,6 @@ Explain what hello.md says, in two sentences.
 Press `Shift + Tab` at any time to switch. While you're learning, **manual** is the safest choice: you see every change before it happens.
 
 ### 6. CLAUDE.md: your standing instructions
-
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312. The Mac check is still being done; if something looks different, tell your instructor.
 
 Every Claude Code session starts fresh: it doesn't remember your last conversation. **CLAUDE.md** is a plain text file where you write instructions that it reads at the start of every session in that folder. Think of it as a note you leave for a new assistant each morning.
 
@@ -338,7 +326,7 @@ If you used this, your three preferences are already in: skip step b.
 
 ![After /init, Claude Code shows the CLAUDE.md it wants to create and asks Do you want to create CLAUDE.md?](shots/s06-init.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **b. Add three personal preferences.** Type this (change the three preferences to your own if you like) and press Enter:
 
@@ -350,7 +338,7 @@ Approve the edit when asked. Good preferences are specific and about how you wan
 
 ![The edit to CLAUDE.md: the new My preferences lines are shown in green, then Do you want to make this edit to CLAUDE.md?](shots/s06-prefs.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **c. Leave and start again.** Type `/exit` to leave Claude Code. Then, in your terminal, start a new session in the same folder:
 
@@ -368,11 +356,9 @@ The answer should follow your preferences: plain English and short. If it doesn'
 
 ![A new session answers Explain what a CSV file is in short, plain English](shots/s06-restart.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ### 7. Cost and safety
-
-> **Tested on Windows (WSL):** These screens were checked in Ubuntu on WSL 2 with Claude Code 2.1.312. The Mac check is still being done; if something looks different, tell your instructor.
 
 **Cost.** Your class seat covers Claude Code. To see how much of your plan you've used: in your terminal, with `my-first-project` open in VS Code, type `claude` to start a session, then type:
 
@@ -392,8 +378,6 @@ The top of the `/usage` screen may also show a "Total cost" in dollars for this 
 - **To leave**, type `/exit` (or press `Ctrl + D` twice). To stop Claude Code in the middle of something, press `Esc`.
 
 #### The sandbox: a fence around commands
-
-> **Tested on a Mac:** we ran this part on a Mac with Claude Code 2.1.358 on 25 December 2026. The Windows step (a) follows Anthropic's sandboxing page (<https://code.claude.com/docs/en/sandboxing>) and is being tested.
 
 Permission prompts rely on **you** reading carefully. A **sandbox** is a second protection that doesn't: it's a set of limits your computer puts on the commands Claude Code runs. It's off until you turn it on.
 
@@ -421,7 +405,7 @@ A panel opens with three choices. Pick the middle one:
 
 ![The /sandbox panel with the arrow on Sandbox commands, with regular permissions](shots/s07-sandbox-menu.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 It should confirm with `✓ Sandbox enabled with regular bash permissions.`
 
@@ -434,17 +418,17 @@ It should confirm with `✓ Sandbox enabled with regular bash permissions.`
 
 ![The sandbox blocked a command that wrote outside the folder. Claude Code then asks to run it again, and the prompt is labelled unsandboxed](shots/s07-sandbox-blocked.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
-**d. What it doesn't do.** Anthropic's own page says the sandbox "isn't a security boundary": it limits accidents, and it doesn't make Claude Code safe to leave alone. It also covers only commands. When Claude Code creates or edits a file itself, the permission prompt is still your check. Keep reading every prompt.
+**d. What it doesn't do.** [Anthropic's own page](https://code.claude.com/docs/en/sandboxing) says the sandbox "isn't a security boundary": it limits accidents, and it doesn't make Claude Code safe to leave alone. It also covers only commands. When Claude Code creates or edits a file itself, the permission prompt is still your check. Keep reading every prompt.
 
-**e. Turn it off again for part 2.** Type `/sandbox` and choose **No sandbox**. Git keeps some of its settings in files the fence protects, so the git steps in part 2 are written, and were tested, with the sandbox off. Your choice is remembered for this folder only. Later lessons say when to turn it on.
+**e. Turn it off again for part 2.** Type `/sandbox` and choose **No sandbox**. Git keeps some of its settings in files the fence protects, so the git steps in part 2 are written with the sandbox off. Your choice is remembered for this folder only. Later lessons say when to turn it on.
 
-In our run, the first press of the down arrow did nothing; we pressed it again. Check the arrow `❯` is on **No sandbox** before you press Enter. It should confirm with `○ Sandbox disabled`.
+The first press of the down arrow may do nothing. If so, press it again. Check the arrow `❯` is on **No sandbox** before you press Enter. It should confirm with `○ Sandbox disabled`.
 
 ![The /sandbox panel with the arrow moved down to No sandbox](shots/s07-sandbox-off.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ## Part 2: Git and GitHub
 
@@ -493,13 +477,11 @@ Claude Code runs read-only git commands, such as `git status`, `git log` and `gi
 
 **Do this step at home, before the session that covers part 2.** Your instructor has to invite you to the class's space on GitHub (part c), and that takes a day or so.
 
-> **Being tested:** These steps need a real GitHub account and are being tested. If something looks different, tell your instructor.
-
 **a. Sign up.** In your web browser, go to <https://github.com/signup> and follow the prompts. Pick a username you're happy for an employer to see. GitHub asks you to verify your email address; do it, because some basic GitHub tasks don't work without it.
 
 **b. Send your instructor your GitHub username.** Your course site says where. Send the username exactly as GitHub shows it, not your email address.
 
-**c. Join the class organization.** An **organization** is a shared space on GitHub. Your instructor owns this semester's, called `uvu-mgmt4940r-s27`, so they can open every repo in it without an invitation, and you can't see your classmates' repos. Once your instructor has invited your username, open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). No invitation yet? Check your instructor has your username. (How the invitation looks is being tested.)
+**c. Join the class organization.** An **organization** is a shared space on GitHub. Your instructor owns this semester's, called `uvu-mgmt4940r-s27`, so they can open every repo in it without an invitation, and you can't see your classmates' repos. Once your instructor has invited your username, open <https://github.com/uvu-mgmt4940r-s27> while signed in to GitHub and click **Join** on the invitation banner (or use the link in GitHub's invitation email). No invitation yet? Check your instructor has your username. (The invitation may look a little different.)
 
 **For later: hiding your email.** Every commit records a name and an email address, and anyone who can see a repo can read them. Your repos in this course are private, so only you and your instructor see yours. Before you ever make a repo **public**, turn on **Keep my email addresses private** in GitHub's **Settings > Emails** and use the `noreply` address GitHub shows there for new commits. You don't need to do this now.
 
@@ -513,15 +495,15 @@ In your terminal (the Terminal panel in VS Code), type:
 git --version
 ```
 
-> **Being tested, Mac:** On any Mac (Apple chip or Intel) without Apple's developer tools, the first `git --version` may open a window asking to install the "command line developer tools". Click Install, wait for it to finish, then type `git --version` again.
+> **Mac:** On any Mac (Apple chip or Intel) without Apple's developer tools, the first `git --version` may open a window asking to install the "command line developer tools". Click Install, wait for it to finish, then type `git --version` again.
 
-You should see a version number. In our test:
+You should see a version number. Ours printed:
 
 ```text
 git version 2.43.0
 ```
 
-Any version is fine. If instead, on Windows, your terminal says git is not found (in our test: `git: command not found`), install it, then try `git --version` again:
+Any version is fine. If instead, on Windows, your terminal says git is not found (ours said `git: command not found`), install it, then try `git --version` again:
 
 ```bash
 sudo apt update && sudo apt install -y git
@@ -593,8 +575,6 @@ brew install gh
 
 #### On an Intel Mac: GitHub's installer
 
-> **Not tested:** We have no Intel Mac to try these steps on. They follow GitHub's own instructions. If something looks different, tell your instructor.
-
 Homebrew's installer only works on Macs with Apple chips, so on an Intel Mac you install `gh` with GitHub's own installer instead.
 
 **a. Download it.** In your web browser, open GitHub's official release page for `gh`: <https://github.com/cli/cli/releases/latest>. Scroll down to **Assets** and click the file whose name ends in `_macOS_universal.pkg`. When we checked (release 2.102.0) it was called `gh_2.102.0_macOS_universal.pkg`; your number may be higher.
@@ -646,11 +626,9 @@ https://github.com/cli/cli/releases/tag/v2.102.0
 
 ![VS Code's terminal after git --version and gh --version](shots/s09-versions.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ### 11. Sign in to GitHub with `gh`
-
-> **Being tested:** Signing in needs a real GitHub account, so the browser sign-in is being tested. The questions below were checked on Windows (WSL) with `gh` 2.102.0. If something looks different, tell your instructor.
 
 In your terminal, type:
 
@@ -671,8 +649,8 @@ It asks a few questions. Use the arrow keys and Enter, and choose:
 
 Then it shows a **one-time code** and asks you to press Enter to open github.com in your browser. Press Enter, sign in to GitHub in the browser if asked, type the code, and approve.
 
-- **On Windows (WSL):** the browser may not open by itself (it did not on our Ubuntu 26.04 test). `gh` copies the code to your Windows clipboard and may print `! Failed opening a web browser at https://github.com/login/device`. If no browser opens, that's fine: go to <https://github.com/login/device> in your normal Windows browser and paste (or type) the code there.
-- **On Windows (WSL), being tested:** `gh` may say it saved your sign-in in a plain-text file, because Ubuntu here has no credential store. That's expected here; carry on.
+- **On Windows (WSL):** the browser may not open by itself. `gh` copies the code to your Windows clipboard and may print `! Failed opening a web browser at https://github.com/login/device`. If no browser opens, that's fine: go to <https://github.com/login/device> in your normal Windows browser and paste (or type) the code there.
+- **On Windows (WSL):** `gh` may say it saved your sign-in in a plain-text file, because Ubuntu here has no credential store. That's expected here; carry on.
 - Never create, copy or paste a "personal access token" for this course. The browser sign-in is all you need.
 
 **Check who you're signed in as.** In your terminal, type:
@@ -681,7 +659,7 @@ Then it shows a **one-time code** and asks you to press Enter to open github.com
 gh auth status
 ```
 
-It should show that you're logged in to github.com, with **your** GitHub username, in a line like `✓ Logged in to github.com account yourusername`. (The rest of that line after a browser sign-in is being tested.) If you're not signed in, you'll see:
+It should show that you're logged in to github.com, with **your** GitHub username, in a line like `✓ Logged in to github.com account yourusername`. (The rest of that line may differ.) If you're not signed in, you'll see:
 
 ```text
 You are not logged into any GitHub hosts. To log in, run: gh auth login
@@ -690,8 +668,6 @@ You are not logged into any GitHub hosts. To log in, run: gh auth login
 If it shows someone else's username (for example on a shared laptop), type `gh auth logout`. Before signing in again, sign out of github.com in your browser (or use a private window), then sign in there with your own account. Then type `gh auth login` again.
 
 ### 12. Make `my-first-project` a git repository
-
-> **Tested on a Mac:** we ran this step through Claude Code's prompts on a Mac with Claude Code 2.1.358 on 25 December 2026. The prompts were also checked on Windows (WSL). The git output below is from an earlier test.
 
 **a. Start Claude Code in your folder.** VS Code should have `my-first-project` open: the top of the Explorer says `MY-FIRST-PROJECT` (if not, **File > Open Recent**). Open a terminal (**Terminal > New Terminal**) and type:
 
@@ -718,15 +694,15 @@ Claude Code may also add a line like `Co-Authored-By: Claude ...` to each commit
 
 For git commands, always pick plain **Yes**. Never pick "Yes, and don't ask again" or "Yes, and switch to auto mode" for git, so you see every push. (Claude Code's permissions page, <https://code.claude.com/docs/en/permissions>, lists these options; "don't ask again" for a command is saved for this repo for good.)
 
-In our run it also asked to run `git config user.name; git config user.email`, to check that git knows who you are (you set that in step 9). That's fine to approve.
+It may also ask to run `git config user.name; git config user.email`, to check that git knows who you are (you set that in step 9). That's fine to approve.
 
 ![Claude Code explains git init -b main, then asks Do you want to proceed? with plain Yes selected](shots/s12-init.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ![The permission prompt for the first commit, with the Co-Authored-By line in the message](shots/s12-commit.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 Why `main`: on many computers plain `git init` names the first branch `master` and prints a long `hint:` about branch names (Apple's git on a Mac already uses `main`). GitHub calls its main branch `main`, so you want `main` from the start.
 
@@ -736,13 +712,13 @@ Why `main`: on many computers plain `git init` names the first branch `master` a
 Show me the git history and the current branch.
 ```
 
-It will probably run `git log` (maybe `git log --oneline`) and `git branch --show-current`, and may describe the history in its own words instead of showing the raw lines. You should see one commit in the history: a code, then your message. The code is different for everyone. In our test, a first commit looked like this:
+It will probably run `git log` (maybe `git log --oneline`) and `git branch --show-current`, and may describe the history in its own words instead of showing the raw lines. You should see one commit in the history: a code, then your message. The code is different for everyone. A first commit looks like this:
 
 ```text
 74659dd Add README
 ```
 
-(From our test; yours says `First snapshot`.)
+(This one is ours. Yours says `First snapshot`.)
 
 and the branch:
 
@@ -752,7 +728,7 @@ main
 
 ![Claude Code describes the history: the branch is main and there is one snapshot, First snapshot](shots/s12-history.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **d. A second snapshot.** Ask:
 
@@ -764,13 +740,13 @@ Approve the edit and the commit. Then ask "Show me the git history" again. Now t
 
 ![The prompt for the second commit. Choice 2 is Yes, and don't ask again: pick plain Yes instead](shots/s12-second.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **Good habit:** before you ask Claude Code for a big change, ask it to commit first. Then your undo button is ready.
 
 ### 13. Put it on GitHub, as a private repo in the class organization
 
-> **Tested on a Mac, from the instructor's account:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The screenshots show the instructor's username, `vasuchettyphd`, where yours shows your own. Creating the repo from a student's account is being tested.
+> **Note:** The screenshots show the instructor's username, `vasuchettyphd`, where yours shows your own.
 
 Your repo goes in the class organization (step 8c), not under your own username. Its name ends with your GitHub username, so every student's repo has a different name. Below, put your own username where it says `yourusername`.
 
@@ -786,13 +762,13 @@ Use gh to create a new PRIVATE GitHub repository called uvu-mgmt4940r-s27/my-fir
 gh repo create uvu-mgmt4940r-s27/my-first-project-yourusername --private --source=. --remote=origin --push
 ```
 
-In our run it first asked to run `gh auth status`, which only checks that you're signed in. That's fine to approve.
+It may first ask to run `gh auth status`, which only checks that you're signed in. That's fine to approve.
 
 ![The permission prompt: gh repo create uvu-mgmt4940r-s27/my-first-project-vasuchettyphd --private --source=. --remote=origin --push](shots/s13-create.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
-In our run the command began with two read-only checks, `git remote -v` and `git status`, joined to `gh repo create` with `&&`. Read the whole line.
+The command may begin with two read-only checks, `git remote -v` and `git status`, joined to `gh repo create` with `&&`. Read the whole line.
 
 **Before you say Yes, look for two things** in the command: `--private`, and `uvu-mgmt4940r-s27/` in front of the repo's name. If you see `--public`, or no `--private`, choose **No** and tell it: "It must be private." If `uvu-mgmt4940r-s27/` is missing, choose **No** and tell it: "Create it in the uvu-mgmt4940r-s27 organization." The first check keeps your work from going public by mistake. The second is how your instructor sees it.
 
@@ -800,17 +776,15 @@ When it finishes, Claude Code should show the new repo's address, like `https://
 
 ![Claude Code reports the new repo's address and that GitHub confirms it is private](shots/s13-done.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **b. What to check.** Open that address in your browser. You should see your files (`hello.md`, `CLAUDE.md`), a **Private** label next to the repo's name, and `uvu-mgmt4940r-s27` in front of the name at the top of the page. If it isn't private, fix it now: see "The repo is public" in the troubleshooting table.
 
 ![The repo's page on GitHub: uvu-mgmt4940r-s27 in front of the name, a Private label next to it, and the files](shots/s13-repo.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ### 14. Change something through a pull request
-
-> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026. The GitHub pages are from the same run, but we merged from the command line, so clicking **Merge pull request**, **Confirm merge** and **Delete branch** is still being tested.
 
 This is the loop you'll use all term: **branch, change, push, pull request, merge, pull.**
 
@@ -822,24 +796,24 @@ Make a new branch called add-goals. On it, create goals.md with three goals I ha
 
 **What Claude Code will probably do:**
 
-- `git switch -c add-goals` (makes the branch and moves onto it; in our test, with a branch called `feature-intro`, it printed `Switched to a new branch 'feature-intro'`)
+- `git switch -c add-goals` (makes the branch and moves onto it; it prints `Switched to a new branch 'add-goals'`)
 - create `goals.md` (an edit prompt), then `git add` and `git commit`
 - `git push -u origin add-goals` (sends the branch to GitHub)
 - `gh pr create --title "..." --body "..."` (opens the pull request)
 
 ![The prompt for git switch -c add-goals](shots/s14-branch.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ![The prompt for gh pr create, with the title and description of the pull request](shots/s14-pr.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 It may ask you what your three goals are; tell it. When `gh pr create` works, it prints the pull request's address. Copy it: you hand it in.
 
 ![Claude Code reports that the pull request is open and prints its address](shots/s14-done.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **b. Review and merge on GitHub.** Open the PR's address in your browser.
 
@@ -847,22 +821,22 @@ It may ask you what your three goals are; tell it. When `gh pr create` works, it
 
    ![The pull request's page on GitHub: the title, an Open label, and the description under What changed and Why](shots/s14-prpage.png)
 
-   *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+   *Example from a Mac. Yours will have different words and names.*
 
    ![The Files changed tab: goals.md with every new line in green](shots/s14-files.png)
 
-   *From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+   *Example from a Mac. Yours will have different words and names.*
 
 2. Go back to the **Conversation** tab. At the bottom of it, click **Merge pull request**, then **Confirm merge**. (Depending on the repo's settings the button may say "Squash and merge" instead; that's fine too.)
 3. GitHub offers **Delete branch**. You can click it: the draft's work is now in `main`.
 
 ![Near the bottom of the Conversation tab: No conflicts with base branch, and the green Merge pull request button](shots/s14-merge.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ![After merging: a purple Merged label, the message Pull request successfully merged and closed, and a Delete branch button](shots/s14-merged.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **c. Pull the merged result back to your laptop.** The merge happened on GitHub, so your laptop doesn't have it yet. In Claude Code, type:
 
@@ -874,7 +848,7 @@ It will probably run `git switch main` then `git pull`. Then check: ask "Is goal
 
 ![Claude Code reports that you are back on main and that goals.md is now part of main](shots/s14-pull.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **Rule of thumb: pull after you merge.** If you forget and commit on `main`, GitHub will refuse your next push with `rejected ... (fetch first)`. The fix is this prompt:
 
@@ -882,7 +856,7 @@ It will probably run `git switch main` then `git pull`. Then check: ask "Is goal
 Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push.
 ```
 
-In our test (against a stand-in for GitHub), `git pull --no-rebase --no-edit` printed `Merge made by the 'ort' strategy.` and the push that followed worked.
+You should see `git pull --no-rebase --no-edit` print `Merge made by the 'ort' strategy.`, and the push that follows should work.
 
 ### 15. Undo safely
 
@@ -901,7 +875,7 @@ Two kinds of undo, and Claude Code should use exactly these:
 Add a line saying "Oops, a mistake" to the end of hello.md. Don't commit it.
 ```
 
-Approve the edit. Then ask "What does git status say?". It should say `hello.md` is modified. In our test, `git status` looked like this:
+Approve the edit. Then ask "What does git status say?". It should say `hello.md` is modified. Ours looked like this:
 
 ```text
 On branch main
@@ -921,26 +895,24 @@ no changes added to commit (use "git add" and/or "git commit -a")
 Throw away my uncommitted change to hello.md with git restore.
 ```
 
-It will probably run `git restore hello.md`. Check the command names `hello.md` only; if you see `.` or `git clean`, choose **No**. Otherwise approve it. `git restore` asks no question and has no undo, so only use it on changes you really don't want. Ask "What does git status say?" again. In our test:
+It will probably run `git restore hello.md`. Check the command names `hello.md` only; if you see `.` or `git clean`, choose **No**. Otherwise approve it. `git restore` asks no question and has no undo, so only use it on changes you really don't want. Ask "What does git status say?" again. You should see:
 
 ```text
 On branch main
 nothing to commit, working tree clean
 ```
 
-In our run Claude Code put the checks and the restore into one command, joined with `&&`. Read the whole line: the only thing that changes a file should be `git restore hello.md`.
+Claude Code may put the checks and the restore into one command, joined with `&&`. Read the whole line: the only thing that changes a file should be `git restore hello.md`.
 
 ![The permission prompt for git restore hello.md. Choice 2 is Yes, and don't ask again: pick plain Yes](shots/s15-restore.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 ![Claude Code reports git status before the restore (modified: hello.md) and after it (nothing to commit, working tree clean)](shots/s15-clean.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 **b. Revert a commit.**
-
-> **Tested on a Mac:** we ran this step through Claude Code's prompts, against real GitHub, on a Mac with Claude Code 2.1.358 on 25 December 2026.
 
 First make a small commit to undo. In Claude Code, type:
 
@@ -954,7 +926,7 @@ Approve the edit, the commit and the push. Now undo it:
 Undo my last commit with git revert, so the history keeps a record. Don't use reset. Then push main to GitHub.
 ```
 
-It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEAD` followed by a `git commit`), then `git push`. In our test, a revert printed:
+It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEAD` followed by a `git commit`), then `git push`. Ours printed:
 
 ```text
 [main 9fe6f0b] Revert "Add intro line"
@@ -964,9 +936,9 @@ It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEA
 
 ![The permission prompt for git revert, followed by a commit](shots/s15-revert.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
-**What to check:** ask "Show me the git history". The newest line starts with `Revert "`, and the commit it undid is still listed below it. In our test:
+**What to check:** ask "Show me the git history". The newest line starts with `Revert "`, and the commit it undid is still listed below it. Ours showed:
 
 ```text
 9fe6f0b Revert "Add intro line"
@@ -976,7 +948,7 @@ It will probably run `git revert HEAD --no-edit` (or `git revert --no-commit HEA
 
 ![Claude Code shows the history as a table: the newest line starts with Revert, and the commit it undid is below it](shots/s15-history.png)
 
-*From our run on a Mac, 25 December 2026. Yours will have different words and names.*
+*Example from a Mac. Yours will have different words and names.*
 
 The line is gone from `hello.md`, and the history shows both what you did and that you undid it.
 
@@ -994,7 +966,7 @@ You're done when:
 - `CLAUDE.md` has your three preferences.
 - `gh auth status` in your terminal shows you're signed in with your own GitHub username. Type `/exit` to leave Claude Code first (or open a second terminal).
 - Your repo `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername` exists, in the class organization, and is marked **Private**.
-- Your `add-goals` pull request's page on GitHub shows it was merged. (The exact label is being tested.)
+- Your `add-goals` pull request's page on GitHub shows it was merged. (The exact label may differ.)
 - `goals.md` is in `my-first-project` on your laptop, on the `main` branch.
 - The history (ask Claude Code "Show me the git history") includes a line starting with `Revert "`.
 
@@ -1006,7 +978,7 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 |---|---|
 | `zsh: command not found: claude` (Mac) or `bash: claude: command not found` (Windows) after installing | First try a new terminal (the bin icon, then **Terminal > New Terminal**) and run `claude --version` again. If it's still missing, run the fix in step 4c. Still missing? Quit VS Code completely, open it again and try once more. |
 | `bash: claude: command not found` on a Mac | Your Mac uses Bash instead of zsh. Use the Mac fix from step 4c, but with `~/.bash_profile` instead of `~/.zshrc`. |
-| (being tested) Windows: the bottom left corner doesn't say **WSL: Ubuntu**, or your terminal line starts with `PS` | This VS Code window is in plain Windows. Press `F1`, run `WSL: Connect to WSL`, then open `my-first-project` again from **File > Open Recent**. |
+| Windows: the bottom left corner doesn't say **WSL: Ubuntu**, or your terminal line starts with `PS` | This VS Code window is in plain Windows. Press `F1`, run `WSL: Connect to WSL`, then open `my-first-project` again from **File > Open Recent**. |
 | `Invoke-WebRequest : A parameter cannot be found that matches parameter name 'fsSL'.` (or another red error) after pasting the install line on Windows, and the line starts with `PS C:\` | Same cause as the row above: you're in PowerShell, not Ubuntu. Connect VS Code to WSL first. PowerShell is only for `wsl --install` and the WSL fixes below. |
 | `mkdir` says something like `File exists` (or the folder is already there from an earlier try) | That's fine, the folder exists. Open it: **File > Open Folder...** on a Mac, or `code -r ~/my-first-project` in your terminal on Windows. |
 | `wsl --install` fails, or mentions virtualization | Virtualization is turned off in your laptop's settings (BIOS or UEFI). See Microsoft's guide at <https://learn.microsoft.com/en-us/windows/wsl/troubleshooting> and come to office hours; we'll do it together. |
@@ -1016,7 +988,7 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | The browser doesn't open when you sign in (Windows) | Press `c` in the terminal to copy the sign-in link, paste it into your browser, and sign in there. |
 | You signed in, but the terminal never says `Login successful` | The browser should show a code. Copy it and paste it at `Paste code here if prompted >` in the terminal, then press Enter. If pasting does nothing, try right-click to paste. |
 | A message about your plan, or the sign-in won't accept your account | Claude Code needs a paid plan; the free plan has no Claude Code. You are probably signed in with a personal free account. Accept the team invitation sent to your UVU email (step 1), then type `/login` in Claude Code and choose the class's Team account. |
-| (being tested) A Mac window asks to install "command line developer tools" (on any Mac, for example on your first `git --version`) | Click Install, wait for it to finish, then run the command again. |
+| A Mac window asks to install "command line developer tools" (on any Mac, for example on your first `git --version`) | Click Install, wait for it to finish, then run the command again. |
 | Typing your password shows nothing | That's normal in the terminal. Type it carefully and press Enter. |
 | You never see a permission prompt | You're probably in auto or accept edits mode. Look at the bottom line and press `Shift + Tab` until it says `manual mode on`, then ask again. |
 | `Author identity unknown` and `*** Please tell me who you are.` | Git doesn't know your name and email yet. Do "Tell git who you are" in step 9, then ask Claude Code to commit again. |
@@ -1026,16 +998,16 @@ The [assignment](assignment.md) has two parts, one for each part of this lesson.
 | `fatal: No configured push destination.` | This folder isn't connected to GitHub yet. Do step 13. |
 | `! [rejected]        main -> main (fetch first)` with `Updates were rejected because the remote contains work that you do not have locally` | GitHub has commits your laptop doesn't, usually because you merged a PR. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." Say **No** to any prompt that contains `--force` or `reset --hard`. |
 | `Need to specify how to reconcile divergent branches` | Same cause and same fix. Ask Claude Code: "Pull the latest changes from GitHub as a merge (git pull --no-rebase --no-edit), then push again. Don't reset or force-push." |
-| The repo is public | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
-| `gh auth status` shows the wrong username | (being tested) Type `gh auth logout` and answer the questions it asks (which account, and to confirm). Before signing in again, sign out of github.com in your browser (or use a private window), then sign in there with your own account. Then type `gh auth login`. |
+| The repo is public | On github.com, open the repo, then **Settings**. In the **Danger Zone** at the bottom, click **Change visibility**, choose private, and follow the confirmation steps until you click **Make this repository private**. |
+| `gh auth status` shows the wrong username | Type `gh auth logout` and answer the questions it asks (which account, and to confirm). Before signing in again, sign out of github.com in your browser (or use a private window), then sign in there with your own account. Then type `gh auth login`. |
 | `You are not logged into any GitHub hosts. To log in, run: gh auth login` | Do step 11. |
-| A push is refused with a message about exposing your private email | (being tested) You turned on **Block command line pushes that expose my email** on GitHub. On github.com, open **Settings > Emails**, untick it, and push again. |
+| A push is refused with a message about exposing your private email | You turned on **Block command line pushes that expose my email** on GitHub. On github.com, open **Settings > Emails**, untick it, and push again. |
 | `! Failed opening a web browser at https://github.com/login/device` during `gh auth login` (WSL) | Expected in WSL. The code is already on your clipboard. Open <https://github.com/login/device> in your Windows browser and paste the code. |
 | `gh repo create` says `Name already exists on this account` (for example after a first try that failed) | The repo was already made on GitHub. First open `https://github.com/uvu-mgmt4940r-s27/my-first-project-yourusername` in your browser and check it says **Private** (if not, see "The repo is public"). Then ask Claude Code: "Connect this folder to my existing private GitHub repository uvu-mgmt4940r-s27/my-first-project-yourusername as origin and push main, instead of creating a new one. Don't force-push." Say **No** to any prompt that contains `--force`. Or choose a new name. |
-| (being tested) `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8c), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
-| The repo was made under your own username, not in the organization | (being tested) On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner, and name it `my-first-project-yourusername`. Then ask Claude Code: "Point origin at uvu-mgmt4940r-s27/my-first-project-yourusername." |
+| `gh repo create` says you can't create a repository in `uvu-mgmt4940r-s27` | You haven't joined the organization yet, or `gh` signed in before you joined. Accept the invitation at <https://github.com/uvu-mgmt4940r-s27> (step 8c), then in your terminal type `gh auth refresh` and try again. Still refused? Tell your instructor. |
+| The repo was made under your own username, not in the organization | On github.com, open the repo, then **Settings**. In the **Danger Zone**, click **Transfer**, choose `uvu-mgmt4940r-s27` as the new owner, and name it `my-first-project-yourusername`. Then ask Claude Code: "Point origin at uvu-mgmt4940r-s27/my-first-project-yourusername." |
 | `gh: command not found` (or `brew: command not found` on a Mac) | Apple-chip Mac: run the "Next steps" lines the Homebrew installer printed (step 10b), open a new terminal, then `brew --version`; still not found? Quit VS Code, open it again and try once more, then come to office hours. Intel Mac: quit VS Code and open it again; still not found? Come to office hours. Windows: make sure the corner says **WSL: Ubuntu** and your terminal line doesn't start with `PS`, then redo step 10. |
-| (not tested) A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
-| (being tested) `CONFLICT` or `Automatic merge failed` | Ask Claude Code to explain the conflict and show both versions before changing anything. Don't reset. If you're unsure, stop and ask in office hours. |
+| A Mac warning says the `gh` installer can't be opened (Intel Mac) | Expected: GitHub doesn't sign it. Do step 10 "On an Intel Mac", part c (**Open Anyway** in **Privacy & Security**). Only for this file from GitHub's release page. |
+| `CONFLICT` or `Automatic merge failed` | Ask Claude Code to explain the conflict and show both versions before changing anything. Don't reset. If you're unsure, stop and ask in office hours. |
 | Claude Code wants to run `git reset --hard` or `git push --force` | Choose **No**. Ask it to undo with `git revert` instead (step 15). |
 | You merged on GitHub but `goals.md` isn't on your laptop | You haven't pulled. Ask Claude Code: "Switch to main and pull the latest changes from GitHub." |
