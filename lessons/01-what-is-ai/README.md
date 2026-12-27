@@ -22,7 +22,7 @@ In this lesson you use the **explorer**, a single web page made for this course:
 - Online: <https://vasuchettyphd.github.io/ai-dev-course/lessons/01-what-is-ai/explorer/>
 - The copy in this repository: [explorer/index.html](explorer/index.html)
 
-Every number on the page comes from a real AI model, Qwen2.5-7B-Instruct, an open model with about 7.6 billion internal numbers. It has had the extra training that turns a language model into a chatbot, but the page gives it plain text, so you see the next-word step by itself. The numbers were worked out ahead of time and stored inside the page, so it also works downloaded, with no internet.
+Every number on the page comes from a real AI model, Qwen2.5-7B-Instruct, an open model with about 7.6 billion **parameters** (the numbers inside a model, which training sets). It has had the extra training that turns a language model into a chatbot, but the page gives it plain text, so you see the next-word step by itself. The numbers were worked out ahead of time and stored inside the page, so it also works downloaded, with no internet.
 
 Keep the explorer open in one tab and this README in another. Each step below is a short explanation followed by something to try.
 
@@ -143,7 +143,7 @@ Each sentence stops just before the model names the thing. A person knows the ne
 
 Keep three limits in mind. This is one layer of 28, picked because the switch is clearest there. In the first eight layers the two sentences look the same to the last word, and the difference only appears late. At a few middle layers the attention even leans towards the wrong object. And even at layer 23 most of the attention is spread over other words. Attention is not a readable explanation of what the model "thinks".
 
-**Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion internal numbers, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
+**Now a small model.** Under those results the page runs the same test on a model 15 times smaller: about 0.5 billion parameters, against about 7.6 billion, from the same family. At layer 21 of its 24 layers, where it looks hardest at the two objects:
 
 | Sentence | looks at trophy | looks at suitcase | the small model's next word |
 |---|---|---|---|
@@ -179,10 +179,10 @@ Attention shows where the model looked, not proof that it understood.
 
 There are two very different moments in a model's life.
 
-- **Training** happens once, before you ever meet the model. It reads a huge amount of text and, over and over, tries to predict the next token, then nudges its internal numbers to do a little better next time. The model in the explorer has about 7.6 billion of these numbers. The largest models have far more.
-- **Inference** is the industry's word for using the model. It is what happens when you type a question. The numbers are now fixed. The model predicts one token, adds it to the text, predicts the next, and so on until it stops.
+- **Training** happens once, before you ever meet the model. It reads a huge amount of text and, over and over, tries to predict the next token, then nudges its parameters to do a little better next time. The model in the explorer has about 7.6 billion of these numbers. The largest models have far more.
+- **Inference** is the industry's word for using the model. It is what happens when you type a question. The parameters are now fixed. The model predicts one token, adds it to the text, predicts the next, and so on until it stops.
 
-This is why a model doesn't "look things up". When it answers you, there is no search engine and no database inside it, only those fixed numbers, tuned on text it read in the past. If what it read was out of date or wrong, its answer can be too. A model can only check a website, a file or a calculator if someone gives it a **tool** to do that. Lesson 11 teaches exactly that: tools, agents and MCP.
+This is why a model doesn't "look things up". When it answers you, there is no search engine and no database inside it, only those fixed parameters, tuned on text it read in the past. If what it read was out of date or wrong, its answer can be too. A model can only check a website, a file or a calculator if someone gives it a **tool** to do that. Lesson 11 teaches exactly that: tools, agents and MCP.
 
 ### 6. Why models make things up
 
