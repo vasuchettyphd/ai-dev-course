@@ -46,8 +46,8 @@ Spring 2027, Thursdays, 2.5 hours a session. This table is the plan. The class m
 |---|---|---|---|---|
 | 1 | Jan 14 | What AI is, then setup: Claude Code | [1. What AI is](lessons/01-what-is-ai/), [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 1 (steps 1 to 7) | Lesson 1: Wed Jan 20 |
 | 2 | Jan 21 | Git and GitHub, your first repo and pull request, then the plan, build, review workflow | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16; do step 8 at home first), [3. The agentic AI workflow](lessons/03-agentic-workflow/) | Lessons 2 and 3: Tue Jan 26 |
-| 3 | Jan 28 | Choose and plan your project | [4. Planning a project](lessons/04-planning/) | Lesson 4: Tue Feb 2 |
-| 4 | Feb 4 | Build the first version, with time in class to run the build | [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Tue Feb 9 |
+| 3 | Jan 28 | Choose and plan your project | [4. Planning a project](lessons/04-planning/) part 1 (steps 1 to 6) | Lesson 4: Tue Feb 2 |
+| 4 | Feb 4 | Tickets and skills, then build the first version, with time in class to start the build | [4. Planning a project](lessons/04-planning/) part 2 (steps 7 to 9; do step 7a at home first), [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Tue Feb 9 |
 | 5 | Feb 11 | Review your build with three reviewers and fix what they find | [6. Reviewing code](lessons/06-reviewing-code/) | Lesson 6: Wed Feb 17 |
 | 6 | Feb 18 | Run it in Docker, then the midterm peer demo | [7. Running what you build](lessons/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](lessons/08-debugging/) | Lessons 7 and 8: Tue Feb 23 |
 | 7 | Feb 25 | Add an AI feature | [9. Calling a model from code](lessons/09-calling-a-model/) | Lesson 9: Tue Mar 2 |
