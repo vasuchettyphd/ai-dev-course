@@ -60,6 +60,7 @@ Many ventures fail because they build something nobody needs, not because they b
 - Plan mode, then `/grill-me`
 - `PLAN.md`, through a pull request
 - Tickets on a board, in Obsidian
+- Skills, plugins, and a skill of your own
 - Three ways to plan: plan mode, Superpowers and AWS AI-DLC
 - The assignment, and next lesson
 
@@ -325,6 +326,67 @@ You are the product manager. Tickets are how you hand out the work.
 5. **Read every ticket.** Fix what's wrong
 
 Drag a ticket to move it.
+
+---
+
+## What is a skill?
+
+<div class="wide-fig"><svg viewBox="0 0 1110 178"><g class="fade" style="--d:0.3"><rect x="10" y="14" width="340" height="150" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="180" y="54" font-size="25" text-anchor="middle">CLAUDE.md</text><text x="180" y="90" font-size="18" font-weight="600" text-anchor="middle">always on, in this project</text><text x="180" y="134" font-size="19" text-anchor="middle">the rules on the kitchen wall</text></g><g class="fade" style="--d:0.9"><rect x="385" y="14" width="340" height="150" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="555" y="54" font-size="25" text-anchor="middle">A skill</text><text x="555" y="90" font-size="18" font-weight="600" text-anchor="middle">on when you call it: /grill-me</text><text x="555" y="134" font-size="19" text-anchor="middle">one recipe card</text></g><g class="fade" style="--d:1.5"><rect x="760" y="14" width="340" height="150" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="930" y="54" font-size="25" text-anchor="middle">A plugin</text><text x="930" y="90" font-size="18" font-weight="600" text-anchor="middle">a bundle you install</text><text x="930" y="134" font-size="19" text-anchor="middle">a box of recipe cards</text></g></svg></div>
+
+A skill is a **saved set of instructions** in a file called `SKILL.md`.
+
+Type `/` and its name, and Claude Code follows it. That's why `/grill-me` grills you.
+
+---
+
+## Plugins and the marketplace
+
+<div class="wide-fig"><svg viewBox="0 0 1110 214"><g class="fade" style="--d:.3"><rect x="10" y="14" width="330" height="190" fill="#f6eaa4" stroke="#111" stroke-width="4"/><text x="175" y="44" font-size="21" text-anchor="middle">A marketplace: a catalog</text><rect x="34" y="60" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="84" font-size="17" text-anchor="middle">mattpocock-skills</text><rect x="34" y="106" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="130" font-size="17" text-anchor="middle">superpowers</text><rect x="34" y="152" width="282" height="36" fill="#fff" stroke="#111" stroke-width="3"/><text x="175" y="176" font-size="17" text-anchor="middle">...and many more</text></g><g class="fade" style="--d:0.9"><path d="M350 108H458" stroke="#111" stroke-width="4" fill="none"/><path d="M470 108l-13 -8v16z" fill="#111"/><text x="410.0" y="96" font-size="16" text-anchor="middle">/plugin install</text></g><g class="fade" style="--d:1.2"><rect x="476" y="14" width="300" height="190" fill="#f5b9cf" stroke="#111" stroke-width="4"/><text x="626" y="44" font-size="21" text-anchor="middle">A plugin: one bundle</text><text x="626" y="78" font-size="18" font-weight="600" text-anchor="middle">skills</text><text x="626" y="108" font-size="18" font-weight="600" text-anchor="middle">agents (lesson 6)</text><text x="626" y="138" font-size="18" font-weight="600" text-anchor="middle">hooks (lesson 13)</text><text x="626" y="168" font-size="18" font-weight="600" text-anchor="middle">connectors (lesson 11)</text></g><g class="fade" style="--d:1.8"><path d="M786 108H868" stroke="#111" stroke-width="4" fill="none"/><path d="M880 108l-13 -8v16z" fill="#111"/></g><g class="fade" style="--d:2.1"><rect x="886" y="54" width="214" height="110" fill="#b3def0" stroke="#111" stroke-width="4"/><text x="993" y="102" font-size="21" text-anchor="middle">Your</text><text x="993" y="130" font-size="21" text-anchor="middle">Claude Code</text></g></svg></div>
+
+`/plugin` to look around: **Discover**, **Installed**, **Marketplaces**. Free, not a shop.
+
+**Plugins can run code on your computer.** Install only what a lesson names.
+
+---
+
+<!-- _class: viz -->
+
+## Activity: write your own skill
+
+<div class="fig" style="top:176px; font-size:20px"><div class="q fade" style="--d:.5"><b>name</b><br>what you type after the <code>/</code></div><div class="q fade" style="--d:1.1"><b>description</b><br>when Claude Code should use it</div><div class="q fade" style="--d:1.7"><b>$ARGUMENTS</b><br>whatever you type after the name</div><div class="q fade" style="--d:2.3"><b>the rest</b><br>the instructions</div></div>
+
+`.claude/skills/plain-english/SKILL.md`
+
+```text
+---
+name: plain-english
+description: Explain a file or a change in
+  plain English for a non-programmer.
+---
+
+Explain $ARGUMENTS for someone who is
+not a programmer.
+
+1. One sentence: what it is for.
+2. At most three short bullet points.
+3. End with "Check:" and one thing to look at.
+```
+
+<p class="small">Shortened here. Paste the full text from the lesson page (step 8c).</p>
+
+---
+
+<!-- _class: big -->
+
+## Run it, change it, keep it
+
+1. Run it: `/plain-english PLAN.md`
+2. Add a line to the file: `4. Finish with one question for me.`
+3. Save, and run it again. **No restart needed.**
+4. Make **one change of your own**. Run it once more
+5. Branch `add-skill`, pull request, merge
+
+A skill is only instructions, and they're **yours to change**.
 
 ---
 
