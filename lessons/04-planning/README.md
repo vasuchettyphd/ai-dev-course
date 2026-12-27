@@ -9,7 +9,7 @@
 - [Shape Up, chapter 3: Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03), Ryan Singer, about 10 minutes.
 - [My LLM codegen workflow atm](https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/), Harper Reed, about 15 minutes (skim past the tool names).
 
-**Time:** plan for about 2 and a half hours (an estimate); the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in and the app you install are free.
+**Time:** plan for about 3 hours (an estimate), spread over two class sessions: part 1 in the first, part 2 at the start of the next; the grilling can take longer if your idea is big. **Cost:** nothing beyond your Claude plan. The add-in and the app you install are free.
 
 ## Before you start
 
@@ -25,7 +25,9 @@ You need:
 
 As in lesson 2, you ask Claude Code in plain English. For each step this README shows **the prompt** to type, **what Claude Code will probably do** (its exact words will differ), and **what to check** afterwards. For git commands, always pick plain **Yes**, never "Yes, and don't ask again" or "Yes, and switch to auto mode", so you see every push.
 
-## Steps
+## Part 1: Plan your project
+
+Part 1 is one class session: choose your idea, make the repo, plan it, get grilled, and merge `PLAN.md`. The assignment is due after part 1.
 
 ### 1. Why plan first
 
@@ -290,6 +292,12 @@ Switch back to main and pull the latest changes from GitHub.
 
 Check: ask "Is PLAN.md in this folder, and what branch am I on?". `PLAN.md` should be there, on `main`.
 
+## Part 2: Tickets, skills, and two other ways to plan
+
+Part 2 opens the next class session, before lesson 5's build. You need part 1 done: `PLAN.md` merged into `main` of your `semester-project` repo. Nothing in part 2 is handed in, but lesson 5 starts from your ticket board.
+
+**Do step 7a at home first:** install Obsidian before the session, so class time goes on the tickets.
+
 ### 7. Turn the plan into tickets
 
 In lesson 3 you saw that a product manager hands work to the team as **tickets**: small, clear pieces of work. `PLAN.md` says what you're building. Tickets split it into pieces you can build and check one at a time, and a **board** shows which are still to do, which you're doing, and which are done.
@@ -391,7 +399,7 @@ You can type straight into a ticket in Obsidian, or ask Claude Code to change on
 
 ![The board after dragging Ticket 1 into the doing column](shots/obsidian-board-doing.png)
 
-Drag it back to **todo** for now. Take a **screenshot** of your board: the assignment asks for it.
+Drag it back to **todo** for now.
 
 Your tickets live in the vault on your laptop, not in your GitHub repo. `PLAN.md` is the part your instructor can see on GitHub, so keep it up to date when a ticket changes what you're building.
 
@@ -656,16 +664,19 @@ When you're done: `cd ~ && rm -rf ~/aidlc-sandbox ~/planning-sandbox` (in your t
 
 ### 10. Check it worked
 
-You're done when:
+You're done with **part 1** when:
 
 - `https://github.com/uvu-mgmt4940r-s27/semester-project-yourusername` exists and is marked **Private**, in the course organization, with **your** username at the end of its name.
 - Your "Add project plan" pull request's page on GitHub shows it was merged. (The exact label may differ.)
 - `PLAN.md` is on `main`, on GitHub and in `~/semester-project` on your laptop, with all seven headings, in order.
 - You've noted the three hardest `/grill-me` questions and your answers.
+
+You're done with **part 2** when:
+
 - Obsidian shows your tickets on the board, all in **todo**, and you've read each one.
 - `/plain-english PLAN.md` works, with at least one change of your own in the skill, and its pull request is merged. (You don't hand the skill in. You'll use it all term.)
 
-The [assignment](assignment.md) asks for the repo's address, a screenshot, the merged PR's address, your three hardest questions and a screenshot of your ticket board.
+The [assignment](assignment.md) covers part 1: the repo's address, a screenshot, the merged PR's address and your three hardest questions. Part 2 has nothing to hand in.
 
 ## Troubleshooting
 

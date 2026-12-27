@@ -54,15 +54,18 @@ Many ventures fail because they build something nobody needs, not because they b
 
 ## Today
 
-- Why plan first
-- Pick your idea: the too-big test, and keeping sensitive data out
+**Part 1: plan your project** (this session)
+
+- Why plan first, and picking an idea the right size
 - Your project repo, private
 - Plan mode, then `/grill-me`
-- `PLAN.md`, through a pull request
+- `PLAN.md`, through a pull request, and the assignment
+
+**Part 2: tickets, skills, two more ways to plan** (next session)
+
 - Tickets on a board, in Obsidian
 - Skills, plugins, and a skill of your own
-- Three ways to plan, and a ten-minute try of Superpowers and AWS AI-DLC
-- The assignment, and next lesson
+- A ten-minute try of Superpowers and AWS AI-DLC
 
 ---
 
@@ -315,6 +318,45 @@ Then ask Claude Code to commit, push and open a pull request. On GitHub: **Files
 
 ---
 
+<!-- _class: sky -->
+
+## Assignment: part 1
+
+- Your **private** project repo's address in the course organization, and a screenshot showing **Private**
+- The address of the **merged** PR that adds `PLAN.md`
+- Your **three hardest `/grill-me` questions**, your answers, and how one changed your plan
+
+| Criterion | Points |
+|---|---|
+| Repo private (screenshot) and in the course organization | 3 |
+| `PLAN.md`: outline (1), specific and no sensitive data (1), merged by PR (2) | 4 |
+| Three grilling questions, answers, and what changed | 3 |
+
+---
+
+<!-- _class: sky big -->
+
+## Before next session: step 7a
+
+Install **Obsidian** at home: free, from obsidian.md/download.
+
+- **Mac:** drag it into Applications
+- **Windows:** run the installer, in Windows itself, not Ubuntu
+
+Part 2 starts from there.
+
+---
+
+<!-- _class: sky bigger -->
+
+## Part 2: tickets, skills, two more ways to plan
+
+Your plan is merged.
+
+Now you turn it into **tickets**, learn what **skills** are, and see how two other tools plan.
+
+---
+
 ## Turn the plan into tickets
 
 <style scoped>section { padding-right: 700px; font-size: 26px; }</style>
@@ -323,7 +365,7 @@ Then ask Claude Code to commit, push and open a pull request. On GitHub: **Files
 
 Tickets are how you hand out the work.
 
-1. Install **Obsidian** (free). Vault: `project-tickets`
+1. Open **Obsidian**. Make a vault: `project-tickets`
 2. `/exit`, then `claude --add-dir` and your vault's folder
 3. Ask for **one ticket per piece** of `PLAN.md`
 4. Open **Board**. Drag a ticket to move it
@@ -471,22 +513,6 @@ That last question is a **gate**. Nothing is written until you say so.
 
 Who is this much process for?
 
----
-
-<!-- _class: sky -->
-
-## Assignment
-
-- Your **private** project repo's address in the course organization, and a screenshot showing **Private**
-- The address of the **merged** PR that adds `PLAN.md`
-- Your **three hardest `/grill-me` questions**, your answers, and how one changed your plan
-- A screenshot of your **ticket board**
-
-| Criterion | Points |
-|---|---|
-| Repo private (screenshot) and in the course organization | 3 |
-| `PLAN.md`: outline (1), specific, no sensitive data (1), merged by PR (1). Ticket board (1) | 4 |
-| Three grilling questions, answers, and what changed | 3 |
 
 ---
 
@@ -494,7 +520,7 @@ Who is this much process for?
 
 ## Next lesson: Building with AI
 
-You build the **first steps of your `PLAN.md`**, with Superpowers.
+You build **tickets 1 to 3**, the first steps of your `PLAN.md`, with Superpowers.
 
 Bring:
 
