@@ -41,6 +41,7 @@ Many ventures fail because they build something nobody needs, not because they b
 - Your project repo, private
 - Plan mode, then `/grill-me`
 - `PLAN.md`, through a pull request
+- Tickets on a board, in Obsidian
 - Two other ways to plan (demo): Superpowers and AWS AI-DLC
 - The assignment, and next lesson
 
@@ -294,6 +295,22 @@ Back in Claude Code: "Switch back to main and pull the latest changes from GitHu
 
 ---
 
+## Step 7: turn the plan into tickets
+
+![bg right:46% contain](shots/obsidian-board-doing.png)
+
+You are the product manager. Tickets are how you hand out the work.
+
+1. Install **Obsidian** (free). Make a vault: `project-tickets`
+2. `claude --add-dir`, so Claude Code can reach it
+3. Ask for **one ticket per piece** of `PLAN.md`
+4. Open **Board**: todo, doing, done
+5. **Read every ticket.** Fix what's wrong
+
+Drag a ticket to move it.
+
+---
+
 <!-- _class: big -->
 
 ## Two other ways to plan (demo, optional)
@@ -341,11 +358,12 @@ One document with:
 - Your **private** project repo's address in the course organization, and a screenshot showing **Private**
 - The address of the **merged** PR that adds `PLAN.md`
 - Your **three hardest `/grill-me` questions**, your answers, and how one changed your plan
+- A screenshot of your **ticket board**
 
 | Criterion | Points |
 |---|---|
 | Repo private (screenshot) and in the course organization | 3 |
-| `PLAN.md`: outline (1), specific and no sensitive data (1), merged by PR (2) | 4 |
+| `PLAN.md`: outline (1), specific, no sensitive data (1), merged by PR (1). Ticket board (1) | 4 |
 | Three grilling questions, answers, and what changed | 3 |
 
 ---
