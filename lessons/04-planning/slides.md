@@ -13,6 +13,7 @@ style: |
   .wide-fig svg { display: block; width: 100%; height: auto; }
   .side-shot { position: absolute; right: 70px; top: 190px; width: 600px; border: 3px solid #111; box-shadow: 8px 8px 0 #111; }
   section.viz { padding-right: 560px; }
+  .wide-shot { display: block; margin: 10px 0 0; border: 3px solid #111; box-shadow: 8px 8px 0 #111; }
   .fig { position: absolute; right: 56px; top: 160px; width: 440px; box-sizing: border-box; background: #fff; border: 3px solid #111; box-shadow: 8px 8px 0 #111; padding: 16px 20px; rotate: 1deg; font-size: 22px; line-height: 1.3; }
   .fig svg { display: block; width: 100%; height: auto; }
   .fig .cap { font-size: 18px; color: #333; margin-top: 10px; }
@@ -172,6 +173,8 @@ gh repo create uvu-mgmt4940r-s27/semester-project-yourusername \
 Choose plain **Yes**, never "Yes, and don't ask again".
 
 Then check github.com: **your** username in the repo's name, and the **Private** label.
+
+<img class="wide-shot" src="shots/github-private-label.png" alt="A repo's page on GitHub: the organization and repo name at the top, with a Private label beside the name" style="width:860px">
 
 ---
 
@@ -338,12 +341,16 @@ Then ask Claude Code to commit, push and open a pull request. On GitHub: **Files
 
 ## Before next session: step 7a
 
+<style scoped>section { padding-right: 560px; }</style>
+
+<img class="side-shot" src="shots/obsidian-start.png" alt="Obsidian's first screen, with Create new vault at the top" style="width:440px; top:170px">
+
 Install **Obsidian** at home: free, from obsidian.md/download.
 
 - **Mac:** drag it into Applications
 - **Windows:** run the installer, in Windows itself, not Ubuntu
 
-Part 2 starts from there.
+This is its first screen. Part 2 starts from there.
 
 ---
 
@@ -372,6 +379,38 @@ Tickets are how you hand out the work.
 5. **Read every ticket.** Fix what's wrong
 
 <p class="small">Windows: install Obsidian in Windows, not Ubuntu. The two start lines are on the lesson page, step 7c.</p>
+
+---
+
+## Make the vault
+
+<style scoped>section { padding-right: 640px; }</style>
+
+<img class="side-shot" src="shots/obsidian-create-vault.png" alt="Obsidian's Create local vault form: the name is project-tickets, with a Browse button for the location" style="width:540px; top:200px">
+
+In Obsidian: **Create new vault**, then **Create**.
+
+- **Vault name:** `project-tickets`
+- **Location:** **Browse**. Mac: Documents. Windows: your user folder
+- **Create vault**
+
+A vault is just a folder of notes.
+
+---
+
+## What a ticket looks like
+
+<style scoped>section { padding-right: 660px; }</style>
+
+<img class="side-shot" src="shots/obsidian-ticket-crop.png" alt="One ticket open in Obsidian: status todo, then the headings What to build and Done when" style="width:580px; top:170px">
+
+Each ticket is one note:
+
+- **status:** todo, doing or done
+- **What to build:** two or three sentences
+- **Done when:** one check you can do yourself
+
+Could **you** tell whether it's done? If not, rewrite it.
 
 ---
 
