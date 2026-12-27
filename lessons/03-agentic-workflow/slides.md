@@ -56,13 +56,6 @@ What holds you back is **choosing the right thing** to build and **catching what
 
 ---
 
-<!-- _class: film -->
-<!-- _paginate: false -->
-
-<iframe class="film-frame" src="animation/index.html#embed" title="Film: one ticket goes through a software company the old way, with people, and the new way, with AI agents"></iframe>
-
----
-
 ## A chatbot answers. An agent acts.
 
 <div class="wide-fig"><svg viewBox="0 0 1110 330"><defs><marker id="a3a" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="fade" style="--d:0.4"><rect x="60" y="60" width="250" height="150" fill="var(--sky)" stroke="#111" stroke-width="4"/><text x="185.0" y="102" font-size="30" font-weight="700" text-anchor="middle">1. LOOK</text><text x="185.0" y="136" font-size="19" text-anchor="middle" font-family="sans-serif">reads your files, or the</text><text x="185.0" y="162" font-size="19" text-anchor="middle" font-family="sans-serif">result of its last step</text></g><g class="fade" style="--d:1.0"><rect x="430" y="60" width="250" height="150" fill="var(--butter)" stroke="#111" stroke-width="4"/><text x="555.0" y="102" font-size="30" font-weight="700" text-anchor="middle">2. ACT</text><text x="555.0" y="136" font-size="19" text-anchor="middle" font-family="sans-serif">edits a file or</text><text x="555.0" y="162" font-size="19" text-anchor="middle" font-family="sans-serif">runs a command</text></g><g class="fade" style="--d:1.6"><rect x="800" y="60" width="250" height="150" fill="var(--hl)" stroke="#111" stroke-width="4"/><text x="925.0" y="102" font-size="30" font-weight="700" text-anchor="middle">3. CHECK</text><text x="925.0" y="136" font-size="19" text-anchor="middle" font-family="sans-serif">reads what happened,</text><text x="925.0" y="162" font-size="19" text-anchor="middle" font-family="sans-serif">decides what is next</text></g><path class="fade" style="--d:1.0" d="M314 135 H422" stroke="#111" stroke-width="5" marker-end="url(#a3a)"/><path class="fade" style="--d:1.6" d="M684 135 H792" stroke="#111" stroke-width="5" marker-end="url(#a3a)"/><path class="fade" style="--d:2.3" d="M925 214 V280 H185 V220" stroke="#111" stroke-width="5" fill="none" stroke-dasharray="10 7" marker-end="url(#a3a)"/><text class="fade" style="--d:2.3" x="555" y="312" font-size="21" text-anchor="middle">again and again, until the job is done or it needs you</text></svg></div>
@@ -183,6 +176,13 @@ A tiny change: `ideas.md`, your three starred ideas from lesson 1.
 4. **Merge** on GitHub, then pull
 
 Write one line per stage: what the agent did, what **you** decided.
+
+---
+
+<!-- _class: film -->
+<!-- _paginate: false -->
+
+<iframe class="film-frame" src="animation/index.html#embed" title="Film: one ticket goes through a software company the old way, with people, and the new way, with AI agents"></iframe>
 
 ---
 
