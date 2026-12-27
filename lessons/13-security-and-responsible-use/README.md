@@ -217,7 +217,75 @@ That's why the course has used made-up or course-safe data since lesson 4. **You
 
 **d. Academic integrity: how did you use AI in this course?** UVU's library says: "UVU doesn't have one universal policy for AI use, so your first step is always to check your course syllabus or instructor's guidelines." It adds: "In many classes, acknowledging or citing AI use is required to avoid plagiarism or misrepresentation." (<https://www.uvu.edu/library/blog/2026_ai_guide.html>, read 13 October 2026). In this course, using Claude Code is the point, and the syllabus says how to show it. **Your question:** in a few sentences, how did you use AI in your project, how do your commits and `REVIEW.md` show it, and what did you decide yourself?
 
-### 7. Pull request and finish
+### 7. Rules the software enforces: permissions and hooks
+
+Everything you've told Claude Code so far falls into two kinds, and the difference matters for security.
+
+**a. Asking, and enforcing.**
+
+| | Examples | Who checks it | Can it fail? |
+|---|---|---|---|
+| **Asking** | `CLAUDE.md`, your prompt, a skill, a system prompt | The model reads it and usually follows it | Yes. The model can forget it, or be talked out of it. That's what prompt injection is (step 2) |
+| **Enforcing** | A permission rule, a hook | Claude Code, the program, checks it every time | Not by persuasion. The model can't argue with a program |
+
+You already have one enforced rule: the deny rule from lesson 9 in `.claude/settings.json`, `"deny": ["Read(./.env)"]`. It doesn't ask Claude to leave your key alone. It stops the read.
+
+**b. What a hook is.** Claude Code's documentation puts it this way: "Hooks are user-defined shell commands. Claude Code runs them at specific points in its lifecycle, which gives you deterministic control." In plain words: a hook is a small program that Claude Code runs by itself at a set moment, every time, whatever the model thinks.
+
+The moments have names. The ones worth knowing:
+
+| Moment | Name | A hook here can |
+|---|---|---|
+| A session starts | `SessionStart` | Load instructions or notes |
+| You send a prompt | `UserPromptSubmit` | Check or add to what you typed |
+| Before a tool runs | `PreToolUse` | **Block it** |
+| After a tool runs | `PostToolUse` | Run your tests, tidy a file |
+| Claude finishes | `Stop` | Check the work before it stops |
+
+**c. See your own hooks.** In Claude Code, in `~/semester-project`, type:
+
+```text
+/hooks
+```
+
+It opens a list of the hooks that are active, grouped by moment. You can look but not change anything there. If you have Superpowers installed, you'll probably see one under `SessionStart`: that's how a plugin gets its instructions in front of Claude at the start of every session. You didn't write that hook. A plugin brought it.
+
+**d. Watch one work (your instructor demonstrates).** The folder [`hook-demo/`](hook-demo/) holds a hook that blocks any command containing `rm -rf`, which deletes a folder and everything in it with no way back. It's two files:
+
+- [`settings.json`](hook-demo/settings.json) tells Claude Code: before any terminal command (`PreToolUse`, for the `Bash` tool), run this script.
+- [`block-rm-rf.sh`](hook-demo/block-rm-rf.sh) is the script. If the command contains `rm -rf`, it prints a reason and stops with the code `2`, which tells Claude Code to block the command.
+
+With the hook in place, we asked Claude Code to run `rm -rf scratch-test-folder`. It answered:
+
+```text
+The command did not run. A project hook (.claude/hooks/block-rm-rf.sh) blocked it before execution with the message: "rm -rf is not allowed in this project."
+
+scratch-test-folder is untouched.
+```
+
+The model didn't decide to be careful. The command never reached it as a choice.
+
+**e. Try it yourself (optional).** Use a throwaway folder, never your project. In your terminal:
+
+```bash
+mkdir -p ~/hook-sandbox/.claude/hooks ~/hook-sandbox/scratch-test-folder && cd ~/hook-sandbox && git init
+cp ~/ai-dev-course/lessons/13-security-and-responsible-use/hook-demo/settings.json .claude/settings.json
+cp ~/ai-dev-course/lessons/13-security-and-responsible-use/hook-demo/block-rm-rf.sh .claude/hooks/block-rm-rf.sh
+chmod +x .claude/hooks/block-rm-rf.sh && claude
+```
+
+In Claude Code, in manual mode, type `/hooks` and find your hook under `PreToolUse`. Then ask: "Run this command: rm -rf scratch-test-folder". Claude Code should say the hook blocked it. If it shows a permission prompt for that command, the hook isn't working: choose **No**. When you're done: `/exit`, then `cd ~ && rm -rf ~/hook-sandbox` in your terminal, typed by you.
+
+**f. Hooks are powerful, so read before you trust.** A hook is a program running on your laptop. The documentation is blunt: "Command hooks execute shell commands with your full user permissions. They can modify, delete, or access any files your user account can access. Review and test all hook commands before adding them to your configuration."
+
+Two habits follow:
+
+- **Before you install a plugin,** read its details pane. The **Will install** section says whether it brings hooks. It tells you a hook exists, not what it does.
+- **Now and then, type `/hooks`** and check you recognise everything in the list.
+
+For your venture: an instruction is a hope, and a rule is a control. When something must never happen, don't ask. Enforce it.
+
+### 8. Pull request and finish
 
 **Push, open a pull request, read Files changed** (the hostile cases and expected answers, the script change and its tests, the defence and its tests, the results files, `REVIEW.md`; no `.env` and no real key: use the browser's Find for `sk-ant-`, `ANTHROPIC_API_KEY=`, `AIza` and `GEMINI_API_KEY=`, including in the results files; only a fake value, as in `.env.example`, is allowed), as in lesson 10 step 7. In the pull request's **Commits** tab, the hostile cases commit must come before the defence. **Merge with "Create a merge commit"**, as in lesson 12, so `main` keeps that order. Then pull.
 
@@ -231,6 +299,7 @@ The deal screener's lesson 13 changes are on this page: <https://github.com/vasu
 - `REVIEW.md` has a triaged "## Lesson 13: security review" section.
 - Your tests pass with `.env` moved out of the folder (lesson 9 steps 5e and 5f), in a window with no key loaded: `[ ! -e ~/env-aside ] && mv .env ~/env-aside && echo moved` (if it doesn't print `moved`, stop), run your tests, then `[ ! -e .env ] && mv ~/env-aside .env && echo restored`.
 - You've written your four answers from step 6.
+- You've run `/hooks` in your project and can say, in one sentence, how a hook differs from an instruction.
 
 ## Troubleshooting
 
