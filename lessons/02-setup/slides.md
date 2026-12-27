@@ -52,7 +52,7 @@ style: |
 
 From Prompt to Product: Vibe Coding Your Next Venture
 
-<p class="small">Tested on a Mac with Claude Code 2.1.358 inside VS Code; the screenshots are from that run. The Windows steps inside VS Code are still being tested.</p>
+<p class="small">Screenshots: Claude Code 2.1.358 inside VS Code, on a Mac. Yours may look a little different.</p>
 
 ---
 
@@ -257,7 +257,7 @@ It starts in **auto**: people were clicking Yes to **97%** of the questions anyw
 
 ![w:1100](shots/s05-manual-pane.png)
 
-After one `Shift + Tab`: **manual mode on**. Our run on a Mac.
+After one `Shift + Tab`: **manual mode on**.
 
 ---
 
@@ -372,7 +372,7 @@ Prompts rely on **you** reading. A sandbox is a limit your computer enforces.
 
 **Windows first**, after `/exit`: `sudo apt-get install bubblewrap socat`. Then `/sandbox`, pick **Sandbox commands, with regular permissions**.
 
-<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2. Run on a Mac; the Windows step is being tested.</p>
+<p class="small">Not a guarantee: keep reading prompts. Turn it off again before part 2.</p>
 
 ---
 
@@ -525,7 +525,7 @@ git config --global user.email "you@example.com"
 
 Use the email on your GitHub account. In Claude Code? Type `/exit` first, or open a second terminal with **+**.
 
-<p class="small">Any Mac (being tested): a window may offer the "command line developer tools". Click Install, then run <code>git --version</code> again.</p>
+<p class="small">Any Mac: a window may offer the "command line developer tools". Click Install, then run <code>git --version</code> again.</p>
 
 ---
 
@@ -533,14 +533,14 @@ Use the email on your GitHub account. In Claude Code? Type `/exit` first, or ope
 
 Apple menu > **About This Mac**: **Chip: Apple M...** = Apple chip. **Processor: ... Intel** = Intel.
 
-| Apple chip, in your terminal | Intel (not tested) |
+| Apple chip, in your terminal | Intel |
 |---|---|
 | Install Homebrew: the line from <https://brew.sh> | Download `gh_..._macOS_universal.pkg` from <https://github.com/cli/cli/releases/latest> |
 | Return; your Mac password (shows nothing) | Open it; macOS blocks it (GitHub doesn't sign it) |
 | Run the **Next steps** lines it prints | **System Settings > Privacy & Security > Open Anyway** |
 | Open a new terminal, then `brew install gh` | Only for this file. Never for other downloads. |
 
-<p class="small">macOS 15 (Sequoia) or later, and an administrator account. The Intel steps are not tested: we have no Intel Mac. Tell your instructor if something looks different.</p>
+<p class="small">macOS 15 (Sequoia) or later, and an administrator account. Something looks different? Tell your instructor.</p>
 
 ---
 
