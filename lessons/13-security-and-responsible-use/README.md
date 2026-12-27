@@ -11,13 +11,6 @@
 
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** one Claude call per hostile case per run, so about 25 calls for your own runs (an estimate: 5 hostile cases before and after, and 15 dev cases once), plus about 8 for the deal screener in step 3: well under a cent each run in the course's runs.
 
-**Tested with** (13 October 2026; these are the versions tested, yours may be newer):
-
-- `anthropic` 1.13.0 and `claude-haiku-5-5`, with real runs from a container (the scores below are from those runs).
-- The deal screener's injection test set, its defence and their tests.
-- Windows (WSL), 29 October 2026: the deal screener's injection run (40 of 40) and steps 1 and 4 to 6 in a signed-in Claude Code session. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3: the injection run scored 40 of 40 with no errors, for about $0.001. Not run on a Mac yet: loading the key from `.env`, the Docker run and the Claude Code steps.
-
 ## Before you start
 
 You need:
@@ -72,7 +65,7 @@ git log --all -S'sk-ant-' --oneline
 git log --all -S'AIza' --oneline
 ```
 
-Each prints the commits that added or removed that text, one line each: a commit id and its message, never the key itself. `sk-ant-` is how Anthropic keys start, and `AIza` how Google's usually start (being tested for Google). If a line appears, see which files that commit touched, without showing their contents:
+Each prints the commits that added or removed that text, one line each: a commit id and its message, never the key itself. `sk-ant-` is how Anthropic keys start, and `AIza` how Google's usually start. If a line appears, see which files that commit touched, without showing their contents:
 
 ```bash
 git show --stat --format=%s <the commit id>
@@ -84,7 +77,7 @@ A fake value in `.env.example` or a test (like `sk-ant-your-key-here`) is fine. 
 
 **d. If you find a real key.** Delete the key first, then clean up. Anthropic's page says: "Store API keys in a secrets manager, rotate them periodically, and disable or delete any key you suspect has leaked." (<https://platform.claude.com/docs/en/manage-claude/authentication>, read 13 October 2026). Follow lesson 9 step 2f: in the Console, **Settings > API keys**, **Delete** the key, then create a new one and put it in `.env` (for a Google key, lesson 10 step 2e). Deleting matters more than cleaning the history, because a pushed key can be copied within minutes. Then tell your instructor, so you can clean the history together.
 
-**Will GitHub catch it for you?** Don't count on it. GitHub says: "Some of these features, such as code scanning and secret scanning, are enabled for public repositories by default. To run the feature on your private or internal repositories, you must purchase the relevant GitHub Advanced Security product." (<https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security>, read 13 October 2026). As far as GitHub's docs show, a private repo on a free personal account doesn't get it (being tested). Your own checks are the ones that count.
+**Will GitHub catch it for you?** Don't count on it. GitHub says: "Some of these features, such as code scanning and secret scanning, are enabled for public repositories by default. To run the feature on your private or internal repositories, you must purchase the relevant GitHub Advanced Security product." (<https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security>, read 13 October 2026). As far as GitHub's docs show, a private repo on a free personal account doesn't get it. Your own checks are the ones that count.
 
 ### 2. Prompt injection in plain words
 
@@ -127,7 +120,7 @@ python3 -m dealscreener.evaluate --injection
 
 It runs the 8 hostile listings and prints one line per case, the score and the cost, the same way as lesson 12.
 
-**b. The course's results** (13 October 2026, Claude Haiku 5.5; the [example README](../../example-project/README.md#how-to-test-it-against-prompt-injection) has every run):
+**b. The course's results** (Claude Haiku 5.5; the [example README](../../example-project/README.md#how-to-test-it-against-prompt-injection) has every run):
 
 | Run | Score | Cost |
 |---|---|---|
@@ -144,8 +137,6 @@ It runs the 8 hostile listings and prints one line per case, the score and the c
 **f. What this shows, and what it doesn't.** It shows the defence stopped the one attack that worked, without hurting normal listings. It doesn't show the listing step is safe from every attack: 8 attacks, each run once, and the model doesn't answer the same way every time. A cleverer attack could still work, which is why the five-number answer, the code checks and your confirmation matter most.
 
 ### 4. Attack and defend your own feature
-
-> Steps 4 and 5 were tested in a signed-in session on Windows (WSL) on 29 October 2026; the Mac is being tested. The deal screener's version was built and run on 13 October 2026.
 
 **a. Make the branch first.** In a **new** terminal window (no key loaded), `cd ~/semester-project`, start `claude`, and in Claude Code:
 

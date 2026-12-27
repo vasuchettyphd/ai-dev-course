@@ -11,20 +11,12 @@
 
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate). **Cost:** a few Claude calls, from your lesson 9 API credit: the deal screener's agent run cost about $0.0008 (step 3). Nothing new to pay for.
 
-**Tested with** (13 October 2026; these are the versions tested, yours may be newer):
-
-- `anthropic` 1.13.0 and `claude-haiku-5-5`, with real calls from a container (the outputs below are from those runs).
-- The official MCP Python package `mcp` 2.3.0, in a container with Python 3.12, and Claude Code 2.1.296's `claude mcp add`, `list`, `get` and `remove` commands (not signed in).
-- The deal screener's new tool, agent and MCP server, with 184 tests.
-- Everything inside a signed-in Claude Code session (approving the server, `/mcp`, the permission prompt, Claude Code calling the tool) was tested in Windows (WSL, Ubuntu 26.04, Claude Code 2.1.312) on 29 October 2026. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3 and Claude Code 2.1.357: both agent runs matched this page (two turns and one tool call for the full question; a question back and no tool call when numbers are missing), and `claude mcp add`, `list` and `remove` worked as in step 5. Not run on a Mac yet: loading the key from `.env`, the Docker run, and approving the server and using it inside Claude Code.
-
 ## Before you start
 
 You need:
 
 - Lessons 9 and 10 done: your Anthropic key in `.env`, the `Read(./.env)` deny rule in `.claude/settings.json`, `~/first-call/.venv` (lesson 9 step 3), and the course repo's `example-project` set up as in lesson 10 step 4a (its own `.venv` and `.env`).
-- **Python 3.11 or newer** for the MCP part (step 5): `python3 --version`. Ubuntu 24.04 has 3.12 and 26.04 has 3.14. On a Mac, if `python3 --version` says 3.10 or lower, install a newer one from python.org as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools). On a fresh Ubuntu 26.04, `python3 -m venv` fails and the error suggests `sudo apt install python3.14-venv`. Doing [lesson 9 step 3b](../09-calling-a-model/README.md#3-your-first-call) should fix it (being tested: it needs your password, so our test didn't run it).
+- **Python 3.11 or newer** for the MCP part (step 5): `python3 --version`. Ubuntu 24.04 has 3.12 and 26.04 has 3.14. On a Mac, if `python3 --version` says 3.10 or lower, install a newer one from python.org as in [lesson 5 step 3c](../05-building-with-ai/README.md#3-pick-your-tools). On a fresh Ubuntu 26.04, `python3 -m venv` fails and the error suggests `sudo apt install python3.14-venv`. Doing [lesson 9 step 3b](../09-calling-a-model/README.md#3-your-first-call) should fix it.
 - `gh` signed in to **your** GitHub account, and Claude Code signed in with your Claude account.
 
 **On the Gemini path** (no Anthropic credit, agreed with your instructor in lesson 9)? Use [lesson 11 on the Gemini path](gemini.md) alongside this page.
@@ -199,8 +191,6 @@ Those are exactly the numbers the program gives in lesson 5, because the program
 
 ### 4. Give your project one tool
 
-> Tested in a signed-in session in Windows (WSL) on 29 October 2026: the plan prompt gave a 9-task plan with the fake-model tests, and subagent-driven-development built it (36 tests passing offline). The deal screener's version was built and tested on 13 October 2026.
-
 **a. Make the branch first.** In a **new** terminal window (no keys loaded), `cd ~/semester-project`, start `claude`, and in Claude Code:
 
 ```text
@@ -229,7 +219,7 @@ Then `/superpowers:subagent-driven-development Execute the plan docs/superpowers
 
 ### 5. Make your tool an MCP server
 
-> Tested signed in (Claude Code 2.1.312, Windows (WSL), 29 October 2026): Claude Code shows `New MCP server found in this project: dealscreener`, `/mcp` lists `✔ dealscreener 1 tool`, and the permission prompt is titled `dealscreener - Screen Listing Tool: (MCP)` with `1. Yes`, `2. Yes, and don't ask again ...`, `3. No`. `claude mcp add`, `list`, `get` and `remove` were also run for real (Claude Code 2.1.296, not signed in). **Being tested:** Mac and GitHub.
+> **Note:** for the deal screener, Claude Code shows `New MCP server found in this project: dealscreener`, `/mcp` lists `✔ dealscreener 1 tool`, and the permission prompt is titled `dealscreener - Screen Listing Tool: (MCP)` with `1. Yes`, `2. Yes, and don't ask again ...`, `3. No`. Yours will show your own server and tool names.
 
 **a. Trust first.** An MCP server is a program on your laptop that Claude Code will start and talk to. Claude Code's security page: "We encourage either writing your own MCP servers or using MCP servers from providers that you trust." Anthropic "does not security-audit or manage any MCP server" (<https://code.claude.com/docs/en/security#mcp-security>). And its MCP page: "Verify you trust each server before connecting it. Servers that fetch external content can expose you to prompt injection risk." (<https://code.claude.com/docs/en/mcp>). In this lesson you connect only the one you write.
 
@@ -276,7 +266,7 @@ claude mcp list
 Add a small MCP server for my <tool name> tool, using the official mcp Python package pinned to mcp[cli]==2.3.0 and MCPServer (not FastMCP), or for a Node.js project the official @modelcontextprotocol/server package. It must call the same function and the same input checks as my agent's tool, raise a bad input as ToolError (from mcp.server.mcpserver.exceptions) so the model gets my own error sentence, need no API key and never read .env. Add a test that starts the server and calls the tool through the mcp package's client, once with good input and once with bad input, skipped when mcp isn't installed. Then tell me the exact claude mcp add command for it, with --scope project, -e PYTHONPATH and the full path to the .venv's Python, but don't run it.
 ```
 
-Run the `claude mcp add` command yourself after reading it, in a second terminal window with no key loaded, in your project folder, after checking `.venv/bin/python --version` says 3.11 or newer (if not, see Troubleshooting, "No module named 'mcp'"). For a Node.js project, the official TypeScript package is `@modelcontextprotocol/server` (being tested; <https://github.com/modelcontextprotocol/typescript-sdk>). To remove a server: `claude mcp remove <name> -s project`.
+Run the `claude mcp add` command yourself after reading it, in a second terminal window with no key loaded, in your project folder, after checking `.venv/bin/python --version` says 3.11 or newer (if not, see Troubleshooting, "No module named 'mcp'"). For a Node.js project, the official TypeScript package is `@modelcontextprotocol/server` (<https://github.com/modelcontextprotocol/typescript-sdk>). To remove a server: `claude mcp remove <name> -s project`.
 
 `.mcp.json` holds the full path of **your** laptop's folder. Whether to commit it is your choice: it's no secret (no key in it), but it won't work on anyone else's laptop as it is.
 

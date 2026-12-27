@@ -11,13 +11,6 @@
 
 **Time:** about 20 minutes before class to get the Google key (step 2), then plan for about 2 to 3 hours of your own time (an estimate). **Cost:** Google's pricing page lists embeddings as "Free of charge" on the free tier, so the course expects no Google charge for this lesson's use (the pricing page lists `gemini-embedding-001` input as "Free of charge" on the free tier, checked 29 October 2026); step 2c explains the catch: what you send may be read to improve Google's products. The answers come from Claude Haiku, paid from your lesson 9 API credit: a fraction of a cent per question.
 
-**Tested with** (13 October 2026; these are the versions tested, yours may be newer):
-
-- Google's official Python package `google-genai` 2.30.0 (released 13 October 2026; it needs Python 3.10 or newer) and the embedding model `gemini-embedding-001`, plus `anthropic` 1.13.0 and `claude-haiku-5-5` from lesson 9, in a container with Python 3.12.
-- Real calls on 13 October 2026, from a container: `embed.py` below, and the deal screener's `notes` command (index, three questions, its live test). The scores, answers and costs shown below are from those runs; yours will differ a little. Google's responses carried no token counts.
-- **Being tested:** every step in Google AI Studio, whether your school Google account can use AI Studio, everything on GitHub, and the Mac steps not listed in the next bullet. Windows (WSL), 29 October 2026: steps 3 and 4, the deal screener in Docker (6b) and the Troubleshooting messages matched this page. Steps 5 and 6a (the review, not its triage) were run in a signed-in Claude Code session (2.1.312). Step 6b for your own project was not checked.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2): `google-genai` 2.30.0 installed on Python 3.15.3, and real calls with keys already in the terminal gave `Indexed 9 chunks from 8 notes.`, the same three scores for the association-dues question and `My notes don't say.` for the solar one. Not run on a Mac yet: Google AI Studio, loading keys from `.env`, and the Docker run.
-
 ## Before you start
 
 You need:
@@ -79,16 +72,16 @@ The model answers from your documents instead of from memory, and you can check 
 
 ### 2. Get a Google key safely (before class)
 
-> **Being tested:** the AI Studio steps below follow Google's pages, read on 13 October 2026. The screens may look a little different.
+> **Note:** the AI Studio screens may look a little different from the steps below.
 
 **a. Which Google account.** Google's page for school and work accounts says: "All Google Workspace users have access to AI Studio by default." But a school's administrator can switch it off, and "Users under the age of 18 are restricted from using AI Studio with their Google Workspace for Education accounts. This is true even when the AI Studio setting is on." (<https://ai.google.dev/gemini-api/docs/workspace>). So:
 
-- Try your **UVU** Google account first. Whether UVU has AI Studio switched on is **being tested: check with your instructor**.
+- Try your **UVU** Google account first. UVU may or may not have AI Studio switched on: **check with your instructor**.
 - If you see "We are sorry, but you do not have access to Google AI Studio. Please contact your Organization Administrator for access.", use a **personal** Google account instead (you must be 18 or older).
 
-**b. Create the key.** Go to Google AI Studio's API keys page (<https://aistudio.google.com/apikey>, being tested; Google's key page is <https://ai.google.dev/gemini-api/docs/api-key>), sign in, and click **Create API key**. Copy it (Google keys usually start with `AIza`). Don't paste it anywhere except your `.env` file, next.
+**b. Create the key.** Go to Google AI Studio's API keys page (<https://aistudio.google.com/apikey>; Google's key page is <https://ai.google.dev/gemini-api/docs/api-key>), sign in, and click **Create API key**. Copy it (Google keys usually start with `AIza`). Don't paste it anywhere except your `.env` file, next.
 
-**c. Know what the free tier does with what you send.** The free tier should cost you nothing (being tested), but Google's terms (<https://ai.google.dev/gemini-api/terms>, read 13 October 2026) say:
+**c. Know what the free tier does with what you send.** The free tier should cost you nothing, but Google's terms (<https://ai.google.dev/gemini-api/terms>, read 13 October 2026) say:
 
 > "When you use Unpaid Services, including, for example, Google AI Studio and the unpaid quota on Gemini API, Google uses the content you submit to the Services and any generated responses to provide, improve, and develop Google products and services and machine learning technologies, including Google's enterprise features, products, and services, consistent with our Privacy Policy."
 >
@@ -108,9 +101,9 @@ Do it in `~/first-call/.env` now, and later in `~/semester-project/.env` (step 5
 
 Use the name `GEMINI_API_KEY`, and **don't** also set `GOOGLE_API_KEY`: Google's library reads both, and "If both are set, `GOOGLE_API_KEY` takes precedence" (<https://ai.google.dev/gemini-api/docs/api-key>), which leads to confusing "wrong key" errors.
 
-**e. Restrict it, and if it leaks, delete it.** Google: "Adding restrictions to your API keys minimizes the potential damage if a key is compromised." (<https://ai.google.dev/gemini-api/docs/api-key>): so if your key's settings in AI Studio offer a way to limit it to the Gemini API, use it (being tested). If a Google key leaks, on the same API keys page delete the key first, then create a new one and put it in `.env`. Google's own advice: "Never check API keys into source control systems like Git."
+**e. Restrict it, and if it leaks, delete it.** Google: "Adding restrictions to your API keys minimizes the potential damage if a key is compromised." (<https://ai.google.dev/gemini-api/docs/api-key>): so if your key's settings in AI Studio offer a way to limit it to the Gemini API, use it. If a Google key leaks, on the same API keys page delete the key first, then create a new one and put it in `.env`. Google's own advice: "Never check API keys into source control systems like Git."
 
-**f. Limits.** On the free tier, Google limits how many requests you can make per minute and per day; Google says "View your active rate limits in AI Studio" (<https://ai.google.dev/gemini-api/docs/rate-limits>). If you hit one, you'll see error 429: wait and try again. The daily count resets at midnight Pacific time. The free tier needs no billing account, so it shouldn't be able to charge you (being tested): **don't add billing** for this course.
+**f. Limits.** On the free tier, Google limits how many requests you can make per minute and per day; Google says "View your active rate limits in AI Studio" (<https://ai.google.dev/gemini-api/docs/rate-limits>). If you hit one, you'll see error 429: wait and try again. The daily count resets at midnight Pacific time. The free tier needs no billing account, so it shouldn't be able to charge you: **don't add billing** for this course.
 
 ### 3. Your first embeddings
 
@@ -201,7 +194,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-`python3 --version` must show 3.10 or newer, as in lesson 9 step 3a. If `python3 -m venv .venv` fails with "ensurepip is not available" (it does on a fresh Ubuntu 26.04), do the fix in [lesson 9 step 3b](../09-calling-a-model/README.md#3-your-first-call) (`sudo apt install python3-venv`, then `rm -r .venv`) and run it again. That should fix it (being tested: it needs your password, so our test didn't run it). Then copy your keys file in, without opening it: `cp -n ~/first-call/.env .env` (newer Ubuntu prints `cp: warning: behavior of -n is non-portable ...`: that's harmless). Check git ignores it: `git check-ignore .env` prints `.env`. Then check the Google line is in it: `grep -c '^GEMINI_API_KEY=' .env` prints `1`. If it prints `0` (an older `.env` from lesson 9 was already there, so `cp -n` left it alone), add the `GEMINI_API_KEY=` line to this `.env` with a text editor, as in step 2d.
+`python3 --version` must show 3.10 or newer, as in lesson 9 step 3a. If `python3 -m venv .venv` fails with "ensurepip is not available" (it does on a fresh Ubuntu 26.04), do the fix in [lesson 9 step 3b](../09-calling-a-model/README.md#3-your-first-call) (`sudo apt install python3-venv`, then `rm -r .venv`) and run it again. That should fix it. Then copy your keys file in, without opening it: `cp -n ~/first-call/.env .env` (newer Ubuntu prints `cp: warning: behavior of -n is non-portable ...`: that's harmless). Check git ignores it: `git check-ignore .env` prints `.env`. Then check the Google line is in it: `grep -c '^GEMINI_API_KEY=' .env` prints `1`. If it prints `0` (an older `.env` from lesson 9 was already there, so `cp -n` left it alone), add the `GEMINI_API_KEY=` line to this `.env` with a text editor, as in step 2d.
 
 **b. Chunk and index.** In the same window:
 
@@ -238,7 +231,7 @@ Retrieval still finds the 3 "closest" chunks (something is always closest), but 
 
 ### 5. Add RAG to your project
 
-> Tested in a signed-in Claude Code session (2.1.312, Sonnet) in Windows (WSL) on 29 October 2026: Claude Code never opened `.env`. It can take several minutes and ask many questions (about 90 Yes answers in our test): read each one before you answer. The deal screener's version was built and tested offline on 13 October 2026.
+> **Note:** this step can take several minutes and ask many questions (about 90 Yes answers in the course's run): read each one before you answer.
 
 **a. Make the branch first.** Open a **new** terminal window (no keys loaded in it), `cd ~/semester-project`, start `claude`, and in Claude Code:
 
@@ -302,7 +295,7 @@ docker run --rm --env-file .env --user "$(id -u):$(id -g)" -v "$PWD/notes:/app/n
 docker run --rm --env-file .env --user "$(id -u):$(id -g)" -v "$PWD/notes:/app/notes:ro" -v "$PWD/notes-index.json:/app/notes-index.json" dealscreener python -m dealscreener.notes ask "What are the association dues like in Riverside?"
 ```
 
-(`--user "$(id -u):$(id -g)"` lets the container write the index file as you; tested on Windows (WSL), being tested on a Mac.) Ask Claude Code for the same two commands for your project, with your folder and index file names. Check the image holds neither: `docker run --rm <your image> ls -a` shows no `.env` and no index file.
+(`--user "$(id -u):$(id -g)"` lets the container write the index file as you.) Ask Claude Code for the same two commands for your project, with your folder and index file names. Check the image holds neither: `docker run --rm <your image> ls -a` shows no `.env` and no index file.
 
 ### 7. Finish
 

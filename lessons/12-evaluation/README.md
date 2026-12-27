@@ -11,13 +11,6 @@
 
 **Time:** plan for about 2 to 3 hours of your own time after class (an estimate); writing good test cases takes longer than people expect. **Cost:** one Claude call per case per run, so about 50 calls for your own runs (an estimate: three dev runs and one held-out run), plus about 15 for the deal screener in step 3, from your lesson 9 API credit: running the deal screener's 20 cases once cost under a cent (step 3).
 
-**Tested with** (13 October 2026; these are the versions tested, yours may be newer):
-
-- `anthropic` 1.13.0 and `claude-haiku-5-5`, with real evaluation runs from a container (the scores below are from those runs).
-- The deal screener's new evaluation and its tests.
-- Windows (WSL), 29 October 2026: the deal screener's runs (dev 75 of 75 twice, held out 25 of 25, Docker with `--user`) and steps 4 to 7a in a signed-in Claude Code session. **Being tested:** everything on GitHub, and the Mac steps not listed in the next bullet.
-- On 23 December 2026, on an Apple chip Mac (macOS 27.2), Python 3.15.3: the dev run scored 75 of 75 with no errors, for about $0.002. Not run on a Mac yet: loading the key from `.env`, the Docker run and the Claude Code steps.
-
 ## Before you start
 
 You need:
@@ -99,7 +92,7 @@ python3 -m dealscreener.evaluate
 
 It runs the 15 practice ("dev") cases, prints one line per case (`case-01  5/5`, or the fields it missed), then the score and the cost, and saves the results in `evals/results/`. `--held-out` runs the 5 held-out cases and first reminds you to run them only once; `--all` runs all 20. The results files it saves in your course folder are just for you: `git status` shows them, and you can delete them by name when you're done. To run it in Docker instead, use the command in the [example README's evaluation section](../../example-project/README.md#how-to-evaluate-the-listing-step) (it needs the `--user` and `-v` parts to save results).
 
-**b. The course's results** (13 October 2026, Claude Haiku 5.5):
+**b. The course's results** (Claude Haiku 5.5):
 
 | Run | Score | Cases fully right | Cost |
 |---|---|---|---|
@@ -115,8 +108,6 @@ The `--all` run includes the 5 held-out cases, so they ran a second time; that i
 **d. What these 20 cases show, and what they don't.** They show no big failure: monthly tax, yearly rent, a quarterly HOA, "no HOA" in words, missing and extra numbers were all read right. They don't show a precise accuracy rate: 19 of 20 against 20 of 20 is one case. And a perfect dev score suggests the set may be **too easy** for this model: harder cases (two rents, a weekly figure, a typo in a number) would teach more. The [example README](../../example-project/README.md) explains why no change was made: the dev cases had no misses, and changing the program because of a held-out case would spoil the held-out set.
 
 ### 4. Build your own test set
-
-> Steps 4 to 7a were tested in a signed-in session on Windows (WSL) on 29 October 2026; the GitHub part of 7b and the Mac are being tested. The deal screener's version was built and run on 13 October 2026.
 
 **a. Make the branch first.** In a **new** terminal window (no key loaded), `cd ~/semester-project`, start `claude`, and in Claude Code:
 

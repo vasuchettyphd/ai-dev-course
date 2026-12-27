@@ -11,11 +11,6 @@
 
 **Time:** plan for about 3 to 4 hours of your own time before demo day (an estimate): about 1 hour getting `main` ready, 1 hour on the demo and two rehearsals, and 1 to 2 hours on the write-up. **Cost:** a few Claude calls for your rehearsals, from your lesson 9 workspace.
 
-**Tested with** (13 October 2026; these are the versions tested, yours may be newer):
-
-- The deal screener's model `DEMO.md` and `FINAL.md`, with each live demo command run for real from a container, and the offline fallback run with the network switched off.
-- On 29 October 2026 in Windows (WSL, Ubuntu 26.04): the Claude Code steps (2a, 2b, 2d, 2e, 3a, 4a) in a signed-in session with Sonnet 5.5, the key checks, the Docker build, the offline tests and the deal screener's demo and fallback. **Being tested:** everything on GitHub, the timed rehearsals, and every step on a Mac.
-
 ## Before you start
 
 You need:
