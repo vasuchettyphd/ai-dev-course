@@ -277,7 +277,7 @@ To write a paragraph, it does this over and over, one piece at a time.
 
 Both **write one piece at a time**. A chatbot is a language model with extra training on questions and answers.
 
-**Today's apps** run that step many times: think, use a tool, check the result. Lesson 11.
+**Today's apps** run that step many times: think, use a tool, check the result. **Lesson 11**.
 
 ---
 
@@ -518,7 +518,7 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 **Inference** is the industry's word for using a trained model. The **parameters** are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
-There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
+There is **no search engine inside**. It only looks things up if given a **tool** (**lesson 11**).
 
 ---
 
@@ -571,6 +571,6 @@ Write down **20 business ideas**, numbered, one line each. They do not have to b
 - Failing faster gets you to the idea that works **sooner**
 - Use AI to help if you like
 
-Then **star 3** you would most like to build, with a sentence on who would use each. You use those in lessons 3 and 4.
+Then **star 3** you would most like to build, with a sentence on who would use each. You use those in **lessons 3 and 4**.
 
 One document. 10 points. Due **Wed Jan 20, 11:59 PM**. **Bonus: 100 ideas earns 2 extra points.**
