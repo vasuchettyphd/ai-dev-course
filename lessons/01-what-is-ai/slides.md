@@ -412,6 +412,8 @@ That is the real list for "refund" in the explorer's model: **3,584 numbers**. T
 
 Words used in similar ways end up with **similar lists**.
 
+Each list is a **vector**: a point in a space with thousands of dimensions. "Similar" is math, such as **cosine similarity**: the angle between two vectors.
+
 So the model can treat "refund" and "money back" alike, with no letters in common.
 
 **Lesson 10** builds a search tool on this: finding text by meaning, not exact words.
