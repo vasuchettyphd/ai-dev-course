@@ -32,7 +32,7 @@ Class opens with a few slides before the explorer. If you missed them, here is w
 
 - **AI won't take your job, but someone who understands AI might.** AI is a skill, like computers and then Microsoft Office were. The people who learned those first got ahead.
 - **Some big companies are still betting on humans for the long term.** The headlines say AI will take every job, and many companies are cutting junior hiring. AI is fast and cheap, and it makes things up, so someone who knows the work has to check what it writes. Amazon hired 11,000 interns and new graduates in 2026, so that it has people who know AI ten years from now. In 2025 the head of its cloud business called replacing junior staff with AI "one of the dumbest things I've ever heard" ([Platformer, June 2026](https://www.platformer.news/matt-garman-aws-ceo-interview-ai-jobs/)).
-- **But the bar is higher.** With AI, each person is expected to get more done, at every level. So you need to understand AI. That is one goal of this course.
+- **But the bar is higher.** The jobs stay, and what each job asks for goes up. Starter tasks such as first drafts, slides and gathering information go to AI, so new hires are expected to direct AI and check its work from day one. The Guardian calls this having to "seniorize": in a Northeastern University survey, nearly 30% of hiring managers said they are keeping entry-level hiring flat while asking those hires to do higher-level work with AI ([The Guardian, 22 Dec 2026](https://www.theguardian.com/technology/2026/dec/22/new-entry-level-jobs-ai)). So you need to understand AI and be able to check it. That is one goal of this course.
 
 **A quick history of LLMs.** LLM stands for large language model. The recipe was the same each time: predict the next word. What changed was how much text and how big a model.
 
@@ -45,6 +45,8 @@ Class opens with a few slides before the explorer. If you missed them, here is w
 | Nov 2022 | ChatGPT, on GPT-3.5 | The same text, plus example chats | A few million, at a guess |
 
 No company published a cost: these are outside estimates. ChatGPT reached about 100 million monthly users in two months.
+
+Sources: the papers and OpenAI's posts (Google 2017; OpenAI 2018 to 2020). 2017 and 2018: worked out from the published training time (3.5 days and a month, on 8 chips) at about $1.50 a chip-hour. GPT-2: Andrej Karpathy. GPT-3: Lambda and a later analysis. ChatGPT: a guess from GPT-3's size. Users: UBS, Reuters, Feb 2023.
 
 - **The jump took money and writers' work.** The text was copied from the web, and much of it is copyrighted. The writers were not asked or paid. Authors and news publishers sued: in 2025 Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times case against OpenAI was still in court when this was written.
 - **Who has led, and when.** Google invented the Transformer in 2017, then was slow to ship. OpenAI shipped ChatGPT in November 2022. Anthropic shipped Claude Code in February 2025, a tool that lets the model read your files, write code and run it, and OpenAI and Google released their own within months. Today the top models from four companies are nearly tied (Stanford AI Index 2026).
