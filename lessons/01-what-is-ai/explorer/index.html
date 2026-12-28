@@ -587,7 +587,7 @@ if (typeof document !== "undefined" && document.getElementById) (function () {
       sgrid.appendChild(pairBox(pair[0], look.trophy, look.suitcase, sn.next_word[0].token, null));
     });
     res.appendChild(sgrid);
-    res.appendChild(el("p", "callout", "It looks at trophy both times and never writes suitcase. Looking at a word is not the same as understanding the sentence."));
+    res.appendChild(el("p", "callout", "It looks at trophy both times and never writes suitcase. The large model has more weights to train, so it has more room to learn what everyday sentences mean."));
   }
   $("p-reveal").addEventListener("click", function () { pRevealed = true; renderPredict(); });
 })();

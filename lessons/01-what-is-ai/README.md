@@ -152,7 +152,7 @@ Keep three limits in mind. This is one layer of 28, picked because the switch is
 | too big | 36.5% | 15.8% | trophy (14.0%) |
 | too small | 35.5% | 15.8% | size (19.0%) |
 
-The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. It looked at both objects and still did not work out which one was meant. Looking at a word is not the same as understanding the sentence. Both models were trained the same way, to predict the next word. The difference is size, and that is the "large" in "large language model".
+The small model looks at trophy in both sentences. Swapping "big" for "small" changes nothing: at none of its 24 layers does it look more at trophy in the first sentence and more at suitcase in the second, and it gives "suitcase" only 2.6% as the next word of the second. Both models were trained the same way, to predict the next word. The difference is size: the large model has more weights to train, so it has more room to learn what everyday sentences mean. Small models still have a place, but in niche jobs: one narrow task they were trained for.
 
 **Which model, and how much effort?** You will meet two settings again and again: the size of the model, and how much effort it puts in. Think of it as hiring: who does the job, and how many hours you pay for.
 

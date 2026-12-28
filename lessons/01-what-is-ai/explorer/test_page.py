@@ -46,7 +46,7 @@ class Page(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertTrue(m.group(1).isascii())
         self.assertEqual(json.loads(m.group(1)), json.loads((HERE / "small_model.json").read_text(encoding="utf-8")))
-        self.assertIn("Looking at a word is not the same as understanding the sentence.", HTML)
+        self.assertIn("The large model has more weights to train, so it has more room to learn what everyday sentences mean.", HTML)
 
     def test_part_b_not_causal(self):
         self.assertNotIn("helps the model predict", HTML)
