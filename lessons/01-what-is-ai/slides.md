@@ -205,7 +205,7 @@ ChatGPT reached about **100 million** monthly users in two months.
 
 <img class="corner-shot" src="chatgpt-launch.jpg" alt="OpenAI's post of 30 November 2022, titled Introducing ChatGPT">
 
-<p class="small">Sources: the papers and OpenAI's posts (Google 2017; OpenAI 2018 to 2020). No company published a cost. 2017 and 2018: worked out from the published training time (3.5 days and a month, on 8 chips) at about $1.50 a chip-hour. GPT-2: Andrej Karpathy. GPT-3: Lambda and a later analysis. ChatGPT: a guess from GPT-3's size. Users: UBS, Reuters, Feb 2023.</p>
+<p class="small">No company published a cost: these are outside estimates. Sources on the lesson page.</p>
 
 ---
 

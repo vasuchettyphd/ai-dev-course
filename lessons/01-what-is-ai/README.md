@@ -46,6 +46,8 @@ Class opens with a few slides before the explorer. If you missed them, here is w
 
 No company published a cost: these are outside estimates. ChatGPT reached about 100 million monthly users in two months.
 
+Sources: the papers and OpenAI's posts (Google 2017; OpenAI 2018 to 2020). 2017 and 2018: worked out from the published training time (3.5 days and a month, on 8 chips) at about $1.50 a chip-hour. GPT-2: Andrej Karpathy. GPT-3: Lambda and a later analysis. ChatGPT: a guess from GPT-3's size. Users: UBS, Reuters, Feb 2023.
+
 - **The jump took money and writers' work.** The text was copied from the web, and much of it is copyrighted. The writers were not asked or paid. Authors and news publishers sued: in 2025 Anthropic agreed to pay authors $1.5 billion over pirated books, and The New York Times case against OpenAI was still in court when this was written.
 - **Who has led, and when.** Google invented the Transformer in 2017, then was slow to ship. OpenAI shipped ChatGPT in November 2022. Anthropic shipped Claude Code in February 2025, a tool that lets the model read your files, write code and run it, and OpenAI and Google released their own within months. Today the top models from four companies are nearly tied (Stanford AI Index 2026).
 - **Don't be dazzled by benchmark scores.** A benchmark is a fixed set of test questions. The model may have seen the test in its training text, companies tune for the tests they are judged on, and top models now score so close together that the scores barely tell them apart. A high score does not mean a model is good at your task. Try it on your task (lesson 12).
