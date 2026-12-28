@@ -360,17 +360,17 @@ The model chops text into pieces called **tokens**.
 
 1. **You pay by the token**, for what you send and for what comes back.
 
-| Per million tokens | In | Out |
+| Per million tokens (about 1,100 pages) | In | Out |
 |---|---|---|
 | Claude Haiku 5.5, the cheapest | $0.10 | $0.50 |
 | Claude Fable 5.2, the most capable | $8 | $40 |
 
    A 10-page report in, one page out: roughly **a tenth of a cent** on Haiku, **11 cents** on Fable.
 
-2. **There is a limit.** These models read up to **1 million tokens** at once: about 555,000 words.
+2. **There is a limit.** These models read up to **1 million tokens** at once: about 555,000 words, or **six novels**. A long coding session can still fill it.
 3. **It explains odd mistakes.** Ask "How many r's in strawberry?" and it may get it wrong. It never saw letters, only `str` `aw` `berry`.
 
-<p class="small">Anthropic's pricing and models pages; prices change often. Haiku costs more for prompts over 100,000 tokens. The report: an estimate, 9,000 tokens in, 900 out.</p>
+<p class="small">Anthropic's pricing and models pages; prices change often. Haiku costs more for prompts over 100,000 tokens. The report: an estimate, 9,000 tokens in, 900 out. A novel: about 90,000 words.</p>
 
 ---
 
