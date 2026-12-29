@@ -277,7 +277,7 @@ To write a paragraph, it does this over and over, one piece at a time.
 
 Both **write one piece at a time**. A chatbot is a language model with extra training on questions and answers.
 
-**Today's apps** run that step many times: think, use a tool, check the result. Lesson 11.
+**Today's apps** run that step many times: think, use a tool, check the result. **Lesson 11**.
 
 ---
 
@@ -412,6 +412,8 @@ That is the real list for "refund" in the explorer's model: **3,584 numbers**. T
 
 Words used in similar ways end up with **similar lists**.
 
+Each list is a **vector**: a point in a space with thousands of dimensions. "Similar" is math, such as **cosine similarity**: the angle between two vectors.
+
 So the model can treat "refund" and "money back" alike, with no letters in common.
 
 **Lesson 10** builds a search tool on this: finding text by meaning, not exact words.
@@ -454,11 +456,11 @@ Then scroll down: the same test on a model **15 times smaller**.
 
 <div class="wide-fig"><svg viewBox="-4 0 1142 196" role="img" aria-label="Two panels. The large model, 7.6 billion parameters: for too big it looks 24 percent at trophy and 3 percent at suitcase and answers trophy, correct; for too small it looks 7 percent at trophy and 38 percent at suitcase and answers suitcase, correct. The model 15 times smaller, 0.5 billion parameters: for too big it looks 37 percent at trophy and 16 percent at suitcase and answers trophy, correct; for too small it looks 36 percent at trophy and 16 percent at suitcase and answers size, wrong."><g class="fade" style="--d:0.30"><text x="4" y="24" font-size="22" font-weight="800">THE LARGE MODEL</text><text x="212" y="24" font-size="16" style="font-weight:400;font-family:sans-serif">7.6 billion parameters</text><text x="100" y="56" font-size="13">LOOKS AT TROPHY</text><text x="266" y="56" font-size="13">LOOKS AT SUITCASE</text><text x="432" y="56" font-size="13">NEXT WORD</text></g><g class="fade" style="--d:0.60"><text x="4" y="102" font-size="18" style="font-weight:400;font-family:sans-serif">too <tspan style="font-weight:800;font-family:inherit">big</tspan></text><rect x="100" y="83" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/><rect x="266" y="83" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/></g><rect class="grow" style="--d:0.80" x="100" y="83" width="66.0" height="26" fill="#4aa8d8" stroke="#111" stroke-width="2"/><text class="fade" style="--d:1.10" x="218" y="102" font-size="19" font-weight="800" >24%</text><rect class="grow" style="--d:1.00" x="266" y="83" width="8.2" height="26" fill="#f0a36b" stroke="#111" stroke-width="2"/><text class="fade" style="--d:1.30" x="384" y="102" font-size="16" font-weight="400" style="font-weight:400;font-family:sans-serif">3%</text><g class="pop" style="--d:1.60"><rect x="432" y="74" width="106" height="44" fill="#fff" stroke="#111" stroke-width="3"/><text x="485" y="94" font-size="17" font-weight="800" text-anchor="middle">trophy</text><text x="485" y="111" font-size="13" text-anchor="middle" style="font-weight:400;font-family:sans-serif">43%</text></g><g class="pop" style="--d:1.95"><g transform="translate(538 74)"><circle r="13" fill="#8fdcab" stroke="#111" stroke-width="2.5"/><path d="M-6 0l4 5l8 -10" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="fade" style="--d:1.80"><text x="4" y="170" font-size="18" style="font-weight:400;font-family:sans-serif">too <tspan style="font-weight:800;font-family:inherit">small</tspan></text><rect x="100" y="151" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/><rect x="266" y="151" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/></g><rect class="grow" style="--d:2.00" x="100" y="151" width="19.2" height="26" fill="#4aa8d8" stroke="#111" stroke-width="2"/><text class="fade" style="--d:2.30" x="218" y="170" font-size="16" font-weight="400" style="font-weight:400;font-family:sans-serif">7%</text><rect class="grow" style="--d:2.20" x="266" y="151" width="104.5" height="26" fill="#f0a36b" stroke="#111" stroke-width="2"/><text class="fade" style="--d:2.50" x="384" y="170" font-size="19" font-weight="800" >38%</text><g class="pop" style="--d:2.80"><rect x="432" y="142" width="106" height="44" fill="#fff" stroke="#111" stroke-width="3"/><text x="485" y="162" font-size="17" font-weight="800" text-anchor="middle">suitcase</text><text x="485" y="179" font-size="13" text-anchor="middle" style="font-weight:400;font-family:sans-serif">49%</text></g><g class="pop" style="--d:3.15"><g transform="translate(538 142)"><circle r="13" fill="#8fdcab" stroke="#111" stroke-width="2.5"/><path d="M-6 0l4 5l8 -10" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><line x1="567" y1="4" x2="567" y2="192" stroke="#111" stroke-width="2" stroke-dasharray="6 6"/><g class="fade" style="--d:3.20"><text x="584" y="24" font-size="22" font-weight="800">15 TIMES SMALLER</text><text x="805" y="24" font-size="16" style="font-weight:400;font-family:sans-serif">0.5 billion parameters</text><text x="680" y="56" font-size="13">LOOKS AT TROPHY</text><text x="846" y="56" font-size="13">LOOKS AT SUITCASE</text><text x="1012" y="56" font-size="13">NEXT WORD</text></g><g class="fade" style="--d:3.50"><text x="584" y="102" font-size="18" style="font-weight:400;font-family:sans-serif">too <tspan style="font-weight:800;font-family:inherit">big</tspan></text><rect x="680" y="83" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/><rect x="846" y="83" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/></g><rect class="grow" style="--d:3.70" x="680" y="83" width="101.8" height="26" fill="#4aa8d8" stroke="#111" stroke-width="2"/><text class="fade" style="--d:4.00" x="798" y="102" font-size="19" font-weight="800" >37%</text><rect class="grow" style="--d:3.90" x="846" y="83" width="44.0" height="26" fill="#f0a36b" stroke="#111" stroke-width="2"/><text class="fade" style="--d:4.20" x="964" y="102" font-size="16" font-weight="400" style="font-weight:400;font-family:sans-serif">16%</text><g class="pop" style="--d:4.50"><rect x="1012" y="74" width="106" height="44" fill="#fff" stroke="#111" stroke-width="3"/><text x="1065" y="94" font-size="17" font-weight="800" text-anchor="middle">trophy</text><text x="1065" y="111" font-size="13" text-anchor="middle" style="font-weight:400;font-family:sans-serif">14%</text></g><g class="pop" style="--d:4.85"><g transform="translate(1118 74)"><circle r="13" fill="#8fdcab" stroke="#111" stroke-width="2.5"/><path d="M-6 0l4 5l8 -10" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="fade" style="--d:4.70"><text x="584" y="170" font-size="18" style="font-weight:400;font-family:sans-serif">too <tspan style="font-weight:800;font-family:inherit">small</tspan></text><rect x="680" y="151" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/><rect x="846" y="151" width="110" height="26" fill="#eee" stroke="#111" stroke-width="2"/></g><rect class="grow" style="--d:4.90" x="680" y="151" width="99.0" height="26" fill="#4aa8d8" stroke="#111" stroke-width="2"/><text class="fade" style="--d:5.20" x="798" y="170" font-size="19" font-weight="800" >36%</text><rect class="grow" style="--d:5.10" x="846" y="151" width="44.0" height="26" fill="#f0a36b" stroke="#111" stroke-width="2"/><text class="fade" style="--d:5.40" x="964" y="170" font-size="16" font-weight="400" style="font-weight:400;font-family:sans-serif">16%</text><g class="pop" style="--d:5.70"><rect x="1012" y="142" width="106" height="44" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="1065" y="162" font-size="17" font-weight="800" text-anchor="middle">size</text><text x="1065" y="179" font-size="13" text-anchor="middle" style="font-weight:400;font-family:sans-serif">19%</text></g><g class="pop" style="--d:6.05"><g transform="translate(1118 142)"><circle r="13" fill="#ff6b6b" stroke="#111" stroke-width="2.5"/><path d="M-5 -5l10 10M5 -5l-10 10" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></g></g></svg></div>
 
-The large model **switches** where it looks. The small one never does.
+The large model **switches** where it looks. The small one never does, and gets the second one wrong.
 
-Same training. The difference is **size**: the "large" in large language model.
+Same training. The difference is **size**: more **weights** to train, so more room to learn what everyday sentences mean.
 
-The small model looked the same way both times, and got the second one wrong: **looking is not understanding**.
+Small models still have a place, but in **niche jobs**: one narrow task they were trained for.
 
 ---
 
@@ -516,7 +518,7 @@ Steps 1 to 3 are how it **reads**. Steps 4 and 5 are how it **writes**. A whole 
 
 **Inference** is the industry's word for using a trained model. The **parameters** are what the model learned. The explorer's model has about **7.6 billion** of them. The largest models have far more.
 
-There is **no search engine inside**. It only looks things up if given a **tool** (lesson 11).
+There is **no search engine inside**. It only looks things up if given a **tool** (**lesson 11**).
 
 ---
 
@@ -569,6 +571,6 @@ Write down **20 business ideas**, numbered, one line each. They do not have to b
 - Failing faster gets you to the idea that works **sooner**
 - Use AI to help if you like
 
-Then **star 3** you would most like to build, with a sentence on who would use each. You use those in lessons 3 and 4.
+Then **star 3** you would most like to build, with a sentence on who would use each. You use those in **lessons 3 and 4**.
 
 One document. 10 points. Due **Wed Jan 20, 11:59 PM**. **Bonus: 100 ideas earns 2 extra points.**
