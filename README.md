@@ -16,9 +16,9 @@ The material comes in 14 lesson folders. Follow each lesson's README from inside
 **Nothing to buy.** Your instructor provides both things the course needs:
 
 - **A seat on the class's Claude team**, which includes Claude Code. You join with your UVU email address ([lesson 2, step 1](lessons/02-setup/#1-join-the-classs-claude-team)).
-- **A space of your own in the class's API account, with a small monthly limit**, used in lessons 9 to 14 (and the Wordle agent session) when your own code calls a model. Each call costs a fraction of a cent. You create your own key in it in lesson 9.
+- **A space of your own in the class's API account, with a small monthly limit**, used in lessons 9 to 14 (and the optional Wordle agent) when your own code calls a model. Each call costs a fraction of a cent. You create your own key in it in lesson 9.
 
-Already paying for your own Claude Pro or Max plan? You can use that for Claude Code instead of a class seat: tell your instructor before the first class. And if you often run out of usage on the class seat, the way to get more is your own plan, at your own cost.
+Already paying for your own Claude Pro or Max plan? You can use that for Claude Code instead of a class seat: tell your instructor before the second class. And if you often run out of usage on the class seat, the way to get more is your own plan, at your own cost.
 
 Lessons 9 to 12 each also have a `gemini.md` page, the same lesson on Google's free tier (18 or older), for anyone whose instructor puts them on it.
 
@@ -30,9 +30,13 @@ Some advanced topics need their own API key and credit, which the class's accoun
 
 A laptop running macOS 15 (Sequoia) or later, or Windows 10 (version 2004 or later) or Windows 11, with at least 4 GB of memory, where you can install software: you need administrator rights on both Mac and Windows. Chromebooks won't work.
 
-The first class sets up almost everything you need for the semester, so do these things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
+Bring the laptop to the first class, and do one thing **before** it:
 
-1. **Join the class's Claude team**: accept the invitation sent to your UVU email address ([lesson 2, step 1](lessons/02-setup/#1-join-the-classs-claude-team)). The free plan has no Claude Code.
+1. **Join the class's Claude team**: accept the invitation sent to your UVU email address ([lesson 2, step 1](lessons/02-setup/#1-join-the-classs-claude-team)). You use it in the first class to build a small tool in your browser. The free plan has no Claude Code.
+
+### Before the second class
+
+The second class sets up almost everything you need for the semester, so do these things **before** it. Each takes a few minutes, but some need waiting time you don't want to spend in class:
 2. **Install VS Code**, the free editor you'll do all your work in ([lesson 2, step 2](lessons/02-setup/#2-install-vs-code)).
 3. **Windows only: install WSL** the day before class ([lesson 2, step 3, parts a to d](lessons/02-setup/#3-windows-only-turn-on-ubuntu-and-connect-vs-code-to-it)). It needs a restart and can take a while. Stop once you have created your Ubuntu username and password; we connect VS Code to it and install Claude Code together in class.
 4. **Create a GitHub account and verify your email address** ([lesson 2, step 8a](lessons/02-setup/#8-create-a-github-account-and-join-the-class-organization)). The verification email can take a few minutes. Then send your instructor your GitHub username, on the accounts form on the course site: they use it to invite you to the course's organization on GitHub, where your project will live.
@@ -44,23 +48,23 @@ Spring 2027, Thursdays, 2.5 hours a session. This table is the plan. The class m
 
 | Session | Date | In class | Lessons | Planned due date (11:59 p.m.) |
 |---|---|---|---|---|
-| 1 | Jan 14 | What AI is, then setup: Claude Code | [1. What AI is](lessons/01-what-is-ai/), [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 1 (steps 1 to 7) | Lesson 1: Wed Jan 20 |
-| 2 | Jan 21 | Git and GitHub, your first repo and pull request, then the plan, build, review workflow | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16; do step 8 at home first), [3. The agentic AI workflow](lessons/03-agentic-workflow/) | Lessons 2 and 3: Tue Jan 26 |
-| 3 | Jan 28 | Choose and plan your project | [4. Planning a project](lessons/04-planning/) part 1 (steps 1 to 6) | Lesson 4: Tue Feb 2 |
-| 4 | Feb 4 | Tickets and skills, then build the first version, with time in class to start the build | [4. Planning a project](lessons/04-planning/) part 2 (steps 7 to 9; do step 7a at home first), [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Tue Feb 9 |
-| 5 | Feb 11 | Review your build with three reviewers and fix what they find | [6. Reviewing code](lessons/06-reviewing-code/) | Lesson 6: Wed Feb 17 |
-| 6 | Feb 18 | Run it in Docker, then the midterm peer demo | [7. Running what you build](lessons/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](lessons/08-debugging/) | Lessons 7 and 8: Tue Feb 23 |
-| 7 | Feb 25 | Add an AI feature | [9. Calling a model from code](lessons/09-calling-a-model/) | Lesson 9: Tue Mar 2 |
-| 8 | Mar 4 | Search your own documents by meaning | [10. Embeddings and RAG](lessons/10-embeddings-and-rag/) | Lesson 10: Tue Mar 9 |
-| 9 | Mar 11 | Give your feature a tool | [11. Tools, agents and MCP](lessons/11-tools-agents-mcp/) | Lesson 11: Tue Mar 23 (after spring break) |
+| 1 | Jan 14 | What AI is, then build your first business tool in the browser | [1. What AI is](lessons/01-what-is-ai/) | Lesson 1: Wed Jan 20 |
+| 2 | Jan 21 | Setup: VS Code, the terminal, Claude Code and its permission prompts | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 1 (steps 1 to 7) | |
+| 3 | Jan 28 | Git and GitHub, your first repo and pull request, then the plan, build, review workflow | [2. Setting up Claude Code, git and GitHub](lessons/02-setup/) part 2 (steps 8 to 16; do step 8 at home first), [3. The agentic AI workflow](lessons/03-agentic-workflow/) | Lessons 2 and 3: Tue Feb 2 |
+| 4 | Feb 4 | Choose and plan your project | [4. Planning a project](lessons/04-planning/) part 1 (steps 1 to 6) | Lesson 4: Tue Feb 9 |
+| 5 | Feb 11 | Tickets and skills, then build the first version, with time in class to start the build | [4. Planning a project](lessons/04-planning/) part 2 (steps 7 to 9; do step 7a at home first), [5. Building with AI](lessons/05-building-with-ai/) | Lesson 5: Wed Feb 17 |
+| 6 | Feb 18 | Review your build with three reviewers and fix what they find | [6. Reviewing code](lessons/06-reviewing-code/) | Lesson 6: Tue Feb 23 |
+| 7 | Feb 25 | Run it in Docker, then the midterm peer demo | [7. Running what you build](lessons/07-running-with-docker/), [8. Debugging with AI, and midterm check-in](lessons/08-debugging/) | Lessons 7 and 8: Tue Mar 2 |
+| 8 | Mar 4 | Add an AI feature | [9. Calling a model from code](lessons/09-calling-a-model/) | Lesson 9: Tue Mar 9 |
+| 9 | Mar 11 | Search your own documents by meaning | [10. Embeddings and RAG](lessons/10-embeddings-and-rag/) | Lesson 10: Tue Mar 23 (after spring break) |
 | | Mar 18 | No class: spring break (Mar 15 to 21) | | |
-| 10 | Mar 25 | Measure how well it works | [12. Evaluation](lessons/12-evaluation/) | Lesson 12: Tue Mar 30 |
-| 11 | Apr 1 | Attack your own project, safely | [13. Security and responsible use](lessons/13-security-and-responsible-use/) | Lesson 13: Tue Apr 6 |
-| 12 | Apr 8 | Advanced: the seven add-ins tour | [Seven add-ins tour](#seven-add-ins-tour) | |
-| 13 | Apr 15 | Advanced: build an agent, then get your project ready for demo day and rehearse | [Wordle agent](advanced/wordle-agent/), then [14. Final demos](lessons/14-final-demos/) steps 1 to 5 | Two advanced topics, and the final project on `main` with `FINAL.md`: Tue Apr 20 |
+| 10 | Mar 25 | Give your feature a tool | [11. Tools, agents and MCP](lessons/11-tools-agents-mcp/) | Lesson 11: Tue Mar 30 |
+| 11 | Apr 1 | Measure how well it works | [12. Evaluation](lessons/12-evaluation/) | Lesson 12: Tue Apr 6 |
+| 12 | Apr 8 | Attack your own project, safely | [13. Security and responsible use](lessons/13-security-and-responsible-use/) | Lesson 13: Tue Apr 13 |
+| 13 | Apr 15 | Advanced: three add-ins, then get your project ready for demo day and rehearse | [Add-ins tour](#add-ins-tour), then [14. Final demos](lessons/14-final-demos/) steps 1 to 5 | Two advanced topics, and the final project on `main` with `FINAL.md`: Tue Apr 20 |
 | 14 | Apr 22 | Final demos | [14. Final demos](lessons/14-final-demos/) | The demo itself, in class |
 
-When a session covers two lesson folders, finish whatever class didn't, in lesson order, by that session's due date. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 3 and 6.
+When a session covers two lesson folders, finish whatever class didn't, in lesson order, by that session's due date. On top of class time, plan for about 2 to 3 hours of your own time a week, more after sessions 4 and 7.
 
 ## Your project
 
@@ -74,10 +78,10 @@ The course is worth 180 points.
 |---|---|
 | Lessons 1 to 13: one assignment each, with a rubric in that lesson's `assignment.md` | 130 |
 | Oral walkthrough (below) | 10 |
-| Two advanced topics, from sessions 12 and 13, 5 points each | 10 |
+| Two advanced topics, 5 points each | 10 |
 | Final project, lesson 14 | 30 |
 
-When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones done in class are fine.
+When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones shown in class in session 13 are fine.
 
 ### How grading works
 
@@ -94,7 +98,7 @@ The oral walkthrough below is the one part scored on skill: you explain how you 
 
 ### Oral walkthrough
 
-Once in the semester, in one of sessions 7 to 10, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four or five students go each session, during work time; the course site has the order.
+Once in the semester, in one of sessions 8 to 11, you spend about 3 minutes with your instructor at your laptop. You pick one merged pull request from your own `semester-project` that changed code and has a test (lesson 5 or later) and, with Claude Code closed, explain it. Four or five students go each session, during work time; the course site has the order.
 
 | Criterion | Points |
 |---|---|
@@ -108,27 +112,27 @@ If you miss your turn, make it up in office hours or at the next session. You lo
 
 ### Due dates and late work
 
-Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes its lesson. The schedule above has every planned date; if the class moves faster or slower, the dates move with it, and the course site always has the real ones. The exceptions to the rule: when the Monday is a university holiday (Jan 18 and Feb 15), the work is due on Wednesday instead; lesson 11 is due after spring break (planned for Mar 23); and the final project is due the Tuesday before demo day.
+Each assignment is due at 11:59 p.m. on the Tuesday after the session that finishes its lesson. The schedule above has every planned date; if the class moves faster or slower, the dates move with it, and the course site always has the real ones. The exceptions to the rule: when the Monday is a university holiday (Jan 18 and Feb 15), the work is due on Wednesday instead; lesson 10 is due after spring break (planned for Mar 23); and the final project is due the Tuesday before demo day.
 
 Late work loses 10% of the assignment's points for each day or part of a day it's late, weekends included: 1 point a day on a 10-point assignment. After 10 days it's worth nothing. On the final project the rule applies to the project and the write-up; the demo happens in class.
 
 ### Attendance
 
-You must be in class for session 6 (the midterm peer demo) and session 14 (final demos): both are graded on what happens in the room. If you have a documented reason to miss either one (such as illness, a family emergency or university-approved travel), tell your instructor before the session, or as soon as you can, and you'll get a make-up.
+You must be in class for session 7 (the midterm peer demo) and session 14 (final demos): both are graded on what happens in the room. If you have a documented reason to miss either one (such as illness, a family emergency or university-approved travel), tell your instructor before the session, or as soon as you can, and you'll get a make-up.
 
 ### Office hours
 
 Mondays, 8:00 to 9:00 p.m., on Zoom, the night before most due dates. The link is on the course site. When Monday is a university holiday (Jan 18 and Feb 15), office hours move to Tuesday at the same time (Jan 19 and Feb 16), and that week's work is due on Wednesday.
 
-### If you join after the first session
+### If you join late
 
-Session 1 sets up the tools everything else depends on, so catch up before you come:
+Session 2 sets up the tools everything else depends on. If you miss session 1 or 2, catch up before you come:
 
-1. Do everything under [Before the first class](#before-the-first-class).
+1. Do everything under [Before the first class](#before-the-first-class), including the list for the second class.
 2. Work through [lesson 1](lessons/01-what-is-ai/) and part 1 (steps 1 to 7) of [lesson 2](lessons/02-setup/) on your own. The pages are written to be followed without the lecture.
 3. If a step won't work, come to office hours, or ask in class: some of your classmates have used these tools before and can help.
 
-The lesson 1 assignment you missed is due with lessons 2 and 3 (planned for Jan 26), with no late penalty. There is no extension on the lesson 4 plan: it's due with everyone's (planned for Feb 2), because session 4 builds from it. If you join after session 2, talk to your instructor before you start.
+The lesson 1 assignment you missed is due with lessons 2 and 3 (planned for Feb 2), with no late penalty. There is no extension on the lesson 4 plan: it's due with everyone's (planned for Feb 9), because session 5 builds from it. If you join after session 3, talk to your instructor before you start.
 
 ### Accessibility
 
@@ -148,7 +152,7 @@ This course is about building software with AI, so AI use is **required** for th
 
 ## Advanced topics
 
-Each one stands alone. Sessions 12 and 13 teach the seven add-ins tour and the Wordle agent in class; the others, Beads and dbt included, are optional, for further study.
+Each one stands alone. Session 13 shows three add-ins from the tour below in class; everything else, the Wordle agent, Beads and dbt included, is optional, for further study.
 
 | Topic | What you learn | You need |
 |---|---|---|
@@ -160,9 +164,9 @@ Each one stands alone. Sessions 12 and 13 teach the seven add-ins tour and the W
 | [Beads](advanced/beads/) | Keep an agent's task list across sessions (optional in lesson 5) | Python 3.10+, git, Claude Code (about $1-2 of model usage) |
 | [Art with code](advanced/art-with-code/) | How Claude makes pictures with code, shaders and a mouse, and whether the antialgorithm skill makes it more creative | A browser, git, Python 3, Node.js (for one step), Claude Code (about $1-2 per pair for the class exercise) |
 
-### Seven add-ins tour
+### Add-ins tour
 
-One lesson day, seven add-ins for Claude Code: five are skills, and SolidCraft and xerj are MCP servers that come with skills. Each folder has its own demo and stands alone, so do them in any order. Security audit, Anatomy and Archify need Node.js 22.20 or later, which you may not have: lesson 5 installs it only if Claude chose Node for your project. Check with `node --version`, and if it's missing or older, follow [lesson 5, step 3d](lessons/05-building-with-ai/#3-pick-your-tools) before you try one of them.
+Seven add-ins for Claude Code: five are skills, and SolidCraft and xerj are MCP servers that come with skills. In session 13 your instructor demonstrates three of them (Security audit, Ponytail and Archify), and you try one or two yourself. Each folder has its own demo and stands alone, so do them in any order. Security audit, Anatomy and Archify need Node.js 22.20 or later, which you may not have: lesson 5 installs it only if Claude chose Node for your project. Check with `node --version`, and if it's missing or older, follow [lesson 5, step 3d](lessons/05-building-with-ai/#3-pick-your-tools) before you try one of them.
 
 | Topic | What you learn | You need |
 |---|---|---|
