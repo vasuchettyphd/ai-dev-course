@@ -231,7 +231,7 @@ So you need to **understand AI** and be able to check it. That is one goal of th
 - Attention, and the 2017 paper behind today's AI
 - Training vs. inference (using a model)
 - Why models make things up
-- Hands-on: the lesson 1 explorer, then the assignment
+- Hands-on: the lesson 1 explorer, then build your first tool
 
 ---
 
@@ -558,6 +558,35 @@ So check its work. **Lesson 12, Evaluation:** measure how often it is right on y
 <!-- _paginate: false -->
 
 <iframe class="film-frame" src="animation/index.html#embed" title="Recap film: how an LLM writes, one word at a time"></iframe>
+
+---
+
+<!-- _class: big viz -->
+
+## Build your first tool
+
+<div class="fig"><svg viewBox="0 0 400 330"><text x="20" y="30" font-size="23">FOOD TRUCK, ONE DAY</text><g class="fade" style="--d:0.6"><rect x="20" y="46" width="360" height="46" fill="#fff" stroke="#111" stroke-width="3"/><text x="34" y="77" font-size="21">Lunches sold</text><text x="366" y="77" font-size="23" text-anchor="end">30</text></g><g class="fade" style="--d:0.9"><rect x="20" y="98" width="360" height="46" fill="#fff" stroke="#111" stroke-width="3"/><text x="34" y="129" font-size="21">Price each</text><text x="366" y="129" font-size="23" text-anchor="end">$10</text></g><g class="fade" style="--d:1.2"><rect x="20" y="150" width="360" height="46" fill="#fff" stroke="#111" stroke-width="3"/><text x="34" y="181" font-size="21">Ingredients each</text><text x="366" y="181" font-size="23" text-anchor="end">$4</text></g><g class="fade" style="--d:1.5"><rect x="20" y="202" width="360" height="46" fill="#fff" stroke="#111" stroke-width="3"/><text x="34" y="233" font-size="21">Fixed costs</text><text x="366" y="233" font-size="23" text-anchor="end">$100</text></g><g class="pop" style="--d:2.4"><rect x="20" y="266" width="360" height="54" fill="var(--hl)" stroke="#111" stroke-width="4"/><text x="34" y="302" font-size="24">Profit</text><text x="366" y="302" font-size="28" text-anchor="end">$80</text></g></svg><div class="cap">Know the answer before you ask: 30 × $10, minus 30 × $4, minus $100.</div></div>
+
+20 minutes, at **claude.ai**. Nothing to install.
+
+1. **Predict.** Work out the profit by hand
+2. **Build.** Ask Claude for a food truck profit calculator
+3. **Check.** Does it say **$80**? With zero sales, a **$100 loss**?
+4. **Show a partner**, then ask for one improvement
+
+---
+
+<!-- _class: big -->
+
+## One prompt got you a working tool
+
+It worked because the tool is **small**, and you **knew the right answer**.
+
+A real product has many parts, real users, and no answer written down in advance.
+
+<div class="wide-fig"><svg viewBox="0 0 1110 110"><defs><marker id="ahp" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#111"/></marker></defs><g class="pop" style="--d:0.8"><rect x="40" y="24" width="200" height="62" fill="var(--sky)" stroke="#111" stroke-width="3"/><text x="140" y="65" font-size="28" text-anchor="middle">Plan</text></g><path class="fade" style="--d:1.05" d="M246 55 H304" stroke="#111" stroke-width="4" marker-end="url(#ahp)"/><g class="pop" style="--d:1.3"><rect x="310" y="24" width="200" height="62" fill="var(--butter)" stroke="#111" stroke-width="3"/><text x="410" y="65" font-size="28" text-anchor="middle">Build</text></g><path class="fade" style="--d:1.55" d="M516 55 H574" stroke="#111" stroke-width="4" marker-end="url(#ahp)"/><g class="pop" style="--d:1.8"><rect x="580" y="24" width="200" height="62" fill="var(--peach)" stroke="#111" stroke-width="3"/><text x="680" y="65" font-size="28" text-anchor="middle">Review</text></g><path class="fade" style="--d:2.05" d="M786 55 H844" stroke="#111" stroke-width="4" marker-end="url(#ahp)"/><g class="pop" style="--d:2.3"><rect x="850" y="24" width="200" height="62" fill="var(--hl)" stroke="#111" stroke-width="3"/><text x="950" y="65" font-size="28" text-anchor="middle">Test</text></g></svg></div>
+
+The rest of this course is the **process** that gets you from one to the other.
 
 ---
 

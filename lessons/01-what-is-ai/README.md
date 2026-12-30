@@ -15,7 +15,7 @@
 
 ## Before you start
 
-You need a laptop and a web browser. Nothing to install, no account, no sign-up.
+You need a laptop and a web browser. Nothing to install. Step 7 uses your seat on the class's Claude team; the other steps need no account.
 
 In this lesson you use the **explorer**, a single web page made for this course:
 
@@ -194,6 +194,26 @@ So you can't take a model's word for it. You have to check. Lesson 12, Evaluatio
 
 **Recap film.** [animation/index.html](animation/index.html) plays the whole lesson back in about 80 seconds: the five steps on one sentence, then the dice roll and temperature. Download it and open it in a browser: space pauses, the arrow keys jump between parts, R replays. Every percentage in it comes from the explorer's model. The coloured grids and the grey bars are pictures, not data.
 
+### 7. Build your first tool, in the browser
+
+About 20 minutes, in class. You need a browser and your seat on the class's Claude team. Nothing to install. If your seat isn't ready yet, pair up with a neighbor.
+
+**a. Predict.** A food truck sells 30 lunches in a day at $10 each. Each lunch uses $4 of ingredients, and the truck costs $100 a day to run whatever it sells. Work out the day's profit by hand and write it down. (30 × $10 is $300. Take away 30 × $4, which is $120, and the $100. That leaves $80.)
+
+**b. Build.** Go to <https://claude.ai>, sign in, and ask:
+
+```text
+Build me a food truck profit calculator I can use right here in the browser. I want to enter lunches sold, the price of a lunch, the ingredient cost of a lunch and my fixed costs for the day, and see the profit.
+```
+
+Claude builds the tool and shows it next to the chat.
+
+**c. Check.** Type in the numbers from part a. It should say $80. Then try zero lunches: it should show a loss of $100. If either answer is wrong, tell Claude what you entered, what you got and what you expected.
+
+**d. Show a partner.** Show one result and say how you checked it. Then ask Claude for one improvement, such as a second product or a chart, and check the two answers again.
+
+One prompt got you a working tool. It worked because the tool is small and you knew the right answer before you asked. A real product has many parts, real users, and no answer written down in advance. The rest of the course is the process for building one: plan, build, review, test.
+
 ## Check it worked
 
 You can now explain, without notes:
@@ -201,6 +221,8 @@ You can now explain, without notes:
 - What a language model does: it scores possible next tokens and picks one, again and again.
 - What a token is, and why that makes the strawberry question hard and affects cost.
 - Why a fluent answer can still be false, and why attention numbers don't prove the model understood.
+
+You have also built a small tool with one prompt, and checked it against an answer you worked out first.
 
 The [assignment](assignment.md) asks you to write down 20 business ideas, however rough, or 100 for bonus points.
 
