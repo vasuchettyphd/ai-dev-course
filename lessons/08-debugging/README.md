@@ -120,6 +120,7 @@ Leave the last line, "For the owner: bugs added to BUGS.md", for the owner. Give
 **d. If something gets in the way.**
 
 - **Your build is broken on the day.** Demo whatever does run, even only part of it, and show the break. The break is your first bug: write down exactly what you typed and what it printed, and it goes in `BUGS.md` (step 3).
+- **Lesson 6 or lesson 7 isn't merged yet, or Docker won't start.** Demo the last version on `main` that runs, run directly on your laptop, and tell your classmate what is still waiting to be merged. Then catch up in lesson order.
 - **Your partner is absent, or the class has an odd number.** Tell your instructor: you'll join another pair (three people, taking turns) or demo to the instructor.
 - **Your partner found nothing.** Go through the odd-input list together, item by item, on every question your program asks. If still nothing breaks, the form lists everything that worked: that's a good form. Then try the odd-input list yourself after class, on parts your classmate didn't reach. A confusing message, an error screen or a wrong number all count as bugs. Still nothing? Tell your instructor.
 
