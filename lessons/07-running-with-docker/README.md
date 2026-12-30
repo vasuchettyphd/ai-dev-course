@@ -23,6 +23,12 @@ You need:
 - The course repo on your laptop, in `~/ai-dev-course` (lesson 6 step 3b).
 - `gh` signed in to **your** GitHub account (`gh auth status` shows your username), and Claude Code signed in with your Claude account.
 
+**If your lesson 6 fixes aren't merged yet,** still come to class. This session also holds the midterm peer demo (lesson 8), and you can take part:
+
+- **Demo the last version on `main` that runs.** Tell your classmate what is still waiting to be merged. That costs you nothing.
+- **Do steps 1 to 4 of this lesson in class** from what is on `main`. Leave step 5 until lesson 6 is merged, because it uses the reviewers that merge puts on `main`.
+- **Then catch up in order:** finish lesson 6 (triage, fix, merge), then step 5 here. If a step won't work, bring it to office hours on Monday.
+
 "Your terminal" means **Terminal** on a Mac and the **Ubuntu window** on Windows, as in lessons 2 to 6. Every command below says where to type it: **in your terminal**, **in Claude Code** (the `claude` session), or, for a few Windows install checks only, **in PowerShell**. **In a second terminal window** means a new window, so Claude Code keeps running in the first one (lesson 5 shows how).
 
 ### How you'll work this lesson

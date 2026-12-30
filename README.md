@@ -4,12 +4,16 @@ A hands-on course at Utah Valley University on building useful tools with AI, fo
 
 ## Get the course
 
+**Open the lessons in your browser.** Every lesson is a page on GitHub: find it in the [schedule](#schedule) below and click it. That is all you need for the first few sessions, on a Mac or on Windows, with nothing installed.
+
+**A copy on your laptop is optional until lesson 6**, which walks you through it ([step 3b](lessons/06-reviewing-code/#3-make-the-three-reviewers)). If you already use git:
+
 ```bash
 git clone https://github.com/vasuchettyphd/ai-dev-course.git
 cd ai-dev-course
 ```
 
-The material comes in 14 lesson folders. Follow each lesson's README from inside its folder. Class sessions are 2.5 hours, so some sessions cover two lesson folders: the schedule below says which.
+The material comes in 14 lesson folders. Follow each lesson's README, one step at a time. Class sessions are 2.5 hours, so some sessions cover two lesson folders: the schedule below says which.
 
 ## Costs
 
@@ -81,7 +85,7 @@ The course is worth 180 points.
 | Two advanced topics, 5 points each | 10 |
 | Final project, lesson 14 | 30 |
 
-When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones shown in class in session 13 are fine.
+When a session covers two lesson folders, both assignments are due on the same day. For the advanced grade, try two advanced topics and, for each, hand in a screenshot of it working and two or three sentences on what it did well and what it got wrong. Any two count: the ones shown in class in session 13 are fine. You don't have to wait for session 13. Do a topic whenever you have what its "You need" column lists, and hand it in then: the last week is busy with the final project, so try to have at least one done before it.
 
 ### How grading works
 
