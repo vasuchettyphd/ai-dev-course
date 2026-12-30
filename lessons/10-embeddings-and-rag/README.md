@@ -286,7 +286,7 @@ Answer as in the table at the top. The official packages are `google-genai` (Goo
 Run the safe-and-private reviewer as a subagent on the files changed on this branch compared with main (git diff main --name-only), and on .gitignore, .dockerignore and the Dockerfile. Focus on: an API key in any file tracked by git (search with git grep only, never grep -r, and never open .env); whether .env or the index file could be committed or copied into the Docker image; whether a key could ever be printed or logged; whether any test calls Google or Anthropic by default; whether any document in the documents folder holds personal or confidential information. Then add a section at the end of REVIEW.md, headed "## Lesson 10: RAG review", with one table with the columns #, Label, Finding (file:line), Found by, Decision, Reason, numbering the findings R1, R2 and so on. Leave Decision and Reason empty. Do not change any file except REVIEW.md.
 ```
 
-**Yes** to editing `REVIEW.md` only. Triage, fix and commit as in lesson 6 steps 5 and 6.
+**Yes** to editing `REVIEW.md` only. Triage, fix and commit as in lesson 6 steps 5 and 6. The example project's [`REVIEW.md`](../../example-project/REVIEW.md#lesson-10-rag-review) has a finished section to copy the shape of.
 
 **b. Run it in Docker.** Your lesson 9 Dockerfile installs your requirements, and `--env-file .env` hands both keys to the container. The index lives on your laptop, so share just the documents folder (read-only) and the index file with the container. For the deal screener, in `~/ai-dev-course/example-project`, after `docker build -t dealscreener .` and `touch notes-index.json` (once, so Docker shares a file, not a folder):
 
