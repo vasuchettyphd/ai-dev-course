@@ -278,7 +278,7 @@ Run the `claude mcp add` command yourself after reading it, in a second terminal
 Run the safe-and-private reviewer as a subagent on the files changed on this branch compared with main (git diff main --name-only), and on .mcp.json if it exists. Focus on: whether the tool can do anything except read or calculate; whether every input the model sends is checked; whether the agent loop is capped; whether an API key could be printed, logged or saved in any file including .mcp.json (search tracked files with git grep only, never open .env); whether any test calls Anthropic by default. Then add a section at the end of REVIEW.md, headed "## Lesson 11: tool review", with one table with the columns #, Label, Finding (file:line), Found by, Decision, Reason, numbering the findings T1, T2 and so on. Leave Decision and Reason empty. Do not change any file except REVIEW.md.
 ```
 
-Triage, fix and commit as in lesson 6 steps 5 and 6.
+Triage, fix and commit as in lesson 6 steps 5 and 6. The example project's [`REVIEW.md`](../../example-project/REVIEW.md#lesson-11-tool-review) has a finished section to copy the shape of.
 
 **b. Docker.** Build and run your tests in the container as in lesson 7 step 4c (no key needed for the offline tests), and run your agent with `--env-file .env` as in lesson 9 step 6b. Check `docker run --rm <your image> ls -a` shows no `.env`.
 

@@ -367,7 +367,7 @@ Press Enter to keep the number, or type the right one. Numbers the listing doesn
 Run the safe-and-private reviewer as a subagent on the files changed on this branch compared with main (git diff main --name-only), and on .gitignore, .dockerignore and the Dockerfile. Focus on: an API key or anything starting sk-ant- in any file tracked by git (search with git grep only, never grep -r, and never open .env); whether .env could be committed or copied into the Docker image; whether the key could ever be printed or logged, including in error messages; whether any test calls the real API by default. Do not read .env itself. Then add a section at the end of REVIEW.md, headed "## Lesson 9: AI feature review", with one table with the columns #, Label, Finding (file:line), Found by, Decision, Reason, numbering the findings A1, A2 and so on. Leave Decision and Reason empty. Do not change any file except REVIEW.md.
 ```
 
-**Yes** to editing `REVIEW.md` only. Triage the findings as in lesson 6 step 5 (every Must fix is `Fix`), fix them, and commit.
+**Yes** to editing `REVIEW.md` only. Triage the findings as in lesson 6 step 5 (every Must fix is `Fix`), fix them, and commit. The example project's [`REVIEW.md`](../../example-project/REVIEW.md#lesson-9-ai-feature-review) has a finished section to copy the shape of.
 
 **b. Run it in Docker, with the key given at run time.** In your terminal, in `~/semester-project`:
 
